@@ -1,0 +1,31 @@
+<?php
+require_once __DIR__ . '/../includes/auth.php';
+$base = '../'; $pageTitle = 'Admin';
+$user = require_admin('../');
+$pdo = db();
+$counts = [];
+if ($pdo) {
+    foreach (['users','subjects','chapters','questions','ready_tests','generated_papers','schedules'] as $t) {
+        try { $counts[$t] = (int)$pdo->query("SELECT COUNT(*) FROM $t")->fetchColumn(); }
+        catch (Throwable $ex) { $counts[$t] = 0; }
+    }
+    $counts['pending_payments'] = (int)$pdo->query("SELECT COUNT(*) FROM payments WHERE status='pending'")->fetchColumn();
+    $counts['active_subscriptions'] = (int)$pdo->query("SELECT COUNT(*) FROM subscriptions WHERE status='active' AND expires_at > NOW()")->fetchColumn();
+}
+include __DIR__ . '/../includes/header.php';
+?>
+<h1>Admin dashboard</h1>
+<div class="grid">
+<?php foreach ($counts as $k => $v): ?><div class="card"><h3><?= e(ucwords(str_replace('_',' ',$k))) ?></h3><p style="font-size:28px;margin:0"><?= (int)$v ?></p></div><?php endforeach; ?>
+</div>
+<p>
+<a class="btn" href="payments.php">Payments queue</a>
+<a class="btn" href="subjects.php">Subjects</a>
+<a class="btn" href="chapters.php">Chapters</a>
+<a class="btn" href="questions.php">Questions</a>
+<a class="btn" href="ready-tests.php">Ready Tests</a>
+<a class="btn" href="import-questions.php">Import Questions (CSV)</a>
+<a class="btn" href="../schedule.php">Test Schedule</a>
+<a class="btn" href="../e-sheet.php">E-Sheet</a>
+</p>
+<?php include __DIR__ . '/../includes/footer.php'; ?>
