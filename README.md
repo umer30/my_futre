@@ -1,1 +1,137 @@
-# my_futre
+# Test Series Starter — Phase 1 + Phase 2A + Phase 2B (PHP/MySQL for XAMPP)
+
+Plain PHP 8 + MySQL/MariaDB (PDO), vanilla CSS, no Composer, no CDN.
+Neutral starter based on the WAQAX-like functional requirements. No WAQAX branding or question content is included; sample questions are labelled `[Sample]`.
+
+## XAMPP par chalane ke steps (Roman Urdu)
+
+1. XAMPP start karo: **Apache** aur **MySQL** dono ON karo.
+2. Browser mein `http://localhost/phpmyadmin` kholo.
+3. **New** par click karke database banao: naam `test_series`, collation `utf8mb4_unicode_ci`.
+4. Us database ko select karke **Import** tab se pehle `database/schema.sql` import karo.
+5. Phir **Import** se `database/seed-sample.sql` import karo.
+   Is se 4 classes, 36 subjects, Class 9 Physics ke 9 chapters (1–2 free, baqi Pro) aur sample sawal aa jayenge.
+6. Phir **Import** se `database/seed-phase2a.sql` import karo.
+   Is se Physics 9 ke patterns aur ready tests (chapter / two-chapter / quarter / half / full) aa jayenge.
+   Phir **Import** se `database/seed-phase2b.sql` import karo (schedules table + Word daily limit setting).
+   **Import order hamesha ye hai: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql` -> `seed-phase2b.sql`.**
+7. Is poore folder ko copy karke `C:\xampp\htdocs\test_series` bana do.
+   Matlab zip kholo, andar wala `test_series_starter` folder htdocs mein rakho aur naam `test_series` kar do (ya naam waisa hi rakho, phir URL bhi waisa hoga).
+8. Agar MySQL user/password root/empty se alag hai to `config.php` edit karo.
+   Default XAMPP: host `localhost`, database `test_series`, user `root`, password empty.
+9. Browser mein kholo: `http://localhost/test_series`
+10. Pehla admin banao: `http://localhost/test_series/create-admin.php`
+   Ye page sirf pehla admin banata hai; admin ban jane ke baad ye khud band ho jata hai.
+   Live server par admin banane ke baad `create-admin.php` delete kar do.
+11. Admin se log in karke **Admin** panel dekho. Settings table mein `wallet_number` apna asal JazzCash/Easypaisa number lagao (phpMyAdmin > settings table).
+
+## Test flow checklist
+
+- [ ] Home page par 4 classes dikh rahi hain
+- [ ] Class 9 > Physics > chapters 1–2 **Free**, 3–9 **Pro locked**
+- [ ] Create Test: Physics, chapter 1+2 tick, MCQ 10 / Short 5 / Long 2, Generate — paper preview, watermark FREE SAMPLE, Print button
+- [ ] Medium Dual / English / Urdu badal kar dekho, Answer key tick karke dekho
+- [ ] Register (institute/teacher/student), log in, dashboard par profile/logo save karo, phir paper par naam/logo dekho
+- [ ] Plans > Go Pro > class select, JazzCash/Easypaisa, transaction ID, screenshot upload — payment **pending** hogi
+- [ ] Admin log in > Payments queue > screenshot dekho > Approve — class activate, expiry **31 July 2027** (agar ye date guzar chuki ho to approve date se +1 year)
+- [ ] Approve ke baad wohi user Pro chapters select kar sakta hai, watermark hat jata hai
+- [ ] Admin > Questions mein naya MCQ (options A–D English+Urdu, correct option) add karke test mein dekho
+
+### Phase 2A test checklist
+
+- [ ] Class 9 > Physics > **Ready Tests**: Chapter 1, Chapter 2, Two-Chapter, Quarter aur Half **Free**; Chapter 3 aur Full Book **Pro locked** (bina subscription)
+- [ ] Free ready test kholo: paper preview, institute naam, Name/Roll No/Section/Date, marks/time, bubble sheet, medium Dual/English/Urdu, answer key tick, Print
+- [ ] Pro locked test par click / direct URL: paper nahi khulta, Go Pro message aata hai (server-side check)
+- [ ] **MCQ Bank**: Physics chapter 1 single mode = 15 MCQs ki koshish (sample bank mein chapter 1 mein 6 MCQ hain, is liye warning ke saath jitne hain utne ayenge); multi mode chapter 1+2 = up to 30 (sample mein kul 12 MCQ hain)
+- [ ] MCQ Bank mein chapter 3 locked hai bina Pro ke; Pro approve hone ke baad khul jata hai
+- [ ] **Syllabus Division**: Physics Quarter = ch 1–2, Half = ch 1–5, Full = ch 1–9, Free/Pro badges ke saath
+- [ ] Admin > Ready Tests: naya ready test banao (subject, category, chapters tick, Free/Pro), list mein dekho, paper kholo, delete karo
+- [ ] Admin > Import Questions: template CSV download karo, ek do rows bhar kar upload karo, inserted/skipped count aur row-number errors dekho; ghalat row (maslan chapter 99) skip honi chahiye
+
+## Phase 1 se Phase 2A upgrade (agar Phase 1 pehle se htdocs mein chal raha hai)
+
+1. Apni `config.php` aur `uploads/` folder **mat** overwrite karo — wohi rakho.
+2. Phase 2A zip kholo. Nayi/changed files apne `C:\xampp\htdocs\test_series` mein copy/replace karo:
+   nayi files `ready-tests.php`, `ready-test.php`, `mcq-bank.php`, `syllabus.php`, `includes/paper.php`,
+   `admin/ready-tests.php`, `admin/import-questions.php`, `database/seed-phase2a.sql`;
+   changed files `subject.php`, `index.php`, `dashboard.php`, `includes/header.php`, `includes/db.php`,
+   `admin/index.php`, `admin/questions.php`, `assets/css/style.css`, `README.md`.
+   Sab se asan: poora folder replace kar do, **lekin apni purani `config.php` aur `uploads/` wapas copy kar lo**.
+3. phpMyAdmin mein apni maujooda `test_series` database select karke sirf `database/seed-phase2a.sql` import karo.
+   Schema ya seed-sample dobara import karne ki zaroorat nahi (dobara kar bhi lo to sample duplicate nahi hoga).
+4. Browser mein `http://localhost/test_series` refresh karke upar wali Phase 2A checklist chalao.
+5. Agar Phase 1 mein koi error aya tha to woh error pehle bhejo — Phase 2A usi base par bana hai.
+
+
+### Phase 2B test checklist
+
+- [ ] Pro user (subscription approve shuda) paper generate karke **Download Word (Pro)** dabaye — `.docx` download ho, Word mein khule, institute naam, Name/Roll No, sawal aur answer key (agar tick tha) dikhe
+- [ ] Free/guest user ko Word button ki jagah **Go Pro** dikhe; direct `download-word.php` par bhi file na mile
+- [ ] Ek din mein 5 Word downloads ke baad 6th par limit wala message aaye (admin par limit nahi lagti)
+- [ ] **Schedule**: class select, 2-3 subjects tick, start date Sunday se pehle rakho, Sundays skip tick, ek holiday date do — schedule table mein Sunday/holiday par koi test na ho, subjects bari bari aayen, Print chale, log in ho to My Schedules mein save dikhe
+- [ ] **E-Sheet**: bina log in khule, 30 MCQ bubble grid aur lined pages print hon
+- [ ] Admin > Ready Tests > **Assign Questions**: sawal tick karke assign karo, order up/down ya number se badlo, ek sawal remove karo — phir ready test paper kholo, sawal assigned order mein aayen
+
+## Phase 2A se Phase 2B upgrade (agar Phase 2A pehle se htdocs mein chal raha hai)
+
+1. Apni `config.php` aur `uploads/` folder **mat** overwrite karo — wohi rakho.
+2. Phase 2B zip kholo aur files `C:\xampp\htdocs\test_series` mein copy/replace karo:
+   nayi files `download-word.php`, `schedule.php`, `e-sheet.php`, `includes/docx.php`,
+   `admin/ready-test-questions.php`, `database/seed-phase2b.sql`;
+   changed files `make-test.php`, `ready-test.php`, `mcq-bank.php`, `index.php`, `dashboard.php`,
+   `subject.php`, `includes/header.php`, `includes/paper.php`, `includes/db.php`,
+   `admin/index.php`, `admin/ready-tests.php`, `assets/css/style.css`, `database/schema.sql`, `README.md`.
+   Sab se asan: poora folder replace kar do, **lekin apni purani `config.php` aur `uploads/` wapas copy kar lo**.
+3. phpMyAdmin mein apni maujooda `test_series` database select karke sirf `database/seed-phase2b.sql` import karo.
+4. Word download ke liye PHP ZipArchive on hona chahiye. XAMPP mein aam tor par on hota hai; agar error aaye to `C:\xampp\php\php.ini` mein `extension=zip` wali line se `;` hata kar Apache restart karo.
+5. Browser mein `http://localhost/test_series` refresh karke upar wali Phase 2B checklist chalao.
+
+**MariaDB notes (XAMPP):** XAMPP mein MySQL nahi MariaDB hota hai. SQL mein `CAST(... AS JSON)` mat use karo (error #1064), aur expiry jaisi columns ke liye `TIMESTAMP NOT NULL` bina default ke mat rakho (error #1067) — `DATETIME` use karo. Is project ki SQL isi hisab se likhi hai.
+
+## Folder structure
+
+```
+test_series/
+  index.php  class.php  subject.php  make-test.php
+  ready-tests.php  ready-test.php  mcq-bank.php  syllabus.php
+  schedule.php  e-sheet.php  download-word.php
+  plans.php  checkout.php  dashboard.php
+  register.php  login.php  logout.php  forgot-password.php  create-admin.php
+  config.php  config.example.php  .gitignore
+  includes/   db.php  auth.php  helpers.php  paper.php  docx.php  header.php  footer.php
+  admin/      index.php  payments.php  payment-file.php  subjects.php  chapters.php  questions.php
+              ready-tests.php  ready-test-questions.php  import-questions.php
+  assets/css/ style.css (print A4 CSS isi mein hai)
+  database/   schema.sql  seed-sample.sql  seed-phase2a.sql  seed-phase2b.sql
+  uploads/    logos/  payments/ (.htaccess se protected)
+```
+
+## Phase 1 + 2A + 2B mein kya hai / kya nahi hai
+
+**Hai (Phase 1):** auth by role, classes/subjects/chapters browse with Free/Pro locks, server-side entitlement check, create-your-own test + paper preview + browser print/PDF, answer key, watermark, plans, manual JazzCash/Easypaisa payment with screenshot, admin approve/reject + subscriptions, dashboard profile/branding, admin CRUD-lite (subjects/chapters/questions).
+
+**Hai (Phase 2A):** ready tests catalogue (chapter-wise / two-chapter / quarter / half / full book) with Free/Pro badges aur server-side entitlement, ready test paper preview (assigned sawal hon to wohi order mein, warna pattern + chapters se generate), MCQ bank single chapter 15 / multi chapter up to 30 with bubble sheet + answer key, syllabus division page (quarter/half/full groups), admin ready tests create/list/delete, admin bulk question import CSV with template download aur row-wise error report.
+
+**Hai (Phase 2B):** Word/DOCX download sirf Pro users ke liye (login + us class ki active subscription lazmi, roz max 5 Word downloads per user — settings mein `word_daily_limit`, admin bypass; PHP ZipArchive chahiye, Composer nahi; paper preview aur dashboard recent papers dono se), test schedule generator (class, subjects tick, start date, category/mixed sequence, rounds, Sundays skip, holidays list, printable table, log in ho to save + My Schedules), E-Sheet printable practice answer sheet (30 MCQ bubble grid + lined pages, free), admin ready-test assign-questions screen (filter/search, tick add, remove, up/down + numeric order, sirf usi subject ke sawal).
+
+**Abhi nahi hai (Phase 2C+):** support chat, email verification, forgot-password email (page stub hai, fake email nahi bhejta), Turnstile, complete-file bundles, dark mode.
+
+## Security notes
+
+- `config.php` GitHub par **mat** bhejo — `.gitignore` mein pehle se hai. `.env`, `uploads/*`, `*.log` bhi ignored hain.
+- Live server par database password lazmi badlo, HTTPS lagao.
+- Payment screenshots private hain: `uploads/payments/.htaccess` direct access band karta hai, admin sirf `admin/payment-file.php` se (login ke baad) dekhta hai. Server par ye check karo ke Apache `.htaccess` parh raha hai (`AllowOverride All`).
+- Uploads mein sirf JPG/PNG/WebP, max 2 MB, random filename. Uploaded files code ke tor par run nahi hoti (`.htaccess`).
+- Har POST form par CSRF token hai, database queries prepared statements se hain, output `htmlspecialchars` se escape hota hai.
+- Password `password_hash` / `password_verify` se save hota hai, plain text kabhi nahi.
+- Admin banane ke baad live server se `create-admin.php` delete kar do.
+- Agar password bhool jao (local XAMPP): phpMyAdmin > users table mein apna user dhoondo, phir ye chala kar naya hash banao aur `password_hash` column mein paste karo:
+  `php -r "echo password_hash('NewPassword123', PASSWORD_DEFAULT);"`
+  (XAMPP mein php.exe aam tor par `C:\xampp\php\php.exe` hota hai.)
+
+## Notes
+
+- Schema file wahi hai jo pehle di gayi thi: 13 tables, classes seeded. Import order: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql`. Dono seed files dobara import karne se sample data duplicate nahi hota.
+- CSV import mein chapter pehchan ke liye `chapter_id` do, ya `class_name` + `subject_slug` + `chapter_number` (maslan `9`, `physics`, `1`). Sirf slug kaafi nahi kyunki har class mein physics hai.
+- Urdu text `utf8mb4` mein save hota hai. Browser print mein Urdu font system ka use hoga; live PDF generation Phase 2 mein test karna hoga.
+- Prices settings table se aati hain: 1 class Rs 1,000, 2 classes Rs 1,500, 3 classes Rs 2,000, 4 classes Rs 2,500.

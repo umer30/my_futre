@@ -1,0 +1,85 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+$base = ''; $pageTitle = 'Sign up';
+$pdo = db(); $error = null;
+$classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    csrf_check();
+    if (!$pdo) { $error = 'Database connect nahi ho raha.'; }
+    else {
+        $role = $_POST['role'] ?? 'student';
+        if (!in_array($role, ['institute','teacher','student'], true)) $role = 'student';
+        $name = trim($_POST['name'] ?? '');
+        $email = trim($_POST['email'] ?? '');
+        $pass = $_POST['password'] ?? '';
+        $pass2 = $_POST['password_confirm'] ?? '';
+        if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Naam aur sahi email zaroori hai.';
+        elseif (strlen($pass) < 8) $error = 'Password kam se kam 8 characters ho.';
+        elseif ($pass !== $pass2) $error = 'Password match nahi kar raha.';
+        else {
+            try {
+                $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
+                $st->execute([
+                    $role, $name,
+                    trim($_POST['institute_name'] ?? '') ?: null,
+                    trim($_POST['contact_person'] ?? '') ?: null,
+                    trim($_POST['subject_taught'] ?? '') ?: null,
+                    !empty($_POST['class_id']) ? (int)$_POST['class_id'] : null,
+                    trim($_POST['city'] ?? '') ?: null,
+                    $email,
+                    trim($_POST['mobile'] ?? '') ?: null,
+                    password_hash($pass, PASSWORD_DEFAULT),
+                    trim($_POST['address'] ?? '') ?: null,
+                    trim($_POST['mobile'] ?? '') ?: null,
+                ]);
+                $_SESSION['user_id'] = (int)$pdo->lastInsertId();
+                flash('Account ban gaya. Welcome!');
+                redirect('dashboard.php');
+            } catch (PDOException $ex) {
+                $error = 'Ye email pehle se registered hai, ya data save nahi hua.';
+            }
+        }
+    }
+}
+include __DIR__ . '/includes/header.php';
+if (!$pdo) echo db_setup_notice();
+if ($error) echo '<div class="alert err">' . e($error) . '</div>';
+?>
+<h1>Sign up</h1>
+<form method="post">
+<?= csrf_field() ?>
+<label>Account type</label>
+<select name="role" id="role">
+  <option value="institute">Institute</option>
+  <option value="teacher">Teacher</option>
+  <option value="student" selected>Student / Parent</option>
+</select>
+<label>Your name *</label><input name="name" required value="<?= e($_POST['name'] ?? '') ?>">
+<div data-role="institute">
+  <label>Institute name</label><input name="institute_name" value="<?= e($_POST['institute_name'] ?? '') ?>">
+  <label>Contact person</label><input name="contact_person" value="<?= e($_POST['contact_person'] ?? '') ?>">
+  <label>Address (paper par print hoga)</label><input name="address" value="<?= e($_POST['address'] ?? '') ?>">
+</div>
+<div data-role="teacher">
+  <label>Subject taught</label><input name="subject_taught" value="<?= e($_POST['subject_taught'] ?? '') ?>">
+</div>
+<div data-role="student">
+  <label>Class</label>
+  <select name="class_id"><option value="">— select —</option>
+  <?php foreach ($classes as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['label']) ?></option><?php endforeach; ?>
+  </select>
+</div>
+<label>City</label><input name="city" value="<?= e($_POST['city'] ?? '') ?>">
+<label>Email *</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
+<label>Mobile / WhatsApp</label><input name="mobile" value="<?= e($_POST['mobile'] ?? '') ?>">
+<label>Password * (min 8)</label><input type="password" name="password" required>
+<label>Confirm password *</label><input type="password" name="password_confirm" required>
+<p><button class="btn" type="submit">Account banao</button></p>
+</form>
+<p>Pehle se account hai? <a href="login.php">Log in</a></p>
+<script>
+function syncRole(){var r=document.getElementById('role').value;document.querySelectorAll('[data-role]').forEach(function(d){d.style.display=d.getAttribute('data-role')===r?'block':'none';});}
+document.getElementById('role').addEventListener('change',syncRole);syncRole();
+</script>
+<?php include __DIR__ . '/includes/footer.php'; ?>

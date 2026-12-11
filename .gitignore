@@ -1,0 +1,8 @@
+config.php
+.env
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+!uploads/payments/.htaccess
+!uploads/logos/.htaccess
+*.log

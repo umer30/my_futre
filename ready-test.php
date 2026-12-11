@@ -1,0 +1,135 @@
+<?php
+require_once __DIR__ . '/includes/paper.php';
+$base = ''; $pageTitle = 'Ready Test Paper';
+$pdo = db(); $user = current_user();
+$id = (int)($_GET['id'] ?? 0);
+$medium = paper_medium_from_request();
+$answerKey = !empty($_GET['answer_key']);
+$test = null; $subject = null; $warnings = []; $paper = null;
+
+if ($pdo && $id) {
+    $st = $pdo->prepare(
+        'SELECT rt.*, s.class_id, p.name AS pattern_name, p.mcq_count, p.short_total, p.short_attempt,
+                p.long_total, p.long_attempt, p.total_marks AS pattern_marks, p.time_minutes AS pattern_time
+         FROM ready_tests rt
+         JOIN subjects s ON s.id = rt.subject_id
+         LEFT JOIN patterns p ON p.id = rt.pattern_id
+         WHERE rt.id = ?'
+    );
+    $st->execute([$id]);
+    $test = $st->fetch() ?: null;
+    if ($test) $subject = fetch_subject($pdo, (int)$test['subject_id']);
+}
+
+include __DIR__ . '/includes/header.php';
+if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
+if (!$test || !$subject) {
+    echo '<div class="alert err">Ready test nahi mila.</div>';
+    include __DIR__ . '/includes/footer.php'; exit;
+}
+
+// Server-side entitlement — is_free flag + subscription, never a hidden field.
+if (!can_access_ready_test($user, $test, (int)$subject['class_id'])) {
+    ?>
+<p><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Ready Tests</a> / <?= e($test['title']) ?></p>
+<h1><?= e($test['title']) ?></h1>
+<div class="alert err">Ye <b>Pro</b> test hai aur aapke account par <?= e($subject['class_label']) ?> ki active subscription nahi hai.
+<a href="plans.php">Plans dekho / Go Pro</a> — payment approve hone ke baad ye test khul jayega.</div>
+    <?php
+    include __DIR__ . '/includes/footer.php'; exit;
+}
+
+$chapterIds = json_decode($test['chapter_ids_json'] ?? '[]', true);
+$chapterIds = is_array($chapterIds) ? array_map('intval', $chapterIds) : [];
+
+// Chapters of this test must also pass chapter entitlement unless the test itself is free.
+// (A free two-chapter/quarter test covering free chapters is fine; a free test pointing at
+//  Pro chapters is an admin choice, so the test-level flag above is the gate. Pro tests
+//  already required a subscription. Locked chapters are therefore not silently dropped here.)
+
+// 1) Assigned questions, in order, if any.
+$st = $pdo->prepare('SELECT question_id FROM ready_test_questions WHERE ready_test_id = ? ORDER BY sort_order, question_id');
+$st->execute([(int)$test['id']]);
+$assignedIds = array_map('intval', array_column($st->fetchAll(), 'question_id'));
+
+if ($assignedIds) {
+    $questions = questions_by_ids($pdo, $assignedIds);
+    if (count($questions) < count($assignedIds)) {
+        $warnings[] = 'Kuch assigned sawal ab active nahi hain, woh paper mein shamil nahi hue.';
+    }
+} else {
+    // 2) Fallback: generate deterministically from pattern + chapter_ids.
+    $mcqCount   = (int)($test['mcq_count'] ?? 10);
+    $shortCount = (int)($test['short_total'] ?? 0) ?: (int)($test['short_attempt'] ?? 5);
+    $longCount  = (int)($test['long_total'] ?? 0) ?: (int)($test['long_attempt'] ?? 2);
+    if (!$test['pattern_id']) { $mcqCount = 10; $shortCount = 5; $longCount = 2; }
+    $questions = array_merge(
+        pick_questions($pdo, $chapterIds, 'mcq', $mcqCount, $warnings, true),
+        pick_questions($pdo, $chapterIds, 'short', $shortCount, $warnings, true),
+        pick_questions($pdo, $chapterIds, 'long', $longCount, $warnings, true)
+    );
+}
+
+$parts = split_questions_by_type($questions);
+$sumMarks = 0;
+foreach ($questions as $q) $sumMarks += (float)$q['marks'];
+$totalMarks = !empty($test['pattern_marks']) ? (float)$test['pattern_marks'] : $sumMarks;
+$time = !empty($test['pattern_time']) ? (int)$test['pattern_time'] : 40;
+$watermarked = !has_active_subscription($user, (int)$subject['class_id']);
+
+$attemptNote = '';
+if (!empty($test['short_attempt']) && !empty($test['short_total']) && (int)$test['short_attempt'] < (int)$test['short_total']) {
+    $attemptNote .= 'Short questions: attempt any ' . (int)$test['short_attempt'] . ' of ' . (int)$test['short_total'] . '. ';
+}
+if (!empty($test['long_attempt']) && !empty($test['long_total']) && (int)$test['long_attempt'] < (int)$test['long_total']) {
+    $attemptNote .= 'Long questions: attempt any ' . (int)$test['long_attempt'] . ' of ' . (int)$test['long_total'] . '.';
+}
+
+// Save a generated_papers record once per session per test+options, so dashboard/recent works
+// without a new row on every refresh/medium toggle.
+$code = 'RT-' . (int)$test['id'];
+$sessionKey = 'ready_paper_' . (int)$test['id'] . '_' . $medium . '_' . ($answerKey ? '1' : '0');
+if ($questions) {
+    if (!empty($_SESSION[$sessionKey])) {
+        $code = (string)$_SESSION[$sessionKey];
+    } else {
+        $code = save_generated_paper($pdo, $user, $subject, $chapterIds,
+            ['ready_test_id' => (int)$test['id'], 'category' => $test['category'], 'time_minutes' => $time],
+            $questions, $medium, $answerKey, $watermarked);
+        $_SESSION[$sessionKey] = $code;
+    }
+}
+?>
+<p class="no-print"><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($test['category']) ?>">Ready Tests</a> / <?= e($test['title']) ?></p>
+<h1 class="no-print"><?= e($test['title']) ?>
+  <?php if (!empty($test['is_free'])): ?><span class="badge free">Free</span><?php else: ?><span class="badge pro">Pro</span><?php endif; ?>
+</h1>
+<?php foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'; ?>
+
+<form method="get" class="no-print">
+  <input type="hidden" name="id" value="<?= (int)$test['id'] ?>">
+  <label>Medium</label>
+  <select name="medium">
+    <option value="dual" <?= $medium === 'dual' ? 'selected' : '' ?>>Dual (English + Urdu)</option>
+    <option value="english" <?= $medium === 'english' ? 'selected' : '' ?>>English only</option>
+    <option value="urdu" <?= $medium === 'urdu' ? 'selected' : '' ?>>Urdu only</option>
+  </select>
+  <label style="font-weight:normal"><input type="checkbox" name="answer_key" value="1" <?= $answerKey ? 'checked' : '' ?>> Answer key bhi dikhao (MCQ)</label>
+  <p><button class="btn" type="submit">Paper refresh karo</button>
+     <button class="btn ghost" type="button" onclick="window.print()">Print / Save as PDF</button>
+</p>
+</form>
+<?php if ($questions): ?><div class="no-print"><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?></div><?php endif; ?>
+
+<?php if (!$questions): ?>
+<div class="alert">Is test ke chapters mein abhi sawal nahi hain. Admin se sawal add/import karwao, phir ye paper banega.</div>
+<?php else: ?>
+<?php render_paper([
+    'subject' => $subject, 'user' => $user, 'title' => $test['title'],
+    'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'], 'longs' => $parts['longs'], 'others' => $parts['others'],
+    'total_marks' => $totalMarks, 'time' => $time, 'medium' => $medium,
+    'answer_key' => $answerKey, 'code' => $code, 'watermarked' => $watermarked,
+    'attempt_note' => trim($attemptNote), 'bubble_sheet' => true,
+]); ?>
+<?php endif; ?>
+<?php include __DIR__ . '/includes/footer.php'; ?>
