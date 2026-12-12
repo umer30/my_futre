@@ -8,7 +8,7 @@ if ($pdo && $id) {
     $st = $pdo->prepare('SELECT * FROM classes WHERE id = ?');
     $st->execute([$id]); $class = $st->fetch() ?: null;
     if ($class) {
-        $st = $pdo->prepare('SELECT s.*, (SELECT COUNT(*) FROM chapters ch WHERE ch.subject_id = s.id) AS chapter_count FROM subjects s WHERE s.class_id = ? ORDER BY s.sort_order, s.name');
+        $st = $pdo->prepare('SELECT s.*, (SELECT COUNT(*) FROM chapters ch WHERE ch.subject_id = s.id) AS chapter_count, (SELECT COUNT(*) FROM ready_tests rt WHERE rt.subject_id = s.id) AS ready_count, (SELECT COUNT(*) FROM questions q JOIN chapters ch2 ON ch2.id=q.chapter_id WHERE ch2.subject_id = s.id AND q.is_active=1) AS question_count FROM subjects s WHERE s.class_id = ? ORDER BY s.sort_order, s.name');
         $st->execute([$id]); $subjects = $st->fetchAll();
     }
 }
@@ -19,12 +19,12 @@ if (!$class) { echo '<div class="alert err">Class nahi mili.</div>'; include __D
 ?>
 <p><a href="index.php">Home</a> / <?= e($class['label']) ?></p>
 <h1><?= e($class['label']) ?> — Subjects</h1>
-<?php if (!$subjects): ?><div class="alert">Abhi subjects seed nahi hue. database/seed-sample.sql import karo.</div><?php endif; ?>
+<?php if (!$subjects): ?><div class="alert">Abhi subjects seed nahi hue. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab classes ke subjects aur chapters aa jayenge.</div><?php endif; ?>
 <div class="grid">
 <?php foreach ($subjects as $s): ?>
   <div class="card">
     <h3><?= e($s['name']) ?></h3>
-    <p><?= (int)$s['chapter_count'] ?> chapters</p>
+    <p><?= (int)$s['chapter_count'] ?> chapters · <?= (int)$s['ready_count'] ?> ready tests<?php if ((int)$s['question_count'] === 0): ?> · <span class="badge lock">sawal pending</span><?php else: ?> · <?= (int)$s['question_count'] ?> sawal<?php endif; ?></p>
     <a class="btn" href="subject.php?id=<?= (int)$s['id'] ?>">Chapters dekho</a>
   </div>
 <?php endforeach; ?>

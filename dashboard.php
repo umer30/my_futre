@@ -46,19 +46,20 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <a class="btn ghost small" href="make-test.php">Create your own test</a>
 <a class="btn ghost small" href="schedule.php">Test Schedule</a>
 <a class="btn ghost small" href="e-sheet.php">E-Sheet</a>
-<?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn ghost small" href="admin/ready-tests.php">Admin: Ready Tests</a>
-<a class="btn ghost small" href="admin/import-questions.php">Admin: Import Questions</a><?php endif; ?></p>
+<?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn ghost small" href="admin/index.php">Admin panel</a>
+<a class="btn ghost small" href="admin/payments.php">Admin: Payments</a>
+<a class="btn ghost small" href="admin/settings.php">Admin: Settings</a><?php endif; ?></p>
 
 <h2>My subscriptions</h2>
 <?php if (!$subs): ?><p>Abhi koi Pro class nahi hai. <a href="plans.php">Go Pro</a></p>
 <?php else: ?><table><tr><th>Class</th><th>Status</th><th>Expiry</th></tr>
-<?php foreach ($subs as $s): ?><tr><td><?= e($s['label']) ?></td><td><?= e($s['status']) ?></td><td><?= e($s['expires_at']) ?></td></tr><?php endforeach; ?>
+<?php foreach ($subs as $s): $expired = strtotime($s['expires_at']) <= time(); ?><tr><td><?= e($s['label']) ?></td><td><?= $s['status'] === 'active' && $expired ? 'Expired' : e(ucfirst($s['status'])) ?></td><td><?= e($s['expires_at']) ?></td></tr><?php endforeach; ?>
 </table><?php endif; ?>
 
 <h2>My payments</h2>
 <?php if (!$payments): ?><p>Koi payment nahi.</p>
-<?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th></tr>
-<?php foreach ($payments as $p): ?><tr><td><?= e($p['created_at']) ?></td><td>Rs <?= e(number_format((float)$p['amount'])) ?></td><td><?= e($p['method']) ?></td><td><?= e($p['transaction_id']) ?></td><td><?= e($p['status']) ?></td></tr><?php endforeach; ?>
+<?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Admin note</th></tr>
+<?php foreach ($payments as $p): ?><tr><td><?= e($p['created_at']) ?></td><td>Rs <?= e(number_format((float)$p['amount'])) ?></td><td><?= e($p['method']) ?></td><td><?= e($p['transaction_id']) ?></td><td><?= e($p['status']) ?></td><td><?= e($p['admin_note'] ?? '') ?></td></tr><?php endforeach; ?>
 </table><?php endif; ?>
 
 <h2>Recent generated papers</h2>

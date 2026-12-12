@@ -13,7 +13,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && !$adminExists) {
     $name = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
     $pass = $_POST['password'] ?? '';
-    if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pass) < 8) {
+    if ($pass !== ($_POST['password_confirm'] ?? '')) {
+        $error = 'Password match nahi kar raha, dobara likho.';
+    } elseif ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || strlen($pass) < 8) {
         $error = 'Naam, sahi email aur min 8 character password zaroori hai.';
     } else {
         try {
@@ -35,6 +37,7 @@ else {
       <label>Name</label><input name="name" required>
       <label>Email</label><input type="email" name="email" required>
       <label>Password (min 8)</label><input type="password" name="password" required>
+      <label>Confirm password</label><input type="password" name="password_confirm" required>
       <p><button class="btn" type="submit">Admin banao</button></p>
     </form>
     <?php

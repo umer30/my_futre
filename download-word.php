@@ -98,7 +98,10 @@ if ($bin === null) {
 try {
     $st = $pdo->prepare("INSERT INTO downloads (user_id, paper_id, format) VALUES (?, ?, 'docx')");
     $st->execute([(int)$user['id'], (int)$paper['id']]);
-} catch (Throwable $ex) { /* download still streams; quota log failure is not fatal */ }
+} catch (Throwable $ex) {
+    // Fail closed: if the quota log cannot be written, do not stream the file.
+    word_blocked('Download log save nahi hua, is liye Word file nahi bheji gayi. Thori dair baad try karo.');
+}
 
 $safeSubject = preg_replace('/[^A-Za-z0-9]+/', '-', (string)$subject['name']);
 $filename = trim($safeSubject, '-') . '-paper-' . preg_replace('/[^A-Za-z0-9-]/', '', (string)$paper['paper_code']) . '.docx';

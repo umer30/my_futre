@@ -28,7 +28,7 @@ if ($pdo && $selectedSubjectId) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo && $subject) {
     csrf_check();
-    $chapterIds = array_map('intval', $_POST['chapter_ids'] ?? []);
+    $chapterIds = array_map('intval', is_array($_POST['chapter_ids'] ?? null) ? $_POST['chapter_ids'] : []);
     $mcqCount = max(0, min(50, (int)($_POST['mcq_count'] ?? 10)));
     $shortCount = max(0, min(50, (int)($_POST['short_count'] ?? 5)));
     $longCount = max(0, min(20, (int)($_POST['long_count'] ?? 2)));
@@ -48,39 +48,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
     if (!$allowed) {
         $error = 'Kam se kam ek open (Free ya Pro-unlocked) chapter select karo.';
     } else {
-        $pick = function (string $type, int $count) use ($pdo, $allowed, &$warnings): array {
-            if ($count === 0) return [];
-            $in = implode(',', array_fill(0, count($allowed), '?'));
-            // Balanced-ish: random order across selected chapters.
-            $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id IN ($in) AND type=? AND is_active=1 ORDER BY RAND() LIMIT " . (int)$count);
-            $st->execute(array_merge($allowed, [$type]));
-            $rows = $st->fetchAll();
-            if (count($rows) < $count) {
-                $warnings[] = ucfirst($type) . ': sirf ' . count($rows) . ' sawal mile, ' . $count . ' mange thay. Question bank mein aur sawal add karo (Admin > Questions).';
-            }
-            return $rows;
-        };
-        $mcqs = $pick('mcq', $mcqCount);
-        $shorts = $pick('short', $shortCount);
-        $longs = $pick('long', $longCount);
+        $mcqs = pick_questions($pdo, $allowed, 'mcq', $mcqCount, $warnings);
+        $shorts = pick_questions($pdo, $allowed, 'short', $shortCount, $warnings);
+        $longs = pick_questions($pdo, $allowed, 'long', $longCount, $warnings);
         $all = array_merge($mcqs, $shorts, $longs);
         if (!$all) {
-            $error = 'In chapters mein abhi koi sawal nahi hai. Seed sample import karo ya admin se sawal add karo.';
+            $error = 'In chapters mein abhi koi sawal nahi hai. Admin se sawal add/import karwao, phir test banega.';
         } else {
             $totalMarks = 0;
             foreach ($all as $q) $totalMarks += (float)$q['marks'];
-            $paperCode = (string)random_int(1000, 9999);
             $watermarked = !has_active_subscription($user, (int)$subject['class_id']);
-            try {
-                $st = $pdo->prepare('INSERT INTO generated_papers (user_id,subject_id,chapter_ids_json,pattern_json,question_ids_json,medium,layout,answer_key,paper_code,is_watermarked) VALUES (?,?,?,?,?,?,?,?,?,?)');
-                $st->execute([
-                    $user ? (int)$user['id'] : null, (int)$subject['id'],
-                    json_encode($allowed),
-                    json_encode(['mcq'=>$mcqCount,'short'=>$shortCount,'long'=>$longCount,'time_minutes'=>$timeMinutes]),
-                    json_encode(array_map(fn($q) => (int)$q['id'], $all)),
-                    $medium, 'normal', $answerKey ? 1 : 0, $paperCode, $watermarked ? 1 : 0,
-                ]);
-            } catch (Throwable $ex) { /* preview still works even if save fails */ }
+            $paperCode = save_generated_paper($pdo, $user, $subject, $allowed,
+                ['mcq' => $mcqCount, 'short' => $shortCount, 'long' => $longCount, 'time_minutes' => $timeMinutes],
+                $all, $medium, $answerKey, $watermarked);
             $paper = [
                 'mcqs'=>$mcqs,'shorts'=>$shorts,'longs'=>$longs,'total_marks'=>$totalMarks,
                 'time'=>$timeMinutes,'medium'=>$medium,'answer_key'=>$answerKey,
@@ -92,19 +72,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
 
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
-if ($error) echo '<div class="alert err">' . e($error) . '</div>';
-foreach ($warnings as $w) echo '<div class="alert">' . e($w) . '</div>';
+if ($error) echo '<div class="alert err no-print">' . e($error) . '</div>';
+foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>';
 ?>
-<h1>Create your own test</h1>
-<form method="post" class="no-print">
-<?= csrf_field() ?>
+<h1 class="no-print">Create your own test</h1>
+<form method="get" class="no-print">
 <label>Subject</label>
 <select name="subject_id" onchange="this.form.submit()">
 <?php foreach ($subjects as $s): ?>
   <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id']===$selectedSubjectId?'selected':'' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
 <?php endforeach; ?>
 </select>
+</form>
 <?php if ($subject): ?>
+<form method="post" class="no-print">
+<?= csrf_field() ?>
+<input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
 <label>Chapters select karo</label>
 <?php if (!$chapters): ?><p>Is subject ke chapters abhi nahi hain.</p><?php endif; ?>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
@@ -135,71 +118,14 @@ foreach ($warnings as $w) echo '<div class="alert">' . e($w) . '</div>';
 <?php endif; ?>
 </form>
 
-<?php if ($paper && $subject):
-  $showEn = $paper['medium'] !== 'urdu';
-  $showUr = $paper['medium'] !== 'english';
-  $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
-?>
+<?php if ($paper && $subject): ?>
 <div class="no-print"><button class="btn" onclick="window.print()">Print / Save as PDF</button> <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?></div>
-<div class="paper">
-  <?php if ($paper['watermarked']): ?><div class="watermark">FREE SAMPLE</div><?php endif; ?>
-  <?php if ($user && !empty($user['logo_path'])): ?><p style="text-align:center"><img src="<?= e($user['logo_path']) ?>" alt="logo" style="max-height:70px"></p><?php endif; ?>
-  <h2><?= e($instName) ?></h2>
-  <?php if ($user && (!empty($user['address']) || !empty($user['phone']))): ?><h3><?= e($user['address'] ?? '') ?> <?= e($user['phone'] ?? '') ?></h3><?php endif; ?>
-  <h3><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?> Test</h3>
-  <div class="meta">
-    <span>Name: ____________</span><span>Roll No: ______</span><span>Section: ______</span><span>Date: __________</span>
-  </div>
-  <div class="meta">
-    <span>Total Marks: <?= e(rtrim(rtrim(number_format($paper['total_marks'],2),'0'),'.')) ?></span>
-    <span>Time: <?= (int)$paper['time'] ?> minutes</span>
-    <span>Obtained: ______</span><span>Paper Code: <?= e($paper['code']) ?></span>
-  </div>
-
-  <?php if ($paper['mcqs']): ?>
-  <h3>Section A — MCQs</h3>
-  <?php foreach ($paper['mcqs'] as $i => $q): $opts = json_decode($q['options_json'] ?? '{}', true) ?: []; ?>
-    <p><b>Q<?= $i+1 ?>.</b>
-      <?php if ($showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
-      (<?= e($q['marks']) ?>)</p>
-    <div class="opts">
-    <?php foreach (['A','B','C','D'] as $letter): if (!isset($opts[$letter])) continue; ?>
-      <div><?= $letter ?>)
-        <?php if ($showEn): ?><?= e($opts[$letter]['en'] ?? '') ?><?php endif; ?>
-        <?php if ($showUr && !empty($opts[$letter]['ur'])): ?><span class="urdu"><?= e($opts[$letter]['ur']) ?></span><?php endif; ?>
-      </div>
-    <?php endforeach; ?>
-    </div>
-  <?php endforeach; ?>
-  <?php endif; ?>
-
-  <?php if ($paper['shorts']): ?>
-  <h3>Section B — Short Questions</h3>
-  <?php foreach ($paper['shorts'] as $i => $q): ?>
-    <p><b>Q<?= $i+1 ?>.</b>
-      <?php if ($showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
-      (<?= e($q['marks']) ?>)</p>
-  <?php endforeach; ?>
-  <?php endif; ?>
-
-  <?php if ($paper['longs']): ?>
-  <h3>Section C — Long Questions</h3>
-  <?php foreach ($paper['longs'] as $i => $q): ?>
-    <p><b>Q<?= $i+1 ?>.</b>
-      <?php if ($showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
-      (<?= e($q['marks']) ?>)</p>
-  <?php endforeach; ?>
-  <?php endif; ?>
-
-  <?php if ($paper['answer_key'] && $paper['mcqs']): ?>
-  <h3>MCQ Answer Key</h3>
-  <table><tr><th>Q</th><th>Answer</th></tr>
-  <?php foreach ($paper['mcqs'] as $i => $q): ?><tr><td><?= $i+1 ?></td><td><?= e($q['correct_option'] ?? '-') ?></td></tr><?php endforeach; ?>
-  </table>
-  <?php endif; ?>
-</div>
+<?php render_paper([
+    'subject' => $subject, 'user' => $user, 'title' => 'Create Your Own Test',
+    'mcqs' => $paper['mcqs'], 'shorts' => $paper['shorts'], 'longs' => $paper['longs'], 'others' => [],
+    'total_marks' => $paper['total_marks'], 'time' => $paper['time'], 'medium' => $paper['medium'],
+    'answer_key' => $paper['answer_key'], 'code' => $paper['code'], 'watermarked' => $paper['watermarked'],
+    'bubble_sheet' => true,
+]); ?>
 <?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

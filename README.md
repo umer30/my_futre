@@ -1,4 +1,4 @@
-# Test Series Starter — Phase 1 + Phase 2A + Phase 2B (PHP/MySQL for XAMPP)
+# Test Series Starter — Phase 1 + Phase 2A + Phase 2B + Catalogue Update 2026-12-12 (PHP/MySQL for XAMPP)
 
 Plain PHP 8 + MySQL/MariaDB (PDO), vanilla CSS, no Composer, no CDN.
 Neutral starter based on the WAQAX-like functional requirements. No WAQAX branding or question content is included; sample questions are labelled `[Sample]`.
@@ -14,13 +14,15 @@ Neutral starter based on the WAQAX-like functional requirements. No WAQAX brandi
 6. Phir **Import** se `database/seed-phase2a.sql` import karo.
    Is se Physics 9 ke patterns aur ready tests (chapter / two-chapter / quarter / half / full) aa jayenge.
    Phir **Import** se `database/seed-phase2b.sql` import karo (schedules table + Word daily limit setting).
-   **Import order hamesha ye hai: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql` -> `seed-phase2b.sql`.**
+   Phir **Import** se `database/update-2026-12-12.sql` import karo.
+   **Ye sab se zaroori file hai:** is se sab 4 classes ke 36 subjects ke chapters (459), har subject ke patterns aur ready tests (chapter / two-chapter / quarter / half / full) aa jayenge. Bina is ke sirf Class 9 Physics ke chapters dikhenge.
+   **Import order hamesha ye hai: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql` -> `seed-phase2b.sql` -> `update-2026-12-12.sql`.** Dobara import karne se duplicate nahi banta.
 7. Is poore folder ko copy karke `C:\xampp\htdocs\test_series` bana do.
    Matlab zip kholo, andar wala `test_series_starter` folder htdocs mein rakho aur naam `test_series` kar do (ya naam waisa hi rakho, phir URL bhi waisa hoga).
 8. Agar MySQL user/password root/empty se alag hai to `config.php` edit karo.
    Default XAMPP: host `localhost`, database `test_series`, user `root`, password empty.
-9. Browser mein kholo: `http://localhost/test_series`
-10. Pehla admin banao: `http://localhost/test_series/create-admin.php`
+9. Browser mein kholo: `http://localhost/my_futre`
+10. Pehla admin banao: `http://localhost/my_futre/create-admin.php`
    Ye page sirf pehla admin banata hai; admin ban jane ke baad ye khud band ho jata hai.
    Live server par admin banane ke baad `create-admin.php` delete kar do.
 11. Admin se log in karke **Admin** panel dekho. Settings table mein `wallet_number` apna asal JazzCash/Easypaisa number lagao (phpMyAdmin > settings table).
@@ -59,7 +61,7 @@ Neutral starter based on the WAQAX-like functional requirements. No WAQAX brandi
    Sab se asan: poora folder replace kar do, **lekin apni purani `config.php` aur `uploads/` wapas copy kar lo**.
 3. phpMyAdmin mein apni maujooda `test_series` database select karke sirf `database/seed-phase2a.sql` import karo.
    Schema ya seed-sample dobara import karne ki zaroorat nahi (dobara kar bhi lo to sample duplicate nahi hoga).
-4. Browser mein `http://localhost/test_series` refresh karke upar wali Phase 2A checklist chalao.
+4. Browser mein `http://localhost/my_futre` refresh karke upar wali Phase 2A checklist chalao.
 5. Agar Phase 1 mein koi error aya tha to woh error pehle bhejo — Phase 2A usi base par bana hai.
 
 
@@ -84,7 +86,7 @@ Neutral starter based on the WAQAX-like functional requirements. No WAQAX brandi
    Sab se asan: poora folder replace kar do, **lekin apni purani `config.php` aur `uploads/` wapas copy kar lo**.
 3. phpMyAdmin mein apni maujooda `test_series` database select karke sirf `database/seed-phase2b.sql` import karo.
 4. Word download ke liye PHP ZipArchive on hona chahiye. XAMPP mein aam tor par on hota hai; agar error aaye to `C:\xampp\php\php.ini` mein `extension=zip` wali line se `;` hata kar Apache restart karo.
-5. Browser mein `http://localhost/test_series` refresh karke upar wali Phase 2B checklist chalao.
+5. Browser mein `http://localhost/my_futre` refresh karke upar wali Phase 2B checklist chalao.
 
 **MariaDB notes (XAMPP):** XAMPP mein MySQL nahi MariaDB hota hai. SQL mein `CAST(... AS JSON)` mat use karo (error #1064), aur expiry jaisi columns ke liye `TIMESTAMP NOT NULL` bina default ke mat rakho (error #1067) — `DATETIME` use karo. Is project ki SQL isi hisab se likhi hai.
 
@@ -102,7 +104,7 @@ test_series/
   admin/      index.php  payments.php  payment-file.php  subjects.php  chapters.php  questions.php
               ready-tests.php  ready-test-questions.php  import-questions.php
   assets/css/ style.css (print A4 CSS isi mein hai)
-  database/   schema.sql  seed-sample.sql  seed-phase2a.sql  seed-phase2b.sql
+  database/   schema.sql  seed-sample.sql  seed-phase2a.sql  seed-phase2b.sql  update-2026-12-12.sql
   uploads/    logos/  payments/ (.htaccess se protected)
 ```
 

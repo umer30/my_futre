@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
         $requested = [(int)($_POST['chapter_id'] ?? 0)];
         $count = 15;
     } else {
-        $requested = array_map('intval', $_POST['chapter_ids'] ?? []);
+        $requested = array_map('intval', is_array($_POST['chapter_ids'] ?? null) ? $_POST['chapter_ids'] : []);
         $count = max(1, min(30, (int)($_POST['mcq_count'] ?? 30)));
     }
 
@@ -75,12 +75,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
 
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
-if ($error) echo '<div class="alert err">' . e($error) . '</div>';
-foreach ($warnings as $w) echo '<div class="alert">' . e($w) . '</div>';
+if ($error) echo '<div class="alert err no-print">' . e($error) . '</div>';
+foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>';
 $preChapter = (int)($_GET['chapter_id'] ?? 0);
 ?>
-<h1>MCQ Bank</h1>
-<p>Single chapter = 15 MCQs. Multi chapter = up to 30 MCQs. Free chapters sab ke liye open hain; Pro chapters ke liye us class ki subscription chahiye.</p>
+<h1 class="no-print">MCQ Bank</h1>
+<p class="no-print">Single chapter = 15 MCQs. Multi chapter = up to 30 MCQs. Free chapters sab ke liye open hain; Pro chapters ke liye us class ki subscription chahiye.</p>
 
 <form method="get" class="no-print">
   <label>Subject</label>
@@ -105,6 +105,7 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
   <option value="multi" <?= (($_POST['mode'] ?? '') === 'multi') ? 'selected' : '' ?>>Multi chapter — up to 30 MCQs</option>
 </select>
 
+<div id="mcq-single">
 <label>Single chapter (single mode ke liye)</label>
 <select name="chapter_id">
   <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
@@ -113,7 +114,8 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
   </option>
   <?php endforeach; ?>
 </select>
-
+</div>
+<div id="mcq-multi">
 <label>Multi chapters (multi mode ke liye tick karo)</label>
 <?php if (!$chapters): ?><p>Is subject ke chapters abhi nahi hain.</p><?php endif; ?>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
@@ -128,7 +130,14 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <?php endforeach; ?>
 
 <label>MCQ count (multi mode, max 30)</label>
-<input type="number" name="mcq_count" min="1" max="30" value="<?= e($_POST['mcq_count'] ?? 30) ?>">
+<input type="number" name="mcq_count" min="1" max="30" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 30) ?>">
+</div>
+<script>
+function syncMcqMode(){var m=document.getElementById('mcq-mode').value;
+document.getElementById('mcq-single').style.display=m==='single'?'block':'none';
+document.getElementById('mcq-multi').style.display=m==='multi'?'block':'none';}
+document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncMcqMode();
+</script>
 <label>Medium</label>
 <select name="medium">
   <option value="dual">Dual (English + Urdu)</option>

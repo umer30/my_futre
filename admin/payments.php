@@ -11,8 +11,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $st = $pdo->prepare('SELECT * FROM payments WHERE id=?');
     $st->execute([$pid]); $pay = $st->fetch();
     if ($pay && $pay['status'] === 'pending' && $action === 'approve') {
-        // Expiry: 31 July 2027, or +1 year if that date has passed. Documented in README.
-        $expiry = strtotime('2027-07-31 23:59:59') > time() ? '2027-07-31 23:59:59' : date('Y-m-d H:i:s', strtotime('+1 year'));
+        // Duplicate transaction guard: same txn must not already be verified elsewhere.
+        $st = $pdo->prepare("SELECT COUNT(*) FROM payments WHERE method=? AND transaction_id=? AND status='verified' AND id<>?");
+        $st->execute([$pay['method'], $pay['transaction_id'], $pid]);
+        if ((int)$st->fetchColumn() > 0) {
+            flash('Approve nahi hua: ye Transaction ID pehle hi kisi payment mein verified hai.');
+            redirect('payments.php');
+        }
+        // Expiry from Admin > Settings (pro_valid_until), else +1 year.
+        $validUntil = strtotime(setting('pro_valid_until', '31 July 2027') . ' 23:59:59');
+        $expiry = ($validUntil && $validUntil > time()) ? date('Y-m-d H:i:s', $validUntil) : date('Y-m-d H:i:s', strtotime('+1 year'));
         $classIds = json_decode($pay['classes_json'], true) ?: [];
         $pdo->beginTransaction();
         try {
@@ -20,29 +28,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                 $st = $pdo->prepare("INSERT INTO subscriptions (user_id,class_id,expires_at,status,payment_id) VALUES (?,?,?,'active',?)");
                 $st->execute([(int)$pay['user_id'], (int)$cid, $expiry, $pid]);
             }
-            $st = $pdo->prepare("UPDATE payments SET status='verified', verified_at=NOW() WHERE id=?");
+            $st = $pdo->prepare("UPDATE payments SET status='verified', verified_at=NOW() WHERE id=? AND status='pending'");
             $st->execute([$pid]);
+            if (!$st->rowCount()) throw new RuntimeException('already processed');
             $pdo->commit();
             flash('Payment approve ho gayi, classes activate ho gayin expiry ' . $expiry . ' tak.');
         } catch (Throwable $ex) { $pdo->rollBack(); flash('Approve fail ho gaya.'); }
     } elseif ($pay && $pay['status'] === 'pending' && $action === 'reject') {
-        $st = $pdo->prepare("UPDATE payments SET status='rejected', admin_note=? WHERE id=?");
-        $st->execute([trim($_POST['admin_note'] ?? '') ?: null, $pid]);
+        $st = $pdo->prepare("UPDATE payments SET status='rejected', admin_note=? WHERE id=? AND status='pending'");
+        $st->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: null, $pid]);
         flash('Payment reject ho gayi.');
+    } elseif ($pay && $pay['status'] === 'verified' && $action === 'refund') {
+        $pdo->beginTransaction();
+        try {
+            $pdo->prepare("UPDATE subscriptions SET status='cancelled' WHERE payment_id=?")->execute([$pid]);
+            $pdo->prepare("UPDATE payments SET status='refunded', admin_note=? WHERE id=? AND status='verified'")
+                ->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: 'Refunded', $pid]);
+            $pdo->commit();
+            flash('Payment refund mark ho gayi aur subscriptions cancel ho gayin.');
+        } catch (Throwable $ex) { $pdo->rollBack(); flash('Refund fail ho gaya.'); }
     }
     redirect('payments.php');
 }
 
 $rows = [];
 if ($pdo) {
-    $rows = $pdo->query("SELECT p.*, u.name, u.email FROM payments p JOIN users u ON u.id=p.user_id ORDER BY FIELD(p.status,'pending','verified','rejected','refunded'), p.created_at DESC LIMIT 50")->fetchAll();
+    $statusFilter = in_array($_GET['status'] ?? '', ['pending','verified','rejected','refunded'], true) ? $_GET['status'] : '';
+    if ($statusFilter) {
+        $st = $pdo->prepare("SELECT p.*, u.name, u.email FROM payments p JOIN users u ON u.id=p.user_id WHERE p.status=? ORDER BY p.created_at DESC");
+        $st->execute([$statusFilter]); $rows = $st->fetchAll();
+    } else {
+        $rows = $pdo->query("SELECT p.*, u.name, u.email FROM payments p JOIN users u ON u.id=p.user_id ORDER BY FIELD(p.status,'pending','verified','rejected','refunded'), p.created_at DESC")->fetchAll();
+    }
     $classLabels = [];
     foreach ($pdo->query('SELECT id,label FROM classes')->fetchAll() as $c) $classLabels[(int)$c['id']] = $c['label'];
 }
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Payments queue</h1>
-<p><a href="index.php">Admin home</a></p>
+<p><a href="index.php">Admin home</a> · <a href="payments.php">Sab</a> · <a href="payments.php?status=pending">Pending</a> · <a href="payments.php?status=verified">Verified</a> · <a href="payments.php?status=rejected">Rejected</a> · <a href="payments.php?status=refunded">Refunded</a></p>
+<p><?= count($rows) ?> payments dikh rahi hain.</p>
 <table>
 <tr><th>Date</th><th>User</th><th>Classes</th><th>Amount</th><th>Method / Txn</th><th>Screenshot</th><th>Status</th><th>Action</th></tr>
 <?php foreach ($rows as $p):
@@ -59,6 +84,8 @@ include __DIR__ . '/../includes/header.php';
   <?php if ($p['status'] === 'pending'): ?>
     <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="payment_id" value="<?= (int)$p['id'] ?>"><button class="btn small" name="action" value="approve">Approve</button></form>
     <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="payment_id" value="<?= (int)$p['id'] ?>"><input name="admin_note" placeholder="Reject note" style="width:120px"><button class="btn small ghost" name="action" value="reject">Reject</button></form>
+  <?php elseif ($p['status'] === 'verified'): ?>
+    <form method="post" style="display:inline" onsubmit="return confirm('Refund mark karun? Subscriptions cancel ho jayengi.')"><?= csrf_field() ?><input type="hidden" name="payment_id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost" name="action" value="refund">Refund</button></form>
   <?php endif; ?>
   </td>
 </tr>

@@ -28,7 +28,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </form>
 
 <?php if (!$subject): ?>
-<p>Upar se subject select karo. Sample syllabus division Class 9 Physics ki hai.</p>
+<p>Upar se subject select karo — har subject ki quarter / half / full-book syllabus division milegi.</p>
 <?php else:
     // Grouping: syllabus_group column if set (quarter chapters, then half, then full),
     // cumulative sets Quarter = quarter group, Half = quarter+half, Full = all.
@@ -39,6 +39,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
         $quarter = array_values(array_filter($chapters, fn($ch) => $ch['syllabus_group'] === 'quarter'));
         $halfExtra = array_values(array_filter($chapters, fn($ch) => $ch['syllabus_group'] === 'half'));
         $half = array_merge($quarter, $halfExtra);
+        usort($half, fn($a, $b) => (int)$a['number'] <=> (int)$b['number']);
         $full = $chapters;
     } else {
         $n = count($chapters);
@@ -62,7 +63,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </p>
 <?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue.</div><?php endif; ?>
 
-<?php foreach ($sets as [$label, $cat, $list]): ?>
+<?php foreach ($sets as [$label, $cat, $list]): if (!$list) continue; ?>
 <h2><?= e($label) ?> — Chapters <?= $list ? e($list[0]['number']) . '–' . e($list[count($list) - 1]['number']) : '—' ?></h2>
 <p><a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($label) ?> ready tests dekho</a></p>
 <table>
@@ -76,7 +77,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
       <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
       <?php else: ?><span class="badge lock">Pro — locked</span><?php endif; ?></td>
   <td><?php if ($open): ?>
-      <a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter">Chapter tests</a> ·
+      <a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">Chapter test</a> ·
       <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">MCQ</a> ·
       <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">Test banao</a>
       <?php else: ?><a href="plans.php">Go Pro</a><?php endif; ?></td>

@@ -41,6 +41,15 @@ if (!can_access_ready_test($user, $test, (int)$subject['class_id'])) {
 
 $chapterIds = json_decode($test['chapter_ids_json'] ?? '[]', true);
 $chapterIds = is_array($chapterIds) ? array_map('intval', $chapterIds) : [];
+// Only chapters of THIS subject may feed the paper (guards bad admin data).
+if ($chapterIds) {
+    $in = implode(',', array_fill(0, count($chapterIds), '?'));
+    $st = $pdo->prepare("SELECT id FROM chapters WHERE subject_id = ? AND id IN ($in)");
+    $st->execute(array_merge([(int)$subject['id']], $chapterIds));
+    $valid = array_map('intval', array_column($st->fetchAll(), 'id'));
+    if (count($valid) < count($chapterIds)) $warnings[] = 'Kuch chapters is subject ke nahi thay, woh paper mein shamil nahi hue.';
+    $chapterIds = array_values(array_intersect($chapterIds, $valid));
+}
 
 // Chapters of this test must also pass chapter entitlement unless the test itself is free.
 // (A free two-chapter/quarter test covering free chapters is fine; a free test pointing at
@@ -54,6 +63,17 @@ $assignedIds = array_map('intval', array_column($st->fetchAll(), 'question_id'))
 
 if ($assignedIds) {
     $questions = questions_by_ids($pdo, $assignedIds);
+    // Assigned questions must belong to this subject too.
+    if ($questions) {
+        $qChapterIds = array_values(array_unique(array_map(fn($q) => (int)$q['chapter_id'], $questions)));
+        $in = implode(',', array_fill(0, count($qChapterIds), '?'));
+        $st = $pdo->prepare("SELECT id FROM chapters WHERE subject_id = ? AND id IN ($in)");
+        $st->execute(array_merge([(int)$subject['id']], $qChapterIds));
+        $validChapters = array_map('intval', array_column($st->fetchAll(), 'id'));
+        $before = count($questions);
+        $questions = array_values(array_filter($questions, fn($q) => in_array((int)$q['chapter_id'], $validChapters, true)));
+        if (count($questions) < $before) $warnings[] = 'Kuch assigned sawal is subject ke nahi thay, woh shamil nahi hue.';
+    }
     if (count($questions) < count($assignedIds)) {
         $warnings[] = 'Kuch assigned sawal ab active nahi hain, woh paper mein shamil nahi hue.';
     }
@@ -71,9 +91,20 @@ if ($assignedIds) {
 }
 
 $parts = split_questions_by_type($questions);
-$sumMarks = 0;
-foreach ($questions as $q) $sumMarks += (float)$q['marks'];
-$totalMarks = !empty($test['pattern_marks']) ? (float)$test['pattern_marks'] : $sumMarks;
+// Effective marks: with choice (attempt < total) only the attempted share counts,
+// so the header matches what a student can actually score.
+$sectionMarks = function (array $list, int $attempt, int $total): float {
+    $sum = 0; foreach ($list as $q) $sum += (float)$q['marks'];
+    if ($total > 0 && $attempt > 0 && $attempt < $total && count($list) > $attempt) {
+        return round($sum * $attempt / max(1, count($list)));
+    }
+    return $sum;
+};
+$sumMarks = $sectionMarks($parts['mcqs'], 0, 0)
+    + $sectionMarks($parts['shorts'], (int)($test['short_attempt'] ?? 0), (int)($test['short_total'] ?? 0))
+    + $sectionMarks($parts['longs'], (int)($test['long_attempt'] ?? 0), (int)($test['long_total'] ?? 0))
+    + $sectionMarks($parts['others'], 0, 0);
+$totalMarks = $sumMarks > 0 ? $sumMarks : (float)($test['pattern_marks'] ?? 0);
 $time = !empty($test['pattern_time']) ? (int)$test['pattern_time'] : 40;
 $watermarked = !has_active_subscription($user, (int)$subject['class_id']);
 
@@ -88,7 +119,7 @@ if (!empty($test['long_attempt']) && !empty($test['long_total']) && (int)$test['
 // Save a generated_papers record once per session per test+options, so dashboard/recent works
 // without a new row on every refresh/medium toggle.
 $code = 'RT-' . (int)$test['id'];
-$sessionKey = 'ready_paper_' . (int)$test['id'] . '_' . $medium . '_' . ($answerKey ? '1' : '0');
+$sessionKey = 'ready_paper_' . (int)$test['id'] . '_' . (int)($user['id'] ?? 0) . '_' . $medium . '_' . ($answerKey ? '1' : '0') . '_' . md5(implode(',', array_map(fn($q) => (int)$q['id'], $questions)));
 if ($questions) {
     if (!empty($_SESSION[$sessionKey])) {
         $code = (string)$_SESSION[$sessionKey];

@@ -40,27 +40,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         $st->execute([(int)$_POST['id']]);
         flash('Ready test delete ho gaya.');
     }
-    redirect('ready-tests.php');
+    redirect('ready-tests.php' . (!empty($_POST['subject_id']) ? '?subject_id=' . (int)$_POST['subject_id'] : ''));
 }
 
-$subjects = $pdo ? $pdo->query('SELECT s.*, c.label FROM subjects s JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.sort_order')->fetchAll() : [];
-$chapters = $pdo ? $pdo->query('SELECT ch.*, s.name AS subject_name, c.label FROM chapters ch JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.name, ch.number')->fetchAll() : [];
-$patterns = $pdo ? $pdo->query('SELECT p.*, s.name AS subject_name, c.label FROM patterns p JOIN subjects s ON s.id=p.subject_id JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.name, p.id')->fetchAll() : [];
-$rows = $pdo ? $pdo->query(
-    'SELECT rt.*, s.name AS subject_name, c.label, p.name AS pattern_name,
-            (SELECT COUNT(*) FROM ready_test_questions rq WHERE rq.ready_test_id = rt.id) AS assigned_count
-     FROM ready_tests rt JOIN subjects s ON s.id=rt.subject_id JOIN classes c ON c.id=s.class_id
-     LEFT JOIN patterns p ON p.id=rt.pattern_id ORDER BY c.sort_order, s.name, rt.sort_order, rt.id LIMIT 200'
-)->fetchAll() : [];
+$filterSubject = (int)($_GET['subject_id'] ?? 0);
+$subjects = $pdo ? $pdo->query('SELECT s.*, c.label, (SELECT COUNT(*) FROM ready_tests rt WHERE rt.subject_id=s.id) AS test_count FROM subjects s JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.sort_order')->fetchAll() : [];
+$chapters = $patterns = $rows = [];
+if ($pdo && $filterSubject) {
+    $st = $pdo->prepare('SELECT ch.*, s.name AS subject_name, c.label FROM chapters ch JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id WHERE s.id=? ORDER BY ch.number');
+    $st->execute([$filterSubject]); $chapters = $st->fetchAll();
+    $st = $pdo->prepare('SELECT p.*, s.name AS subject_name, c.label FROM patterns p JOIN subjects s ON s.id=p.subject_id JOIN classes c ON c.id=s.class_id WHERE s.id=? ORDER BY p.id');
+    $st->execute([$filterSubject]); $patterns = $st->fetchAll();
+    $st = $pdo->prepare(
+        'SELECT rt.*, s.name AS subject_name, c.label, p.name AS pattern_name,
+                (SELECT COUNT(*) FROM ready_test_questions rq WHERE rq.ready_test_id = rt.id) AS assigned_count
+         FROM ready_tests rt JOIN subjects s ON s.id=rt.subject_id JOIN classes c ON c.id=s.class_id
+         LEFT JOIN patterns p ON p.id=rt.pattern_id WHERE s.id=? ORDER BY rt.sort_order, rt.id');
+    $st->execute([$filterSubject]); $rows = $st->fetchAll();
+}
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Ready Tests</h1>
 <p><a href="index.php">Admin home</a> · <a href="questions.php">Questions</a> · <a href="import-questions.php">Bulk import questions (CSV)</a></p>
 <p>Har ready test ke sawal <b>Assign Questions</b> screen se tick karke assign / remove / reorder kar sakte ho. Assigned sawal (ready_test_questions) optional hain. Agar koi sawal assign nahi, to paper pattern + selected chapters se question bank se generate hota hai. Pattern bhi optional hai — pattern na ho to default 10 MCQ / 5 short / 2 long use hota hai.</p>
 
+<form method="get">
+<label>Subject select karo (usi ke chapters, patterns aur ready tests dikhenge)</label>
+<select name="subject_id" onchange="this.form.submit()"><option value="0">— Subject chuno —</option>
+<?php foreach ($subjects as $s): ?><option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $filterSubject ? 'selected' : '' ?>><?= e($s['label']) ?> — <?= e($s['name']) ?> (<?= (int)$s['test_count'] ?> tests)</option><?php endforeach; ?>
+</select></form>
+
+<?php if (!$filterSubject): ?><div class="alert">Upar se subject select karo. Har subject ke ready tests database/update-2026-12-12.sql import karne se khud ban jate hain; yahan sirf extra/custom test add karna hota hai.</div><?php else: ?>
 <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="add">
-<label>Subject</label>
-<select name="subject_id"><?php foreach ($subjects as $s): ?><option value="<?= (int)$s['id'] ?>"><?= e($s['label']) ?> — <?= e($s['name']) ?></option><?php endforeach; ?></select>
+<input type="hidden" name="subject_id" value="<?= $filterSubject ?>">
 <label>Title</label><input name="title" required placeholder="e.g. Physics Chapter 1 Test">
 <label>Category</label>
 <select name="category"><?php foreach ($categories as $cat): ?><option value="<?= e($cat) ?>"><?= e(category_label($cat)) ?></option><?php endforeach; ?></select>
@@ -78,7 +90,7 @@ include __DIR__ . '/../includes/header.php';
 <p><button class="btn" type="submit">Add ready test</button></p>
 </form>
 
-<h2>Ready tests list</h2>
+<h2>Ready tests list (<?= count($rows) ?>)</h2>
 <table><tr><th>Class/Subject</th><th>Title</th><th>Category</th><th>Chapters</th><th>Pattern</th><th>Access</th><th>Assigned</th><th></th></tr>
 <?php foreach ($rows as $r):
     $ids = json_decode($r['chapter_ids_json'] ?? '[]', true);
@@ -96,4 +108,5 @@ include __DIR__ . '/../includes/header.php';
 </tr>
 <?php endforeach; ?>
 </table>
+<?php endif; ?>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

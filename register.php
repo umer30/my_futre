@@ -17,6 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $error = 'Naam aur sahi email zaroori hai.';
         elseif (strlen($pass) < 8) $error = 'Password kam se kam 8 characters ho.';
         elseif ($pass !== $pass2) $error = 'Password match nahi kar raha.';
+        elseif (!empty($_POST['class_id']) && !in_array((int)$_POST['class_id'], array_map(fn($c) => (int)$c['id'], $classes), true)) $error = 'Class sahi select karo.';
         else {
             try {
                 $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
@@ -33,6 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     trim($_POST['address'] ?? '') ?: null,
                     trim($_POST['mobile'] ?? '') ?: null,
                 ]);
+                session_regenerate_id(true);
+                unset($_SESSION['csrf']);
                 $_SESSION['user_id'] = (int)$pdo->lastInsertId();
                 flash('Account ban gaya. Welcome!');
                 redirect('dashboard.php');

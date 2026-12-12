@@ -1,5 +1,7 @@
 -- Sample seed data (separate from schema.sql). Import AFTER schema.sql.
 -- Subjects for all 4 classes, Class 9 Physics chapters, SAMPLE questions only.
+-- NOTE: chapters for ALL subjects come from database/update-2026-12-12.sql
+-- (import it after seed-phase2b.sql). Without it only Class 9 Physics shows chapters.
 -- Replace sample questions with your own question bank. Idempotent-ish: INSERT IGNORE.
 SET NAMES utf8mb4;
 
@@ -80,10 +82,10 @@ SELECT s.id,'Chapter test (sample)','chapter',10,5,5,2,2,30,40 FROM subjects s J
 WHERE c.name='9' AND s.slug='physics'
 AND NOT EXISTS (SELECT 1 FROM patterns p WHERE p.subject_id=s.id AND p.name='Chapter test (sample)');
 
-INSERT INTO settings (setting_key,setting_value) VALUES
+INSERT IGNORE INTO settings (setting_key,setting_value) VALUES
  ('price_1_class','1000'),('price_2_class','1500'),('price_3_class','2000'),('price_4_class','2500'),
  ('wallet_number','03XX-XXXXXXX (CHANGE-ME: apna JazzCash/Easypaisa number lagao)'),
  ('pro_valid_until','31 July 2027'),
  ('support_email','info@example.com')
-ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value);
+;
 

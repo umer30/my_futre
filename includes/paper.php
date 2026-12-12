@@ -42,11 +42,26 @@ function can_access_ready_test(?array $user, array $test, int $classId): bool {
  */
 function pick_questions(PDO $pdo, array $chapterIds, string $type, int $count, array &$warnings, bool $deterministic = false): array {
     if ($count <= 0 || !$chapterIds) return [];
+    $chapterIds = array_values(array_unique(array_map('intval', $chapterIds)));
     $in = implode(',', array_fill(0, count($chapterIds), '?'));
     $order = $deterministic ? 'is_exercise DESC, id ASC' : 'RAND()';
-    $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id IN ($in) AND type = ? AND is_active = 1 ORDER BY $order LIMIT " . (int)$count);
-    $st->execute(array_merge(array_map('intval', $chapterIds), [$type]));
-    $rows = $st->fetchAll();
+    $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id IN ($in) AND type = ? AND is_active = 1 ORDER BY $order");
+    $st->execute(array_merge($chapterIds, [$type]));
+    // Round-robin across chapters so later chapters are not starved by early ones.
+    $byChapter = [];
+    foreach ($st->fetchAll() as $row) $byChapter[(int)$row['chapter_id']][] = $row;
+    $rows = [];
+    while (count($rows) < $count) {
+        $progress = false;
+        foreach ($chapterIds as $cid) {
+            if (!empty($byChapter[$cid])) {
+                $rows[] = array_shift($byChapter[$cid]);
+                $progress = true;
+                if (count($rows) >= $count) break;
+            }
+        }
+        if (!$progress) break;
+    }
     if (count($rows) < $count) {
         $warnings[] = ucfirst($type) . ': sirf ' . count($rows) . ' sawal mile, ' . $count . ' chahiye thay. Question bank mein aur sawal add karo (Admin > Questions / Import).';
     }
@@ -79,7 +94,9 @@ function split_questions_by_type(array $questions): array {
 }
 
 function save_generated_paper(PDO $pdo, ?array $user, array $subject, array $chapterIds, array $patternInfo, array $questions, string $medium, bool $answerKey, bool $watermarked): string {
-    $code = (string)random_int(1000, 9999);
+    // Long random code: paper_code is UNIQUE and Word download looks papers up by it,
+    // so a 4-digit code collides quickly and can fetch another user's paper.
+    $code = date('ymd') . '-' . strtoupper(bin2hex(random_bytes(4)));
     try {
         $st = $pdo->prepare('INSERT INTO generated_papers (user_id,subject_id,chapter_ids_json,pattern_json,question_ids_json,medium,layout,answer_key,paper_code,is_watermarked) VALUES (?,?,?,?,?,?,?,?,?,?)');
         $st->execute([
@@ -165,8 +182,8 @@ function render_paper(array $opts): void {
   <h3>Section A — MCQs</h3>
   <?php foreach ($mcqs as $i => $q): $qopts = json_decode($q['options_json'] ?? '{}', true) ?: []; ?>
     <p><b>Q<?= $i + 1 ?>.</b>
-      <?php if ($showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
+      <?php if ($showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
+      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php elseif ($showUr && empty($q['text_en'])): ?><?php elseif ($showUr && !$showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
       (<?= e($q['marks']) ?>)</p>
     <div class="opts">
     <?php foreach (['A', 'B', 'C', 'D'] as $letter): if (!isset($qopts[$letter])) continue; ?>
@@ -184,8 +201,8 @@ function render_paper(array $opts): void {
   <h3><?= e($heading) ?></h3>
   <?php foreach ($list as $i => $q): ?>
     <p><b>Q<?= $i + 1 ?>.</b>
-      <?php if ($showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
+      <?php if ($showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
+      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php elseif ($showUr && !$showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
       (<?= e($q['marks']) ?>)</p>
   <?php endforeach; ?>
   <?php endif; ?>

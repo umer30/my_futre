@@ -24,11 +24,12 @@ function db(): ?PDO {
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
     } catch (Throwable $ex) {
+        error_log('DB connect failed: ' . $ex->getMessage());
         $pdo = null;
     }
     return $pdo;
 }
 
 function db_setup_notice(): string {
-    return '<div class="alert">Database connect nahi ho raha. README parho: phpMyAdmin mein <b>test_series</b> database banao, phir <b>database/schema.sql</b>, <b>database/seed-sample.sql</b> aur <b>database/seed-phase2a.sql</b> aur <b>database/seed-phase2b.sql</b> import karo, aur config.php check karo.</div>';
+    return '<div class="alert">Database connect nahi ho raha. README parho: phpMyAdmin mein <b>test_series</b> database banao, phir <b>database/schema.sql</b>, <b>database/seed-sample.sql</b> aur <b>database/seed-phase2a.sql</b> aur <b>database/seed-phase2b.sql</b> aur <b>database/update-2026-12-12.sql</b> import karo, aur config.php check karo.</div>';
 }

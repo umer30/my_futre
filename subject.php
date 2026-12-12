@@ -9,7 +9,7 @@ if ($pdo && $id) {
     $st = $pdo->prepare('SELECT s.*, c.label AS class_label FROM subjects s JOIN classes c ON c.id = s.class_id WHERE s.id = ?');
     $st->execute([$id]); $subject = $st->fetch() ?: null;
     if ($subject) {
-        $st = $pdo->prepare('SELECT * FROM chapters WHERE subject_id = ? ORDER BY sort_order, number');
+        $st = $pdo->prepare('SELECT ch.*, (SELECT COUNT(*) FROM questions q WHERE q.chapter_id=ch.id AND q.is_active=1) AS question_count FROM chapters ch WHERE ch.subject_id = ? ORDER BY ch.sort_order, ch.number');
         $st->execute([$id]); $chapters = $st->fetchAll();
     }
 }
@@ -38,17 +38,18 @@ $hasPro = has_active_subscription($user, (int)$subject['class_id']);
   <a class="btn ghost small" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank kholo</a></div>
 </div>
 
-<?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue. Sample data mein sirf Class 9 Physics ke chapters hain — baqi admin panel se add karo.</div><?php endif; ?>
+<?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo, phir sab subjects ke chapters aa jayenge.</div><?php endif; ?>
 <table>
-<tr><th>Chapter</th><th>Title</th><th>Access</th><th></th></tr>
+<tr><th>Chapter</th><th>Title</th><th>Sawal</th><th>Access</th><th></th></tr>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
 <tr>
   <td><?= (int)$ch['number'] ?></td>
   <td><?= e($ch['title_en']) ?><?php if (!empty($ch['title_ur'])): ?><div class="urdu"><?= e($ch['title_ur']) ?></div><?php endif; ?></td>
+  <td><?= (int)($ch['question_count'] ?? 0) ?></td>
   <td><?php if (!empty($ch['is_free'])): ?><span class="badge free">Free</span>
       <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
       <?php else: ?><span class="badge lock">Pro — locked</span><?php endif; ?></td>
-  <td><?php if ($open): ?><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter">Chapter tests</a> ·
+  <td><?php if ($open): ?><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">Chapter test</a> ·
       <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">MCQ</a> ·
       <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">Test banao</a>
       <?php else: ?><a href="plans.php">Go Pro</a><?php endif; ?></td>

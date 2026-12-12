@@ -25,6 +25,8 @@ include __DIR__ . '/../includes/header.php';
 <a class="btn" href="questions.php">Questions</a>
 <a class="btn" href="ready-tests.php">Ready Tests</a>
 <a class="btn" href="import-questions.php">Import Questions (CSV)</a>
+<a class="btn" href="users.php">Users</a>
+<a class="btn" href="settings.php">Settings</a>
 <a class="btn" href="../schedule.php">Test Schedule</a>
 <a class="btn" href="../e-sheet.php">E-Sheet</a>
 </p>

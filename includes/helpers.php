@@ -3,10 +3,16 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 
 if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+    session_start([
+        'cookie_httponly' => true,
+        'cookie_samesite' => 'Lax',
+        'cookie_secure' => !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off',
+        'use_strict_mode' => true,
+    ]);
 }
 
 function e($v): string {
+    if (is_array($v) || is_object($v)) return '';
     return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
 }
 
@@ -23,7 +29,7 @@ function csrf_field(): string {
     return '<input type="hidden" name="csrf" value="' . e(csrf_token()) . '">';
 }
 function csrf_check(): void {
-    if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
+    if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'])) {
         http_response_code(403);
         exit('CSRF check failed. Page refresh karke dobara try karo.');
     }

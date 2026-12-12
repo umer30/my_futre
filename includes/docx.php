@@ -4,6 +4,7 @@ declare(strict_types=1);
 /** Minimal .docx (WordprocessingML) builder — no Composer needed, only PHP ZipArchive. */
 
 function docx_xml_escape(string $s): string {
+    $s = preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]/u', '', $s) ?? $s;
     return htmlspecialchars($s, ENT_XML1 | ENT_QUOTES, 'UTF-8');
 }
 

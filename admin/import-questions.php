@@ -133,6 +133,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                                 $options = json_encode($options, JSON_UNESCAPED_UNICODE);
                             }
                             $isExercise = in_array(strtolower($row['is_exercise'] ?? '0'), ['1','yes','true'], true) ? 1 : 0;
+                            // Dedup: same chapter+type+text already in bank -> skip (re-import safe).
+                            $dup = $pdo->prepare("SELECT COUNT(*) FROM questions WHERE chapter_id=? AND type=? AND COALESCE(text_en,'')=? AND COALESCE(text_ur,'')=?");
+                            $dup->execute([$chapterId, $type, $textEn, $textUr]);
+                            if ((int)$dup->fetchColumn() > 0) {
+                                $errors[] = "Row $rowNo: ye sawal pehle se question bank mein hai, duplicate skip kar diya.";
+                                $skipped++; continue;
+                            }
                             try {
                                 $insert->execute([$chapterId, $type, $marks, $textEn ?: null, $textUr ?: null, $options, $correct, $isExercise]);
                                 $inserted++;

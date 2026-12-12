@@ -6,15 +6,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     if (!$pdo) $error = 'Database connect nahi ho raha.';
     else {
+        $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
+        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $locked = false;
+        try {
+            $st = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE email=? AND ip=? AND attempted_at > (NOW() - INTERVAL 15 MINUTE)");
+            $st->execute([$email, $ip]);
+            $locked = (int)$st->fetchColumn() >= 5;
+        } catch (Throwable $ex) { $locked = false; }
+        if ($locked) {
+            $error = 'Bohat zyada ghalat koshishen. 15 minute baad dobara try karo.';
+            $u = null;
+        } else {
         $st = $pdo->prepare('SELECT * FROM users WHERE email = ?');
-        $st->execute([trim($_POST['email'] ?? '')]);
+        $st->execute([$email]);
         $u = $st->fetch();
-        if ($u && password_verify($_POST['password'] ?? '', $u['password_hash'])) {
+        // Dummy verify for unknown emails so timing does not reveal registered emails.
+        $hash = $u['password_hash'] ?? '$2y$10$usesomesillystringforea1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q';
+        if ($u && password_verify(is_string($_POST['password'] ?? null) ? $_POST['password'] : '', $hash)) {
             session_regenerate_id(true);
+            unset($_SESSION['csrf']);
             $_SESSION['user_id'] = (int)$u['id'];
+            try { $pdo->prepare('DELETE FROM login_attempts WHERE email=? AND ip=?')->execute([$email, $ip]); } catch (Throwable $ex) {}
             redirect(($u['role'] ?? '') === 'admin' ? 'admin/index.php' : 'dashboard.php');
         }
-        $error = 'Email ya password ghalat hai.';
+        if (!$locked) {
+            try { $pdo->prepare('INSERT INTO login_attempts (email,ip) VALUES (?,?)')->execute([$email, $ip]); } catch (Throwable $ex) {}
+            $error = 'Email ya password ghalat hai.';
+        }
+        }
     }
 }
 include __DIR__ . '/includes/header.php';

@@ -3,7 +3,8 @@ require_once __DIR__ . '/includes/paper.php';
 $base = ''; $pageTitle = 'Ready Tests';
 $pdo = db(); $user = current_user();
 $subjectId = (int)($_GET['subject_id'] ?? 0);
-$category = $_GET['category'] ?? '';
+$category = is_string($_GET['category'] ?? null) ? $_GET['category'] : '';
+$chapterFilter = (int)($_GET['chapter_id'] ?? 0);
 $categories = ['chapter', 'two_chapter', 'quarter', 'half', 'full'];
 if ($category !== '' && !in_array($category, $categories, true)) $category = '';
 
@@ -28,6 +29,12 @@ if ($pdo) {
             $st = $pdo->prepare($sql);
             $st->execute($params);
             $tests = $st->fetchAll();
+            if ($chapterFilter) {
+                $tests = array_values(array_filter($tests, function ($t) use ($chapterFilter) {
+                    $ids = json_decode($t['chapter_ids_json'] ?? '[]', true);
+                    return is_array($ids) && in_array($chapterFilter, array_map('intval', $ids), true);
+                }));
+            }
         }
     }
 }
@@ -46,7 +53,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </form>
 
 <?php if (!$subject): ?>
-<p>Upar se subject select karo, ya <a href="index.php">class se shuru karo</a>. Sample ready tests Class 9 Physics ke hain (database/seed-phase2a.sql import karne ke baad).</p>
+<p>Upar se subject select karo, ya <a href="index.php">class se shuru karo</a>. Har subject ke chapter-wise, two-chapter, quarter, half aur full-book ready tests hain.</p>
 <?php else: $hasPro = has_active_subscription($user, (int)$subject['class_id']); ?>
 <p><a href="index.php">Home</a> / <a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a> /
 <a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a> / Ready Tests</p>
@@ -69,7 +76,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 
 <h2><?= $category !== '' ? e(category_label($category)) . ' tests' : 'Sab ready tests' ?></h2>
 <?php if (!$tests): ?>
-<div class="alert">Is subject/category mein abhi ready tests nahi hain. Admin panel se add karo (Admin &gt; Ready Tests), ya sample ke liye <b>database/seed-phase2a.sql</b> import karo (schema aur seed-sample ke baad).</div>
+<div class="alert">Is subject/category mein abhi ready tests nahi hain. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab subjects ke ready tests ban jayenge.</div>
 <?php else: ?>
 <table>
 <tr><th>Test</th><th>Category</th><th>Marks / Time</th><th>Access</th><th></th></tr>

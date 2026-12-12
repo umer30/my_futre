@@ -4,7 +4,7 @@ $base = ''; $pageTitle = 'Home';
 $pdo = db();
 $classes = [];
 if ($pdo) {
-    try { $classes = $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll(); } catch (Throwable $ex) { $classes = []; }
+    try { $classes = $pdo->query('SELECT c.*, (SELECT COUNT(*) FROM subjects s WHERE s.class_id=c.id) AS subject_count, (SELECT COUNT(*) FROM chapters ch JOIN subjects s2 ON s2.id=ch.subject_id WHERE s2.class_id=c.id) AS chapter_count FROM classes c ORDER BY c.sort_order')->fetchAll(); } catch (Throwable $ex) { $classes = []; }
 }
 if (!$classes) {
     $classes = [
@@ -27,7 +27,7 @@ if (!$pdo) echo db_setup_notice();
 <?php foreach ($classes as $c): ?>
   <div class="card">
     <h3><?= e($c['label']) ?></h3>
-    <p>9 subjects ready</p>
+    <p><?= (int)($c['subject_count'] ?? 9) ?> subjects · <?= (int)($c['chapter_count'] ?? 0) ?> chapters</p>
     <a class="btn" href="class.php?id=<?= (int)$c['id'] ?>">Subjects dekho</a>
   </div>
 <?php endforeach; ?>

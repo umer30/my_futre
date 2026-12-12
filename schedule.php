@@ -73,21 +73,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
     $subjectById = [];
     foreach ($subjects as $s) $subjectById[(int)$s['id']] = $s;
     $selected = [];
-    foreach (array_map('intval', $_POST['subject_ids'] ?? []) as $sid) {
+    foreach (array_unique(array_map('intval', is_array($_POST['subject_ids'] ?? null) ? $_POST['subject_ids'] : [])) as $sid) {
         if (isset($subjectById[$sid])) $selected[] = $subjectById[$sid];
     }
-    $startRaw = trim((string)($_POST['start_date'] ?? ''));
+    $startRaw = trim(is_string($_POST['start_date'] ?? null) ? $_POST['start_date'] : '');
     $start = DateTimeImmutable::createFromFormat('Y-m-d', $startRaw);
-    $category = in_array($_POST['category'] ?? '', ['chapter','two_chapter','quarter','half','full','mcq','mixed'], true)
+    if ($start && $start->format('Y-m-d') !== $startRaw) $start = false; // reject overflow dates like 2026-02-31
+    $category = in_array($_POST['category'] ?? '', ['chapter','two_chapter','quarter','half','full','mixed'], true)
         ? $_POST['category'] : 'chapter';
     $rounds = max(1, min(12, (int)($_POST['rounds'] ?? 3)));
     $skipSundays = !empty($_POST['skip_sundays']);
-    $scheduleTitle = trim((string)($_POST['title'] ?? '')) ?: ('Test Schedule — ' . $classRow['label']);
+    $scheduleTitle = trim(is_string($_POST['title'] ?? null) ? $_POST['title'] : '') ?: ('Test Schedule — ' . $classRow['label']);
     $holidays = [];
     foreach (explode(',', (string)($_POST['holidays'] ?? '')) as $h) {
         $h = trim($h);
         if ($h === '') continue;
-        if (DateTimeImmutable::createFromFormat('Y-m-d', $h)) $holidays[$h] = true;
+        $hd = DateTimeImmutable::createFromFormat('Y-m-d', $h);
+        if ($hd && $hd->format('Y-m-d') === $h) $holidays[$h] = true;
         else $warnings[] = 'Holiday date samajh nahi aayi, skip kar di: ' . $h . ' (format YYYY-MM-DD rakho)';
     }
 
@@ -138,6 +140,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
                 $cursor = $cursor->modify('+1 day');
             }
         }
+        // Warn about subjects with no chapters/tests instead of silently fabricating.
+        foreach ($selected as $subj) {
+            $st = $pdo->prepare('SELECT COUNT(*) FROM chapters WHERE subject_id=?');
+            $st->execute([(int)$subj['id']]);
+            if ((int)$st->fetchColumn() === 0) {
+                $warnings[] = $subj['name'] . ' ke chapters abhi seed nahi hue — schedule mein sirf naam aaya hai. database/update-2026-12-12.sql import karo.';
+            }
+        }
         $schedule = $rows;
         if ($user) {
             try {
@@ -165,11 +175,11 @@ if ($pdo && $user) {
 
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
-if ($error) echo '<div class="alert err">' . e($error) . '</div>';
-foreach ($warnings as $w) echo '<div class="alert">' . e($w) . '</div>';
+if ($error) echo '<div class="alert err no-print">' . e($error) . '</div>';
+foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>';
 ?>
-<h1>Test Schedule Generator</h1>
-<p>Class aur subjects select karo, start date do — har din ek test, subjects bari bari, Sundays aur holidays skip (agar tick karo). Schedule print bhi hoga aur log in ho to save bhi.</p>
+<h1 class="no-print">Test Schedule Generator</h1>
+<p class="no-print">Class aur subjects select karo, start date do — har din ek test, subjects bari bari, Sundays aur holidays skip (agar tick karo). Schedule print bhi hoga aur log in ho to save bhi.</p>
 
 <form method="get" class="no-print">
   <label>Class</label>
@@ -198,7 +208,7 @@ foreach ($warnings as $w) echo '<div class="alert">' . e($w) . '</div>';
   <div><label>Start date</label><input type="date" name="start_date" value="<?= e($_POST['start_date'] ?? date('Y-m-d')) ?>" required></div>
   <div><label>Test type / sequence</label>
     <select name="category">
-      <?php foreach (['chapter'=>'Chapter-wise','two_chapter'=>'Two-chapter','quarter'=>'Quarter book','half'=>'Half book','full'=>'Full book','mcq'=>'MCQ bank','mixed'=>'Mixed sequence (chapter, two-chapter, quarter, half, full...)'] as $v => $label): ?>
+      <?php foreach (['chapter'=>'Chapter-wise','two_chapter'=>'Two-chapter','quarter'=>'Quarter book','half'=>'Half book','full'=>'Full book','mixed'=>'Mixed sequence (chapter, two-chapter, quarter, half, full...)'] as $v => $label): ?>
       <option value="<?= e($v) ?>" <?= (($_POST['category'] ?? '') === $v) ? 'selected' : '' ?>><?= e($label) ?></option>
       <?php endforeach; ?>
     </select></div>
