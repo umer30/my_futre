@@ -448,3 +448,85 @@ CREATE TABLE IF NOT EXISTS login_attempts (
   attempted_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_login_attempts_email_ip_time (email, ip, attempted_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 2nd Year placeholder titles fix: earlier import seeded 'Chapter N' titles
+-- for Urdu/Tarjuma; INSERT IGNORE cannot rename them, so update only rows
+-- still carrying a placeholder title (Admin-edited titles are untouched).
+UPDATE chapters ch JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id
+SET ch.title_en = CASE ch.number
+  WHEN 1 THEN 'حمد'
+  WHEN 2 THEN 'نعت'
+  WHEN 3 THEN 'ہجرتِ حبشہ'
+  WHEN 4 THEN 'ماں جی'
+  WHEN 5 THEN 'کافی'
+  WHEN 6 THEN 'رستم و سہراب'
+  WHEN 7 THEN 'محشر'
+  WHEN 8 THEN 'مینار'
+  WHEN 9 THEN 'سیر دوسرے درویش کی'
+  WHEN 10 THEN 'بہادر خان کی سرگزشت'
+  WHEN 11 THEN 'حکیم احسن اللہ خان'
+  WHEN 12 THEN 'نظریۂ پاکستان'
+  WHEN 13 THEN 'انسانِ کامل کی برکات'
+  WHEN 14 THEN 'داستان تیاری میں باغ کی'
+  WHEN 15 THEN 'نثار میں تیری گلیوں کے'
+  WHEN 16 THEN 'نئی نسل کا نوحہ'
+  WHEN 17 THEN 'میں روزے سے ہوں'
+  WHEN 18 THEN 'جگ میں آکر ادھر ادھر دیکھنا'
+  WHEN 19 THEN 'سب کہاں کچھ لالہ و گل میں نُمایاں ہوں گے'
+  WHEN 20 THEN 'ستاروں سے آگے جہاں اور بھی ہیں'
+  WHEN 21 THEN 'یہ فخر تو حاصل ہے بُرے ہیں کہ بھلے ہیں'
+  WHEN 22 THEN 'وہی خواب آنکھوں میں ڈال دے جو نشاطِ شامِ وصال دے'
+  ELSE ch.title_en END
+WHERE c.name='12' AND s.slug='urdu' AND ch.title_en LIKE 'Chapter %';
+UPDATE chapters ch JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id
+SET ch.title_en = CASE ch.number
+  WHEN 1 THEN 'Surah An-Nisa'
+  WHEN 2 THEN 'Surah Al-Maidah'
+  WHEN 3 THEN 'Surah An-Nur'
+  WHEN 4 THEN 'Surah Al-Ahzab'
+  WHEN 5 THEN 'Surah Muhammad'
+  WHEN 6 THEN 'Surah Al-Fath'
+  WHEN 7 THEN 'Surah Al-Hujurat'
+  WHEN 8 THEN 'Surah Al-Hadid'
+  WHEN 9 THEN 'Surah Al-Mujadalah'
+  WHEN 10 THEN 'Surah Al-Hashr'
+  WHEN 11 THEN 'Surah Al-Mumtahinah'
+  WHEN 12 THEN 'Surah As-Saff'
+  WHEN 13 THEN 'Surah Al-Jumuah'
+  WHEN 14 THEN 'Surah Al-Munafiqun'
+  WHEN 15 THEN 'Surah At-Taghabun'
+  WHEN 16 THEN 'Surah At-Talaq'
+  WHEN 17 THEN 'Surah At-Tahrim'
+  ELSE ch.title_en END
+WHERE c.name='12' AND s.slug='tarjuma-tul-quran' AND ch.title_en LIKE 'Chapter %';
+
+-- 2nd Year Urdu/Tarjuma chapter-count fix: if the earlier 459-chapter version
+-- was imported first, its Quarter/Half/Full ready tests already exist, so the
+-- NOT EXISTS guards in section 6 keep their old chapter lists and the newly
+-- added chapters would be missing from those tests. Recompute the syllabus
+-- groups for just these two subjects (same quarter/half rule as section 4),
+-- then refresh those three ready tests' chapter lists. Idempotent: a fresh
+-- import ends in the same state, and re-importing changes nothing further.
+UPDATE chapters ch
+JOIN subjects s ON s.id=ch.subject_id
+JOIN classes c ON c.id=s.class_id
+JOIN (SELECT subject_id, COUNT(*) AS n FROM chapters GROUP BY subject_id) t
+  ON t.subject_id=ch.subject_id
+SET ch.syllabus_group = CASE
+  WHEN ch.number <= GREATEST(1, CEIL(t.n/4)) THEN 'quarter'
+  WHEN ch.number <= GREATEST(1, CEIL(t.n/2)) THEN 'half'
+  ELSE 'full' END
+WHERE c.name='12' AND s.slug IN ('urdu','tarjuma-tul-quran');
+
+UPDATE ready_tests rt
+JOIN subjects s ON s.id=rt.subject_id
+JOIN classes c ON c.id=s.class_id
+SET rt.chapter_ids_json = CASE rt.category
+  WHEN 'quarter' THEN CONCAT('[',(SELECT GROUP_CONCAT(ch.id ORDER BY ch.number)
+    FROM chapters ch WHERE ch.subject_id=s.id AND ch.syllabus_group='quarter'),']')
+  WHEN 'half' THEN CONCAT('[',(SELECT GROUP_CONCAT(ch.id ORDER BY ch.number)
+    FROM chapters ch WHERE ch.subject_id=s.id AND ch.syllabus_group IN ('quarter','half')),']')
+  ELSE CONCAT('[',(SELECT GROUP_CONCAT(ch.id ORDER BY ch.number)
+    FROM chapters ch WHERE ch.subject_id=s.id),']') END
+WHERE c.name='12' AND s.slug IN ('urdu','tarjuma-tul-quran')
+  AND rt.category IN ('quarter','half','full');
