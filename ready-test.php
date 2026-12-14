@@ -131,26 +131,23 @@ if ($questions) {
     }
 }
 ?>
-<p class="no-print"><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($test['category']) ?>">Ready Tests</a> / <?= e($test['title']) ?></p>
+<nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><span class="sep">/</span><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($test['category']) ?>">Ready Tests</a><span class="sep">/</span><span class="here"><?= e($test['title']) ?></span></nav>
 <h1 class="no-print"><?= e($test['title']) ?>
   <?php if (!empty($test['is_free'])): ?><span class="badge free">Free</span><?php else: ?><span class="badge pro">Pro</span><?php endif; ?>
 </h1>
 <?php foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'; ?>
 
-<form method="get" class="no-print">
-  <input type="hidden" name="id" value="<?= (int)$test['id'] ?>">
-  <label>Medium</label>
-  <select name="medium">
-    <option value="dual" <?= $medium === 'dual' ? 'selected' : '' ?>>Dual (English + Urdu)</option>
-    <option value="english" <?= $medium === 'english' ? 'selected' : '' ?>>English only</option>
-    <option value="urdu" <?= $medium === 'urdu' ? 'selected' : '' ?>>Urdu only</option>
-  </select>
-  <label style="font-weight:normal"><input type="checkbox" name="answer_key" value="1" <?= $answerKey ? 'checked' : '' ?>> Answer key bhi dikhao (MCQ)</label>
-  <p><button class="btn" type="submit">Paper refresh karo</button>
-     <button class="btn ghost" type="button" onclick="window.print()">Print / Save as PDF</button>
-</p>
-</form>
-<?php if ($questions): ?><div class="no-print"><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?></div><?php endif; ?>
+<div class="toolbar no-print">
+  <span class="segmented" role="group" aria-label="Medium">
+    <a class="<?= $medium === 'dual' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=dual<?= $answerKey ? '&answer_key=1' : '' ?>">Dual</a>
+    <a class="<?= $medium === 'english' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=english<?= $answerKey ? '&answer_key=1' : '' ?>">English</a>
+    <a class="<?= $medium === 'urdu' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=urdu<?= $answerKey ? '&answer_key=1' : '' ?>">Urdu</a>
+  </span>
+  <a class="btn ghost small" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $answerKey ? '' : '&answer_key=1' ?>"><?= $answerKey ? 'Answer key chhupao' : 'Answer key dikhao' ?></a>
+  <button class="btn small" type="button" onclick="window.print()">Print / Save as PDF</button>
+  <?php if ($questions): ?><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?><?php endif; ?>
+  <a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode($test['title'] . ' — ' . $subject['class_label'] . ' ' . $subject['name'] . ' test paper')) ?>">WhatsApp share</a>
+</div>
 
 <?php if (!$questions): ?>
 <div class="alert">Is test ke chapters mein abhi sawal nahi hain. Admin se sawal add/import karwao, phir ye paper banega.</div>

@@ -53,14 +53,14 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
         ['Full book', 'full', $full],
     ];
 ?>
-<p><a href="index.php">Home</a> / <a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a> /
-<a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a> / Syllabus Division</p>
+<nav class="breadcrumb"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><span class="sep">/</span><span class="here">Syllabus Division</span></nav>
 <h2><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
-<p>
-  <a class="btn ghost small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Ready Tests</a>
-  <a class="btn ghost small" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank</a>
-  <a class="btn ghost small" href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Create your own test</a>
-</p>
+<div class="tabs">
+  <a href="subject.php?id=<?= (int)$subject['id'] ?>">Tests</a>
+  <a class="active" href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>
+  <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank</a>
+  <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Create your own</a>
+</div>
 <?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue.</div><?php endif; ?>
 
 <?php foreach ($sets as [$label, $cat, $list]): if (!$list) continue; ?>

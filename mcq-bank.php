@@ -79,7 +79,9 @@ if ($error) echo '<div class="alert err no-print">' . e($error) . '</div>';
 foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>';
 $preChapter = (int)($_GET['chapter_id'] ?? 0);
 ?>
+<nav class="breadcrumb no-print"><a href="index.php">Home</a><?php if ($subject): ?><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><?php endif; ?><span class="sep">/</span><span class="here">MCQ Bank</span></nav>
 <h1 class="no-print">MCQ Bank</h1>
+<div class="steps no-print"><span class="step on"><b>1</b> Subject</span><span class="step on"><b>2</b> Chapter(s)</span><span class="step"><b>3</b> MCQ paper</span></div>
 <p class="no-print">Single chapter = 15 MCQs. Multi chapter = up to 30 MCQs. Free chapters sab ke liye open hain; Pro chapters ke liye us class ki subscription chahiye.</p>
 
 <form method="get" class="no-print">
@@ -150,7 +152,11 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
 <?php endif; ?>
 
 <?php if ($paper && $subject): ?>
-<div class="no-print"><button class="btn" onclick="window.print()">Print / Save as PDF</button> <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?></div>
+<div class="toolbar no-print"><b>MCQ paper tayyar hai</b>
+  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
+  <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('MCQ practice paper — ' . $subject['class_label'] . ' ' . $subject['name'])) ?>">WhatsApp share</a>
+</div>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $paper['title'],
     'mcqs' => $paper['mcqs'], 'shorts' => [], 'longs' => [], 'others' => [],

@@ -178,6 +178,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 if ($error) echo '<div class="alert err no-print">' . e($error) . '</div>';
 foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>';
 ?>
+<nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><span class="here">Test Schedule</span></nav>
 <h1 class="no-print">Test Schedule Generator</h1>
 <p class="no-print">Class aur subjects select karo, start date do — har din ek test, subjects bari bari, Sundays aur holidays skip (agar tick karo). Schedule print bhi hoga aur log in ho to save bhi.</p>
 

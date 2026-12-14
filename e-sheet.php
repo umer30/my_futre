@@ -5,6 +5,7 @@ $user = current_user();
 $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
 include __DIR__ . '/includes/header.php';
 ?>
+<nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><span class="here">E-Sheet</span></nav>
 <h1 class="no-print">E-Sheet — Practice Answer Sheet</h1>
 <p class="no-print">Free hai, log in zaroori nahi. Print karke students ko do: MCQ bubble grid aur lined answer pages ek hi sheet mein.</p>
 <p class="no-print"><button class="btn" onclick="window.print()">Print / Save as PDF</button></p>

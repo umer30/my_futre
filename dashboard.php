@@ -28,7 +28,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     }
 }
 
-$subs = $payments = $papers = [];
+$subs = $payments = $papers = []; $dashClasses = [];
+if ($pdo) { try { $dashClasses = $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll(); } catch (Throwable $ex) { $dashClasses = []; } }
 if ($pdo) {
     $st = $pdo->prepare('SELECT s.*, c.label FROM subscriptions s JOIN classes c ON c.id=s.class_id WHERE s.user_id=? ORDER BY s.expires_at DESC');
     $st->execute([(int)$user['id']]); $subs = $st->fetchAll();
@@ -49,6 +50,18 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn ghost small" href="admin/index.php">Admin panel</a>
 <a class="btn ghost small" href="admin/payments.php">Admin: Payments</a>
 <a class="btn ghost small" href="admin/settings.php">Admin: Settings</a><?php endif; ?></p>
+
+<?php if ($dashClasses): ?>
+<div class="section-title"><h2>Choose your class</h2><p>Subject chuno, test print karo</p></div>
+<div class="grid">
+<?php foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$s['class_id'] === (int)$c['id'] && $s['status'] === 'active' && strtotime($s['expires_at']) > time()) $owned = true; } ?>
+  <div class="card class-card"><div class="class-num"><?= e($c['label']) ?></div>
+  <p><?= $owned ? '<span class="badge pro">Pro active</span>' : '<span class="badge free">Free chapters open</span>' ?></p>
+  <a class="btn" href="class.php?id=<?= (int)$c['id'] ?>">Subjects dekho</a></div>
+<?php endforeach; ?>
+  <div class="card class-card"><h3>E-Sheet</h3><p>Practice answer sheet, free print.</p><a class="btn ghost" href="e-sheet.php">E-Sheet kholo</a></div>
+</div>
+<?php endif; ?>
 
 <h2>My subscriptions</h2>
 <?php if (!$subs): ?><p>Abhi koi Pro class nahi hai. <a href="plans.php">Go Pro</a></p>

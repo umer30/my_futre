@@ -31,11 +31,12 @@ $navLink = function ($file, $label) use ($base, $currentPage) {
     <?= $navLink('mcq-bank.php', 'MCQ Bank') ?>
     <?= $navLink('schedule.php', 'Schedule') ?>
     <?= $navLink('e-sheet.php', 'E-Sheet') ?>
-    <?= $navLink('plans.php', 'Plans') ?>
+    <?= $navLink('plans.php', 'Pricing') ?>
     <?php if ($user): ?>
       <?= $navLink('dashboard.php', 'Dashboard') ?>
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a<?= $currentPage === 'index.php' && $base !== '' ? ' class="active"' : '' ?> href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
+      <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
       <a href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
     <?php else: ?>
       <?= $navLink('login.php', 'Log in') ?>
