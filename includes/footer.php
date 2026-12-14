@@ -13,6 +13,7 @@
       <a href="<?= e($base) ?>schedule.php">Test Schedule</a>
       <a href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
       <a href="<?= e($base) ?>plans.php">Plans</a>
+      <a href="<?= e($base) ?>support.php">Support</a>
       <a href="<?= e($base) ?>login.php">Log in</a>
     </nav>
   </div>

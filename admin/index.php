@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/support.php';
 $base = '../'; $pageTitle = 'Admin';
 $user = require_admin('../');
 $pdo = db();
@@ -11,6 +11,10 @@ if ($pdo) {
     }
     $counts['pending_payments'] = (int)$pdo->query("SELECT COUNT(*) FROM payments WHERE status='pending'")->fetchColumn();
     $counts['active_subscriptions'] = (int)$pdo->query("SELECT COUNT(*) FROM subscriptions WHERE status='active' AND expires_at > NOW()")->fetchColumn();
+    if (support_tables_ready($pdo)) {
+        $counts['support_open_threads'] = (int)$pdo->query("SELECT COUNT(*) FROM support_threads WHERE status='open'")->fetchColumn();
+        $counts['support_unread'] = support_unread_count($user);
+    }
 }
 include __DIR__ . '/../includes/header.php';
 ?>
@@ -19,6 +23,7 @@ include __DIR__ . '/../includes/header.php';
 <?php foreach ($counts as $k => $v): ?><div class="card"><h3><?= e(ucwords(str_replace('_',' ',$k))) ?></h3><p style="font-size:28px;margin:0"><?= (int)$v ?></p></div><?php endforeach; ?>
 </div>
 <p>
+<a class="btn" href="support.php">Support inbox<?php if (!empty($counts['support_unread'])): ?> (<?= (int)$counts['support_unread'] ?> new)<?php endif; ?></a>
 <a class="btn" href="payments.php">Payments queue</a>
 <a class="btn" href="subjects.php">Subjects</a>
 <a class="btn" href="chapters.php">Chapters</a>

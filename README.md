@@ -116,7 +116,7 @@ test_series/
 
 **Hai (Phase 2B):** Word/DOCX download sirf Pro users ke liye (login + us class ki active subscription lazmi, roz max 5 Word downloads per user — settings mein `word_daily_limit`, admin bypass; PHP ZipArchive chahiye, Composer nahi; paper preview aur dashboard recent papers dono se), test schedule generator (class, subjects tick, start date, category/mixed sequence, rounds, Sundays skip, holidays list, printable table, log in ho to save + My Schedules), E-Sheet printable practice answer sheet (30 MCQ bubble grid + lined pages, free), admin ready-test assign-questions screen (filter/search, tick add, remove, up/down + numeric order, sirf usi subject ke sawal).
 
-**Abhi nahi hai (Phase 2C+):** support chat, email verification, forgot-password email (page stub hai, fake email nahi bhejta), Turnstile, complete-file bundles, dark mode.
+**Abhi nahi hai (Phase 2C+):** email verification, forgot-password email (page stub hai, fake email nahi bhejta), Turnstile, complete-file bundles, dark mode.
 
 ## Security notes
 
@@ -137,3 +137,22 @@ test_series/
 - CSV import mein chapter pehchan ke liye `chapter_id` do, ya `class_name` + `subject_slug` + `chapter_number` (maslan `9`, `physics`, `1`). Sirf slug kaafi nahi kyunki har class mein physics hai.
 - Urdu text `utf8mb4` mein save hota hai. Browser print mein Urdu font system ka use hoga; live PDF generation Phase 2 mein test karna hoga.
 - Prices settings table se aati hain: 1 class Rs 1,000, 2 classes Rs 1,500, 3 classes Rs 2,000, 4 classes Rs 2,500.
+
+
+## Support Chat phase
+
+`git pull` ke baad phpMyAdmin mein apni database select karke sirf
+`database/update-support-chat.sql` import karo (dobara import safe hai,
+purane threads/messages mehfooz rahenge). SQL import se pehle support pages
+setup ka message dikhayenge, site baqi theek chalegi.
+
+- **User:** login ke baad upar **Support** link (unread jawab hon to badge
+  mein count). Naya thread banao (subject + message, screenshot optional),
+  admin ka jawab usi thread mein aayega; page khula ho to naya message
+  khud aa jata hai (har 5 second poll).
+- **Admin:** **Admin > Support inbox** — open/closed/all filter, unread
+  count, thread khol kar reply (image bhi lag sakti hai), thread band ya
+  dobara khol sakte ho. Band thread mein user message nahi bhej sakta.
+- Images `uploads/support/` mein random naam se save hoti hain, direct web
+  access band hai; sirf thread owner ya admin login ke baad dekh sakta hai.
+  Sirf JPG/PNG/WebP/GIF, max 2 MB.

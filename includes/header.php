@@ -1,8 +1,10 @@
 <?php
 // Set $base = '' on root pages, '../' on admin pages, before including.
+require_once __DIR__ . '/support.php';
 $base = $base ?? '';
 $pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;
+$supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 $navLink = function ($file, $label) use ($base, $currentPage) {
     $active = ($base === '' && $currentPage === $file) ? ' class="active"' : '';
@@ -32,6 +34,7 @@ $navLink = function ($file, $label) use ($base, $currentPage) {
     <?= $navLink('plans.php', 'Plans') ?>
     <?php if ($user): ?>
       <?= $navLink('dashboard.php', 'Dashboard') ?>
+      <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a<?= $currentPage === 'index.php' && $base !== '' ? ' class="active"' : '' ?> href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <a href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
     <?php else: ?>
