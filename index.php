@@ -12,30 +12,64 @@ if (!$classes) {
         ['id'=>3,'label'=>'1st Year'],['id'=>4,'label'=>'2nd Year'],
     ];
 }
+$totalChapters = 0;
+foreach ($classes as $c) { $totalChapters += (int)($c['chapter_count'] ?? 0); }
+if ($totalChapters <= 0) { $totalChapters = 468; }
 include __DIR__ . '/includes/header.php';
 if (!$pdo) echo db_setup_notice();
 ?>
 <section class="hero">
+  <span class="eyebrow">Punjab Board · Class 9 to 2nd Year</span>
   <h1>Ready test series, printed with your institute's name</h1>
-  <p>Chapter-wise, quarter, half aur full-book tests — Punjab Board pattern, Class 9 to 2nd Year. Free demo ke liye sign-up zaroori nahi: pehle 2 chapters har subject mein free hain.</p>
-  <p><a class="btn" href="ready-tests.php">Ready Tests</a> <a class="btn" href="mcq-bank.php">MCQ Bank</a> <a class="btn ghost" href="make-test.php">Create your own test</a> <a class="btn ghost" href="plans.php">Plans dekho</a> <a class="btn ghost" href="schedule.php">Test Schedule</a> <a class="btn ghost" href="e-sheet.php">E-Sheet</a></p>
-  <p>4 classes · 36 subjects · PDF print A4 · English / Urdu / Dual medium</p>
+  <p>Chapter-wise, two-chapter, quarter, half aur full-book tests — board pattern par, answer key ke saath. Free demo ke liye sign-up zaroori nahi: har subject ke pehle 2 chapters bilkul free hain.</p>
+  <div class="hero-cta">
+    <a class="btn" href="ready-tests.php">Ready Tests dekho</a>
+    <a class="btn ghost" href="make-test.php">Apna test banao</a>
+    <a class="btn ghost" href="mcq-bank.php">MCQ Bank</a>
+    <a class="btn ghost" href="plans.php">Plans</a>
+  </div>
 </section>
 
-<h2>Choose your class</h2>
+<div class="stats">
+  <div class="stat"><b>4</b><span>Classes</span></div>
+  <div class="stat"><b>36</b><span>Subjects</span></div>
+  <div class="stat"><b><?= e(number_format($totalChapters)) ?></b><span>Chapters</span></div>
+  <div class="stat"><b>4,680+</b><span>MCQs with answers</span></div>
+  <div class="stat"><b>800+</b><span>Ready tests</span></div>
+</div>
+
+<div class="section-title"><h2>Choose your class</h2><p>Subject chuno, chapter chuno, paper print karo</p></div>
 <div class="grid">
 <?php foreach ($classes as $c): ?>
-  <div class="card">
-    <h3><?= e($c['label']) ?></h3>
-    <p><?= (int)($c['subject_count'] ?? 9) ?> subjects · <?= (int)($c['chapter_count'] ?? 0) ?> chapters</p>
+  <div class="card class-card">
+    <div class="class-num"><?= e($c['label']) ?></div>
+    <p><?= (int)($c['subject_count'] ?? 9) ?> subjects · <?= (int)($c['chapter_count'] ?? 0) ?> chapters<br>Har chapter mein 10 MCQs, ready tests ke saath.</p>
     <a class="btn" href="class.php?id=<?= (int)$c['id'] ?>">Subjects dekho</a>
   </div>
 <?php endforeach; ?>
 </div>
 
-<h2>Plans summary</h2>
+<div class="section-title"><h2>Site par kya milta hai</h2></div>
+<div class="features">
+  <div class="feature"><h3>Ready Tests</h3><p>Chapter, two-chapter, quarter, half aur full-book tests har subject ke — ek click mein print-ready paper.</p></div>
+  <div class="feature"><h3>MCQ Bank</h3><p>4,680+ MCQs English aur Urdu dono mein, bubble sheet aur answer key ke saath.</p></div>
+  <div class="feature"><h3>Apna test banao</h3><p>Chapters khud select karo, medium chuno (English / Urdu / Dual), institute ke naam/logo ke saath PDF print karo.</p></div>
+  <div class="feature"><h3>Schedule aur E-Sheet</h3><p>Poori test schedule ek saath banao, aur practice ke liye printable E-Sheet bhi free hai.</p></div>
+</div>
+
+<div class="section-title"><h2>Plans</h2><p>Free shuru karo, jab zaroorat ho Pro lo</p></div>
 <div class="grid">
-  <div class="card"><h3>Free — Rs 0</h3><p>Har subject ke pehle 2 chapters, MCQ bank (2 chapters), PDF apne naam/logo ke saath. Full-book aur Word nahi.</p><a href="plans.php">Detail</a></div>
-  <div class="card"><h3>Pro — Rs <?= e(number_format(bundle_price(1))) ?>/class</h3><p>Saray chapters, quarter/half/full-book, complete files, unlimited PDF, Word download (5/day), no watermark. Bundle: 2 classes Rs <?= e(number_format(bundle_price(2))) ?>, 4 classes Rs <?= e(number_format(bundle_price(4))) ?>.</p><a href="plans.php">Go Pro</a></div>
+  <div class="card plan-card">
+    <h3>Free</h3>
+    <p class="price">Rs 0</p>
+    <p>Har subject ke pehle 2 chapters, MCQ bank (2 chapters), PDF apne naam/logo ke saath. Full-book aur Word download nahi.</p>
+    <a class="btn ghost" href="plans.php">Detail dekho</a>
+  </div>
+  <div class="card plan-card pro-card">
+    <h3>Pro <span class="badge pro">Popular</span></h3>
+    <p class="price">Rs <?= e(number_format(bundle_price(1))) ?> <small>/ class</small></p>
+    <p>Saray chapters, quarter/half/full-book tests, unlimited PDF, Word download (5/day), koi watermark nahi. Bundle: 2 classes Rs <?= e(number_format(bundle_price(2))) ?>, 4 classes Rs <?= e(number_format(bundle_price(4))) ?>.</p>
+    <a class="btn" href="plans.php">Go Pro</a>
+  </div>
 </div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

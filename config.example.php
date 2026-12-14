@@ -6,5 +6,5 @@ return [
     'db_name' => 'test_series',
     'db_user' => 'root',
     'db_pass' => '', // CHANGE-ME on a live server
-    'app_name' => 'Test Series Starter',
+    'app_name' => 'Test Series',
 ];

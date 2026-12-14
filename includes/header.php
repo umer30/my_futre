@@ -1,35 +1,42 @@
 <?php
 // Set $base = '' on root pages, '../' on admin pages, before including.
 $base = $base ?? '';
-$pageTitle = $pageTitle ?? 'Test Series Starter';
+$pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;
+$currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
+$navLink = function ($file, $label) use ($base, $currentPage) {
+    $active = ($base === '' && $currentPage === $file) ? ' class="active"' : '';
+    return '<a' . $active . ' href="' . e($base . $file) . '">' . e($label) . '</a>';
+};
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($pageTitle) ?> — Test Series Starter</title>
+<title><?= e($pageTitle) ?> — Test Series</title>
+<meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
 </head>
 <body>
 <header class="top no-print">
-  <a class="brand" href="<?= e($base) ?>index.php">Test Series <span>Starter</span></a>
-  <nav>
-    <a href="<?= e($base) ?>index.php">Home</a>
-    <a href="<?= e($base) ?>plans.php">Plans</a>
-    <a href="<?= e($base) ?>make-test.php">Create Test</a>
-    <a href="<?= e($base) ?>ready-tests.php">Ready Tests</a>
-    <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
-    <a href="<?= e($base) ?>schedule.php">Schedule</a>
-    <a href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
+  <a class="brand" href="<?= e($base) ?>index.php"><span class="brand-mark">TS</span>Test&nbsp;<span>Series</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var open=n.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">Menu</button>
+  <nav class="nav-links" id="site-nav">
+    <?= $navLink('index.php', 'Home') ?>
+    <?= $navLink('ready-tests.php', 'Ready Tests') ?>
+    <?= $navLink('make-test.php', 'Create Test') ?>
+    <?= $navLink('mcq-bank.php', 'MCQ Bank') ?>
+    <?= $navLink('schedule.php', 'Schedule') ?>
+    <?= $navLink('e-sheet.php', 'E-Sheet') ?>
+    <?= $navLink('plans.php', 'Plans') ?>
     <?php if ($user): ?>
-      <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
-      <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
+      <?= $navLink('dashboard.php', 'Dashboard') ?>
+      <?php if (($user['role'] ?? '') === 'admin'): ?><a<?= $currentPage === 'index.php' && $base !== '' ? ' class="active"' : '' ?> href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <a href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
     <?php else: ?>
-      <a href="<?= e($base) ?>login.php">Log in</a>
-      <a class="btn small" href="<?= e($base) ?>register.php">Sign up</a>
+      <?= $navLink('login.php', 'Log in') ?>
+      <a class="btn small" href="<?= e($base) ?>register.php">Sign up free</a>
     <?php endif; ?>
   </nav>
 </header>
