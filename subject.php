@@ -24,9 +24,40 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 if (!$subject) { echo '<div class="alert err">Subject nahi mila.</div>'; include __DIR__ . '/includes/footer.php'; exit; }
 $hasPro = has_active_subscription($user, (int)$subject['class_id']);
 ?>
+<?php
+$subjStyle = [
+    'physics' => ['Ph', '#1266E3'], 'chemistry' => ['Ch', '#7C3AED'], 'biology' => ['Bi', '#16A34A'],
+    'mathematics' => ['Ma', '#F97316'], 'computer' => ['CS', '#0F766E'], 'english' => ['En', '#E11D63'],
+    'urdu' => ['Ur', '#9F1239'], 'islamiyat' => ['Is', '#0F766E'], 'tarjuma' => ['TQ', '#7C3AED'],
+];
+$skey = strtolower((string)($subject['slug'] ?? $subject['name']));
+$abbr = strtoupper(substr((string)$subject['name'], 0, 2)); $color = '#1266E3';
+foreach ($subjStyle as $k => $v) { if (strpos($skey, $k) !== false) { $abbr = $v[0]; $color = $v[1]; break; } }
+$totalTests = array_sum($catCounts);
+$testTypes = [
+    ['chapter', 'Chapter-wise tests', '#1266E3', '&#128214;'],
+    ['two_chapter', 'Two-chapter tests', '#7C3AED', '&#128218;'],
+    ['quarter', 'Quarter book tests', '#0F766E', '&#9684;'],
+    ['half', 'Half book tests', '#F97316', '&#9685;'],
+    ['full', 'Full book tests', '#E11D63', '&#9733;'],
+];
+?>
+<a class="back-pill" href="class.php?id=<?= (int)$subject['class_id'] ?>"><small>&larr; Back</small><b><?= e($subject['class_label']) ?> subjects</b></a>
 <nav class="breadcrumb"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><span class="here"><?= e($subject['name']) ?></span></nav>
-<h1><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h1>
-<p><?= count($chapters) ?> chapters · pehle 2 free<?php if (!$hasPro): ?> · <a href="plans.php"><b>Go Pro</b></a> saray chapters kholne ke liye<?php else: ?> · <span class="badge pro">Pro active</span><?php endif; ?></p>
+<section class="banner" style="background:linear-gradient(120deg,#0A2A5E,<?= e($color) ?>)">
+  <span class="banner-tile" style="color:<?= e($color) ?>"><?= e($abbr) ?></span>
+  <div>
+    <span class="eyebrow"><?= e($subject['class_label']) ?></span>
+    <h1><?= e($subject['name']) ?></h1>
+    <p><?= count($chapters) ?> chapters · pehle 2 free<?php if ($hasPro): ?> · Pro active hai<?php endif; ?></p>
+    <?php if (!$hasPro): ?><a class="btn-white" href="plans.php">Go Pro — saray chapters kholo</a><?php endif; ?>
+  </div>
+  <div class="banner-stats">
+    <span class="glass-stat"><b><?= count($chapters) ?></b><span>Chapters</span></span>
+    <span class="glass-stat"><b><?= (int)$totalTests ?></b><span>Ready tests</span></span>
+    <span class="glass-stat"><b>2</b><span>Free chapters</span></span>
+  </div>
+</section>
 <div class="tabs">
   <a class="active" href="subject.php?id=<?= (int)$subject['id'] ?>">Tests</a>
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>
@@ -35,21 +66,46 @@ $hasPro = has_active_subscription($user, (int)$subject['class_id']);
   <a href="schedule.php?class_id=<?= (int)$subject['class_id'] ?>">Schedule</a>
 </div>
 
-<div class="grid">
-<?php foreach (['chapter'=>'Chapter-wise','two_chapter'=>'Two-chapter','quarter'=>'Quarter book','half'=>'Half book','full'=>'Full book'] as $cat=>$label): ?>
-  <div class="card class-card"><h3><?= e($label) ?></h3>
-  <p><?= (int)($catCounts[$cat] ?? 0) ?> ready tests<?php if (in_array($cat, ['quarter','half','full'], true) && !$hasPro): ?> · <span class="badge lock">Pro</span><?php endif; ?></p>
-  <a class="btn ghost small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($label) ?> dekho</a></div>
-<?php endforeach; ?>
-  <div class="card class-card"><h3>MCQ Bank</h3><p>Single chapter 15 · multi-chapter 30 MCQs, bubble sheet</p>
-  <a class="btn ghost small" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank kholo</a></div>
+<div class="subject-cols">
+  <div class="panel">
+    <h3>Test type chuno</h3>
+    <?php foreach ($testTypes as $i => $tt): ?>
+    <a class="opt-row<?= $i === 0 ? ' first' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($tt[0]) ?>">
+      <span class="opt-tile" style="background:<?= e($tt[2]) ?>"><?= $tt[3] ?></span>
+      <span><b><?= e($tt[1]) ?></b><small><?= (int)($catCounts[$tt[0]] ?? 0) ?> ready tests<?php if (in_array($tt[0], ['quarter','half','full'], true) && !$hasPro): ?> · Pro<?php endif; ?></small></span>
+      <?php if (in_array($tt[0], ['quarter','half','full'], true) && !$hasPro): ?><span class="badge lock">Pro</span><?php endif; ?>
+      <span class="chev">&rsaquo;</span>
+    </a>
+    <?php endforeach; ?>
+    <a class="opt-row" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">
+      <span class="opt-tile" style="background:#16A34A">&#10003;</span>
+      <span><b>MCQ Bank</b><small>Single chapter 15 · multi-chapter 30 MCQs, bubble sheet</small></span>
+      <span class="chev">&rsaquo;</span>
+    </a>
+    <a class="opt-row" href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">
+      <span class="opt-tile" style="background:#9F1239">&#9998;</span>
+      <span><b>Apna test banao</b><small>Chapters khud select karo, medium chuno, print karo</small></span>
+      <span class="chev">&rsaquo;</span>
+    </a>
+  </div>
+  <div class="panel">
+    <h3>Is subject mein kya milta hai</h3>
+    <div class="check-row"><span class="tick">&#10003;</span><span>Har chapter mein 10 MCQs, English + Urdu</span></div>
+    <div class="check-row"><span class="tick">&#10003;</span><span>Board pattern ready tests, answer key ke saath</span></div>
+    <div class="check-row"><span class="tick">&#10003;</span><span>Dual / English / Urdu medium</span></div>
+    <div class="check-row"><span class="tick">&#10003;</span><span>Institute ke naam/logo ke saath A4 print</span></div>
+    <div class="check-row"><span class="tick">&#10003;</span><span>Syllabus division — quarter / half / full</span></div>
+    <p style="margin-top:14px"><span class="badge free">2 chapters free</span> <?php if ($hasPro): ?><span class="badge pro">Pro active</span><?php else: ?><span class="badge lock">Baaki Pro</span><?php endif; ?></p>
+    <p><a class="btn ghost small" href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus dekho</a></p>
+  </div>
 </div>
 
 <div class="section-title"><h2>Chapters</h2><p>Free chapters sab ke liye open hain</p></div>
 <?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo, phir sab subjects ke chapters aa jayenge.</div><?php endif; ?>
+<div class="list-grid">
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
 <div class="list-card">
-  <div style="display:flex;gap:14px;align-items:flex-start;min-width:0">
+  <div style="display:flex;gap:14px;align-items:center;min-width:0">
     <span class="ch-num"><?= (int)$ch['number'] ?></span>
     <div class="lc-main">
       <div class="lc-title"><?= e($ch['title_en']) ?></div>
@@ -60,13 +116,15 @@ $hasPro = has_active_subscription($user, (int)$subject['class_id']);
   <div class="lc-side">
     <?php if (!empty($ch['is_free'])): ?><span class="badge free">Free</span>
     <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
-    <?php else: ?><span class="badge lock">Pro — locked</span><?php endif; ?>
+    <?php else: ?><span class="badge lock">Pro</span><?php endif; ?>
     <?php if ($open): ?>
-      <a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">Chapter test</a>
+      <span class="row">
+      <a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">View test</a>
       <a class="btn ghost small" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">MCQ</a>
-      <a class="btn ghost small" href="make-test.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">Test banao</a>
-    <?php else: ?><a class="btn small amber" href="plans.php">Go Pro</a><?php endif; ?>
+      </span>
+    <?php else: ?><a class="btn small amber" href="plans.php">&#128274; Go Pro</a><?php endif; ?>
   </div>
 </div>
 <?php endforeach; ?>
+</div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

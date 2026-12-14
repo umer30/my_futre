@@ -42,14 +42,14 @@ if ($pdo) {
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
+<?php if ($subject): ?><a class="back-pill" href="subject.php?id=<?= (int)$subject['id'] ?>"><small>&larr; Back</small><b><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></b></a><?php endif; ?>
 <nav class="breadcrumb"><a href="index.php">Home</a><?php if ($subject): ?><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><?php endif; ?><span class="sep">/</span><span class="here">Ready Tests</span></nav>
-<h1>Ready Tests</h1>
+<h1 style="font-size:30px">Ready Tests</h1>
 <?php if (!$subject): ?>
 <p>Pehle class chuno, phir subject — har subject ke chapter-wise, two-chapter, quarter, half aur full-book ready tests milenge. Ya seedha subject select karo:</p>
-<div class="grid">
-<?php $seenClass = []; foreach ($subjects as $s): if (isset($seenClass[(int)$s['class_id']])) continue; $seenClass[(int)$s['class_id']] = true; ?>
-  <div class="card class-card"><div class="class-num"><?= e($s['class_label']) ?></div><p>9 subjects · ready tests har chapter ke</p>
-  <a class="btn" href="class.php?id=<?= (int)$s['class_id'] ?>">Subjects dekho</a></div>
+<div class="class-grid">
+<?php $seenClass = []; $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0; foreach ($subjects as $s): if (isset($seenClass[(int)$s['class_id']])) continue; $seenClass[(int)$s['class_id']] = true; ?>
+  <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$s['class_id'] ?>"><span class="class-tile"><?= e((stripos($s['class_label'], '1st') !== false ? '11' : (stripos($s['class_label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$s['class_label']) ?: 'TS')))) ?></span><h3><?= e($s['class_label']) ?></h3><p>Ready tests har chapter ke</p><span class="pill">9 subjects · 2 chapters free</span><span class="chev">&rsaquo;</span></a>
 <?php endforeach; ?>
 </div>
 <form method="get" class="no-print">
@@ -62,7 +62,8 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
   </select>
 </form>
 <?php else: $hasPro = has_active_subscription($user, (int)$subject['class_id']); ?>
-<h2><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
+<h2 style="font-size:30px;margin-top:6px"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
+<div class="meta-pills"><span class="meta-pill"><?= array_sum($counts) ?> ready tests</span><span class="meta-pill">Chapter-wise se full book tak</span><span class="meta-pill">Answer key ke saath</span></div>
 <div class="tabs">
   <a class="active" href="subject.php?id=<?= (int)$subject['id'] ?>">Tests</a>
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>
@@ -84,21 +85,23 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
   foreach ($tests as $t) $grouped[$t['category']][] = $t;
   foreach ($categories as $cat): if (empty($grouped[$cat])) continue; ?>
 <div class="section-title"><h2><?= e($catLabels[$cat]) ?> tests</h2><p><?= count($grouped[$cat]) ?> tests</p></div>
+<div class="list-grid">
 <?php foreach ($grouped[$cat] as $t): $open = can_access_ready_test($user, $t, (int)$subject['class_id']);
   $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chCount = is_array($chIds) ? count($chIds) : 0; ?>
 <div class="list-card">
-  <div class="lc-main">
+  <span class="ch-num"><?= $chCount ?: '&#128196;' ?></span>
+  <div class="lc-main" style="flex:1">
     <div class="lc-title"><?= e($t['title']) ?></div>
     <div class="lc-meta"><?= e($catLabels[$cat]) ?><?= $chCount ? ' · ' . $chCount . ' chapter' . ($chCount > 1 ? 's' : '') : '' ?><?= !empty($t['total_marks']) ? ' · ' . (int)$t['total_marks'] . ' marks' : '' ?><?= !empty($t['time_minutes']) ? ' · ' . (int)$t['time_minutes'] . ' min' : '' ?><?= !empty($t['pattern_name']) ? ' · ' . e($t['pattern_name']) : '' ?></div>
   </div>
   <div class="lc-side">
     <?php if (!empty($t['is_free'])): ?><span class="badge free">Free</span>
     <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
-    <?php else: ?><span class="badge lock">Pro — locked</span><?php endif; ?>
-    <?php if ($open): ?><a class="btn small" href="ready-test.php?id=<?= (int)$t['id'] ?>">Paper dekho</a>
-    <?php else: ?><a class="btn small amber" href="plans.php">Go Pro</a><?php endif; ?>
+    <?php else: ?><span class="badge lock">Pro</span><?php endif; ?>
+    <?php if ($open): ?><a class="btn small" href="ready-test.php?id=<?= (int)$t['id'] ?>">View</a>
+    <?php else: ?><a class="btn small amber" href="plans.php">&#128274; Go Pro</a><?php endif; ?>
   </div>
 </div>
-<?php endforeach; endforeach; endif; ?>
+<?php endforeach; ?></div><?php endforeach; endif; ?>
 <?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

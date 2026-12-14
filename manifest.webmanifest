@@ -1,0 +1,32 @@
+{
+  "background_color": "#0B5ED7",
+  "description": "Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.",
+  "display": "standalone",
+  "icons": [
+    {
+      "src": "assets/icons/icon.php?size=192",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon.php?size=512",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon.php?size=512&maskable=1",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "lang": "en",
+  "name": "Test Series",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "Test Series",
+  "start_url": ".",
+  "theme_color": "#0B5ED7"
+}

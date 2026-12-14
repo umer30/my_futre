@@ -41,6 +41,7 @@ include __DIR__ . '/includes/header.php';
 if (!$pdo) echo db_setup_notice();
 if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 ?>
+<div class="panel" style="max-width:520px;margin:26px auto">
 <h1>Log in</h1>
 <form method="post">
 <?= csrf_field() ?>
@@ -49,4 +50,5 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <p><button class="btn" type="submit">Log in</button></p>
 </form>
 <p><a href="forgot-password.php">Forgot password?</a> · Account nahi hai? <a href="register.php">Sign up</a></p>
+</div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

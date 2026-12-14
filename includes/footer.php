@@ -1,32 +1,61 @@
 <?php $base = $base ?? ''; ?>
 </main>
 <footer class="foot no-print">
-  <div class="foot-cols">
+  <div class="foot-inner">
     <div>
-      <a class="brand" href="<?= e($base) ?>index.php"><span class="brand-mark">TS</span>Test&nbsp;<span>Series</span></a>
+      <a class="foot-plaque" href="<?= e($base) ?>index.php"><span class="brand-mark">TS</span>Test&nbsp;Series</a>
       <p>Punjab Board classes 9, 10, 1st Year aur 2nd Year ke liye ready tests, MCQ bank aur paper generator — apne institute ke naam aur logo ke saath print karein.</p>
+      <div class="foot-pills">
+        <a href="<?= e($base) ?>policy.php?page=contact">Contact</a>
+        <a href="<?= e($base) ?>policy.php?page=privacy">Privacy</a>
+        <a href="<?= e($base) ?>policy.php?page=terms">Terms</a>
+        <a href="<?= e($base) ?>policy.php?page=refund">Refund</a>
+        <a href="<?= e($base) ?>support.php">Support</a>
+      </div>
+      <p class="fine">4 classes · 36 subjects · 468 chapters · 4,680+ MCQs · English / Urdu / Dual medium · A4 print-ready</p>
     </div>
-    <div><h4>Test Series</h4><nav aria-label="Test series">
-      <a href="<?= e($base) ?>index.php">Choose your class</a>
-      <a href="<?= e($base) ?>ready-tests.php">Ready Tests</a>
-      <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
-      <a href="<?= e($base) ?>make-test.php">Create your own test</a>
-    </nav></div>
-    <div><h4>Tools</h4><nav aria-label="Tools">
-      <a href="<?= e($base) ?>schedule.php">Test Schedule</a>
-      <a href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
-      <a href="<?= e($base) ?>plans.php">Pricing / Go Pro</a>
-      <a href="<?= e($base) ?>support.php">Support</a>
-    </nav></div>
-    <div><h4>Policies</h4><nav aria-label="Policies">
-      <a href="<?= e($base) ?>policy.php?page=contact">Contact</a>
-      <a href="<?= e($base) ?>policy.php?page=privacy">Privacy</a>
-      <a href="<?= e($base) ?>policy.php?page=terms">Terms</a>
-      <a href="<?= e($base) ?>policy.php?page=refund">Refund</a>
-    </nav></div>
+    <div>
+      <h4>Quick links</h4>
+      <nav class="foot-links" aria-label="Footer">
+        <a href="<?= e($base) ?>schedule.php">Test Schedule</a>
+        <a href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
+        <a href="<?= e($base) ?>ready-tests.php">Ready Tests</a>
+        <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
+        <a href="<?= e($base) ?>plans.php">Pricing</a>
+        <?php if (function_exists('current_user') && current_user()): ?>
+        <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
+        <a href="<?= e($base) ?>support.php">Support</a>
+        <?php else: ?>
+        <a href="<?= e($base) ?>login.php">Log in</a>
+        <a href="<?= e($base) ?>register.php">Sign up</a>
+        <?php endif; ?>
+      </nav>
+    </div>
   </div>
-  <p class="fine">4 classes · 36 subjects · 468 chapters · 4,680+ MCQs · English / Urdu / Dual medium · A4 print-ready</p>
+  <div class="foot-bottom">
+    <span>&copy; <?= date('Y') ?> Test Series. Saray rights mehfooz hain.</span>
+    <span><a href="<?= e($base) ?>policy.php?page=privacy">Privacy</a><a href="<?= e($base) ?>policy.php?page=terms">Terms</a></span>
+  </div>
 </footer>
-<a class="floating-support no-print" href="<?= e($base) ?>support.php">Support chat</a>
+<?php
+$fsUnread = 0;
+if (function_exists('current_user') && function_exists('support_unread_count')) {
+    $fsUser = current_user();
+    if ($fsUser) $fsUnread = support_unread_count($fsUser);
+}
+?>
+<a class="floating-support no-print" href="<?= e($base) ?>support.php" aria-label="Support chat">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2zm3 6.5h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
+  <?php if ($fsUnread > 0): ?><span class="fs-badge"><?= $fsUnread ?></span><?php endif; ?>
+</a>
+<!-- PWA -->
+<div id="pwa-install" class="pwa-install no-print" hidden>
+  <span class="pwa-install-mark">TS</span>
+  <span class="pwa-install-text"><strong>Test Series app install karein</strong><small id="pwa-install-hint">Home screen se ek tap mein khulegi, offline page bhi milega.</small></span>
+  <button id="pwa-install-btn" class="btn small" type="button">Install</button>
+  <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
+</div>
+<script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
+<!-- /PWA -->
 </body>
 </html>

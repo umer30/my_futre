@@ -6,10 +6,17 @@ $pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;
 $supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
-$navLink = function ($file, $label) use ($base, $currentPage) {
-    $active = ($base === '' && $currentPage === $file) ? ' class="active"' : '';
-    return '<a' . $active . ' href="' . e($base . $file) . '">' . e($label) . '</a>';
-};
+// Announcement bar: inner pages only (not home, not paper preview, not admin).
+$showAnnounce = ($base === '' && !in_array($currentPage, ['index.php', 'ready-test.php'], true));
+$announceChips = [];
+if ($showAnnounce) {
+    $validUntil = function_exists('setting') ? setting('pro_valid_until', '') : '';
+    $ts = $validUntil !== '' ? strtotime($validUntil) : false;
+    if ($ts && $ts > time()) {
+        $diff = $ts - time();
+        $announceChips = [intdiv($diff, 86400) . ' din', intdiv($diff % 86400, 3600) . ' ghantay', intdiv($diff % 3600, 60) . ' min'];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,31 +25,52 @@ $navLink = function ($file, $label) use ($base, $currentPage) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($pageTitle) ?> — Test Series</title>
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
+<script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
+<!-- PWA -->
+<link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
+<meta name="theme-color" content="#0B5ED7">
+<link rel="apple-touch-icon" href="<?= e($base) ?>assets/icons/icon.php?size=180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Test Series">
+<!-- /PWA -->
 </head>
 <body>
 <header class="top no-print">
-  <a class="brand" href="<?= e($base) ?>index.php"><span class="brand-mark">TS</span>Test&nbsp;<span>Series</span></a>
+  <div class="top-inner">
+  <a class="brand" href="<?= e($base) ?>index.php">
+    <span class="brand-mark">TS</span>
+    <span class="brand-text">
+      <span class="brand-name">Test&nbsp;Series <span class="year">2027</span></span>
+      <span class="brand-sub">Punjab Board Test Series</span>
+    </span>
+  </a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var open=n.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">Menu</button>
   <nav class="nav-links" id="site-nav">
-    <?= $navLink('index.php', 'Home') ?>
-    <?= $navLink('ready-tests.php', 'Ready Tests') ?>
-    <?= $navLink('make-test.php', 'Create Test') ?>
-    <?= $navLink('mcq-bank.php', 'MCQ Bank') ?>
-    <?= $navLink('schedule.php', 'Schedule') ?>
-    <?= $navLink('e-sheet.php', 'E-Sheet') ?>
-    <?= $navLink('plans.php', 'Pricing') ?>
+    <a class="free-demo" href="<?= e($base) ?>index.php#choose-class">Free demo</a>
+    <button class="theme-btn" type="button" aria-label="Dark mode on/off" title="Dark mode" onclick="var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('ts-theme','light');}catch(e){}}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('ts-theme','dark');}catch(e){}}">&#9790;</button>
     <?php if ($user): ?>
-      <?= $navLink('dashboard.php', 'Dashboard') ?>
+      <a<?= $base === '' && $currentPage === 'dashboard.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>dashboard.php">Dashboard</a>
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
-      <?php if (($user['role'] ?? '') === 'admin'): ?><a<?= $currentPage === 'index.php' && $base !== '' ? ' class="active"' : '' ?> href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
+      <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
-      <a href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
+      <a class="btn small ghost" href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
     <?php else: ?>
-      <?= $navLink('login.php', 'Log in') ?>
-      <a class="btn small" href="<?= e($base) ?>register.php">Sign up free</a>
+      <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
+      <a class="btn small ghost" href="<?= e($base) ?>login.php">Log in</a>
+      <a class="btn small" href="<?= e($base) ?>register.php">Sign up</a>
     <?php endif; ?>
   </nav>
+  </div>
 </header>
+<?php if ($showAnnounce): ?>
+<div class="announce no-print"><div class="announce-inner">
+  <span>Pro offer — tamam classes unlock karo, saray chapters aur full-book tests ke saath</span>
+  <?php foreach ($announceChips as $chip): ?><span class="count-chip"><?= e($chip) ?></span><?php endforeach; ?>
+  <a class="go" href="<?= e($base) ?>plans.php">Go Pro</a>
+</div></div>
+<?php endif; ?>
 <main class="wrap">
 <?php if ($f = take_flash()): ?><div class="alert ok"><?= e($f) ?></div><?php endif; ?>

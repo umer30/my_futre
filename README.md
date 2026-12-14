@@ -156,3 +156,29 @@ setup ka message dikhayenge, site baqi theek chalegi.
 - Images `uploads/support/` mein random naam se save hoti hain, direct web
   access band hai; sirf thread owner ya admin login ke baad dekh sakta hai.
   Sirf JPG/PNG/WebP/GIF, max 2 MB.
+
+## PWA (app install)
+
+Site ab PWA hai: `manifest.webmanifest`, `sw.js` (service worker),
+`offline.html` aur `assets/js/pwa.js`. Icons koi PNG file nahi hain —
+`assets/icons/icon.php` (GD) unhein on-the-fly generate karta hai
+(`?size=192|512|180`, maskable ke liye `&maskable=1`); GD na ho to
+SVG fallback milta hai. XAMPP mein GD aam taur par on hota hai.
+
+- **Live hosting (HTTPS):** sab kuch khud chalta hai. Android/desktop
+  Chrome mein install banner aayega (ya address bar mein install icon);
+  iPhone Safari mein Share > **Add to Home Screen**.
+- **Localhost XAMPP:** `http://localhost/my_futre` par bhi Chrome mein
+  install chal jata hai, kyunki localhost ko browser secure maanta hai.
+  (LAN IP, maslan `192.168.x.x`, par PWA nahi chalegi — HTTPS chahiye.)
+- **Test:** Chrome mein site kholo > F12 > **Application** tab >
+  **Manifest** (icons/name check) aur **Service Workers** (sw.js active).
+  Phir DevTools > Network > **Offline** tick karke page reload karo —
+  "Internet nahi hai" wala offline page aana chahiye.
+- **Cache note:** jab bhi `assets/css/style.css` ya koi static file
+  change ho, `sw.js` mein `CACHE_VERSION` barha do (`v1` -> `v2`),
+  warna users ko purani cached file milti rahegi. PHP pages hamesha
+  network se aate hain; login/admin/payment/support-poll kabhi cache
+  nahi hote.
+- Install banner band karne par dobara nahi aata (browser mein yaad
+  rehta hai); app install ho jaye to banner khud ghayab ho jata hai.

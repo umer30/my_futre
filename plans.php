@@ -6,20 +6,49 @@ $validUntil = setting('pro_valid_until', '31 July 2027');
 include __DIR__ . '/includes/header.php';
 ?>
 <nav class="breadcrumb"><a href="index.php">Home</a><span class="sep">/</span><span class="here">Pricing</span></nav>
-<h1>Pricing — Free vs Pro</h1>
-<p>Free mein har subject ke pehle 2 chapters open hain. Pro mein muntakhib class(es) sab khul jati hain. Pro validity: <b><?= e($validUntil) ?></b> tak.</p>
+<span class="eyebrow">Pricing</span>
+<h1 style="font-size:32px;margin-top:4px">Free shuru karo, Pro se sab kholo</h1>
+<p style="color:var(--muted);max-width:640px">Free mein har subject ke pehle 2 chapters open hain. Pro mein muntakhib class(es) ke saray chapters, full-book tests aur Word download khul jata hai. Pro validity: <b><?= e($validUntil) ?></b> tak.</p>
 
-<div class="bundle-grid">
-<?php for ($n = 1; $n <= 4; $n++): ?>
-  <div class="card bundle-card<?= $n === 4 ? ' best' : '' ?>">
-    <?php if ($n === 4): ?><span class="badge pro">Best value</span><?php endif; ?>
-    <h3><?= $n ?> class<?= $n > 1 ? 'es' : '' ?></h3>
-    <p class="price">Rs <?= e(number_format(bundle_price($n))) ?></p>
-    <p>Poori validity ke liye, ek dafa payment.</p>
-    <?php if ($user): ?><a class="btn<?= $n === 4 ? ' amber' : '' ?>" href="checkout.php">Go Pro</a>
-    <?php else: ?><a class="btn<?= $n === 4 ? ' amber' : '' ?>" href="login.php">Go Pro — log in karo</a><?php endif; ?>
+<div class="pricing-cols">
+  <div class="plan-box">
+    <span class="badge free">Free</span>
+    <div class="price">Rs 0</div>
+    <p style="color:var(--muted)">Hamesha free — pehle try karo, phir decide karo.</p>
+    <div class="feat-row"><span class="feat-tile" style="background:#16A34A">&#128214;</span><span><b>Har subject ke pehle 2 chapters</b><small>Chapter tests aur MCQ bank</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#1266E3">&#128196;</span><span><b>PDF apne naam/logo ke saath</b><small>Free par halka watermark hota hai</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#0F766E">&#128197;</span><span><b>Test Schedule + E-Sheet</b><small>Dono free tools</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#94A3B8">&#128274;</span><span><b>Saray chapters / full-book tests</b><small>Sirf Pro mein</small></span><span class="cross">&#10005;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#94A3B8">&#128274;</span><span><b>Word download</b><small>Sirf Pro mein</small></span><span class="cross">&#10005;</span></div>
+    <p style="margin-top:18px"><a class="btn ghost" style="width:100%;justify-content:center" href="index.php#choose-class">Free demo try karo</a></p>
   </div>
-<?php endfor; ?>
+
+  <div class="plan-box pro-box">
+    <span class="badge lock">Pro</span> <span class="badge pro">Popular</span>
+    <div class="price-panel">
+      <b style="color:var(--navy)">Kitni classes unlock karni hain?</b>
+      <div class="bundle-grid">
+      <?php for ($n = 1; $n <= 4; $n++): ?>
+        <div class="bundle-card<?= $n === 4 ? ' best' : '' ?>">
+          <?php if ($n === 4): ?><span class="badge pro">Best value</span><?php endif; ?>
+          <h3><?= $n ?> class<?= $n > 1 ? 'es' : '' ?></h3>
+          <p class="price">Rs <?= e(number_format(bundle_price($n))) ?></p>
+          <small style="color:var(--muted)">ek dafa payment</small>
+        </div>
+      <?php endfor; ?>
+      </div>
+      <small style="color:var(--muted)">Validity <?= e($validUntil) ?> tak · JazzCash / Easypaisa</small>
+    </div>
+    <div class="feat-row"><span class="feat-tile" style="background:#1266E3">&#9733;</span><span><b>Saray chapters ke tests</b><small>Chapter, two-chapter, quarter, half, full book</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#7C3AED">&#10003;</span><span><b>Poora MCQ Bank</b><small>Saray chapters, bubble sheet + answer key</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#E11D63">&#128196;</span><span><b>Unlimited PDF, baghair watermark</b><small>Institute ke naam/logo ke saath</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#F97316">W</span><span><b>Word download</b><small>Rozana 5 files tak, edit karne ke liye</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#0F766E">&#128172;</span><span><b>Priority support chat</b><small>Screenshot ke saath sawal bhejo</small></span><span class="tick">&#10003;</span></div>
+    <p style="margin-top:18px">
+    <?php if ($user): ?><a class="btn" style="width:100%;justify-content:center" href="checkout.php">Go Pro — checkout karo</a>
+    <?php else: ?><a class="btn" style="width:100%;justify-content:center" href="login.php">Go Pro — pehle log in karo</a><?php endif; ?>
+    </p>
+  </div>
 </div>
 
 <table class="compare">

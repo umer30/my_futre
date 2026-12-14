@@ -131,23 +131,40 @@ if ($questions) {
     }
 }
 ?>
+<a class="back-pill no-print" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>"><small>&larr; Back</small><b><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?> tests</b></a>
 <nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><span class="sep">/</span><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($test['category']) ?>">Ready Tests</a><span class="sep">/</span><span class="here"><?= e($test['title']) ?></span></nav>
-<h1 class="no-print"><?= e($test['title']) ?>
+<h1 class="no-print" style="font-size:28px"><?= e($test['title']) ?>
   <?php if (!empty($test['is_free'])): ?><span class="badge free">Free</span><?php else: ?><span class="badge pro">Pro</span><?php endif; ?>
 </h1>
 <?php foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'; ?>
 
-<div class="toolbar no-print">
+<div class="paper-layout">
+<aside class="paper-side no-print">
+  <div class="lbl">Medium</div>
   <span class="segmented" role="group" aria-label="Medium">
     <a class="<?= $medium === 'dual' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=dual<?= $answerKey ? '&answer_key=1' : '' ?>">Dual</a>
     <a class="<?= $medium === 'english' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=english<?= $answerKey ? '&answer_key=1' : '' ?>">English</a>
     <a class="<?= $medium === 'urdu' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=urdu<?= $answerKey ? '&answer_key=1' : '' ?>">Urdu</a>
   </span>
-  <a class="btn ghost small" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $answerKey ? '' : '&answer_key=1' ?>"><?= $answerKey ? 'Answer key chhupao' : 'Answer key dikhao' ?></a>
-  <button class="btn small" type="button" onclick="window.print()">Print / Save as PDF</button>
+  <div class="lbl">Answer key</div>
+  <div class="switch-row"><span>Answer key dikhao</span>
+    <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="location.href='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?>'+(this.checked?'&answer_key=1':'')"><i></i></label>
+  </div>
+  <div class="lbl">Download / Print</div>
+  <button class="btn red" type="button" onclick="window.print()">Print / Save as PDF</button>
   <?php if ($questions): ?><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?><?php endif; ?>
-  <a class="btn ghost small" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode($test['title'] . ' — ' . $subject['class_label'] . ' ' . $subject['name'] . ' test paper')) ?>">WhatsApp share</a>
-</div>
+  <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode($test['title'] . ' — ' . $subject['class_label'] . ' ' . $subject['name'] . ' test paper')) ?>">WhatsApp share</a>
+  <p class="hint">Word download Pro feature hai (rozana limit ke saath). PDF ke liye Print mein &ldquo;Save as PDF&rdquo; chuno.</p>
+</aside>
+<div class="paper-panel">
+  <div class="paper-toolbar no-print">
+    <span class="status-pill">&#10003; Paper tayyar hai</span>
+    <span class="meta-pill"><?= e(number_format($totalMarks)) ?> marks</span>
+    <span class="meta-pill"><?= (int)$time ?> min</span>
+    <span class="spacer"></span>
+    <button class="btn small red" type="button" onclick="window.print()">Print</button>
+    <button class="btn small" type="button" onclick="window.print()">PDF</button>
+  </div>
 
 <?php if (!$questions): ?>
 <div class="alert">Is test ke chapters mein abhi sawal nahi hain. Admin se sawal add/import karwao, phir ye paper banega.</div>
@@ -160,4 +177,6 @@ if ($questions) {
     'attempt_note' => trim($attemptNote), 'bubble_sheet' => true,
 ]); ?>
 <?php endif; ?>
+</div>
+</div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

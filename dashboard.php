@@ -53,13 +53,23 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 
 <?php if ($dashClasses): ?>
 <div class="section-title"><h2>Choose your class</h2><p>Subject chuno, test print karo</p></div>
-<div class="grid">
-<?php foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$s['class_id'] === (int)$c['id'] && $s['status'] === 'active' && strtotime($s['expires_at']) > time()) $owned = true; } ?>
-  <div class="card class-card"><div class="class-num"><?= e($c['label']) ?></div>
-  <p><?= $owned ? '<span class="badge pro">Pro active</span>' : '<span class="badge free">Free chapters open</span>' ?></p>
-  <a class="btn" href="class.php?id=<?= (int)$c['id'] ?>">Subjects dekho</a></div>
+<div class="class-grid">
+<?php $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0;
+foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$s['class_id'] === (int)$c['id'] && $s['status'] === 'active' && strtotime($s['expires_at']) > time()) $owned = true; } ?>
+  <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$c['id'] ?>">
+    <span class="class-tile"><?= e((stripos($c['label'], '1st') !== false ? '11' : (stripos($c['label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$c['label']) ?: 'TS')))) ?></span>
+    <h3><?= e($c['label']) ?></h3>
+    <p><?= $owned ? 'Pro active hai — saray chapters open' : 'Free chapters open hain' ?></p>
+    <span class="pill"><?= $owned ? 'Pro active' : '2 chapters free' ?></span>
+    <span class="chev">&rsaquo;</span>
+  </a>
 <?php endforeach; ?>
-  <div class="card class-card"><h3>E-Sheet</h3><p>Practice answer sheet, free print.</p><a class="btn ghost" href="e-sheet.php">E-Sheet kholo</a></div>
+</div>
+<div class="resource-grid">
+  <a class="resource-card" href="schedule.php"><span class="res-tile green">&#128197;</span><span><h3>Test Schedule</h3><p>Poori dated schedule ek saath banao aur print karo.</p><span class="pill">Free tool</span></span><span class="chev">&rsaquo;</span></a>
+  <a class="resource-card" href="e-sheet.php"><span class="res-tile pink">&#9998;</span><span><h3>E-Sheet</h3><p>Practice answer sheet, free print.</p><span class="pill">Free tool</span></span><span class="chev">&rsaquo;</span></a>
+  <a class="resource-card" href="support.php"><span class="res-tile blue">&#128172;</span><span><h3>Support chat</h3><p>Sawal ya masla hai? Screenshot ke saath message bhejo.</p><span class="pill">Support</span></span><span class="chev">&rsaquo;</span></a>
+  <a class="resource-card" href="plans.php"><span class="res-tile" style="background:linear-gradient(140deg,#EA580C,#F97316)">&#9733;</span><span><h3>Go Pro</h3><p>Saray chapters, full-book tests aur Word download unlock karo.</p><span class="pill">Pricing dekho</span></span><span class="chev">&rsaquo;</span></a>
 </div>
 <?php endif; ?>
 

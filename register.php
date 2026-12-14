@@ -49,6 +49,7 @@ include __DIR__ . '/includes/header.php';
 if (!$pdo) echo db_setup_notice();
 if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 ?>
+<div class="panel" style="max-width:520px;margin:26px auto">
 <h1>Sign up</h1>
 <form method="post">
 <?= csrf_field() ?>
@@ -85,4 +86,5 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 function syncRole(){var r=document.getElementById('role').value;document.querySelectorAll('[data-role]').forEach(function(d){d.style.display=d.getAttribute('data-role')===r?'block':'none';});}
 document.getElementById('role').addEventListener('change',syncRole);syncRole();
 </script>
+</div>
 <?php include __DIR__ . '/includes/footer.php'; ?>
