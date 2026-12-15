@@ -53,6 +53,50 @@ function mountReadyTestSearch() {
   }).mount(root);
 }
 
+
+function mountInteractiveTableFilters() {
+  document.querySelectorAll('table[data-table-filter]').forEach((table, index) => {
+    if (table.dataset.filterReady === 'true') return;
+    const rows = Array.from(table.querySelectorAll('tr')).filter((row) => row.querySelector('td'));
+    if (!rows.length) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'modern-table-tools';
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    const status = document.createElement('p');
+    const inputId = `table-filter-${index + 1}`;
+
+    label.htmlFor = inputId;
+    label.textContent = 'Search chapters';
+    input.id = inputId;
+    input.type = 'search';
+    input.className = 'modern-search-input';
+    input.placeholder = 'Search chapter, title, group or access…';
+    input.autocomplete = 'off';
+    status.className = 'modern-search-count';
+    status.setAttribute('aria-live', 'polite');
+
+    wrapper.append(label, input, status);
+    table.parentNode.insertBefore(wrapper, table);
+
+    const applyFilter = () => {
+      const needle = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      rows.forEach((row) => {
+        const matches = !needle || row.textContent.toLocaleLowerCase().includes(needle);
+        row.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      status.textContent = needle ? `${visible} of ${rows.length} chapters match` : `${rows.length} chapters`;
+    };
+
+    input.addEventListener('input', applyFilter);
+    applyFilter();
+    table.dataset.filterReady = 'true';
+  });
+}
+
 function installAjaxNavigation() {
   let activeRequest = null;
   let progress = document.querySelector('#ajax-navigation-progress');
@@ -157,5 +201,9 @@ function installAjaxNavigation() {
 }
 
 mountReadyTestSearch();
+mountInteractiveTableFilters();
 installAjaxNavigation();
-document.addEventListener('app:page-loaded', mountReadyTestSearch);
+document.addEventListener('app:page-loaded', () => {
+  mountReadyTestSearch();
+  mountInteractiveTableFilters();
+});
