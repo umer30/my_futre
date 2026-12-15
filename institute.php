@@ -93,6 +93,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?php endforeach; ?>
 </div>
 
+<p style="color:var(--muted)">Coupon code hai? Checkout par lagao — discount wahi price mein kam ho jayega, payment discounted amount ki hi karni hai.</p>
 <div class="section-title"><h2>Kaise kaam karta hai</h2></div>
 <div class="how">
   <div class="how-step"><div class="n">1</div><h3>Plan lo ya form bharo</h3><p>Login karke direct payment karo, ya neeche wala form bharo — hum WhatsApp par rabta karein ge.</p></div>

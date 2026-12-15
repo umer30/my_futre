@@ -14,7 +14,7 @@
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
 | `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
 | `ready_test_questions` | Test ↔ sawal | `ready_test_id` FK, `question_id` FK, `sort_order` |
-| `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded), `plan_type` (classes/institute/institute_plus), `plan_label` |
+| `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded), `plan_type` (classes/institute/institute_plus), `plan_label`, `coupon_code`, `discount_amount`, `original_amount` (`amount` = asal paid/discounted) |
 | `subscriptions` | Pro access | `user_id`, class/bundle, `starts_at`/`expires_at` **DATETIME**, `status` (active/expired/cancelled) |
 | `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked` |
 | `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
@@ -27,6 +27,7 @@
 | `institute_members` | Institute ↔ user | `institute_id` FK, `user_id` FK, `role` (owner/teacher), unique pair |
 | `institute_leads` | Academy lead form | `academy_name`, `owner_name`, `phone`, `city`, `teacher_count`, `classes_wanted`, `status` (new/contacted/converted/rejected) |
 | `referrals` | Teacher referral | `referrer_id` FK, `referred_user_id` FK unique, `status` (pending/paid/rewarded/cancelled), `payment_id` FK, `reward_amount`, `rewarded_at` DATETIME |
+| `coupons` | Discount codes | `code` unique UPPERCASE, `discount_type` (percent/fixed), `discount_value`, `applies_to` (all/class/institute), `max_uses` NULL=unlimited, `used_count` (sirf approval par barhta hai, refund par kam), `per_user_limit`, `starts_at`/`expires_at` DATETIME, `is_active` |
 | `referral_payouts` | Commission withdrawal | `user_id` FK, `amount`, `method` (jazzcash/easypaisa), `account_number`, `account_title`, `status` (requested/paid/rejected), `paid_at` DATETIME |
 
 `users` mein referral columns bhi hain: `referral_code` unique (existing users
@@ -54,6 +55,11 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     `referral_code`/`referred_by` columns + existing users ko code backfill +
     `referral_commission_percent` (20) / `referral_min_withdraw` (500) settings.
 
+12. `database/update-coupons.sql` — coupons table + payments par
+    `coupon_code`/`discount_amount`/`original_amount` columns + example
+    coupon DEMO20 (20%, max 100, per user 1; admin deactivate kar sakta hai,
+    dobara import par wapas active nahi hota).
+
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
 Bari files phpMyAdmin upload limit ki wajah se class-wise split hain.
@@ -72,6 +78,12 @@ Available balance = `SUM(reward_amount)` jahan status `rewarded` hai
 − `SUM(amount)` jahan payout status `requested` ya `paid` hai.
 Isi liye payout request balance reserve karti hai aur reject par release
 ho jata hai; alag balance column nahi hai, hamesha inhi tables se banta hai.
+
+## Coupon rule
+Payable kam se kam Rs 1 rehta hai (discount price se zyada nahi hota).
+`used_count` sirf verified payment par barhta hai; pending payment
+per-user limit mein count hoti hai lekin global `max_uses` nahi khaati.
+Referral commission `payments.amount` (discounted) par banta hai.
 
 ## Backup
 Code GitHub par safe hai. Database, `config.php` aur `uploads/` sirf Umer ke

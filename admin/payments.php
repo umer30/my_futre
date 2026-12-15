@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/institute.php';
 require_once __DIR__ . '/../includes/referral.php';
+require_once __DIR__ . '/../includes/coupon.php';
 $base = '../'; $pageTitle = 'Admin — Payments';
 $user = require_admin('../');
 $pdo = db();
@@ -47,8 +48,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             // Referral reward: referred user ki pehli approved payment par
             // commission (tables na hon to chup chaap skip — payment nahi rukta).
             $refReward = referral_reward_for_payment($pdo, $pay);
+            // Coupon used_count sirf approval par barhta hai (max_uses guard ke saath).
+            $couponUsed = coupon_mark_used($pdo, $pay);
             $pdo->commit();
             $refMsg = $refReward ? ' Referral commission Rs ' . number_format($refReward['amount'], 2) . ' referrer ke balance mein add ho gaya.' : '';
+            if ($couponUsed === 'exhausted') $refMsg .= ' WARNING: coupon ' . ($pay['coupon_code'] ?? '') . ' ki max uses limit pehle hi poori thi, used_count nahi barha — Admin > Coupons mein dekho.';
+            elseif ($couponUsed === 'counted') $refMsg .= ' Coupon ' . ($pay['coupon_code'] ?? '') . ' ka used count barh gaya.';
             if (in_array($planType, ['institute', 'institute_plus'], true)) {
                 flash('Payment approve ho gayi, institute activate ho gaya expiry ' . $expiry . ' tak. Join code: ' . $joinCode . $refMsg);
             } else {
@@ -71,6 +76,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                 ->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: 'Refunded', $pid]);
             // Referral commission wapas lo agar abhi payout nahi hua.
             $refCancel = referral_cancel_for_payment($pdo, $pid);
+            coupon_mark_unused($pdo, $pay);
             $pdo->commit();
             flash('Payment refund mark ho gayi aur subscriptions/institute access cancel ho gaya.'
                 . ($refCancel === 'cancelled' ? ' Referral commission bhi cancel ho gaya.' : '')
@@ -105,7 +111,9 @@ include __DIR__ . '/../includes/header.php';
   <td><?= e($p['created_at']) ?></td>
   <td><?= e($p['name']) ?><br><?= e($p['email']) ?></td>
   <td><?= !empty($p['plan_label']) ? e($p['plan_label']) : e(implode(', ', $labels)) ?></td>
-  <td>Rs <?= e(number_format((float)$p['amount'])) ?></td>
+  <td>Rs <?= e(number_format((float)$p['amount'])) ?>
+  <?php if (!empty($p['coupon_code'])): ?><br><span class="badge pro"><?= e($p['coupon_code']) ?></span>
+  <br><small style="color:var(--muted)">asal Rs <?= e(number_format((float)($p['original_amount'] ?? $p['amount']))) ?>, discount −Rs <?= e(number_format((float)($p['discount_amount'] ?? 0))) ?></small><?php endif; ?></td>
   <td><?= e($p['method']) ?><br><?= e($p['transaction_id']) ?></td>
   <td><?php if (!empty($p['screenshot_path'])): ?><a href="payment-file.php?id=<?= (int)$p['id'] ?>" target="_blank">Dekho</a><?php else: ?>—<?php endif; ?></td>
   <td><?= e($p['status']) ?></td>

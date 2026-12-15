@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/support.php';
 require_once __DIR__ . '/../includes/institute.php';
 require_once __DIR__ . '/../includes/referral.php';
+require_once __DIR__ . '/../includes/coupon.php';
 $base = '../'; $pageTitle = 'Admin';
 $user = require_admin('../');
 $pdo = db();
@@ -22,6 +23,9 @@ if ($pdo) {
         $counts['referrals'] = (int)$pdo->query('SELECT COUNT(*) FROM referrals')->fetchColumn();
         $counts['pending_referral_payouts'] = (int)$pdo->query("SELECT COUNT(*) FROM referral_payouts WHERE status='requested'")->fetchColumn();
     }
+    if (coupon_tables_ready($pdo)) {
+        $counts['active_coupons'] = (int)$pdo->query('SELECT COUNT(*) FROM coupons WHERE is_active=1')->fetchColumn();
+    }
     if (support_tables_ready($pdo)) {
         $counts['support_open_threads'] = (int)$pdo->query("SELECT COUNT(*) FROM support_threads WHERE status='open'")->fetchColumn();
         $counts['support_unread'] = support_unread_count($user);
@@ -39,6 +43,7 @@ include __DIR__ . '/../includes/header.php';
 <a class="btn" href="payments.php">Payments queue</a>
 <a class="btn" href="institutes.php">Institutes<?php if (!empty($counts['new_institute_leads'])): ?> (<?= (int)$counts['new_institute_leads'] ?> new leads)<?php endif; ?></a>
 <a class="btn" href="referrals.php">Referrals<?php if (!empty($counts['pending_referral_payouts'])): ?> (<?= (int)$counts['pending_referral_payouts'] ?> payouts)<?php endif; ?></a>
+<a class="btn" href="coupons.php">Coupons<?php if (!empty($counts['active_coupons'])): ?> (<?= (int)$counts['active_coupons'] ?> active)<?php endif; ?></a>
 <a class="btn" href="subjects.php">Subjects</a>
 <a class="btn" href="chapters.php">Chapters</a>
 <a class="btn" href="questions.php">Questions</a>

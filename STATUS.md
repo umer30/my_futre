@@ -104,6 +104,24 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   baqi report chalti hai. **Koi SQL nahi — sirf `git pull`, phir
   Admin > Reports check karo (date filters + CSV).**
 
+## Coupon Codes — bana diya, user-test pending (16 Dec 2026)
+- Checkout (class bundle + institute plans) par coupon field: Apply par
+  asal price / discount / payable amount dikhta hai, submit par server
+  dobara validate karta hai. Example coupon **DEMO20** (20% off, sab plans,
+  max 100 uses, per user 1) SQL se banta hai — Admin > Coupons se
+  deactivate/delete kar sakte ho.
+- **Rules:** used_count sirf admin approval par barhta hai, refund par kam;
+  pending payment global limit nahi khaati lekin per-user limit mein count
+  hoti hai; payable kam se kam **Rs 1** (100% coupon par bhi screenshot
+  lazmi); referral commission discounted paid amount par banta hai.
+- Admin: `admin/coupons.php` (create/edit/deactivate/delete-unused, usage
+  stats), payments list mein coupon + discount, dashboard active count.
+- **Umer ke steps:** `git pull` → phpMyAdmin mein
+  `database/update-coupons.sql` import → checkout par DEMO20 lagao →
+  discounted amount ki payment screenshot bhejo → admin approve karo →
+  Admin > Coupons mein used count 1 hona chahiye. SQL import se pehle
+  checkout normal chalta hai, coupon field nahi dikhta.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Short/long questions seeding (abhi sirf MCQ bhare hain).
 2. Email verification, Cloudflare Turnstile captcha.

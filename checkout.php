@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/institute.php';
+require_once __DIR__ . '/includes/coupon.php';
 $base = ''; $pageTitle = 'Go Pro — Payment';
 $user = require_login('');
 $pdo = db(); $error = null;
@@ -8,6 +9,12 @@ $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetc
 $planKey = in_array($_REQUEST['plan'] ?? '', ['institute', 'institute_plus'], true) ? $_REQUEST['plan'] : '';
 $planInfo = $planKey ? institute_plan_info($planKey) : null;
 if ($planKey) $pageTitle = $planInfo['label'] . ' — Payment';
+// Coupon state: code input mein rehta hai, submit par dobara validate hota hai.
+$couponReady = coupon_tables_ready($pdo);
+$couponCode = coupon_normalize_code(is_string($_REQUEST['coupon_code'] ?? null) ? $_REQUEST['coupon_code'] : '');
+$couponResult = null;   // apply par summary dikhane ke liye
+$selectedClassIds = []; // apply/remove ke baad selection wapas dikhane ke liye
+$formMethod = 'jazzcash'; $formTxn = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -15,13 +22,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $classIds = $planKey ? [] : array_values(array_intersect(array_unique(array_map('intval', is_array($_POST['class_ids'] ?? null) ? $_POST['class_ids'] : [])), $validIds));
     $method = in_array($_POST['method'] ?? '', ['jazzcash','easypaisa'], true) ? $_POST['method'] : '';
     $txn = trim(is_string($_POST['transaction_id'] ?? null) ? $_POST['transaction_id'] : '');
-    $amount = $planKey ? institute_plan_price($planKey) : ($classIds ? bundle_price(count($classIds)) : 0);
-    if (!$pdo) $error = 'Database connect nahi ho raha.';
+    $formMethod = $method ?: 'jazzcash'; $formTxn = $txn; $selectedClassIds = $classIds;
+    $originalAmount = $planKey ? institute_plan_price($planKey) : ($classIds ? bundle_price(count($classIds)) : 0);
+    $amount = $originalAmount; $discountAmount = 0.0;
+    $formAction = $_POST['form_action'] ?? 'submit_payment';
+    if ($formAction === 'remove_coupon') {
+        $couponCode = '';
+    } elseif ($formAction === 'apply_coupon') {
+        if (!$couponReady) $error = 'Coupon system abhi setup nahi hua. Admin ko database/update-coupons.sql import karna hai.';
+        elseif ($originalAmount <= 0) $error = 'Pehle class select karo, phir coupon lagao.';
+        else {
+            $couponResult = coupon_validate($pdo, $couponCode, (int)$user['id'], $planKey ? 'institute' : 'class', (float)$originalAmount);
+            if (!$couponResult['ok']) { $error = $couponResult['error']; $couponResult = null; }
+        }
+    } else {
+        // Asal submit: coupon dobara server-side validate karo (apply par bharosa nahi).
+        if ($couponCode !== '') {
+            if (!$couponReady) $error = 'Coupon system abhi setup nahi hua, coupon hata kar payment karo ya admin se rabta karo.';
+            elseif ($originalAmount <= 0) $error = 'Kam se kam 1 class select karo.';
+            else {
+                $couponResult = coupon_validate($pdo, $couponCode, (int)$user['id'], $planKey ? 'institute' : 'class', (float)$originalAmount);
+                if (!$couponResult['ok']) { $error = $couponResult['error']; $couponResult = null; }
+                else { $discountAmount = $couponResult['discount']; $amount = $couponResult['final']; }
+            }
+        }
+    }
+    $isCouponOnlyAction = in_array($formAction, ['apply_coupon', 'remove_coupon'], true);
+    if ($isCouponOnlyAction) { /* sirf coupon apply/remove — payment validation nahi */ }
+    elseif (!$pdo) $error = 'Database connect nahi ho raha.';
+    elseif ($error) { /* coupon error pehle se hai */ }
     elseif ($planKey && !institute_tables_ready($pdo)) $error = 'Institute Plan abhi setup nahi hua. Admin ko database/update-institute-plan.sql import karna hai.';
     elseif (!$planKey && (!$classIds || count($classIds) > 4)) $error = 'Kam se kam 1 class select karo.';
     elseif (!$method) $error = 'Payment method select karo.';
     elseif ($txn === '' || strlen($txn) > 120) $error = 'Transaction ID likho (max 120 characters).';
-    elseif ($amount <= 0) $error = 'Price setting theek nahi hai, admin se rabta karo.';
+    elseif ($originalAmount <= 0 || $amount <= 0) $error = 'Price setting theek nahi hai, admin se rabta karo.';
     else {
         // Same transaction ID must never be reused (any user, any status except rejected).
         $st = $pdo->prepare("SELECT COUNT(*) FROM payments WHERE method=? AND transaction_id=? AND status<>'rejected'");
@@ -62,25 +96,36 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
     }
-    if (!$error && $pdo && ($planKey || $classIds) && $method && $txn !== '') {
+    if (!$isCouponOnlyAction && !$error && $pdo && ($planKey || $classIds) && $method && $txn !== '') {
         $err = null;
         $path = store_image_upload($_FILES['screenshot'] ?? [], 'payments', $err);
         if (!$path) $error = 'Screenshot: ' . $err;
         else {
+            $couponNote = $couponCode !== '' ? ' Coupon ' . $couponCode . ' se Rs ' . number_format($discountAmount) . ' discount laga (asal price Rs ' . number_format($originalAmount) . ').' : '';
             if ($planKey) {
-                $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type,plan_label) VALUES (?,?,?,?,?,?,?,?,?)');
-                $st->execute([(int)$user['id'], $amount, '[]', $method, $txn, $path, 'pending', $planKey, $planInfo['label'] . ' (' . $planInfo['teacher_limit'] . ' teachers)']);
-                flash('Payment submit ho gayi (Rs ' . number_format($amount) . '). Admin verify karke institute activate karega, phir dashboard par join code milega.');
+                if ($couponReady) {
+                    $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type,plan_label,coupon_code,discount_amount,original_amount) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
+                    $st->execute([(int)$user['id'], $amount, '[]', $method, $txn, $path, 'pending', $planKey, $planInfo['label'] . ' (' . $planInfo['teacher_limit'] . ' teachers)', $couponCode !== '' ? $couponCode : null, $discountAmount, $originalAmount]);
+                } else {
+                    $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type,plan_label) VALUES (?,?,?,?,?,?,?,?,?)');
+                    $st->execute([(int)$user['id'], $amount, '[]', $method, $txn, $path, 'pending', $planKey, $planInfo['label'] . ' (' . $planInfo['teacher_limit'] . ' teachers)']);
+                }
+                flash('Payment submit ho gayi (Rs ' . number_format($amount) . ').' . $couponNote . ' Admin verify karke institute activate karega, phir dashboard par join code milega.');
             } else {
-                // plan_type column ho ya na ho, class payment dono surat mein chale.
+                // plan_type/coupon columns hon ya na hon, class payment dono surat mein chale.
                 try {
-                    $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type) VALUES (?,?,?,?,?,?,?,?)');
-                    $st->execute([(int)$user['id'], $amount, json_encode($classIds), $method, $txn, $path, 'pending', 'classes']);
+                    if ($couponReady) {
+                        $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type,coupon_code,discount_amount,original_amount) VALUES (?,?,?,?,?,?,?,?,?,?,?)');
+                        $st->execute([(int)$user['id'], $amount, json_encode($classIds), $method, $txn, $path, 'pending', 'classes', $couponCode !== '' ? $couponCode : null, $discountAmount, $originalAmount]);
+                    } else {
+                        $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status,plan_type) VALUES (?,?,?,?,?,?,?,?)');
+                        $st->execute([(int)$user['id'], $amount, json_encode($classIds), $method, $txn, $path, 'pending', 'classes']);
+                    }
                 } catch (PDOException $ex) {
                     $st = $pdo->prepare('INSERT INTO payments (user_id,amount,classes_json,method,transaction_id,screenshot_path,status) VALUES (?,?,?,?,?,?,?)');
                     $st->execute([(int)$user['id'], $amount, json_encode($classIds), $method, $txn, $path, 'pending']);
                 }
-                flash('Payment submit ho gayi (Rs ' . number_format($amount) . '). Admin verify karke class activate karega.');
+                flash('Payment submit ho gayi (Rs ' . number_format($amount) . ').' . $couponNote . ' Admin verify karke class activate karega.');
             }
             redirect('dashboard.php');
         }
@@ -114,13 +159,31 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <label>Class(es) select karo</label>
 <?php foreach ($classes as $c): ?>
   <?php $owned = has_active_subscription($user, (int)$c['id']); ?>
-  <div><label style="font-weight:normal"><input type="checkbox" name="class_ids[]" value="<?= (int)$c['id'] ?>" <?= $owned ? 'disabled' : '' ?>> <?= e($c['label']) ?><?= $owned ? ' — Pro active hai' : '' ?></label></div>
+  <div><label style="font-weight:normal"><input type="checkbox" name="class_ids[]" value="<?= (int)$c['id'] ?>" <?= $owned ? 'disabled' : '' ?> <?= in_array((int)$c['id'], $selectedClassIds, true) ? 'checked' : '' ?>> <?= e($c['label']) ?><?= $owned ? ' — Pro active hai' : '' ?></label></div>
 <?php endforeach; ?>
 <?php endif; ?>
+<?php if ($couponReady): ?>
+<label>Coupon code hai? (optional)</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+<input name="coupon_code" maxlength="40" placeholder="Maslan DEMO20" value="<?= e($couponCode) ?>" style="text-transform:uppercase;max-width:220px">
+<button class="btn small ghost" type="submit" name="form_action" value="apply_coupon">Coupon lagao</button>
+<?php if ($couponCode !== ''): ?><button class="btn small ghost" type="submit" name="form_action" value="remove_coupon">Coupon hatao</button><?php endif; ?>
+</div>
+<?php if ($couponResult && $couponResult['ok']): ?>
+<div class="alert ok" style="margin-top:10px">
+Coupon <b><?= e($couponCode) ?></b> lag gaya (<?= e(coupon_discount_label($couponResult['coupon'])) ?>).<br>
+Asal price: Rs <?= e(number_format($couponResult['final'] + $couponResult['discount'])) ?><br>
+Discount: − Rs <?= e(number_format($couponResult['discount'])) ?><br>
+<b>Ab sirf Rs <?= e(number_format($couponResult['final'])) ?> bhejo</b> JazzCash / Easypaisa par, phir neeche screenshot upload karo.
+</div>
+<?php else: ?>
+<p style="color:var(--muted)">Coupon lagane se pehle <?= $planKey ? 'plan ki price upar hai' : 'class(es) select karo' ?>, phir "Coupon lagao" dabao — discounted amount yahin dikh jayega. Payment usi discounted amount ki karni hai.</p>
+<?php endif; ?>
+<?php endif; ?>
 <label>Method</label>
-<select name="method"><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option></select>
-<label>Transaction ID</label><input name="transaction_id" required>
-<label>Payment screenshot (JPG/PNG/WebP, max 2 MB)</label><input type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" required>
-<p><button class="btn" type="submit">Payment submit karo</button></p>
+<select name="method"><option value="jazzcash" <?= $formMethod === 'jazzcash' ? 'selected' : '' ?>>JazzCash</option><option value="easypaisa" <?= $formMethod === 'easypaisa' ? 'selected' : '' ?>>Easypaisa</option></select>
+<label>Transaction ID</label><input name="transaction_id" value="<?= e($formTxn) ?>">
+<label>Payment screenshot (JPG/PNG/WebP, max 2 MB)</label><input type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
+<p><button class="btn" type="submit" name="form_action" value="submit_payment">Payment submit karo</button></p>
 </form>
 <?php include __DIR__ . '/includes/footer.php'; ?>

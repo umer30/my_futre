@@ -217,6 +217,30 @@ aur content stats ke saath. Payments aur users ki CSV export bhi hai
 nahi chahiye — institute/referral/support tables import na hon to woh
 section setup notice dikhayega, baqi report chalegi.
 
+## Coupon Codes
+
+Checkout (class bundle aur institute plans dono) par coupon code lag sakta
+hai: class/plan select karke code likho, **Coupon lagao** dabao — asal price,
+discount aur payable amount wahi dikh jayega, payment discounted amount ki
+hi karni hai. Example coupon **DEMO20** (20% off, sab plans, max 100 uses,
+har user ek dafa) pehle se bana hai. Admin **Admin > Coupons** se naye code
+bana sakta hai (percent ya fixed Rs, sab/class/institute plans, max uses,
+per-user limit, start/expiry date), edit/deactivate kar sakta hai, aur
+jo coupon istemal na hua ho use delete bhi. Used count sirf payment
+**approve** honay par barhta hai, refund par kam ho jata hai. Payable kam
+se kam **Rs 1** rehta hai — 100% coupon par bhi Rs 1 ki payment aur
+screenshot lazmi hai. Referral commission discounted paid amount par
+banta hai.
+
+Setup: `git pull` ke baad phpMyAdmin mein **`database/update-coupons.sql`**
+import karo (dobara import safe hai). SQL import se pehle checkout normal
+chalta hai, coupon field nahi dikhta.
+
+Test: checkout par class select karo → DEMO20 lagao → discounted amount
+dekho → usi amount ki payment screenshot bhejo → admin approve kare →
+Admin > Coupons mein DEMO20 ka used count 1 hona chahiye, aur payments
+list mein coupon + discount dikhna chahiye.
+
 ## PWA (app install)
 
 Site ab PWA hai: `manifest.webmanifest`, `sw.js` (service worker),

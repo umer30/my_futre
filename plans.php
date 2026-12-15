@@ -76,6 +76,7 @@ include __DIR__ . '/includes/header.php';
 <tr><td>Support chat</td><td class="yes">✓</td><td class="yes">✓ priority</td></tr>
 </table>
 
+<p style="color:var(--muted)">Coupon code hai? Checkout par lagao — discount wahi price mein kam ho jayega, payment discounted amount ki hi karni hai.</p>
 <div class="section-title"><h2>Payment kaise hoti hai</h2></div>
 <div class="how">
   <div class="how-step"><div class="n">1</div><h3>Class(es) chuno</h3><p>Login karke checkout par woh class select karo jo unlock karni hai.</p></div>
