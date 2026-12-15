@@ -182,9 +182,9 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <h1 class="no-print">Test Schedule Generator</h1>
 <p class="no-print">Class aur subjects select karo, start date do — har din ek test, subjects bari bari, Sundays aur holidays skip (agar tick karo). Schedule print bhi hoga aur log in ho to save bhi.</p>
 
-<form method="get" class="no-print">
+<form data-ajax-form method="get" class="no-print">
   <label>Class</label>
-  <select name="class_id" onchange="this.form.submit()">
+  <select name="class_id" onchange="this.form.requestSubmit()">
     <?php foreach ($classes as $c): ?>
     <option value="<?= (int)$c['id'] ?>" <?= (int)$c['id'] === $classId ? 'selected' : '' ?>><?= e($c['label']) ?></option>
     <?php endforeach; ?>
