@@ -30,10 +30,11 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 
 ## Stage 4 — Regression and sign-off
 
-- [ ] Test login/logout and session continuity.
+- [x] Verify login form required fields, unauthenticated dashboard redirect, and logout rejects GET.
+- [ ] Verify successful login/logout and authenticated session continuity (requires a signed-in test account).
 - [ ] Test paper generation, print, answer key, and downloads.
 - [ ] Test schedule generation/save/view.
-- [ ] Test mobile layout, console errors, and reduced-motion behavior.
+- [x] Test mobile layout (390px viewport has no horizontal overflow), reduced-motion media rules, and console/runtime errors on tested pages.
 - [x] Run `npm run build` and fix any build errors (CSS and Vite build passed, exit code 0).
 - [ ] Mark Phase 2 complete only after local browser tests pass.
 
@@ -45,8 +46,9 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 ## Browser test notes (2026-12-16)
 
 - Fixed a blocker found during testing: the shared footer did not load `assets/build/modern-ui.js`, so the Phase 2 search/filter/AJAX features were not running in the browser. The footer now loads the built module.
+- Fixed another blocker: `assets/css/modern-ui.css` was not linked in the shared header. It now loads, and reduced-motion rules were verified in the browser.
 - Verified: Ready Tests matching and empty search; MCQ chapter matching and empty search; Select visible / Clear visible; locked chapters remain unchecked; selected count; mode switching; subject switching clears old selections; Syllabus Division matching and empty search; category navigation with Back/Forward; refresh/direct URL; server 404 fallback; inline-script full-navigation fallback; no console/runtime errors on a fresh Ready Tests page.
-- Not yet verified: simulated network disconnection, full regression flows (login/session, paper generation/print/downloads, schedule save/view), mobile/reduced-motion, and the complete Stage 3 action audit.
+- Not yet verified: simulated network disconnection; authenticated login/logout; end-to-end paper generation, print, answer key and downloads; schedule generation/save/view. Mobile overflow, reduced-motion rules, fresh-page console errors, and Stage 3 action audit were checked.
 
 ## Audit rule
 
