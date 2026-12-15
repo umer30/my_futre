@@ -182,3 +182,15 @@ SVG fallback milta hai. XAMPP mein GD aam taur par on hota hai.
   nahi hote.
 - Install banner band karne par dobara nahi aata (browser mein yaad
   rehta hai); app install ho jaye to banner khud ghayab ho jata hai.
+
+
+## Gradual performance modernization
+
+The optional Tailwind/Vue build is additive; the site still runs as plain PHP without Node.js at runtime.
+
+1. From the project root, install Node.js 20+ and run `npm install`, then `npm run build`.
+2. Deploy the generated `assets/css/tailwind.css` and `assets/build/modern-ui.js` together with the PHP changes. Existing `assets/css/style.css` remains active.
+3. For database indexes, back up the database and import `database/modernization-indexes.sql` on staging first.
+4. Read `docs/modernization-plan.md` for the rollout, test checklist, and rollback plan.
+
+The first Vue island adds client-side search to Ready Tests. Only explicitly marked GET links use AJAX navigation; forms and POST actions continue through the existing PHP flow. Authentication and access checks remain server-side.
