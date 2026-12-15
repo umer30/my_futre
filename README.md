@@ -1,6 +1,6 @@
 # Test Series Starter — Phase 1 + Phase 2A + Phase 2B + Catalogue Update 2026-12-12 (PHP/MySQL for XAMPP)
 
-Plain PHP 8 + MySQL/MariaDB (PDO), vanilla CSS, no Composer, no CDN.
+Plain PHP 8 + MySQL/MariaDB (PDO), server-rendered pages, no Composer or CDN. Existing CSS stays in place; an optional npm build adds compiled Tailwind CSS and a small Vue 3 bundle.
 Neutral starter based on the WAQAX-like functional requirements. No WAQAX branding or question content is included; sample questions are labelled `[Sample]`.
 
 ## XAMPP par chalane ke steps (Roman Urdu)
