@@ -71,7 +71,7 @@ function installAjaxNavigation() {
         headers: { 'X-Requested-With': 'fetch-navigation' },
         signal: controller.signal
       });
-      if (!response.ok || !response.headers.get('content-type')?.includes('text/html')) {
+      if (response.redirected || !response.ok || !response.headers.get('content-type')?.includes('text/html')) {
         window.location.assign(url.href);
         return;
       }
