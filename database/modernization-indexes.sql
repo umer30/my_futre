@@ -2,6 +2,8 @@
 -- Back up first and run on staging before production. Safe to re-run.
 -- Indexes improve common filter/order paths; measure write overhead after rollout.
 
+DROP PROCEDURE IF EXISTS add_index_if_missing;
+
 DELIMITER //
 CREATE PROCEDURE add_index_if_missing(
   IN p_table VARCHAR(64),
