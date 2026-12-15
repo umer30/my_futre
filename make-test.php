@@ -86,9 +86,9 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 
 <div class="wizard no-print">
 <h2>Step 1 — Class aur subject</h2>
-<form method="get">
+<form data-ajax-form method="get">
 <label>Subject</label>
-<select name="subject_id" onchange="this.form.submit()">
+<select name="subject_id" onchange="this.form.requestSubmit()">
 <?php foreach ($subjects as $s): ?>
   <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id']===$selectedSubjectId?'selected':'' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
 <?php endforeach; ?>
