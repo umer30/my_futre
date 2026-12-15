@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/institute.php';
+require_once __DIR__ . '/includes/referral.php';
 $base = ''; $pageTitle = 'Dashboard';
 $user = require_login('');
 $pdo = db(); $error = null;
@@ -103,6 +104,18 @@ foreach ($dashClasses as $c): $owned = has_active_subscription($user, (int)$c['i
   <label>Institute join code</label><input name="join_code" required maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase;max-width:260px">
   <p><button class="btn small" type="submit">Join karo</button> <a class="btn small ghost" href="institute.php">Institute Plan dekho</a></p>
   </form>
+</div>
+<?php endif; ?>
+
+<?php if (referral_tables_ready($pdo)):
+  $refCode = referral_ensure_code($pdo, $user);
+  $refStats = referral_stats($pdo, (int)$user['id']); ?>
+<h2>Referral — commission kamao</h2>
+<div class="panel">
+  <p style="margin-top:0">Dost ko apna link bhejo, woh Pro le to aap ko <b><?= e(rtrim(rtrim(number_format(referral_commission_percent(), 2), '0'), '.')) ?>% commission</b> milega.
+  Available balance: <b>Rs <?= e(number_format($refStats['available'], 2)) ?></b> · total kamaya Rs <?= e(number_format($refStats['earned'], 2)) ?> · <?= (int)$refStats['signups'] ?> signups</p>
+  <?php if ($refCode): ?><p><input readonly value="<?= e(referral_link_url($refCode)) ?>" style="max-width:560px" onclick="this.select()">
+  <a class="btn small" href="referral.php">Referral page kholo</a></p><?php endif; ?>
 </div>
 <?php endif; ?>
 

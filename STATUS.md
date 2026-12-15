@@ -72,18 +72,36 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   badge, 5-second polling).
 - Phase 2B ke Schedule / E-Sheet / Word download alag se explicitly confirm nahi hue.
 
+## Teacher Referral Phase 2 — bana diya, user-test pending (16 Dec 2026)
+- Har user ka referral link `register.php?ref=CODE` (dashboard card +
+  `referral.php` page: copy button, WhatsApp share, stats, masked list).
+- **Rules:** reward sirf referred user ki PEHLI approved payment par
+  (default 20%, Admin > Settings se change), ek user sirf ek dafa referred,
+  khud ko refer nahi. Available balance = rewarded commission −
+  (requested + paid payouts); payout request balance reserve karti hai,
+  admin reject = release. Minimum withdrawal default Rs 500.
+- Refund par commission cancel hota hai agar amount abhi available balance
+  mein hai; payout reserve/paid ho chuka ho to admin ko warning milti hai
+  (commission wapas nahi liya jata).
+- Admin: `admin/referrals.php` (stats, payout paid/reject, referrals list),
+  dashboard par pending payouts count.
+- **Umer ke steps:** `git pull` → phpMyAdmin mein
+  `database/update-referral.sql` import → Account A ka link lo →
+  Account B us link se signup kare → B payment kare, admin approve kare →
+  A ke referral page par balance dekho → payout request → Admin > Referrals
+  se paid mark karo. SQL import se pehle bhi site/payments chalte hain.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. **Teacher Referral (Phase 2):** referral link, 20% commission tajweez,
-   payout requests, admin approval.
-2. Short/long questions seeding (abhi sirf MCQ bhare hain).
-3. Email verification, Cloudflare Turnstile captcha.
-4. Complete-file / subject bundle downloads.
-5. Google Sign-in (reference mein hai, hamaray paas nahi).
+1. Short/long questions seeding (abhi sirf MCQ bhare hain).
+2. Email verification, Cloudflare Turnstile captcha.
+3. Complete-file / subject bundle downloads.
+4. Google Sign-in (reference mein hai, hamaray paas nahi).
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;
   15 teachers Rs 15,000 / 25,000, poora session).
-- Referral reward: 20% cash commission ya 1 month free Pro?
+- Referral reward 20% cash commission bana diya hai (Phase 2); percent/min
+  withdrawal Admin > Settings se badal sakte ho, final confirm karna baqi hai.
 - Site ka final naam (abhi neutral "Test Series" hai).
 - Live hosting kab (HTTPS ke baghair PWA install asal users ke liye nahi chalega).
 - JazzCash/Easypaisa number Admin > Settings mein set karna (confirm nahi hua).

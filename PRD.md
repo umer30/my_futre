@@ -51,7 +51,7 @@ print ya Word mein.
 
 ## PLANNED (abhi nahi hai)
 - Institute Plan + join_code (monetization Phase 1) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
-- Teacher Referral + commission/payouts (Phase 2).
+- Teacher Referral + commission/payouts (Phase 2) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
 - Short/long questions ki seeding (schema mein type hai, data sirf MCQ hai).
 - Email verification (`email_verified_at` column hai, flow nahi), Turnstile,
   Google Sign-in, complete-file bundle downloads, coupon codes.

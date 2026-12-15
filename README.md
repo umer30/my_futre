@@ -182,6 +182,29 @@ karta hai) → owner ko dashboard par **join code** milta hai → teachers signu
 ya dashboard se code lagate hain → saari classes Pro khul jati hain.
 Limit full / ghalat / expired code par saaf error aata hai.
 
+## Teacher Referral (Monetization Phase 2)
+
+Har user ka apna referral link hai: `register.php?ref=CODE` (dashboard card
+aur `referral.php` page par copy/WhatsApp share ke saath). Jo dost is link se
+signup karke **pehli dafa** Pro ya Institute Plan ki payment kare aur admin
+approve kare, referrer ko us payment ka commission milta hai (default **20%**,
+Admin > Settings se change). Balance **Rs 500** (setting se change) ya zyada
+ho to user `referral.php` se JazzCash/Easypaisa payout maang sakta hai;
+admin **Admin > Referrals** se paid/reject karta hai. Payout request balance
+reserve kar leti hai, reject par wapas mil jata hai. Payment refund ho to
+commission cancel ho jata hai agar amount abhi available balance mein hai;
+warna admin ko warning milti hai.
+
+Setup: `git pull` ke baad phpMyAdmin mein apni database select karke
+**`database/update-referral.sql`** import karo (dobara import safe hai;
+existing users ko code khud mil jayega). SQL import se pehle bhi site aur
+payments chalte hain, referral pages par setup notice dikhega.
+
+Test: Account A ka referral link lo → Account B us link se signup kare →
+B payment screenshot bheje → admin approve kare → A ke `referral.php` par
+balance aana chahiye → A payout request bheje → Admin > Referrals se
+paid mark karo.
+
 ## PWA (app install)
 
 Site ab PWA hai: `manifest.webmanifest`, `sw.js` (service worker),

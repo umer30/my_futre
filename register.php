@@ -1,8 +1,16 @@
 <?php
 require_once __DIR__ . '/includes/institute.php';
+require_once __DIR__ . '/includes/referral.php';
 $base = ''; $pageTitle = 'Sign up';
 $pdo = db(); $error = null; $codeErr = null;
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
+
+// Referral code: link se (?ref=CODE), form se, ya session se (validation
+// error ke baad bhi code zinda rahe). Ghalat code signup nahi rokta.
+$refCode = referral_normalize_code(is_string($_POST['ref'] ?? null) ? $_POST['ref']
+    : (is_string($_GET['ref'] ?? null) ? $_GET['ref'] : (string)($_SESSION['referral_ref'] ?? '')));
+if ($refCode !== '') $_SESSION['referral_ref'] = $refCode;
+$refReferrer = ($pdo && $refCode !== '') ? referral_user_by_code($pdo, $refCode) : null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -37,6 +45,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     trim($_POST['mobile'] ?? '') ?: null,
                 ]);
                 $newUserId = (int)$pdo->lastInsertId();
+                referral_ensure_code($pdo, ['id' => $newUserId]);
+                $refNote = null;
+                if ($refCode !== '') referral_attach($pdo, $newUserId, $refCode, $refNote);
+                unset($_SESSION['referral_ref']);
                 session_regenerate_id(true);
                 unset($_SESSION['csrf']);
                 $_SESSION['user_id'] = $newUserId;
@@ -49,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         ? ' Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.'
                         : ' Lekin institute join nahi hua: ' . $joinErr;
                 }
-                flash('Account ban gaya. Welcome!' . $joinMsg);
+                flash('Account ban gaya. Welcome!' . $joinMsg . ($refNote ? ' ' . $refNote : ''));
                 redirect('dashboard.php');
             } catch (PDOException $ex) {
                 $error = 'Ye email pehle se registered hai, ya data save nahi hua.';
@@ -63,8 +75,11 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 ?>
 <div class="panel" style="max-width:520px;margin:26px auto">
 <h1>Sign up</h1>
+<?php if ($refCode !== '' && $refReferrer): ?><div class="alert ok">Referral code <b><?= e($refCode) ?></b> lag gaya hai — jab aap Pro lein ge to dost ko commission milega.</div>
+<?php elseif ($refCode !== '' && referral_tables_ready($pdo)): ?><div class="alert">Referral code <b><?= e($refCode) ?></b> sahi nahi hai, woh apply nahi hoga. Account phir bhi ban jayega.</div><?php endif; ?>
 <form method="post">
 <?= csrf_field() ?>
+<input type="hidden" name="ref" value="<?= e($refCode) ?>">
 <label>Account type</label>
 <select name="role" id="role">
   <option value="institute">Institute</option>

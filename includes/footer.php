@@ -23,6 +23,7 @@
         <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
         <a href="<?= e($base) ?>plans.php">Pricing</a>
         <a href="<?= e($base) ?>institute.php">Institute Plan</a>
+        <a href="<?= e($base) ?>referral.php">Referral — commission kamao</a>
         <?php if (function_exists('current_user') && current_user()): ?>
         <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
         <a href="<?= e($base) ?>support.php">Support</a>

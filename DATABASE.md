@@ -26,6 +26,12 @@
 | `institutes` | Academy plan | `owner_user_id` FK, `plan` (institute/institute_plus), `teacher_limit` (owner count nahi), `join_code` unique, `status` (pending/active/expired), `starts_at`/`expires_at` DATETIME |
 | `institute_members` | Institute ↔ user | `institute_id` FK, `user_id` FK, `role` (owner/teacher), unique pair |
 | `institute_leads` | Academy lead form | `academy_name`, `owner_name`, `phone`, `city`, `teacher_count`, `classes_wanted`, `status` (new/contacted/converted/rejected) |
+| `referrals` | Teacher referral | `referrer_id` FK, `referred_user_id` FK unique, `status` (pending/paid/rewarded/cancelled), `payment_id` FK, `reward_amount`, `rewarded_at` DATETIME |
+| `referral_payouts` | Commission withdrawal | `user_id` FK, `amount`, `method` (jazzcash/easypaisa), `account_number`, `account_title`, `status` (requested/paid/rejected), `paid_at` DATETIME |
+
+`users` mein referral columns bhi hain: `referral_code` unique (existing users
+ko SQL backfill `R` + padded id deta hai, naye users ko PHP random code),
+`referred_by` (index hai, FK nahi — re-import safety ke liye).
 
 Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 `json_encode`/`json_decode` hota hai. `CAST(... AS JSON)` kabhi use na karo.
@@ -44,6 +50,9 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 9. `database/update-support-chat.sql` — support tables.
 10. `database/update-institute-plan.sql` — institute tables + payments
     `plan_type`/`plan_label` columns + institute price/limit settings defaults.
+11. `database/update-referral.sql` — referral tables + users
+    `referral_code`/`referred_by` columns + existing users ko code backfill +
+    `referral_commission_percent` (20) / `referral_min_withdraw` (500) settings.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
@@ -58,12 +67,11 @@ JOIN classes c ON c.id=s.class_id GROUP BY c.name;
 SELECT COUNT(*) AS total_chapters FROM chapters;  -- 468 hona chahiye
 ```
 
-## PLANNED tables (abhi exist nahi karte)
-Teacher Referral (Phase 2) — SQL file `database/update-referral.sql` bane gi:
-- `users` mein naye columns: `referral_code` unique, `referred_by`.
-- `referrals` — referrer_id, referred_user_id unique, status, reward_amount.
-- `referral_payouts` — user_id, amount, method, account_number, status.
-- Settings: `referral_commission_percent`, `referral_min_withdraw`.
+## Referral balance rule
+Available balance = `SUM(reward_amount)` jahan status `rewarded` hai
+− `SUM(amount)` jahan payout status `requested` ya `paid` hai.
+Isi liye payout request balance reserve karti hai aur reject par release
+ho jata hai; alag balance column nahi hai, hamesha inhi tables se banta hai.
 
 ## Backup
 Code GitHub par safe hai. Database, `config.php` aur `uploads/` sirf Umer ke

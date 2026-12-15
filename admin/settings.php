@@ -20,6 +20,8 @@ $fields = [
     'institute_plus_price' => 'Institute Plus regular price (Rs)',
     'institute_teacher_limit' => 'Institute Plan teacher limit (owner alag)',
     'institute_plus_teacher_limit' => 'Institute Plus teacher limit (owner alag)',
+    'referral_commission_percent' => 'Referral commission percent (maslan 20)',
+    'referral_min_withdraw' => 'Referral minimum withdrawal (Rs)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
@@ -27,8 +29,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $st = $pdo->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
     foreach ($fields as $key => $label) {
         $val = trim(is_string($_POST[$key] ?? null) ? $_POST[$key] : '');
-        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit') {
+        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit' || $key === 'referral_min_withdraw') {
             $val = (string)max(0, (int)$val);
+        } elseif ($key === 'referral_commission_percent') {
+            $val = (string)max(0, min(100, (float)$val));
         }
         $st->execute([$key, $val]);
     }
@@ -45,7 +49,7 @@ include __DIR__ . '/../includes/header.php';
 <form method="post"><?= csrf_field() ?>
 <?php foreach ($fields as $key => $label): ?>
 <label><?= e($label) ?></label>
-<input name="<?= e($key) ?>" value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15'][$key] ?? '')) ?>">
+<input name="<?= e($key) ?>" value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15','referral_commission_percent'=>'20','referral_min_withdraw'=>'500'][$key] ?? '')) ?>">
 <?php endforeach; ?>
 <p><button class="btn" type="submit">Save settings</button></p>
 </form>

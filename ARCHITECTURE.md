@@ -28,7 +28,9 @@ my_futre/
 │   ├── footer.php         # footer, floating support, install banner, pwa.js
 │   ├── paper.php          # render_paper(), medium, Word form
 │   ├── docx.php           # .docx builder
-│   └── support.php        # support chat helpers
+│   ├── support.php        # support chat helpers
+│   ├── institute.php      # institute plan helpers
+│   └── referral.php       # referral commission/payout helpers
 ├── assets/css/style.css   # poora design system
 ├── assets/js/pwa.js       # service worker register + install prompt
 ├── assets/icons/icon.php  # GD se PNG icon generate (192/512/180, maskable)
@@ -72,6 +74,17 @@ Institute payment bhi yahi flow hai: `checkout.php?plan=institute|institute_plus
 → `payments.plan_type` → admin approve par institute auto-activate + join code,
 refund par institute expire. Lead form `institute.php` se `institute_leads` mein
 jata hai, admin `admin/institutes.php` se convert/activate karta hai.
+
+## Referral (Monetization Phase 2)
+`includes/referral.php` helpers, `referral.php` user page, `admin/referrals.php`.
+Signup par `?ref=CODE` session mein rehta hai, account bante hi `referrals`
+row (pending) + `users.referred_by` set hota hai; institute join code ke saath
+dono ek saath chal sakte hain. Reward admin payment approval ke transaction
+ke andar milta hai, sirf referred user ki pehli approved payment par
+(idempotent — dobara approve/doosri payment par nahi). Balance alag column
+nahi: rewarded commission − (requested + paid payouts). Payout request aur
+admin paid/reject row lock ke saath hote hain taake balance double-spend na ho.
+Tables na hon to referral chup chaap skip, payments/site nahi tootte.
 
 ## Paper generation
 `pick_questions()` chapters/type/count ke hisaab se sawal chunta hai

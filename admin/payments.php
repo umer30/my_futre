@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../includes/institute.php';
+require_once __DIR__ . '/../includes/referral.php';
 $base = '../'; $pageTitle = 'Admin — Payments';
 $user = require_admin('../');
 $pdo = db();
@@ -43,11 +44,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             $st = $pdo->prepare("UPDATE payments SET status='verified', verified_at=NOW() WHERE id=? AND status='pending'");
             $st->execute([$pid]);
             if (!$st->rowCount()) throw new RuntimeException('already processed');
+            // Referral reward: referred user ki pehli approved payment par
+            // commission (tables na hon to chup chaap skip — payment nahi rukta).
+            $refReward = referral_reward_for_payment($pdo, $pay);
             $pdo->commit();
+            $refMsg = $refReward ? ' Referral commission Rs ' . number_format($refReward['amount'], 2) . ' referrer ke balance mein add ho gaya.' : '';
             if (in_array($planType, ['institute', 'institute_plus'], true)) {
-                flash('Payment approve ho gayi, institute activate ho gaya expiry ' . $expiry . ' tak. Join code: ' . $joinCode);
+                flash('Payment approve ho gayi, institute activate ho gaya expiry ' . $expiry . ' tak. Join code: ' . $joinCode . $refMsg);
             } else {
-                flash('Payment approve ho gayi, classes activate ho gayin expiry ' . $expiry . ' tak.');
+                flash('Payment approve ho gayi, classes activate ho gayin expiry ' . $expiry . ' tak.' . $refMsg);
             }
         } catch (Throwable $ex) { $pdo->rollBack(); flash('Approve fail ho gaya. Agar institute payment hai to pehle database/update-institute-plan.sql import karo.'); }
     } elseif ($pay && $pay['status'] === 'pending' && $action === 'reject') {
@@ -64,8 +69,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             }
             $pdo->prepare("UPDATE payments SET status='refunded', admin_note=? WHERE id=? AND status='verified'")
                 ->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: 'Refunded', $pid]);
+            // Referral commission wapas lo agar abhi payout nahi hua.
+            $refCancel = referral_cancel_for_payment($pdo, $pid);
             $pdo->commit();
-            flash('Payment refund mark ho gayi aur subscriptions/institute access cancel ho gaya.');
+            flash('Payment refund mark ho gayi aur subscriptions/institute access cancel ho gaya.'
+                . ($refCancel === 'cancelled' ? ' Referral commission bhi cancel ho gaya.' : '')
+                . ($refCancel === 'kept' ? ' WARNING: referral commission pehle hi payout mein ja chuka hai, woh wapas nahi liya ja saka — Admin > Referrals mein dekho.' : ''));
         } catch (Throwable $ex) { $pdo->rollBack(); flash('Refund fail ho gaya.'); }
     }
     redirect('payments.php');
