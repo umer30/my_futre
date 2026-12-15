@@ -66,7 +66,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <?php foreach ($sets as [$label, $cat, $list]): if (!$list) continue; ?>
 <h2><?= e($label) ?> — Chapters <?= $list ? e($list[0]['number']) . '–' . e($list[count($list) - 1]['number']) : '—' ?></h2>
 <p><a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($label) ?> ready tests dekho</a></p>
-<table>
+<table data-table-filter>
 <tr><th>Chapter</th><th>Title</th><th>Group</th><th>Access</th><th></th></tr>
 <?php foreach ($list as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
 <tr>
