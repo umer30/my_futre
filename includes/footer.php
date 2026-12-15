@@ -57,6 +57,7 @@ if (function_exists('current_user') && function_exists('support_unread_count')) 
   <button id="pwa-install-btn" class="btn small" type="button">Install</button>
   <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
 </div>
+<script type="module" src="<?= e($base) ?>assets/build/modern-ui.js"></script>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <!-- /PWA -->
 </body>
