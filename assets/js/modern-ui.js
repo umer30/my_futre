@@ -97,6 +97,47 @@ function mountInteractiveTableFilters() {
   });
 }
 
+function mountMcqChapterFilter() {
+  document.querySelectorAll('[data-chapter-choice-filter]').forEach((container) => {
+    if (container.dataset.filterReady === 'true') return;
+    const choices = Array.from(container.querySelectorAll('[data-chapter-option]'));
+    if (!choices.length) return;
+
+    const wrapper = document.createElement('div');
+    wrapper.className = 'modern-table-tools mcq-chapter-tools';
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    const status = document.createElement('p');
+    const inputId = 'mcq-chapter-search';
+
+    label.htmlFor = inputId;
+    label.textContent = 'Search chapters';
+    input.id = inputId;
+    input.type = 'search';
+    input.className = 'modern-search-input';
+    input.placeholder = 'Type a chapter number or title…';
+    input.autocomplete = 'off';
+    status.className = 'modern-search-count';
+    status.setAttribute('aria-live', 'polite');
+    wrapper.append(label, input, status);
+    container.parentNode.insertBefore(wrapper, container);
+
+    const applyFilter = () => {
+      const needle = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      choices.forEach((choice) => {
+        const matches = !needle || choice.textContent.toLocaleLowerCase().includes(needle);
+        choice.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      status.textContent = needle ? `${visible} of ${choices.length} chapters match` : `${choices.length} chapters available`;
+    };
+    input.addEventListener('input', applyFilter);
+    applyFilter();
+    container.dataset.filterReady = 'true';
+  });
+}
+
 function installAjaxNavigation() {
   let activeRequest = null;
   let progress = document.querySelector('#ajax-navigation-progress');
@@ -202,8 +243,10 @@ function installAjaxNavigation() {
 
 mountReadyTestSearch();
 mountInteractiveTableFilters();
+mountMcqChapterFilter();
 installAjaxNavigation();
 document.addEventListener('app:page-loaded', () => {
   mountReadyTestSearch();
   mountInteractiveTableFilters();
+  mountMcqChapterFilter();
 });
