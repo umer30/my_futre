@@ -1,6 +1,6 @@
 # Test Series Starter — Phase 1 + Phase 2A + Phase 2B + Catalogue Update 2026-12-12 (PHP/MySQL for XAMPP)
 
-Plain PHP 8 + MySQL/MariaDB (PDO), vanilla CSS, no Composer, no CDN.
+Plain PHP 8 + MySQL/MariaDB (PDO), server-rendered pages, no Composer or CDN. Existing CSS stays in place; an optional npm build adds compiled Tailwind CSS and a small Vue 3 bundle.
 Neutral starter based on the WAQAX-like functional requirements. No WAQAX branding or question content is included; sample questions are labelled `[Sample]`.
 
 ## XAMPP par chalane ke steps (Roman Urdu)
@@ -182,3 +182,15 @@ SVG fallback milta hai. XAMPP mein GD aam taur par on hota hai.
   nahi hote.
 - Install banner band karne par dobara nahi aata (browser mein yaad
   rehta hai); app install ho jaye to banner khud ghayab ho jata hai.
+
+
+## Gradual performance modernization
+
+The optional Tailwind/Vue build is additive; the site still runs as plain PHP without Node.js at runtime.
+
+1. From the project root, install Node.js 20+ and run `npm install`, then `npm run build`.
+2. Deploy the generated `assets/css/tailwind.css` and `assets/build/modern-ui.js` together with the PHP changes. Existing `assets/css/style.css` remains active.
+3. For database indexes, back up the database and import `database/modernization-indexes.sql` on staging first.
+4. Read `docs/modernization-plan.md` for the rollout, test checklist, and rollback plan.
+
+The first Vue island adds client-side search to Ready Tests. Only explicitly marked GET links use AJAX navigation; forms and POST actions continue through the existing PHP flow. Authentication and access checks remain server-side.

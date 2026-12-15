@@ -1,0 +1,122 @@
+import { createApp, h, onMounted, ref } from 'vue';
+
+let readyTestSearchApp = null;
+
+function mountReadyTestSearch() {
+  if (readyTestSearchApp) {
+    readyTestSearchApp.unmount();
+    readyTestSearchApp = null;
+  }
+  const root = document.querySelector('#ready-test-filter');
+  if (!root) return;
+
+  readyTestSearchApp = createApp({
+    setup() {
+      const query = ref('');
+      const visibleCount = ref(0);
+      let cards = [];
+
+      const applyFilter = () => {
+        const needle = query.value.trim().toLocaleLowerCase();
+        visibleCount.value = 0;
+        cards.forEach((card) => {
+          const match = !needle || card.textContent.toLocaleLowerCase().includes(needle);
+          card.hidden = !match;
+          if (match) visibleCount.value += 1;
+        });
+      };
+
+      onMounted(() => {
+        cards = Array.from(document.querySelectorAll('[data-test-card]'));
+        applyFilter();
+      });
+
+      return () => h('div', { class: 'modern-search' }, [
+        h('label', { for: 'ready-test-search-input' }, 'Search tests'),
+        h('input', {
+          id: 'ready-test-search-input',
+          type: 'search',
+          value: query.value,
+          placeholder: 'Type a test name or category…',
+          autocomplete: 'off',
+          onInput: (event) => {
+            query.value = event.target.value;
+            applyFilter();
+          },
+          class: 'modern-search-input'
+        }),
+        h('p', { class: 'modern-search-count', 'aria-live': 'polite' },
+          query.value ? `${visibleCount.value} matching tests` : `${visibleCount.value} tests shown`
+        )
+      ]);
+    }
+  }).mount(root);
+}
+
+function installAjaxNavigation() {
+  let activeRequest = null;
+
+  async function loadPage(url, pushHistory) {
+    if (activeRequest) activeRequest.abort();
+    const controller = new AbortController();
+    activeRequest = controller;
+    const main = document.querySelector('main.wrap');
+    if (!main) return;
+
+    main.classList.add('is-loading');
+    try {
+      const response = await fetch(url.href, {
+        method: 'GET',
+        credentials: 'same-origin',
+        headers: { 'X-Requested-With': 'fetch-navigation' },
+        signal: controller.signal
+      });
+      if (response.redirected || !response.ok || !response.headers.get('content-type')?.includes('text/html')) {
+        window.location.assign(url.href);
+        return;
+      }
+
+      const html = await response.text();
+      const parsed = new DOMParser().parseFromString(html, 'text/html');
+      const nextMain = parsed.querySelector('main.wrap');
+      if (!nextMain) {
+        window.location.assign(url.href);
+        return;
+      }
+
+      main.replaceWith(nextMain);
+      document.title = parsed.title || document.title;
+      if (pushHistory) history.pushState({ ajaxNavigation: true }, '', url.href);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      document.dispatchEvent(new CustomEvent('app:page-loaded'));
+    } catch (error) {
+      if (error.name !== 'AbortError') window.location.assign(url.href);
+    } finally {
+      const currentMain = document.querySelector('main.wrap');
+      if (currentMain) currentMain.classList.remove('is-loading');
+      if (activeRequest === controller) activeRequest = null;
+    }
+  }
+
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[data-ajax-nav]');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        link.target || link.hasAttribute('download')) return;
+
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin || url.hash ||
+        !/\.php$/i.test(url.pathname)) return;
+
+    event.preventDefault();
+    loadPage(url, true);
+  });
+
+  window.addEventListener('popstate', () => {
+    loadPage(new URL(window.location.href), false);
+  });
+}
+
+mountReadyTestSearch();
+installAjaxNavigation();
+document.addEventListener('app:page-loaded', mountReadyTestSearch);
