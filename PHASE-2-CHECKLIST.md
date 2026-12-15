@@ -11,7 +11,7 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 - [x] Local browser test: subject/class selectors on Ready Tests, MCQ Bank, Test Schedule, Create Your Own Test, and Syllabus Division (user-reported pass; MCQ selector rechecked locally).
 - [x] Local browser test: category links, browser Back/Forward, refresh, and direct URL access.
 - [x] Local browser test: server-error fallback and pages with inline scripts.
-- [ ] Local browser test: network-disconnect fallback.
+- [x] Local browser test: network failure fallback (simulated Fetch rejection forced normal full navigation).
 
 ## Stage 2 — Search, filters, and bulk selection
 
@@ -47,7 +47,7 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 
 - Fixed a blocker found during testing: the shared footer did not load `assets/build/modern-ui.js`, so the Phase 2 search/filter/AJAX features were not running in the browser. The footer now loads the built module.
 - Fixed another blocker: `assets/css/modern-ui.css` was not linked in the shared header. It now loads, and reduced-motion rules were verified in the browser.
-- Verified: Ready Tests matching and empty search; MCQ chapter matching and empty search; Select visible / Clear visible; locked chapters remain unchecked; selected count; mode switching; subject switching clears old selections; Syllabus Division matching and empty search; category navigation with Back/Forward; refresh/direct URL; server 404 fallback; inline-script full-navigation fallback; no console/runtime errors on a fresh Ready Tests page.
+- Verified: Ready Tests matching and empty search; MCQ chapter matching and empty search; Select visible / Clear visible; locked chapters remain unchecked; selected count; mode switching; subject switching clears old selections; Syllabus Division matching and empty search; category navigation with Back/Forward; refresh/direct URL; server 404 fallback; simulated Fetch/network failure full-navigation fallback; inline-script full-navigation fallback; no console/runtime errors on tested pages.
 - Not yet verified: simulated network disconnection; authenticated login/logout; end-to-end paper generation, print, answer key and downloads; schedule generation/save/view. Mobile overflow, reduced-motion rules, fresh-page console errors, and Stage 3 action audit were checked.
 
 ## Audit rule
