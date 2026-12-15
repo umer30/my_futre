@@ -122,24 +122,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Admin > Coupons mein used count 1 hona chahiye. SQL import se pehle
   checkout normal chalta hai, coupon field nahi dikhta.
 
-## Short/Long Subjective Seed Class 9+10 — bana diya, user-import pending (16 Dec 2026)
+## Short/Long Subjective Seed — saari 4 classes, bana diya, user-import pending (16 Dec 2026)
 - `database/seed-subjective-class9.sql` — 113 chapters x 8 = **904** sawal
   (5 short 2 marks + 3 long 5 marks har chapter, English + Urdu).
 - `database/seed-subjective-class10.sql` — 108 chapters x 8 = **864** sawal.
-  Kul 1,768 subjective sawal, original, idempotent NOT EXISTS guard.
+- `database/seed-subjective-class11.sql` — 130 chapters x 8 = **1,040** sawal
+  (650 short + 390 long).
+- `database/seed-subjective-class12.sql` — 117 chapters x 8 = **936** sawal
+  (585 short + 351 long).
+  Kul **3,744 subjective sawal** (468 chapters x 8), original,
+  idempotent NOT EXISTS guard.
 - Paper generation pehle se short/long pull karta hai (make-test presets,
   ready-test patterns Section B/C) — code change ki zaroorat nahi pari.
 - Literature/Tarjuma/Islamiyat sawal title/theme level ke hain; launch se
-  pehle human spot-review pending. 1st/2nd Year subjective abhi PLANNED hai.
-- **Umer ke steps:** `git pull` -> phpMyAdmin mein dono SQL import karo ->
-  Make Test se ek Class 9/10 paper banao (short/long ke saath) aur
-  Section B/C check karo.
+  pehle human spot-review pending.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein chaaron subjective SQL
+  import karo (class9, class10, class11, class12) -> Make Test se har
+  class ka ek paper banao (short/long ke saath) aur Section B/C check karo.
 
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. Short/long questions seeding 1st/2nd Year (Class 9/10 ho gaya, neeche dekho).
-2. Email verification, Cloudflare Turnstile captcha.
-3. Complete-file / subject bundle downloads.
-4. Google Sign-in (reference mein hai, hamaray paas nahi).
+1. Email verification, Cloudflare Turnstile captcha.
+2. Complete-file / subject bundle downloads.
+3. Google Sign-in (reference mein hai, hamaray paas nahi).
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;

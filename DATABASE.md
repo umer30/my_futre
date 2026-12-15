@@ -63,7 +63,10 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 13. `database/seed-subjective-class9.sql` — 904 short/long sawal (Class 9,
     har chapter 5 short 2 marks + 3 long 5 marks).
 14. `database/seed-subjective-class10.sql` — 864 short/long sawal (Class 10).
-    1st/2nd Year subjective abhi planned hai.
+15. `database/seed-subjective-class11.sql` — 1,040 short/long sawal
+    (1st Year, 130 chapters x 8).
+16. `database/seed-subjective-class12.sql` — 936 short/long sawal
+    (2nd Year, 117 chapters x 8). Subjective kul 3,744 (468 chapters x 8).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

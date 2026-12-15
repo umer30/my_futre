@@ -267,10 +267,11 @@ SVG fallback milta hai. XAMPP mein GD aam taur par on hota hai.
 - Install banner band karne par dobara nahi aata (browser mein yaad
   rehta hai); app install ho jaye to banner khud ghayab ho jata hai.
 
-## Short/Long Subjective Questions (Class 9 + 10)
-`git pull` ke baad phpMyAdmin mein `database/seed-subjective-class9.sql`
-aur `database/seed-subjective-class10.sql` import karo (dobara import safe
-hai, duplicate nahi banta). Har chapter mein 5 short (2 marks) + 3 long
-(5 marks) sawal English + Urdu mein milenge. Phir Make Test se paper bana
-kar Section B (Short) aur Section C (Long) check karo. 1st/2nd Year ke
-subjective sawal aglay phase mein aayenge.
+## Short/Long Subjective Questions (saari 4 classes)
+`git pull` ke baad phpMyAdmin mein ye chaar files import karo:
+`database/seed-subjective-class9.sql`, `database/seed-subjective-class10.sql`,
+`database/seed-subjective-class11.sql` aur
+`database/seed-subjective-class12.sql` (dobara import safe hai, duplicate
+nahi banta). Har chapter mein 5 short (2 marks) + 3 long (5 marks) sawal
+English + Urdu mein milenge — kul 3,744 sawal. Phir Make Test se har class
+ka paper bana kar Section B (Short) aur Section C (Long) check karo.
