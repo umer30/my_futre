@@ -220,6 +220,13 @@ function installAjaxNavigation() {
         return;
       }
 
+      // Scripts parsed through DOMParser do not execute when their parent is inserted.
+      // Fall back to a full navigation for pages that need inline/external page scripts.
+      if (nextMain.querySelector('script')) {
+        window.location.assign(url.href);
+        return;
+      }
+
       main.replaceWith(nextMain);
       document.title = parsed.title || document.title;
       if (pushHistory) history.pushState({ ajaxNavigation: true }, '', url.href);
