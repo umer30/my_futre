@@ -99,11 +99,12 @@ function installAjaxNavigation() {
   }
 
   // AJAX-enhance the ready-tests subject selector. Keep normal navigation as fallback.
-  document.addEventListener('change', (event) => {
-    const select = event.target.closest('select[name="subject_id"]');
-    if (!select || !window.location.pathname.endsWith('/ready-tests.php')) return;
-    const form = select.form;
-    if (!form || (form.method || 'get').toLowerCase() !== 'get') return;
+  document.addEventListener('submit', (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) ||
+        !form.querySelector('select[name="subject_id"]') ||
+        !window.location.pathname.endsWith('/ready-tests.php') ||
+        (form.method || 'get').toLowerCase() !== 'get') return;
 
     const url = new URL(form.action || window.location.href, window.location.href);
     const formData = new FormData(form);
@@ -111,6 +112,8 @@ function installAjaxNavigation() {
     for (const [key, value] of formData.entries()) {
       if (typeof value === 'string' && value !== '') url.searchParams.append(key, value);
     }
+    if (url.origin !== window.location.origin) return;
+    event.preventDefault();
     loadPage(url, true);
   });
 
