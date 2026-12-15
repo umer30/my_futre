@@ -17,9 +17,9 @@ include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
 <h1>Syllabus Division</h1>
-<form method="get" class="no-print">
+<form data-ajax-form method="get" class="no-print">
   <label>Subject select karo</label>
-  <select name="subject_id" onchange="this.form.submit()">
+  <select name="subject_id" onchange="this.form.requestSubmit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $subjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
