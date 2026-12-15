@@ -108,6 +108,10 @@ function mountMcqChapterFilter() {
     const label = document.createElement('label');
     const input = document.createElement('input');
     const status = document.createElement('p');
+    const selectedStatus = document.createElement('p');
+    const actions = document.createElement('div');
+    const selectVisible = document.createElement('button');
+    const clearVisible = document.createElement('button');
     const inputId = 'mcq-chapter-search';
 
     label.htmlFor = inputId;
@@ -119,9 +123,25 @@ function mountMcqChapterFilter() {
     input.autocomplete = 'off';
     status.className = 'modern-search-count';
     status.setAttribute('aria-live', 'polite');
-    wrapper.append(label, input, status);
+    selectedStatus.className = 'modern-search-count';
+    selectedStatus.setAttribute('aria-live', 'polite');
+    actions.className = 'mcq-chapter-actions';
+    selectVisible.type = 'button';
+    selectVisible.className = 'btn ghost';
+    selectVisible.textContent = 'Select visible';
+    clearVisible.type = 'button';
+    clearVisible.className = 'btn ghost';
+    clearVisible.textContent = 'Clear visible';
+    actions.append(selectVisible, clearVisible);
+    wrapper.append(label, input, actions, status, selectedStatus);
     container.parentNode.insertBefore(wrapper, container);
 
+    const checkboxesFor = (choice) => Array.from(choice.querySelectorAll('input[type="checkbox"]:not(:disabled)'));
+    const updateSelected = () => {
+      const selected = choices.reduce((total, choice) =>
+        total + checkboxesFor(choice).filter((checkbox) => checkbox.checked).length, 0);
+      selectedStatus.textContent = `${selected} chapters selected`;
+    };
     const applyFilter = () => {
       const needle = input.value.trim().toLocaleLowerCase();
       let visible = 0;
@@ -131,7 +151,24 @@ function mountMcqChapterFilter() {
         if (matches) visible += 1;
       });
       status.textContent = needle ? `${visible} of ${choices.length} chapters match` : `${choices.length} chapters available`;
+      updateSelected();
     };
+
+    selectVisible.addEventListener('click', () => {
+      choices.filter((choice) => !choice.hidden).forEach((choice) => {
+        checkboxesFor(choice).forEach((checkbox) => { checkbox.checked = true; });
+      });
+      updateSelected();
+    });
+    clearVisible.addEventListener('click', () => {
+      choices.filter((choice) => !choice.hidden).forEach((choice) => {
+        checkboxesFor(choice).forEach((checkbox) => { checkbox.checked = false; });
+      });
+      updateSelected();
+    });
+    container.addEventListener('change', (event) => {
+      if (event.target.matches('input[type="checkbox"]')) updateSelected();
+    });
     input.addEventListener('input', applyFilter);
     applyFilter();
     container.dataset.filterReady = 'true';
