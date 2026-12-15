@@ -22,3 +22,8 @@ main.wrap.is-loading{opacity:.78;transition:opacity .12s ease;pointer-events:non
 .modern-table-tools{display:grid;gap:6px;margin:12px 0 10px;max-width:560px}
 .modern-table-tools label{font-size:14px;font-weight:700}
 table[data-table-filter] tr[hidden]{display:none!important}
+
+
+/* Compact searchable chapter list in the MCQ Bank. */
+.mcq-chapter-tools{margin-bottom:8px}
+[data-chapter-option][hidden]{display:none!important}
