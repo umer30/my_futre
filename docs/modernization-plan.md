@@ -19,7 +19,7 @@ Vue is bundled only for small interactive islands. The first example is client-s
 
 ## Build and verify
 
-- Node.js 20+ recommended; run `npm ci`, then `npm run build`.
+- Node.js 20+ recommended; run `npm install`, then `npm run build`.
 - Confirm `assets/css/tailwind.css` and `assets/build/modern-ui.js` exist before deploying.
 - Check desktop/mobile, login/logout, CSRF-protected forms, payment checkout, file uploads, print layouts, PWA install/offline behavior, and direct URLs to Pro content.
 - Confirm POSTs are never cached by the service worker and private/admin responses remain network-only.
