@@ -98,6 +98,22 @@ function installAjaxNavigation() {
     }
   }
 
+  // AJAX-enhance the ready-tests subject selector. Keep normal navigation as fallback.
+  document.addEventListener('change', (event) => {
+    const select = event.target.closest('select[name="subject_id"]');
+    if (!select || !window.location.pathname.endsWith('/ready-tests.php')) return;
+    const form = select.form;
+    if (!form || (form.method || 'get').toLowerCase() !== 'get') return;
+
+    const url = new URL(form.action || window.location.href, window.location.href);
+    const formData = new FormData(form);
+    url.search = '';
+    for (const [key, value] of formData.entries()) {
+      if (typeof value === 'string' && value !== '') url.searchParams.append(key, value);
+    }
+    loadPage(url, true);
+  });
+
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[data-ajax-nav]');
     if (!link || event.defaultPrevented || event.button !== 0 ||
