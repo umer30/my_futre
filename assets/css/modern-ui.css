@@ -16,3 +16,9 @@ main.wrap.is-loading{opacity:.68;transition:opacity .12s ease;pointer-events:non
 main.wrap.is-loading{opacity:.78;transition:opacity .12s ease;pointer-events:none}
 @keyframes ajax-navigation-sweep{to{transform:translateX(270%)}}
 @media(prefers-reduced-motion:reduce){.ajax-navigation-progress,.ajax-navigation-progress::after,main.wrap.is-loading{transition:none;animation:none}.ajax-navigation-progress.is-visible::after{width:100%;transform:none}}
+
+
+/* Search controls for interactive chapter tables. */
+.modern-table-tools{display:grid;gap:6px;margin:12px 0 10px;max-width:560px}
+.modern-table-tools label{font-size:14px;font-weight:700}
+table[data-table-filter] tr[hidden]{display:none!important}
