@@ -55,6 +55,17 @@ function mountReadyTestSearch() {
 
 function installAjaxNavigation() {
   let activeRequest = null;
+  let progress = document.querySelector('#ajax-navigation-progress');
+  if (!progress) {
+    progress = document.createElement('div');
+    progress.id = 'ajax-navigation-progress';
+    progress.className = 'ajax-navigation-progress';
+    progress.setAttribute('role', 'progressbar');
+    progress.setAttribute('aria-label', 'Loading page');
+    progress.setAttribute('aria-valuetext', 'Loading');
+    progress.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(progress);
+  }
 
   async function loadPage(url, pushHistory) {
     if (activeRequest) activeRequest.abort();
@@ -64,6 +75,9 @@ function installAjaxNavigation() {
     if (!main) return;
 
     main.classList.add('is-loading');
+    main.setAttribute('aria-busy', 'true');
+    progress.classList.add('is-visible');
+    progress.setAttribute('aria-hidden', 'false');
     try {
       const response = await fetch(url.href, {
         method: 'GET',
@@ -92,9 +106,16 @@ function installAjaxNavigation() {
     } catch (error) {
       if (error.name !== 'AbortError') window.location.assign(url.href);
     } finally {
-      const currentMain = document.querySelector('main.wrap');
-      if (currentMain) currentMain.classList.remove('is-loading');
-      if (activeRequest === controller) activeRequest = null;
+      if (activeRequest === controller) {
+        const currentMain = document.querySelector('main.wrap');
+        if (currentMain) {
+          currentMain.classList.remove('is-loading');
+          currentMain.removeAttribute('aria-busy');
+        }
+        progress.classList.remove('is-visible');
+        progress.setAttribute('aria-hidden', 'true');
+        activeRequest = null;
+      }
     }
   }
 
