@@ -84,9 +84,9 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <div class="steps no-print"><span class="step on"><b>1</b> Subject</span><span class="step on"><b>2</b> Chapter(s)</span><span class="step"><b>3</b> MCQ paper</span></div>
 <p class="no-print">Single chapter = 15 MCQs. Multi chapter = up to 30 MCQs. Free chapters sab ke liye open hain; Pro chapters ke liye us class ki subscription chahiye.</p>
 
-<form method="get" class="no-print">
+<form data-ajax-form method="get" class="no-print">
   <label>Subject</label>
-  <select name="subject_id" onchange="this.form.submit()">
+  <select name="subject_id" onchange="this.form.requestSubmit()">
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $selectedSubjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
     <?php endforeach; ?>
