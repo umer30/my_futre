@@ -1,0 +1,72 @@
+# DATABASE.md — Data Model
+
+> Engine: **MariaDB** (XAMPP), charset `utf8mb4`. SQL rules [AGENTS.md](AGENTS.md) mein.
+> Asal schema: `database/schema.sql`. Ye file summary hai, schema hi source of truth hai.
+
+## Tables (actual, maujood)
+| Table | Kaam | Ahem columns / relations |
+|---|---|---|
+| `classes` | 4 classes | `name` (9/10/11/12), `label`, `sort_order` |
+| `subjects` | 36 subjects | `class_id` FK, `name`, `slug` |
+| `chapters` | 468 chapters | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
+| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at` (flow PLANNED) |
+| `questions` | Sawal bank | `chapter_id` FK, `type` (mcq/short/long/composition/grammar/translation), `marks`, `text_en`, `text_ur`, `options_json` (TEXT), `correct_option`, `is_exercise`, `is_active` |
+| `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
+| `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
+| `ready_test_questions` | Test ↔ sawal | `ready_test_id` FK, `question_id` FK, `sort_order` |
+| `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded) |
+| `subscriptions` | Pro access | `user_id`, class/bundle, `starts_at`/`expires_at` **DATETIME**, `status` (active/expired/cancelled) |
+| `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked` |
+| `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
+| `schedules` | Test schedules | `user_id`, `title`, `start_date`, `skip_sundays`, `holidays_json`/`subject_ids_json`/`schedule_json` (TEXT) |
+| `settings` | Key-value settings | `setting_key` PK, `setting_value` — prices (`price_*`), `wallet_number`, `pro_valid_until`, Word daily limit |
+| `login_attempts` | Login throttling | `email`, `ip`, `attempted_at` DATETIME |
+| `support_threads` | Support chat | `user_id` FK, `subject`, `status` (open/closed), `last_message_at` DATETIME |
+| `support_messages` | Chat messages | `thread_id` FK, `sender_id` FK, `is_admin`, `body`, `image_path`, `is_read` |
+
+Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
+`json_encode`/`json_decode` hota hai. `CAST(... AS JSON)` kabhi use na karo.
+
+## SQL files aur import order (fresh setup)
+1. `database/schema.sql` — saari base tables.
+2. `database/seed-sample.sql` — 4 classes, 36 subjects, Class 9 Physics sample.
+3. `database/seed-phase2a.sql` — patterns + ready tests (sample subject).
+4. `database/seed-phase2b.sql` — schedules table + Word daily limit setting.
+5. `database/update-2026-12-12.sql` — **sab se zaroori:** 468 chapters,
+   har subject ke patterns/ready tests, real Urdu/Tarjuma titles, settings,
+   login_attempts. Bina is ke sirf Class 9 Physics dikhega.
+6. `database/seed-mcq-class9-10.sql` — 2,210 MCQ (Class 9+10).
+7. `database/seed-mcq-class11.sql` — 1,300 MCQ (1st Year).
+8. `database/seed-mcq-class12.sql` — 1,170 MCQ (2nd Year).
+9. `database/update-support-chat.sql` — support tables.
+
+Saari files idempotent hain (dobara import se duplicate nahi banta).
+MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
+Bari files phpMyAdmin upload limit ki wajah se class-wise split hain.
+
+## Verification queries (phpMyAdmin SQL tab)
+```sql
+SELECT c.name, COUNT(*) AS mcqs FROM questions q
+JOIN chapters ch ON ch.id=q.chapter_id
+JOIN subjects s ON s.id=ch.subject_id
+JOIN classes c ON c.id=s.class_id GROUP BY c.name;
+SELECT COUNT(*) AS total_chapters FROM chapters;  -- 468 hona chahiye
+```
+
+## PLANNED tables (abhi exist nahi karte)
+Institute Plan (Phase 1) — SQL file `database/update-institute-plan.sql` bane gi:
+- `institutes` — name, owner_user_id, city, phone, plan, teacher_limit,
+  join_code unique, status, starts_at/expires_at DATETIME.
+- `institute_members` — institute_id, user_id, role (owner/teacher), unique pair.
+- `institute_leads` — academy_name, owner_name, phone, city, teacher_count,
+  classes_wanted, status (new/contacted/converted/rejected).
+
+Teacher Referral (Phase 2) — SQL file `database/update-referral.sql` bane gi:
+- `users` mein naye columns: `referral_code` unique, `referred_by`.
+- `referrals` — referrer_id, referred_user_id unique, status, reward_amount.
+- `referral_payouts` — user_id, amount, method, account_number, status.
+- Settings: `referral_commission_percent`, `referral_min_withdraw`.
+
+## Backup
+Code GitHub par safe hai. Database, `config.php` aur `uploads/` sirf Umer ke
+PC par hain — in teeno ka backup lazmi hai (zip karke USB/Drive par bhi rakho).

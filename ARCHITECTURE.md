@@ -1,0 +1,107 @@
+# ARCHITECTURE.md — Technical Architecture
+
+> Pehle [STATUS.md](STATUS.md) aur [AGENTS.md](AGENTS.md) parho.
+
+## Stack (sab se simple reliable)
+- **Plain PHP 8 + PDO**, server-rendered pages. Koi framework nahi.
+- **MariaDB** (XAMPP local; live hosting par bhi MariaDB/MySQL chalega lekin
+  SQL MariaDB-compatible likho).
+- **Vanilla HTML/CSS/JS**, ek hi stylesheet `assets/css/style.css`, koi CDN nahi.
+- **PWA:** `manifest.webmanifest` + `sw.js` + `assets/js/pwa.js` + `offline.html`.
+- Word download: PHP `ZipArchive` se .docx haath se banta hai (`includes/docx.php`),
+  Composer nahi chahiye.
+
+## Folder structure (actual)
+```text
+my_futre/
+├── *.php                  # user pages (index, class, subject, ready-tests,
+│                          #  make-test, mcq-bank, plans, checkout, dashboard,
+│                          #  support, schedule, e-sheet, login, register, ...)
+├── admin/*.php            # admin panel (payments, users, subjects, chapters,
+│                          #  questions, import, ready-tests, settings, support)
+├── includes/
+│   ├── db.php             # PDO connection, app_config(), db_setup_notice()
+│   ├── auth.php           # current_user, require_login/admin, entitlement
+│   ├── helpers.php        # e(), csrf, flash, setting(), bundle_price(),
+│   │                      #  uploads, question picking, paper saving
+│   ├── header.php         # layout top, nav, announcement, PWA meta, dark mode
+│   ├── footer.php         # footer, floating support, install banner, pwa.js
+│   ├── paper.php          # render_paper(), medium, Word form
+│   ├── docx.php           # .docx builder
+│   └── support.php        # support chat helpers
+├── assets/css/style.css   # poora design system
+├── assets/js/pwa.js       # service worker register + install prompt
+├── assets/icons/icon.php  # GD se PNG icon generate (192/512/180, maskable)
+├── database/*.sql         # schema + seeds + updates (DATABASE.md dekho)
+├── manifest.webmanifest / sw.js / offline.html
+├── config.example.php     # template; asal config.php sirf Umer ke PC par
+├── config.php             # LOCAL ONLY — GitHub par kabhi nahi
+└── uploads/               # LOCAL ONLY — screenshots, logos, support images
+```
+
+## Request flow
+Browser → Apache/PHP page → `includes/db.php` PDO → MariaDB → HTML render
+(`header.php`/`footer.php` layout). `$base` variable root pages par `''`,
+admin pages par `'../'` hota hai — asset/link paths isi se bante hain,
+subfolder (`/my_futre/`) mein bhi sahi chalte hain.
+
+## Auth / session
+- PHP session, `password_hash`/`password_verify`. Roles:
+  `institute`, `teacher`, `student`, `admin` (`users.role`).
+- `require_login()` / `require_admin()` har protected page ke top par.
+- Login throttling: `login_attempts` table.
+- `create-admin.php` sirf pehla admin banata hai, phir khud band.
+- Email verification aur Google Sign-in **PLANNED** hain, abhi nahi.
+
+## Entitlement (Free vs Pro)
+- `can_access_chapter()`, `can_access_ready_test()`,
+  `has_active_subscription(user, classId)`, `is_pro_user()` — `includes/auth.php`.
+- Rule: chapter `is_free=1` (pehle 2/subject) sab ke liye; baqi active
+  subscription wali class ke liye. Check hamesha server-side.
+- Institute membership se Pro milna **PLANNED** hai (Phase 1) — jab bane to
+  inhi functions mein add hoga, alag bypass nahi banana.
+
+## Payment flow (manual)
+Plans → `checkout.php` (class/bundle, method jazzcash/easypaisa, transaction ID,
+screenshot upload) → `payments` row `pending` → admin `admin/payments.php` mein
+screenshot dekh kar approve/reject → approve par `subscriptions` row active
+(expiry settings ki validity date, default 31 July 2027 pattern).
+Screenshot private hai: `admin/payment-file.php` se sirf admin ko milta hai.
+
+## Paper generation
+`pick_questions()` chapters/type/count ke hisaab se sawal chunta hai
+(ready test deterministic, make-test har dafa naye), `save_generated_paper()`
+paper code ke saath save karta hai, `render_paper()` preview/print HTML deta hai,
+`download-word.php` Pro + daily limit check karke .docx deta hai.
+
+## Support chat
+`support.php` (user) + `admin/support.php` (inbox). Send = form POST + redirect
+(CSRF ke saath). Receive = `support-poll.php` JSON polling har ~5 second.
+Images `uploads/support/` mein random naam, `support-image.php` login +
+ownership check ke baad deta hai. Tables na hon to setup notice, site nahi tootti.
+
+## PWA
+- `sw.js` root par (scope poori app, subfolder samet), versioned cache.
+  **CSS/static change par `CACHE_VERSION` barhao.**
+- Strategy: PHP pages network-first (offline → `offline.html`), static
+  cache-first; POST, login/logout, `admin/`, support-poll/image, downloads,
+  `uploads/` kabhi cache nahi.
+- Icons PNG files nahi hain: `assets/icons/icon.php?size=192|512|180`
+  GD se generate karta hai (GitHub push text-only hai, is liye ye tareeqa).
+- Install: localhost par chalega, LAN IP par nahi, live par HTTPS lazmi.
+
+## Security boundaries
+- Prepared statements har jagah; output `e()`; POST par CSRF.
+- Ownership checks: support thread, payment file, downloads — doosray ka
+  record id badal kar nahi khulna chahiye.
+- Upload validation: mime whitelist (jpg/png/webp/gif), ~2MB, random naam,
+  uploads folder mein script execution band (`.htaccess`).
+- Secrets sirf `config.php` mein, jo Git se bahir hai.
+
+## Deployment
+- Abhi: Umer ka XAMPP (`C:\xampp\htdocs\my_futre`), GitHub se `git pull`.
+- Live (PLANNED): PHP + MariaDB hosting, HTTPS, `config.php` server par banao,
+  SQL import order DATABASE.md wala, `create-admin.php` admin banane ke baad
+  delete karo, `uploads/` writable rakho, backup schedule lagao.
+- Backup: database + `config.php` + `uploads/` — code GitHub par safe hai,
+  ye teen cheezein sirf Umer ke PC par hain.

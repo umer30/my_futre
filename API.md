@@ -1,0 +1,49 @@
+# API.md — Endpoints
+
+> Pehle [STATUS.md](STATUS.md) parho.
+> **Is site ki koi public REST API nahi hai.** Pages server-rendered PHP hain.
+> Neeche sirf woh internal endpoints hain jo browser JS ya download ke liye hain.
+> Nayi API tabhi banao jab asal zaroorat ho (maslan mobile app) — pehle Umer se poochho.
+
+## Internal endpoints (actual)
+| Endpoint | Method | Kaam | Auth |
+|---|---|---|---|
+| `support-poll.php` | GET | Support thread ke naye messages JSON mein (`thread_id`, `after_id`) | Login; sirf apna thread, admin koi bhi |
+| `support-image.php` | GET | Support chat ki image private serve karna | Login + thread ownership ya admin |
+| `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) | Login + Pro entitlement + CSRF |
+| `admin/payment-file.php` | GET | Payment screenshot admin ko dikhana | Admin only |
+| `assets/icons/icon.php?size=192\|512\|180&maskable=1` | GET | PWA icon PNG (GD se generate) | Public |
+| `manifest.webmanifest` | GET | PWA manifest | Public |
+| `sw.js` | GET | Service worker (cache strategy ARCHITECTURE.md mein) | Public |
+| `offline.html` | GET | Offline fallback page | Public |
+
+## Form POST endpoints (pages khud handle karte hain)
+`login.php`, `register.php`, `checkout.php` (payment submit),
+`make-test.php` (paper generate), `support.php` / `admin/support.php`
+(message send, close/reopen), `dashboard.php` (profile/logo),
+`schedule.php`, aur admin pages ke CRUD forms. Sab par CSRF token lazmi hai.
+
+## Conventions
+- **Auth:** PHP session cookie. Authorization hamesha server-side
+  (`require_login`, `require_admin`, ownership checks) — client par bharosa nahi.
+- **CSRF:** har POST form mein `csrf_field()`, handler mein `csrf_check()`.
+- **JSON:** sirf `support-poll.php` JSON deta hai; error par bhi JSON,
+  HTML error page nahi.
+- **Validation:** server-side har input; upload mime whitelist + size limit.
+- **Secrets:** koi API key client-side nahi; config sirf `config.php` mein
+  jo Git se bahir hai.
+- **Rate/abuse:** login throttling (`login_attempts`), support message
+  rate sanity (15/min), max 5 open support threads per user,
+  Word download 5/day.
+
+## External services
+- Abhi koi external API integration nahi hai. Payment manual hai
+  (JazzCash/Easypaisa screenshot + admin approval), koi gateway nahi.
+- PLANNED: Cloudflare Turnstile, Google Sign-in, email sending
+  (verification) — jab banein to yahan document karo, keys `config.php`
+  ya settings mein rakho, code mein hardcode nahi.
+
+## Agar kabhi API banani pare (future)
+- `/api/` folder, JSON responses, session ya token auth, har endpoint par
+  entitlement check server-side, versioning (`/api/v1/`).
+- Pehle PRD/STATUS update karo aur Umer se approval lo.

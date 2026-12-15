@@ -1,0 +1,95 @@
+# DESIGN.md — Design System
+
+> Asal CSS: `assets/css/style.css`. Tokens neeche wahi hain jo code mein hain.
+> Reference (WAQAX) ka look/flow match hai, lekin **naam, logo, copy apni hai**.
+
+## Visual direction
+Royal-blue, safed cards, pale blue-grey background. Short home page:
+hero card → Choose your class → 2 resource cards → footer.
+Container max-width **1130px**, center.
+
+## Colors (CSS variables, `:root`)
+| Token | Value | Use |
+|---|---|---|
+| `--blue` | `#0B5ED7` | Primary, brand, buttons |
+| `--blue2` | `#1266E3` | Links, headings accent |
+| `--bright` | `#2F86FF` | Gradient, highlights |
+| `--navy` / `--ink` | `#0B1F3A` | Headings/text |
+| `--footer` | `#0A1730` | Footer background |
+| `--bg` | `#EEF3F8` | Page background |
+| `--card` / `--panel` | `#fff` | Cards/panels |
+| `--muted` | `#64748B` | Secondary text |
+| `--line` | `#DCE6F2` | Borders |
+| `--pale` | `#EAF2FE` | Pale blue fills, Free demo pill |
+| `--purple` | `#7C3AED` | Class 10 accent |
+| `--teal` | `#0F766E` | 1st Year accent |
+| `--green` | `#16A34A` | Free/success, Class 9 ke saath bhi |
+| `--orange` | `#F97316` | 2nd Year accent |
+| `--pink` | `#E11D63` | E-Sheet tile |
+| `--maroon` | `#9F1239` | Subject tiles |
+| `--free-bg` | `#DCFCE7` | Free badge background |
+| `--pro-bg` / `--pro-ink` | `#FFF7ED` / `#EA580C` | Pro/lock badge |
+| `--red` | `#C62828` | Print/PDF button |
+
+Class colour coding: **Class 9 blue, Class 10 purple, 1st Year teal, 2nd Year orange.**
+Subject tiles abbreviation ke saath (Ph/Ch/Bi/Ma/CS/En/Ur/Is/TQ), accent palette se.
+
+## Dark mode (`html[data-theme="dark"]`)
+`--bg:#071426`, `--card:#0D1B30`, `--header-bg:#0E1E38`, text white,
+links `#3B9CFF`, `--line:#1E3555`. Moon button toggle, `localStorage` mein save,
+page load par flash ke baghair apply. **Paper preview hamesha white** (print ke liye).
+
+## Typography
+System sans (`"Segoe UI", system-ui, Roboto, Arial`) — koi web font/CDN nahi,
+XAMPP par offline chale. Headings extra-bold (800), tight letter-spacing.
+Eyebrow labels 11px uppercase, letter-spacing `.14em`, blue.
+Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
+
+## Components
+- **Header:** sticky white, 72px, halki bottom border. Left logo lockup
+  (44px white rounded-square mark + bold italic blue wordmark + letter-spaced
+  subline + blue year pill). Right: pale-blue "Free demo" pill, moon button,
+  Pricing, Log in (bordered), Sign up (solid blue). Logged-in: Dashboard,
+  Support (unread badge), Admin (agar admin), Go Pro, Logout. Mobile: Menu button.
+- **Announcement bar** (inner pages, home/paper/admin par nahi): blue→indigo→
+  orange gradient, offer text, countdown chips (validity setting ho to),
+  white "Go Pro" pill. Fake discount/date kabhi nahi.
+- **Hero:** contained card, 24px radius, animated blue gradient
+  (`#0757D9`→`#2F86FF`), dotted texture, concentric circles, glass status pill,
+  48px headline pale-yellow (`#FFF3B0`) highlight ke saath, white CTA +
+  glass secondary, do overlapping rotated CSS paper mockups, floating badges,
+  neeche dark stats strip (4 columns).
+- **Cards:** white, 14–20px radius, 1px `--line` border, soft shadow
+  (`--shadow: 0 6px 24px rgba(11,31,58,.07)`), hover lift jahan munasib.
+- **Class cards:** coloured top accent, tinted circle top-right, 64px gradient
+  icon tile, subject-count pill, circular chevron.
+- **Chapter/test cards:** 2 columns, pale-blue number square, title, grey meta,
+  right par green Free pill + blue View, ya amber Pro pill + locked Go Pro.
+- **Buttons:** semibold, 8–12px radius; primary solid blue, ghost/bordered,
+  small variant. Pills sirf badges/Free demo/announcement CTA ke liye.
+- **Forms:** inputs 10px radius, pale border, focus ring; labels small semibold navy.
+- **Tables:** saaf header, zebra/hover; admin bhi isi CSS se.
+- **Paper page:** left control sidebar ~300px (medium segmented Dual/English/Urdu,
+  answer-key toggle, red Print/PDF, Word Pro), right preview panel + toolbar.
+- **Pricing:** Free card chhota, Pro card bara, blue→orange gradient border,
+  bundle mini-cards, feature rows green check ke saath.
+- **Footer:** dark navy, white logo plaque, description, policy/support pills,
+  right vertical links, bottom bar copyright + Privacy/Terms.
+- **Floating support:** bottom-right 56px solid blue circle, white chat icon,
+  unread badge. Auto popup nahi.
+- **PWA install banner:** neeche, mobile par floating support ke upar,
+  print mein hidden.
+
+## Print rules (kabhi kharab na karo)
+`@media print`: header/footer/announcement/toolbar/sidebar/floating/install
+banner hidden (`.no-print`), paper border/shadow khatam, A4 `@page` margin,
+lined answer area ~9mm. Paper ke andar ki tables ko screen wale style se alag rakho.
+
+## Responsive
+Hero stack, class cards 4→2→1 column, subject cards 3→1, chapter cards 2→1,
+pricing single column, paper sidebar preview ke upar, header Menu button.
+
+## States
+Loading/empty/error: saaf Roman-Urdu-friendly message (maslan chapters mein sawal
+na hon to wajah + agla step). Dead button kabhi nahi — jo feature nahi, woh
+button bhi nahi (fake zoom/controls mat lagao).
