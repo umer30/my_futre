@@ -7,12 +7,8 @@ return [
     'db_user' => 'root',
     'db_pass' => '', // Set a unique database password on live hosting.
     'app_name' => 'Test Series',
-
-    // Production: set the exact HTTPS URL, without a trailing slash.
-    // Example: https://example.com
+    // Production: exact HTTPS URL without trailing slash.
     'base_url' => 'http://localhost/my_futre',
-
-    // Use an address allowed by your hosting provider.
-    // PHP mail() must be configured on the server; local XAMPP usually cannot send email by default.
+    // Sender address authorized by your hosting provider. Configure PHP mail()/SMTP on the server.
     'mail_from' => '',
 ];
