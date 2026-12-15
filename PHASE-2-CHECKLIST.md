@@ -24,9 +24,9 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 
 ## Stage 3 — AJAX action audit
 
-- [ ] Audit forms and actions to identify which safe GET/filter actions benefit from Fetch.
-- [ ] Keep state-changing POST actions on normal form submission unless there is a clear need and proper CSRF/error handling.
-- [ ] Document any actions intentionally left as normal navigation.
+- [x] Audit forms and actions to identify which safe GET/filter actions benefit from Fetch.
+- [x] Keep state-changing POST actions on normal form submission unless there is a clear need and proper CSRF/error handling.
+- [x] Document any actions intentionally left as normal navigation.
 
 ## Stage 4 — Regression and sign-off
 
@@ -36,6 +36,11 @@ Scope: AJAX/Fetch modernization for the existing PHP application. Work directly 
 - [ ] Test mobile layout, console errors, and reduced-motion behavior.
 - [x] Run `npm run build` and fix any build errors (CSS and Vite build passed, exit code 0).
 - [ ] Mark Phase 2 complete only after local browser tests pass.
+
+## Action audit notes
+
+- AJAX interception is limited to explicitly marked `data-ajax-form` GET forms and `a[data-ajax-nav]` links.
+- Intentionally normal navigation: login/register/password reset; checkout and payment flows; support messages/uploads; paper generation and downloads; schedule save; institute join/update; admin create/update/delete/approve/refund actions; unmarked GET filters and selectors. These actions remain normal form/link navigation; state-changing POST requests are not converted to Fetch.
 
 ## Browser test notes (2026-12-16)
 
