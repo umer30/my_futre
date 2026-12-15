@@ -119,9 +119,10 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 </div>
 <div id="mcq-multi">
 <label>Multi chapters (multi mode ke liye tick karo)</label>
+<div id="mcq-chapter-filter" data-chapter-choice-filter>
 <?php if (!$chapters): ?><p>Is subject ke chapters abhi nahi hain.</p><?php endif; ?>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
-  <div><label style="font-weight:normal">
+  <div data-chapter-option><label style="font-weight:normal">
     <input type="checkbox" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>" <?= $open ? '' : 'disabled' ?>
       <?= ($preChapter === (int)$ch['id'] || in_array((int)$ch['id'], array_map('intval', $_POST['chapter_ids'] ?? []), true)) ? 'checked' : '' ?>>
     Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?>
@@ -130,6 +131,7 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
     <?php else: ?><span class="badge lock">Pro locked</span><?php endif; ?>
   </label></div>
 <?php endforeach; ?>
+</div>
 
 <label>MCQ count (multi mode, max 30)</label>
 <input type="number" name="mcq_count" min="1" max="30" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 30) ?>">
