@@ -74,13 +74,14 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <div class="cat-tabs">
   <a class="<?= $category === '' ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Sab (<?= array_sum($counts) ?>)</a>
   <?php foreach ($categories as $cat): ?>
-  <a class="<?= $category === $cat ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($catLabels[$cat]) ?> (<?= (int)($counts[$cat] ?? 0) ?>)</a>
+  <a data-ajax-nav class="<?= $category === $cat ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($catLabels[$cat]) ?> (<?= (int)($counts[$cat] ?? 0) ?>)</a>
   <?php endforeach; ?>
 </div>
 
 <?php if (!$tests): ?>
 <div class="alert">Is subject/category mein abhi ready tests nahi hain. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab subjects ke ready tests ban jayenge.</div>
 <?php else:
+  ?><div id="ready-test-filter"></div><?php
   $grouped = [];
   foreach ($tests as $t) $grouped[$t['category']][] = $t;
   foreach ($categories as $cat): if (empty($grouped[$cat])) continue; ?>
@@ -88,7 +89,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <div class="list-grid">
 <?php foreach ($grouped[$cat] as $t): $open = can_access_ready_test($user, $t, (int)$subject['class_id']);
   $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chCount = is_array($chIds) ? count($chIds) : 0; ?>
-<div class="list-card">
+<div class="list-card" data-test-card>
   <span class="ch-num"><?= $chCount ?: '&#128196;' ?></span>
   <div class="lc-main" style="flex:1">
     <div class="lc-title"><?= e($t['title']) ?></div>
