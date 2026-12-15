@@ -1,10 +1,16 @@
 import { createApp, h, onMounted, ref } from 'vue';
 
+let readyTestSearchApp = null;
+
 function mountReadyTestSearch() {
+  if (readyTestSearchApp) {
+    readyTestSearchApp.unmount();
+    readyTestSearchApp = null;
+  }
   const root = document.querySelector('#ready-test-filter');
   if (!root) return;
 
-  createApp({
+  readyTestSearchApp = createApp({
     setup() {
       const query = ref('');
       const visibleCount = ref(0);
