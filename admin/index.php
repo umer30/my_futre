@@ -34,6 +34,7 @@ include __DIR__ . '/../includes/header.php';
 <?php foreach ($counts as $k => $v): ?><div class="card"><h3><?= e(ucwords(str_replace('_',' ',$k))) ?></h3><p style="font-size:28px;margin:0"><?= (int)$v ?></p></div><?php endforeach; ?>
 </div>
 <p>
+<a class="btn" href="reports.php">Reports</a>
 <a class="btn" href="support.php">Support inbox<?php if (!empty($counts['support_unread'])): ?> (<?= (int)$counts['support_unread'] ?> new)<?php endif; ?></a>
 <a class="btn" href="payments.php">Payments queue</a>
 <a class="btn" href="institutes.php">Institutes<?php if (!empty($counts['new_institute_leads'])): ?> (<?= (int)$counts['new_institute_leads'] ?> new leads)<?php endif; ?></a>

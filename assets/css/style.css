@@ -407,3 +407,16 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 
 /* Institute Plan (Phase 1) */
 .join-code{display:inline-block;background:var(--pale);color:var(--ink);border:1px dashed var(--blue2);border-radius:8px;padding:2px 10px;letter-spacing:2px;font-size:17px}
+
+/* Admin Reports */
+.report-filter label{font-weight:600;color:var(--navy);display:inline-flex;align-items:center;gap:8px}
+.report-kpis{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.report-num{font-size:30px;font-weight:800;color:var(--navy);margin:0;line-height:1.15}
+.report-bar-row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13.5px}
+.report-bar-label{flex:0 0 118px;color:var(--muted);font-weight:600}
+.report-bar-track{flex:1;background:var(--track);border-radius:99px;height:14px;overflow:hidden}
+.report-bar{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--bright));border-radius:99px}
+.report-bar-green{background:linear-gradient(90deg,var(--green),#22C55E)}
+.report-bar-val{flex:0 0 118px;text-align:right;font-weight:700;color:var(--navy)}
+@media (max-width:640px){.report-bar-label{flex-basis:76px}.report-bar-val{flex-basis:86px}}
+@media print{.report-filter{display:none!important}.card,table{box-shadow:none;break-inside:avoid}}

@@ -91,6 +91,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   A ke referral page par balance dekho → payout request → Admin > Referrals
   se paid mark karo. SQL import se pehle bhi site/payments chalte hain.
 
+## Admin Reports — bana diya, user-test pending (16 Dec 2026)
+- `admin/reports.php` (Admin dashboard se **Reports** button): date range
+  filter (Today / Last 7 / Last 30 / This month / All time / custom),
+  KPI cards (users, signups, Pro active, revenue, pending payments,
+  institutes/leads conversion, referral commission/payouts, support queue),
+  CSS bar charts (last 14 days signups + revenue, revenue by plan),
+  recent payments/signups/leads, top referrers, class-wise Pro aur content
+  stats, payments/users CSV export (password kabhi nahi), print summary.
+- Revenue sirf verified payments, approval date ke hisaab se. Institute /
+  referral / support tables na hon to woh section setup notice dikhata hai,
+  baqi report chalti hai. **Koi SQL nahi — sirf `git pull`, phir
+  Admin > Reports check karo (date filters + CSV).**
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Short/long questions seeding (abhi sirf MCQ bhare hain).
 2. Email verification, Cloudflare Turnstile captcha.

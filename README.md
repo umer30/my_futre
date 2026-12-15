@@ -205,6 +205,18 @@ B payment screenshot bheje → admin approve kare → A ke `referral.php` par
 balance aana chahiye → A payout request bheje → Admin > Referrals se
 paid mark karo.
 
+## Admin Reports
+
+**Admin > Reports** (`admin/reports.php`) par date range (Today / Last 7 /
+Last 30 days / This month / All time / custom) ke hisaab se signups, Pro
+users, approved revenue (plan-wise bhi), pending payments, institute
+leads/conversion, referral commission/payouts aur support queue ek jagah
+milte hain, last 14 days ke CSS bar charts, recent tables, class-wise Pro
+aur content stats ke saath. Payments aur users ki CSV export bhi hai
+(range ke andar; users CSV mein password kabhi nahi jata). Koi nayi SQL
+nahi chahiye — institute/referral/support tables import na hon to woh
+section setup notice dikhayega, baqi report chalegi.
+
 ## PWA (app install)
 
 Site ab PWA hai: `manifest.webmanifest`, `sw.js` (service worker),
