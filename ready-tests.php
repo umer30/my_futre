@@ -54,7 +54,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </div>
 <form method="get" class="no-print">
   <label>Ya subject seedha select karo</label>
-  <select name="subject_id" onchange="this.form.submit()">
+  <select name="subject_id" onchange="this.form.requestSubmit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>"><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
