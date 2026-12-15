@@ -1,9 +1,17 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/institute.php';
 $base = ''; $pageTitle = 'Dashboard';
 $user = require_login('');
 $pdo = db(); $error = null;
 
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && ($_POST['action'] ?? '') === 'join_institute') {
+    csrf_check();
+    $joinErr = null;
+    $inst = institute_join_by_code($pdo, $user, is_string($_POST['join_code'] ?? null) ? $_POST['join_code'] : '', $joinErr);
+    if ($inst) flash('Mubarak! Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.');
+    else $_SESSION['flash_err'] = 'Join nahi hua: ' . $joinErr;
+    redirect('dashboard.php');
+}
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     csrf_check();
     $logoPath = $user['logo_path'] ?? null;
@@ -39,6 +47,7 @@ if ($pdo) {
     $st->execute([(int)$user['id']]); $papers = $st->fetchAll();
 }
 include __DIR__ . '/includes/header.php';
+if (!empty($_SESSION['flash_err'])) { echo '<div class="alert err">' . e($_SESSION['flash_err']) . '</div>'; unset($_SESSION['flash_err']); }
 if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 ?>
 <h1>Dashboard — <?= e($user['name']) ?> (<?= e($user['role']) ?>)</h1>
@@ -55,7 +64,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <div class="section-title"><h2>Choose your class</h2><p>Subject chuno, test print karo</p></div>
 <div class="class-grid">
 <?php $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0;
-foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$s['class_id'] === (int)$c['id'] && $s['status'] === 'active' && strtotime($s['expires_at']) > time()) $owned = true; } ?>
+foreach ($dashClasses as $c): $owned = has_active_subscription($user, (int)$c['id']); ?>
   <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$c['id'] ?>">
     <span class="class-tile"><?= e((stripos($c['label'], '1st') !== false ? '11' : (stripos($c['label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$c['label']) ?: 'TS')))) ?></span>
     <h3><?= e($c['label']) ?></h3>
@@ -73,6 +82,30 @@ foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$
 </div>
 <?php endif; ?>
 
+<?php $instMembership = institute_membership($user); ?>
+<h2>Institute Plan</h2>
+<?php if ($instMembership): $instActive = institute_is_active($instMembership); ?>
+<div class="panel">
+  <p style="margin-top:0"><b><?= e($instMembership['name']) ?></b> · <?= e(institute_plan_info($instMembership['plan'])['label']) ?> ·
+  <span class="badge <?= $instActive ? 'free' : 'lock' ?>"><?= $instActive ? 'Active — saari classes Pro' : e(ucfirst($instMembership['status'])) ?></span>
+  <?php if (!empty($instMembership['expires_at'])): ?>· expiry <?= e(date('d M Y', strtotime($instMembership['expires_at']))) ?><?php endif; ?></p>
+  <?php if (($instMembership['member_role'] ?? '') === 'owner'): ?>
+  <p>Teachers ko ye join code dein: <b class="join-code"><?= e($instMembership['join_code']) ?></b><br>
+  Teachers joined: <b><?= $pdo ? institute_teacher_count($pdo, (int)$instMembership['id']) : 0 ?> / <?= (int)$instMembership['teacher_limit'] ?></b> (owner is limit mein count nahi hota)</p>
+  <?php else: ?>
+  <p>Aap is institute ke teacher member hain. Jab tak plan active hai, saray chapters aur Word download khulay hain.</p>
+  <?php endif; ?>
+</div>
+<?php else: ?>
+<div class="panel">
+  <p style="margin-top:0">Academy ka <b>join code</b> hai to yahan lagao, saari classes Pro khul jayengi. Academy owner ho to <a href="institute.php">Institute Plan</a> mein saaray teachers ek package mein aa jate hain.</p>
+  <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="join_institute">
+  <label>Institute join code</label><input name="join_code" required maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase;max-width:260px">
+  <p><button class="btn small" type="submit">Join karo</button> <a class="btn small ghost" href="institute.php">Institute Plan dekho</a></p>
+  </form>
+</div>
+<?php endif; ?>
+
 <h2>My subscriptions</h2>
 <?php if (!$subs): ?><p>Abhi koi Pro class nahi hai. <a href="plans.php">Go Pro</a></p>
 <?php else: ?><table><tr><th>Class</th><th>Status</th><th>Expiry</th></tr>
@@ -81,8 +114,8 @@ foreach ($dashClasses as $c): $owned = false; foreach ($subs as $s) { if ((int)$
 
 <h2>My payments</h2>
 <?php if (!$payments): ?><p>Koi payment nahi.</p>
-<?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Admin note</th></tr>
-<?php foreach ($payments as $p): ?><tr><td><?= e($p['created_at']) ?></td><td>Rs <?= e(number_format((float)$p['amount'])) ?></td><td><?= e($p['method']) ?></td><td><?= e($p['transaction_id']) ?></td><td><?= e($p['status']) ?></td><td><?= e($p['admin_note'] ?? '') ?></td></tr><?php endforeach; ?>
+<?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Plan</th><th>Method</th><th>Transaction</th><th>Status</th><th>Admin note</th></tr>
+<?php foreach ($payments as $p): ?><tr><td><?= e($p['created_at']) ?></td><td>Rs <?= e(number_format((float)$p['amount'])) ?></td><td><?= e($p['plan_label'] ?? 'Class Pro') ?></td><td><?= e($p['method']) ?></td><td><?= e($p['transaction_id']) ?></td><td><?= e($p['status']) ?></td><td><?= e($p['admin_note'] ?? '') ?></td></tr><?php endforeach; ?>
 </table><?php endif; ?>
 
 <h2>Recent generated papers</h2>

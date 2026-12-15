@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **15 Dec 2026**
+> Last updated: **16 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
@@ -47,6 +47,22 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Dashboard: profile, institute naam/logo (paper par aata hai), subscriptions,
   payments, generated papers.
 
+## Institute Plan Phase 1 — bana diya, user-test pending (16 Dec 2026)
+- `institute.php` landing + lead form (login zaroori nahi), plans/home/header/footer
+  se links. Prices Admin > Settings se: Institute 5 teachers Rs 7,500 early / 12,000,
+  Institute Plus 15 teachers Rs 15,000 / 25,000 (tajweez prices, Umer final kare).
+- **Rule: teacher_limit sirf teachers ki hai, owner count nahi hota.**
+- Join code (8 chars) signup par ya dashboard/institute page se; limit full /
+  ghalat / expired code par saaf error. Active institute member = saari classes Pro
+  (`has_institute_pro()` entitlement functions mein).
+- Payment: existing manual system reuse — `checkout.php?plan=institute|institute_plus`,
+  admin approve par institute auto-activate + join code; refund par institute expire.
+- Admin: `admin/institutes.php` (institutes + leads tabs, convert lead, members,
+  code regenerate), dashboard counts.
+- **Umer ke steps:** `git pull` → phpMyAdmin mein `database/update-institute-plan.sql`
+  import → lead form test → admin lead convert/activate → teacher join code → Pro check.
+  SQL import se pehle bhi site chalti hai (setup notice dikhta hai).
+
 ## PUSHED, lekin user-test abhi pending
 - **Royal-blue restyle + dark mode + PWA** (14 Dec push): Umer ko `git pull` +
   Ctrl+F5 karke check karna hai ke design reference se kitna match karta hai;
@@ -57,15 +73,12 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Phase 2B ke Schedule / E-Sheet / Word download alag se explicitly confirm nahi hue.
 
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. **Institute Plan (Phase 1, monetization):** landing page, lead form, institute
-   accounts, join_code se teachers ko Pro, admin institutes/leads.
-   Detail: monetization plan document (Umer ke paas) + DATABASE.md "PLANNED".
-2. **Teacher Referral (Phase 2):** referral link, 20% commission tajweez,
+1. **Teacher Referral (Phase 2):** referral link, 20% commission tajweez,
    payout requests, admin approval.
-3. Short/long questions seeding (abhi sirf MCQ bhare hain).
-4. Email verification, Cloudflare Turnstile captcha.
-5. Complete-file / subject bundle downloads.
-6. Google Sign-in (reference mein hai, hamaray paas nahi).
+2. Short/long questions seeding (abhi sirf MCQ bhare hain).
+3. Email verification, Cloudflare Turnstile captcha.
+4. Complete-file / subject bundle downloads.
+5. Google Sign-in (reference mein hai, hamaray paas nahi).
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;

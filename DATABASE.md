@@ -14,7 +14,7 @@
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
 | `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
 | `ready_test_questions` | Test ↔ sawal | `ready_test_id` FK, `question_id` FK, `sort_order` |
-| `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded) |
+| `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded), `plan_type` (classes/institute/institute_plus), `plan_label` |
 | `subscriptions` | Pro access | `user_id`, class/bundle, `starts_at`/`expires_at` **DATETIME**, `status` (active/expired/cancelled) |
 | `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked` |
 | `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
@@ -23,6 +23,9 @@
 | `login_attempts` | Login throttling | `email`, `ip`, `attempted_at` DATETIME |
 | `support_threads` | Support chat | `user_id` FK, `subject`, `status` (open/closed), `last_message_at` DATETIME |
 | `support_messages` | Chat messages | `thread_id` FK, `sender_id` FK, `is_admin`, `body`, `image_path`, `is_read` |
+| `institutes` | Academy plan | `owner_user_id` FK, `plan` (institute/institute_plus), `teacher_limit` (owner count nahi), `join_code` unique, `status` (pending/active/expired), `starts_at`/`expires_at` DATETIME |
+| `institute_members` | Institute ↔ user | `institute_id` FK, `user_id` FK, `role` (owner/teacher), unique pair |
+| `institute_leads` | Academy lead form | `academy_name`, `owner_name`, `phone`, `city`, `teacher_count`, `classes_wanted`, `status` (new/contacted/converted/rejected) |
 
 Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 `json_encode`/`json_decode` hota hai. `CAST(... AS JSON)` kabhi use na karo.
@@ -39,6 +42,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 7. `database/seed-mcq-class11.sql` — 1,300 MCQ (1st Year).
 8. `database/seed-mcq-class12.sql` — 1,170 MCQ (2nd Year).
 9. `database/update-support-chat.sql` — support tables.
+10. `database/update-institute-plan.sql` — institute tables + payments
+    `plan_type`/`plan_label` columns + institute price/limit settings defaults.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
@@ -54,13 +59,6 @@ SELECT COUNT(*) AS total_chapters FROM chapters;  -- 468 hona chahiye
 ```
 
 ## PLANNED tables (abhi exist nahi karte)
-Institute Plan (Phase 1) — SQL file `database/update-institute-plan.sql` bane gi:
-- `institutes` — name, owner_user_id, city, phone, plan, teacher_limit,
-  join_code unique, status, starts_at/expires_at DATETIME.
-- `institute_members` — institute_id, user_id, role (owner/teacher), unique pair.
-- `institute_leads` — academy_name, owner_name, phone, city, teacher_count,
-  classes_wanted, status (new/contacted/converted/rejected).
-
 Teacher Referral (Phase 2) — SQL file `database/update-referral.sql` bane gi:
 - `users` mein naye columns: `referral_code` unique, `referred_by`.
 - `referrals` — referrer_id, referred_user_id unique, status, reward_amount.

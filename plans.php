@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/institute.php';
 $base = ''; $pageTitle = 'Pricing';
 $user = current_user();
 $validUntil = setting('pro_valid_until', '31 July 2027');
@@ -49,6 +49,18 @@ include __DIR__ . '/includes/header.php';
     <?php else: ?><a class="btn" style="width:100%;justify-content:center" href="login.php">Go Pro — pehle log in karo</a><?php endif; ?>
     </p>
   </div>
+</div>
+
+<div class="section-title"><h2>Academy hai? Institute Plan</h2><p>Saaray teachers ek hi package mein — har teacher alag Pro na khareede.</p></div>
+<div class="pricing-cols">
+<?php foreach ([institute_plan_info('institute'), institute_plan_info('institute_plus')] as $ip): ?>
+  <div class="plan-box">
+    <span class="badge pro"><?= e($ip['label']) ?></span>
+    <div class="price">Rs <?= e(number_format($ip['price_early'] > 0 ? $ip['price_early'] : $ip['price'])) ?></div>
+    <p style="color:var(--muted)"><?= (int)$ip['teacher_limit'] ?> teachers tak · saari 4 classes Pro · naam/logo wala paper + Word download<?php if ($ip['price_early'] > 0 && $ip['price'] > $ip['price_early']): ?> · <s>Rs <?= e(number_format($ip['price'])) ?></s> early bird<?php endif; ?></p>
+    <p><a class="btn" style="width:100%;justify-content:center" href="institute.php"><?= e($ip['label']) ?> ki tafseel dekho</a></p>
+  </div>
+<?php endforeach; ?>
 </div>
 
 <table class="compare">

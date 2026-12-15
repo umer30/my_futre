@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/../includes/auth.php';
+require_once __DIR__ . '/../includes/institute.php';
 $base = '../'; $pageTitle = 'Admin — Payments';
 $user = require_admin('../');
 $pdo = db();
@@ -22,18 +22,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         $validUntil = strtotime(setting('pro_valid_until', '31 July 2027') . ' 23:59:59');
         $expiry = ($validUntil && $validUntil > time()) ? date('Y-m-d H:i:s', $validUntil) : date('Y-m-d H:i:s', strtotime('+1 year'));
         $classIds = json_decode($pay['classes_json'], true) ?: [];
+        $planType = $pay['plan_type'] ?? 'classes';
         $pdo->beginTransaction();
         try {
-            foreach ($classIds as $cid) {
-                $st = $pdo->prepare("INSERT INTO subscriptions (user_id,class_id,expires_at,status,payment_id) VALUES (?,?,?,'active',?)");
-                $st->execute([(int)$pay['user_id'], (int)$cid, $expiry, $pid]);
+            if (in_array($planType, ['institute', 'institute_plus'], true)) {
+                if (!institute_tables_ready($pdo)) throw new RuntimeException('institute tables missing');
+                $st = $pdo->prepare('SELECT * FROM users WHERE id = ?');
+                $st->execute([(int)$pay['user_id']]); $owner = $st->fetch();
+                $instName = trim((string)($owner['institute_name'] ?? '')) ?: ($owner['name'] ?? 'Institute');
+                $instId = institute_create_or_activate($pdo, (int)$pay['user_id'], $instName, $planType,
+                    $owner['city'] ?? null, $owner['mobile'] ?? null, $expiry);
+                $st = $pdo->prepare('SELECT join_code FROM institutes WHERE id = ?');
+                $st->execute([$instId]); $joinCode = $st->fetchColumn();
+            } else {
+                foreach ($classIds as $cid) {
+                    $st = $pdo->prepare("INSERT INTO subscriptions (user_id,class_id,expires_at,status,payment_id) VALUES (?,?,?,'active',?)");
+                    $st->execute([(int)$pay['user_id'], (int)$cid, $expiry, $pid]);
+                }
             }
             $st = $pdo->prepare("UPDATE payments SET status='verified', verified_at=NOW() WHERE id=? AND status='pending'");
             $st->execute([$pid]);
             if (!$st->rowCount()) throw new RuntimeException('already processed');
             $pdo->commit();
-            flash('Payment approve ho gayi, classes activate ho gayin expiry ' . $expiry . ' tak.');
-        } catch (Throwable $ex) { $pdo->rollBack(); flash('Approve fail ho gaya.'); }
+            if (in_array($planType, ['institute', 'institute_plus'], true)) {
+                flash('Payment approve ho gayi, institute activate ho gaya expiry ' . $expiry . ' tak. Join code: ' . $joinCode);
+            } else {
+                flash('Payment approve ho gayi, classes activate ho gayin expiry ' . $expiry . ' tak.');
+            }
+        } catch (Throwable $ex) { $pdo->rollBack(); flash('Approve fail ho gaya. Agar institute payment hai to pehle database/update-institute-plan.sql import karo.'); }
     } elseif ($pay && $pay['status'] === 'pending' && $action === 'reject') {
         $st = $pdo->prepare("UPDATE payments SET status='rejected', admin_note=? WHERE id=? AND status='pending'");
         $st->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: null, $pid]);
@@ -42,10 +58,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
         $pdo->beginTransaction();
         try {
             $pdo->prepare("UPDATE subscriptions SET status='cancelled' WHERE payment_id=?")->execute([$pid]);
+            if (in_array($pay['plan_type'] ?? 'classes', ['institute', 'institute_plus'], true) && institute_tables_ready($pdo)) {
+                $pdo->prepare("UPDATE institutes SET status='expired' WHERE owner_user_id=? AND plan=?")
+                    ->execute([(int)$pay['user_id'], $pay['plan_type']]);
+            }
             $pdo->prepare("UPDATE payments SET status='refunded', admin_note=? WHERE id=? AND status='verified'")
                 ->execute([trim(is_string($_POST['admin_note'] ?? null) ? $_POST['admin_note'] : '') ?: 'Refunded', $pid]);
             $pdo->commit();
-            flash('Payment refund mark ho gayi aur subscriptions cancel ho gayin.');
+            flash('Payment refund mark ho gayi aur subscriptions/institute access cancel ho gaya.');
         } catch (Throwable $ex) { $pdo->rollBack(); flash('Refund fail ho gaya.'); }
     }
     redirect('payments.php');
@@ -69,13 +89,13 @@ include __DIR__ . '/../includes/header.php';
 <p><a href="index.php">Admin home</a> · <a href="payments.php">Sab</a> · <a href="payments.php?status=pending">Pending</a> · <a href="payments.php?status=verified">Verified</a> · <a href="payments.php?status=rejected">Rejected</a> · <a href="payments.php?status=refunded">Refunded</a></p>
 <p><?= count($rows) ?> payments dikh rahi hain.</p>
 <table>
-<tr><th>Date</th><th>User</th><th>Classes</th><th>Amount</th><th>Method / Txn</th><th>Screenshot</th><th>Status</th><th>Action</th></tr>
+<tr><th>Date</th><th>User</th><th>Plan / Classes</th><th>Amount</th><th>Method / Txn</th><th>Screenshot</th><th>Status</th><th>Action</th></tr>
 <?php foreach ($rows as $p):
   $labels = array_map(fn($cid) => $classLabels[(int)$cid] ?? $cid, json_decode($p['classes_json'], true) ?: []); ?>
 <tr>
   <td><?= e($p['created_at']) ?></td>
   <td><?= e($p['name']) ?><br><?= e($p['email']) ?></td>
-  <td><?= e(implode(', ', $labels)) ?></td>
+  <td><?= !empty($p['plan_label']) ? e($p['plan_label']) : e(implode(', ', $labels)) ?></td>
   <td>Rs <?= e(number_format((float)$p['amount'])) ?></td>
   <td><?= e($p['method']) ?><br><?= e($p['transaction_id']) ?></td>
   <td><?php if (!empty($p['screenshot_path'])): ?><a href="payment-file.php?id=<?= (int)$p['id'] ?>" target="_blank">Dekho</a><?php else: ?>—<?php endif; ?></td>

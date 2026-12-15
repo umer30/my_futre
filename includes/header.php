@@ -27,8 +27,6 @@ if ($showAnnounce) {
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
-<link rel="stylesheet" href="<?= e($base) ?>assets/css/modern-ui.css">
-<?php if (is_file(__DIR__ . '/../assets/css/tailwind.css')): ?><link rel="stylesheet" href="<?= e($base) ?>assets/css/tailwind.css"><?php endif; ?>
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
 <meta name="theme-color" content="#0B5ED7">
@@ -55,12 +53,14 @@ if ($showAnnounce) {
     <button class="theme-btn" type="button" aria-label="Dark mode on/off" title="Dark mode" onclick="var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('ts-theme','light');}catch(e){}}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('ts-theme','dark');}catch(e){}}">&#9790;</button>
     <?php if ($user): ?>
       <a<?= $base === '' && $currentPage === 'dashboard.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>dashboard.php">Dashboard</a>
+      <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
-      <form method="post" action="<?= e($base) ?>logout.php" style="display:inline"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form>
+      <a class="btn small ghost" href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
     <?php else: ?>
       <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
+      <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
       <a class="btn small ghost" href="<?= e($base) ?>login.php">Log in</a>
       <a class="btn small" href="<?= e($base) ?>register.php">Sign up</a>
     <?php endif; ?>

@@ -164,6 +164,24 @@ setup ka message dikhayenge, site baqi theek chalegi.
   access band hai; sirf thread owner ya admin login ke baad dekh sakta hai.
   Sirf JPG/PNG/WebP/GIF, max 2 MB.
 
+## Institute Plan (Monetization Phase 1)
+
+Academy ke saaray teachers ek package mein: `institute.php` landing + lead form
+(login zaroori nahi), Institute Plan 5 teachers aur Institute Plus 15 teachers
+(prices Admin > Settings se change hoti hain). **Rule: teacher limit sirf
+teachers ki hai, owner count nahi hota.**
+
+Setup: `git pull` ke baad phpMyAdmin mein apni database select karke
+**`database/update-institute-plan.sql`** import karo (dobara import safe hai).
+SQL import se pehle bhi site chalti hai, institute pages par setup notice dikhega.
+
+Flow: academy form bharti hai → Admin > Institutes > Leads mein lead aati hai →
+admin convert/activate karta hai (ya owner login karke
+`checkout.php?plan=institute` se payment screenshot bhejta hai, admin approve
+karta hai) → owner ko dashboard par **join code** milta hai → teachers signup par
+ya dashboard se code lagate hain → saari classes Pro khul jati hain.
+Limit full / ghalat / expired code par saaf error aata hai.
+
 ## PWA (app install)
 
 Site ab PWA hai: `manifest.webmanifest`, `sw.js` (service worker),

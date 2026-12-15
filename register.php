@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/institute.php';
 $base = ''; $pageTitle = 'Sign up';
-$pdo = db(); $error = null;
+$pdo = db(); $error = null; $codeErr = null;
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -18,6 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         elseif (strlen($pass) < 8) $error = 'Password kam se kam 8 characters ho.';
         elseif ($pass !== $pass2) $error = 'Password match nahi kar raha.';
         elseif (!empty($_POST['class_id']) && !in_array((int)$_POST['class_id'], array_map(fn($c) => (int)$c['id'], $classes), true)) $error = 'Class sahi select karo.';
+        elseif (trim(is_string($_POST['institute_code'] ?? null) ? $_POST['institute_code'] : '') !== ''
+            && !institute_code_precheck($pdo, $_POST['institute_code'], $codeErr)) $error = $codeErr;
         else {
             try {
                 $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
@@ -34,10 +36,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     trim($_POST['address'] ?? '') ?: null,
                     trim($_POST['mobile'] ?? '') ?: null,
                 ]);
+                $newUserId = (int)$pdo->lastInsertId();
                 session_regenerate_id(true);
                 unset($_SESSION['csrf']);
-                $_SESSION['user_id'] = (int)$pdo->lastInsertId();
-                flash('Account ban gaya. Welcome!');
+                $_SESSION['user_id'] = $newUserId;
+                $joinMsg = '';
+                $joinCode = trim(is_string($_POST['institute_code'] ?? null) ? $_POST['institute_code'] : '');
+                if ($joinCode !== '') {
+                    $joinErr = null;
+                    $inst = institute_join_by_code($pdo, ['id' => $newUserId], $joinCode, $joinErr);
+                    $joinMsg = $inst
+                        ? ' Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.'
+                        : ' Lekin institute join nahi hua: ' . $joinErr;
+                }
+                flash('Account ban gaya. Welcome!' . $joinMsg);
                 redirect('dashboard.php');
             } catch (PDOException $ex) {
                 $error = 'Ye email pehle se registered hai, ya data save nahi hua.';
@@ -74,6 +86,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <?php foreach ($classes as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['label']) ?></option><?php endforeach; ?>
   </select>
 </div>
+<label>Institute join code (agar academy ne diya hai, warna khaali chhodo)</label><input name="institute_code" maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase" value="<?= e($_POST['institute_code'] ?? ($_GET['code'] ?? '')) ?>">
 <label>City</label><input name="city" value="<?= e($_POST['city'] ?? '') ?>">
 <label>Email *</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
 <label>Mobile / WhatsApp</label><input name="mobile" value="<?= e($_POST['mobile'] ?? '') ?>">

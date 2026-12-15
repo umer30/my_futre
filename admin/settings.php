@@ -14,6 +14,12 @@ $fields = [
     'pro_valid_until' => 'Pro valid until (maslan: 31 July 2027)',
     'word_daily_limit' => 'Word download daily limit (Pro)',
     'support_email' => 'Support email',
+    'institute_price_early' => 'Institute Plan early-bird price (Rs)',
+    'institute_price' => 'Institute Plan regular price (Rs)',
+    'institute_plus_price_early' => 'Institute Plus early-bird price (Rs)',
+    'institute_plus_price' => 'Institute Plus regular price (Rs)',
+    'institute_teacher_limit' => 'Institute Plan teacher limit (owner alag)',
+    'institute_plus_teacher_limit' => 'Institute Plus teacher limit (owner alag)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
@@ -21,7 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $st = $pdo->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
     foreach ($fields as $key => $label) {
         $val = trim(is_string($_POST[$key] ?? null) ? $_POST[$key] : '');
-        if (str_starts_with($key, 'price_') || $key === 'word_daily_limit') {
+        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit') {
             $val = (string)max(0, (int)$val);
         }
         $st->execute([$key, $val]);
@@ -39,7 +45,7 @@ include __DIR__ . '/../includes/header.php';
 <form method="post"><?= csrf_field() ?>
 <?php foreach ($fields as $key => $label): ?>
 <label><?= e($label) ?></label>
-<input name="<?= e($key) ?>" value="<?= e(setting($key, '')) ?>">
+<input name="<?= e($key) ?>" value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15'][$key] ?? '')) ?>">
 <?php endforeach; ?>
 <p><button class="btn" type="submit">Save settings</button></p>
 </form>

@@ -22,6 +22,7 @@
         <a href="<?= e($base) ?>ready-tests.php">Ready Tests</a>
         <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
         <a href="<?= e($base) ?>plans.php">Pricing</a>
+        <a href="<?= e($base) ?>institute.php">Institute Plan</a>
         <?php if (function_exists('current_user') && current_user()): ?>
         <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
         <a href="<?= e($base) ?>support.php">Support</a>
@@ -38,8 +39,11 @@
   </div>
 </footer>
 <?php
-// Reuse the unread count already fetched by header.php; avoid a duplicate DB query.
-$fsUnread = isset($supportUnread) ? (int)$supportUnread : 0;
+$fsUnread = 0;
+if (function_exists('current_user') && function_exists('support_unread_count')) {
+    $fsUser = current_user();
+    if ($fsUser) $fsUnread = support_unread_count($fsUser);
+}
 ?>
 <a class="floating-support no-print" href="<?= e($base) ?>support.php" aria-label="Support chat">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2zm3 6.5h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
@@ -52,7 +56,6 @@ $fsUnread = isset($supportUnread) ? (int)$supportUnread : 0;
   <button id="pwa-install-btn" class="btn small" type="button">Install</button>
   <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
 </div>
-<?php if (is_file(__DIR__ . '/../assets/build/modern-ui.js')): ?><script src="<?= e($base) ?>assets/build/modern-ui.js" defer></script><?php endif; ?>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <!-- /PWA -->
 </body>

@@ -19,7 +19,6 @@ var PRECACHE = [
   'offline.html',
   'manifest.webmanifest',
   'assets/css/style.css',
-  'assets/css/modern-ui.css',
   'assets/js/pwa.js',
   'assets/icons/icon.php?size=192',
   'assets/icons/icon.php?size=512',

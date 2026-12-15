@@ -58,8 +58,9 @@ subfolder (`/my_futre/`) mein bhi sahi chalte hain.
   `has_active_subscription(user, classId)`, `is_pro_user()` — `includes/auth.php`.
 - Rule: chapter `is_free=1` (pehle 2/subject) sab ke liye; baqi active
   subscription wali class ke liye. Check hamesha server-side.
-- Institute membership se Pro milna **PLANNED** hai (Phase 1) — jab bane to
-  inhi functions mein add hoga, alag bypass nahi banana.
+- Institute membership se Pro: `has_institute_pro()` inhi functions mein hai —
+  active (non-expired) institute ka member saari classes mein Pro hai.
+  Tables na hon to guarded false, site nahi tootti.
 
 ## Payment flow (manual)
 Plans → `checkout.php` (class/bundle, method jazzcash/easypaisa, transaction ID,
@@ -67,6 +68,10 @@ screenshot upload) → `payments` row `pending` → admin `admin/payments.php` m
 screenshot dekh kar approve/reject → approve par `subscriptions` row active
 (expiry settings ki validity date, default 31 July 2027 pattern).
 Screenshot private hai: `admin/payment-file.php` se sirf admin ko milta hai.
+Institute payment bhi yahi flow hai: `checkout.php?plan=institute|institute_plus`
+→ `payments.plan_type` → admin approve par institute auto-activate + join code,
+refund par institute expire. Lead form `institute.php` se `institute_leads` mein
+jata hai, admin `admin/institutes.php` se convert/activate karta hai.
 
 ## Paper generation
 `pick_questions()` chapters/type/count ke hisaab se sawal chunta hai

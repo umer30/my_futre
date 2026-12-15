@@ -16,7 +16,7 @@ print ya Word mein.
 ## Users / roles (`users.role`)
 | Role | Kaun | Kya karta hai |
 |---|---|---|
-| `institute` | Academy owner | Paper apne naam se, teachers ke liye plan (Institute Plan PLANNED) |
+| `institute` | Academy owner | Paper apne naam se, Institute Plan owner (join code se teachers ko Pro) |
 | `teacher` | Subject teacher | Ready tests, apna paper, MCQ bank, schedule |
 | `student` | Talib ilm | Free chapters, MCQ practice, Pro se poora access |
 | `admin` | Umer | Payments approve, content CRUD, settings, support inbox |
@@ -50,7 +50,7 @@ print ya Word mein.
 - Admin CRUD: subjects, chapters, questions, ready tests, users, settings.
 
 ## PLANNED (abhi nahi hai)
-- Institute Plan + join_code (monetization Phase 1).
+- Institute Plan + join_code (monetization Phase 1) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
 - Teacher Referral + commission/payouts (Phase 2).
 - Short/long questions ki seeding (schema mein type hai, data sirf MCQ hai).
 - Email verification (`email_verified_at` column hai, flow nahi), Turnstile,

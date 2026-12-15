@@ -88,6 +88,11 @@ $classStyles = [
     <span><h3>Test Schedule</h3><p>Subjects aur start date chuno, poori dated test schedule ek saath print karo.</p><span class="pill">Free tool</span></span>
     <span class="chev">&rsaquo;</span>
   </a>
+  <a class="resource-card" href="institute.php">
+    <span class="res-tile blue">&#127979;</span>
+    <span><h3>Institute Plan</h3><p>Academy ke saaray teachers ek package mein, join code se sab ko Pro.</p><span class="pill">Academies ke liye</span></span>
+    <span class="chev">&rsaquo;</span>
+  </a>
   <a class="resource-card" href="e-sheet.php">
     <span class="res-tile pink">&#9998;</span>
     <span><h3>E-Sheet</h3><p>Practice ke liye printable answer sheet — bubble grid aur lined sections ke saath.</p><span class="pill">Free tool</span></span>

@@ -29,9 +29,33 @@ function require_admin(string $base = '../'): array {
     return $u;
 }
 
+/**
+ * Institute Plan: active (non-expired) institute ka member = Pro, saari classes.
+ * Tables na hon (SQL import pending) to chup chaap false — site nahi tootti.
+ */
+function has_institute_pro(?array $user): bool {
+    if (!$user) return false;
+    $pdo = db();
+    if (!$pdo) return false;
+    try {
+        $st = $pdo->prepare(
+            "SELECT COUNT(*) FROM institute_members m
+             JOIN institutes i ON i.id = m.institute_id
+             WHERE m.user_id = ? AND i.status = 'active'
+               AND (i.starts_at IS NULL OR i.starts_at <= NOW())
+               AND (i.expires_at IS NULL OR i.expires_at > NOW())"
+        );
+        $st->execute([(int)$user['id']]);
+        return (int)$st->fetchColumn() > 0;
+    } catch (Throwable $ex) {
+        return false;
+    }
+}
+
 function has_active_subscription(?array $user, int $classId): bool {
     if (!$user) return false;
     if (($user['role'] ?? '') === 'admin') return true;
+    if (has_institute_pro($user)) return true;
     $pdo = db();
     if (!$pdo) return false;
     $st = $pdo->prepare("SELECT COUNT(*) FROM subscriptions WHERE user_id = ? AND class_id = ? AND status = 'active' AND expires_at > NOW()");
@@ -48,6 +72,7 @@ function can_access_chapter(?array $user, array $chapter, int $classId): bool {
 function is_pro_user(?array $user): bool {
     if (!$user) return false;
     if (($user['role'] ?? '') === 'admin') return true;
+    if (has_institute_pro($user)) return true;
     $pdo = db();
     if (!$pdo) return false;
     $st = $pdo->prepare("SELECT COUNT(*) FROM subscriptions WHERE user_id = ? AND status = 'active' AND expires_at > NOW()");
