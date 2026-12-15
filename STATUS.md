@@ -122,8 +122,21 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Admin > Coupons mein used count 1 hona chahiye. SQL import se pehle
   checkout normal chalta hai, coupon field nahi dikhta.
 
+## Short/Long Subjective Seed Class 9+10 — bana diya, user-import pending (16 Dec 2026)
+- `database/seed-subjective-class9.sql` — 113 chapters x 8 = **904** sawal
+  (5 short 2 marks + 3 long 5 marks har chapter, English + Urdu).
+- `database/seed-subjective-class10.sql` — 108 chapters x 8 = **864** sawal.
+  Kul 1,768 subjective sawal, original, idempotent NOT EXISTS guard.
+- Paper generation pehle se short/long pull karta hai (make-test presets,
+  ready-test patterns Section B/C) — code change ki zaroorat nahi pari.
+- Literature/Tarjuma/Islamiyat sawal title/theme level ke hain; launch se
+  pehle human spot-review pending. 1st/2nd Year subjective abhi PLANNED hai.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein dono SQL import karo ->
+  Make Test se ek Class 9/10 paper banao (short/long ke saath) aur
+  Section B/C check karo.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. Short/long questions seeding (abhi sirf MCQ bhare hain).
+1. Short/long questions seeding 1st/2nd Year (Class 9/10 ho gaya, neeche dekho).
 2. Email verification, Cloudflare Turnstile captcha.
 3. Complete-file / subject bundle downloads.
 4. Google Sign-in (reference mein hai, hamaray paas nahi).

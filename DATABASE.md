@@ -60,6 +60,11 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     coupon DEMO20 (20%, max 100, per user 1; admin deactivate kar sakta hai,
     dobara import par wapas active nahi hota).
 
+13. `database/seed-subjective-class9.sql` — 904 short/long sawal (Class 9,
+    har chapter 5 short 2 marks + 3 long 5 marks).
+14. `database/seed-subjective-class10.sql` — 864 short/long sawal (Class 10).
+    1st/2nd Year subjective abhi planned hai.
+
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
 Bari files phpMyAdmin upload limit ki wajah se class-wise split hain.
@@ -71,6 +76,10 @@ JOIN chapters ch ON ch.id=q.chapter_id
 JOIN subjects s ON s.id=ch.subject_id
 JOIN classes c ON c.id=s.class_id GROUP BY c.name;
 SELECT COUNT(*) AS total_chapters FROM chapters;  -- 468 hona chahiye
+SELECT c.name, q.type, COUNT(*) AS total FROM questions q
+JOIN chapters ch ON ch.id=q.chapter_id
+JOIN subjects s ON s.id=ch.subject_id
+JOIN classes c ON c.id=s.class_id GROUP BY c.name, q.type;
 ```
 
 ## Referral balance rule
