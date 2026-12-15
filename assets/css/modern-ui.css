@@ -1,0 +1,8 @@
+/* Optional enhancements; existing style.css remains the primary design system. */
+.modern-search{display:grid;gap:6px;margin:12px 0 18px}
+.modern-search label{font-weight:700;font-size:14px}
+.modern-search-input{width:100%;max-width:560px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--input-bg);color:var(--ink);font:inherit}
+.modern-search-count{margin:0;color:var(--muted);font-size:13px}
+.list-card[hidden]{display:none!important}
+main.wrap.is-loading{opacity:.68;transition:opacity .12s ease;pointer-events:none}
+@media(prefers-reduced-motion:reduce){main.wrap.is-loading{transition:none}}
