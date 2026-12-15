@@ -27,3 +27,6 @@ table[data-table-filter] tr[hidden]{display:none!important}
 /* Compact searchable chapter list in the MCQ Bank. */
 .mcq-chapter-tools{margin-bottom:8px}
 [data-chapter-option][hidden]{display:none!important}
+
+.mcq-chapter-actions{display:flex;flex-wrap:wrap;gap:8px}
+.mcq-chapter-actions .btn{cursor:pointer}
