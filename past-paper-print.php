@@ -46,5 +46,6 @@ $qs = http_build_query([
     'bubble' => !empty($_POST['bubble']) ? 1 : 0,
     'layout' => $layout,
     'print' => 1,
+    'mode' => in_array($_POST['mode'] ?? '', ['colour', 'bw'], true) ? $_POST['mode'] : 'colour',
 ]);
 redirect('past-paper-view.php?' . $qs);

@@ -279,6 +279,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
   </div>
 </div>
+<script src="assets/js/print-flow.js"></script>
 <script>
 (function () {
   var modal = document.getElementById('pairing-dl-modal');
@@ -287,6 +288,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   var lastFocus = null;
   function open() {
     lastFocus = document.activeElement;
+    if (window.TSPrint) TSPrint.markOptions(modal);
     modal.hidden = false;
     document.body.style.overflow = 'hidden';
     document.getElementById('pairing-dl-close').focus();
@@ -304,10 +306,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   });
   modal.querySelectorAll('[data-print-mode]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var bw = btn.getAttribute('data-print-mode') === 'bw';
-      document.body.classList.toggle('print-bw', bw);
+      var mode = btn.getAttribute('data-print-mode');
+      if (window.TSPrint) TSPrint.remember(mode);
       close();
-      setTimeout(function () { window.print(); }, 60);
+      var go = function () {
+        document.body.classList.toggle('print-bw', mode === 'bw');
+        setTimeout(function () { window.print(); }, 60);
+      };
+      // Making the PDF progress; Cancel dabao to print nahi khulta.
+      if (window.TSPrint) TSPrint.making(go); else go();
     });
   });
   window.addEventListener('afterprint', function () {

@@ -136,7 +136,7 @@ include __DIR__ . '/includes/header.php';
       <h2 class="ppv-card-head">Download</h2>
       <?php if ($hasData): ?>
         <?php if ($downloadState === 'open'): ?>
-        <form method="post" action="past-paper-print.php" style="margin:0 0 12px">
+        <form method="post" action="past-paper-print.php" class="ppv-print-form" style="margin:0 0 12px">
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
           <input type="hidden" name="medium" value="<?= e($medium) ?>">
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
@@ -270,7 +270,7 @@ include __DIR__ . '/includes/header.php';
         <span id="ppv-zoom-label">100%</span>
         <button type="button" class="ppv-zoom-btn" id="ppv-zoom-in" aria-label="Zoom zyada karo">+</button>
         <?php if ($hasData && $downloadState === 'open'): ?>
-        <form method="post" action="past-paper-print.php" style="margin:0">
+        <form method="post" action="past-paper-print.php" class="ppv-print-form" style="margin:0">
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
           <input type="hidden" name="medium" value="<?= e($medium) ?>">
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
@@ -365,6 +365,29 @@ include __DIR__ . '/includes/header.php';
   </section>
 </div>
 
+<?php if ($hasData && $downloadState === 'open'): ?>
+<!-- Download PDF: Colour / Black & white popup -->
+<div class="pairing-dl-backdrop no-print" id="ppv-dl-modal" hidden>
+  <div class="pairing-dl-modal" role="dialog" aria-modal="true" aria-labelledby="ppv-dl-title">
+    <button class="pairing-dl-close" type="button" id="ppv-dl-close" aria-label="Band karo">&times;</button>
+    <div class="pairing-dl-eyebrow">DOWNLOAD PDF</div>
+    <h2 id="ppv-dl-title">Colour ya black &amp; white?</h2>
+    <p class="pairing-dl-note"><?php if ($isProClass): ?>Pro paper par aapke institute ka naam aur logo aayega.<?php else: ?>Free PDF par site ka mark (FREE SAMPLE) aayega. Pro par institute ka naam aur logo lag jayega.<?php endif; ?></p>
+    <div class="pairing-dl-options">
+      <button class="pairing-dl-option" type="button" data-print-mode="colour">
+        <span class="pairing-dl-preview colour" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <b>Colour</b><small>Jaisa screen par dikh raha hai</small>
+      </button>
+      <button class="pairing-dl-option" type="button" data-print-mode="bw">
+        <span class="pairing-dl-preview bw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <b>Black &amp; white</b><small>Har printer ke liye, kam ink lagegi</small>
+      </button>
+    </div>
+  </div>
+</div>
+<?php endif; ?>
+<script src="assets/js/print-flow.js"></script>
+
 <script>
 (function () {
   var zoom = 100;
@@ -394,6 +417,49 @@ include __DIR__ . '/includes/header.php';
     });
   }
 
+  // Download PDF: pehle Colour/Black & white popup, phir Making the PDF,
+  // Cancel par kuch submit nahi hota (limit bhi nahi khaati).
+  var dlModal = document.getElementById('ppv-dl-modal');
+  var pendingForm = null;
+  function closeDl() { if (dlModal) dlModal.hidden = true; }
+  document.querySelectorAll('.ppv-print-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      if (!dlModal || form.dataset.modeChosen) return;
+      e.preventDefault();
+      pendingForm = form;
+      if (window.TSPrint) TSPrint.markOptions(dlModal);
+      dlModal.hidden = false;
+      document.getElementById('ppv-dl-close').focus();
+    });
+  });
+  if (dlModal) {
+    document.getElementById('ppv-dl-close').addEventListener('click', closeDl);
+    dlModal.addEventListener('click', function (e) { if (e.target === dlModal) closeDl(); });
+    document.addEventListener('keydown', function (e) {
+      if (!dlModal.hidden && e.key === 'Escape') closeDl();
+    });
+    dlModal.querySelectorAll('[data-print-mode]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-print-mode');
+        if (window.TSPrint) TSPrint.remember(mode);
+        closeDl();
+        var submit = function () {
+          if (!pendingForm) return;
+          var input = pendingForm.querySelector('input[name="mode"]');
+          if (!input) {
+            input = document.createElement('input');
+            input.type = 'hidden'; input.name = 'mode';
+            pendingForm.appendChild(input);
+          }
+          input.value = mode;
+          pendingForm.dataset.modeChosen = '1';
+          pendingForm.submit();
+        };
+        if (window.TSPrint) TSPrint.making(submit); else submit();
+      });
+    });
+  }
+
   var tap = document.getElementById('ppv-tap');
   function reveal() {
     var frame = document.getElementById('ppv-frame');
@@ -412,7 +478,9 @@ include __DIR__ . '/includes/header.php';
   <?php if ($autoPrint): ?>
   // Download PDF ke baad wapas aaye hain: paper kholo aur print window lao.
   reveal();
+  <?php if (($_GET['mode'] ?? '') === 'bw'): ?>document.body.classList.add('print-bw');<?php endif; ?>
   setTimeout(function () { window.print(); }, 350);
+  window.addEventListener('afterprint', function () { document.body.classList.remove('print-bw'); });
   <?php endif; ?>
 })();
 </script>

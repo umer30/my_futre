@@ -845,3 +845,22 @@ html[data-theme="dark"] .ppv-pages{background:#052E22;color:#6EE7B7}
  .ppv-frame-wrap{width:100%!important}
  .ppv-fit .paper{font-size:12.5px;padding:8mm}
 }
+/* Download PDF: selected card + Last used badge + Making the PDF */
+.pairing-dl-option{position:relative}
+.pairing-dl-option.selected{border:2px solid var(--blue);box-shadow:0 10px 24px rgba(11,94,215,.18)}
+.dl-last-badge{position:absolute;top:-11px;right:14px;background:var(--blue);color:#fff;border-radius:99px;padding:2px 11px;font-size:11.5px;font-weight:900;letter-spacing:.03em}
+.making-backdrop{position:fixed;inset:0;z-index:160;background:rgba(7,20,38,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.making-modal{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 24px 60px rgba(11,31,58,.4);width:min(420px,100%);padding:30px 28px;text-align:center}
+.making-modal h2{margin:14px 0 6px;color:var(--navy)}
+.making-spinner{width:52px;height:52px;margin:0 auto;border-radius:50%;border:5px solid var(--track);border-top-color:var(--blue);animation:makingSpin .8s linear infinite}
+@keyframes makingSpin{to{transform:rotate(360deg)}}
+.making-step{color:var(--muted);font-weight:700;min-height:24px;margin:0 0 16px}
+.making-bar{height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+.making-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--bright));border-radius:99px;transition:width .05s linear}
+.making-pct{font-weight:900;color:var(--navy);font-size:20px;margin:10px 0 18px}
+.making-cancel{min-width:130px;justify-content:center}
+@media print{.making-backdrop{display:none!important}}
+@media print{
+ body.print-bw .paper{filter:grayscale(1)}
+ body.print-bw .paper h2,body.print-bw .paper h3,body.print-bw .paper p,body.print-bw .paper div{color:#000!important}
+}

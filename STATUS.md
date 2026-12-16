@@ -315,6 +315,15 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   -> user page se woh paper kholo -> medium/answer key/bubble/layout
   badlo, tap preview, Download PDF (print) aur Pro se Download Word check
   karo -> data ke baghair walay paper par Word wala note dekho.
+- **Colour/Black & white + Making the PDF (16 Dec):** structured paper ke
+  Download PDF par pehle Colour/Black & white popup (selected card blue
+  border, **Last used** badge, choice `localStorage` mein yaad — pairing
+  scheme popup par bhi wohi last-used), phir **Making the PDF** progress
+  modal (steps + %, takreeban 1 second, asal PDF browser print se banta
+  hai — lambi fake generation nahi), **Cancel** dabao to print/submit
+  nahi hota aur free limit bhi nahi khaati. B&W print grayscale + kam ink.
+  Uploaded asal PDF par ye popup nahi lagta (us ka rang badal nahi sakta).
+  Shared `assets/js/print-flow.js`, `sw.js` cache v20.
 
 ## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
