@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const path = location.pathname;
-  if (!/\/admin\/(classes|subjects)\.php$/.test(path)) return;
+  if (!/\/admin\\/(classes|subjects|chapters)\\.php$/.test(path)) return;
   const pageName = path.split('/').pop();
   const main = document.querySelector('.admin-main');
   if (!main) return;
@@ -41,7 +41,21 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 
   let selectedClass = 'all';
+  let selectedSubject = new URLSearchParams(location.search).get('subject_id') || '0';
   function applyClassFilter(){
+    if(pageName==='chapters.php'){
+      const cards=[...main.querySelectorAll('[data-subject-filter]')];
+      const rows=[...main.querySelectorAll('tr[data-chapter-subject]')];
+      rows.forEach(row=>{row.hidden=selectedSubject!=='0'&&row.dataset.chapterSubject!==selectedSubject;});
+      cards.forEach(card=>card.classList.toggle('is-selected',card.dataset.subjectFilter===selectedSubject));
+      const active=cards.find(card=>card.dataset.subjectFilter===selectedSubject);
+      const label=active?.querySelector('strong')?.textContent||'All Subjects';
+      const title=main.querySelector('#chapter-list-title'); const hint=main.querySelector('#chapter-list-hint');
+      const visible=rows.filter(row=>!row.hidden).length;
+      if(title) title.textContent=selectedSubject==='0'?'All Chapters':label+' Chapters';
+      if(hint) hint.textContent=visible+' chapters listed';
+      return;
+    }
     if(pageName!=='subjects.php') return;
     const cards=[...main.querySelectorAll('[data-class-filter]')];
     const rows=[...main.querySelectorAll('tr[data-subject-class]')];
@@ -54,6 +68,20 @@
     const visible=rows.filter(row=>!row.hidden).length;
     if(title) title.textContent=selectedClass==='all'?'All Subjects':label+' Subjects';
     if(count) count.textContent=visible+' subjects';
+  }
+  if(pageName==='chapters.php'){
+    main.querySelectorAll('[data-subject-filter]').forEach(card=>card.addEventListener('click',()=>{
+      selectedSubject=card.dataset.subjectFilter; applyClassFilter();
+    }));
+    applyClassFilter();
+    const addChapter=main.querySelector('#chapter-add-button');
+    const source=main.querySelector('.chapter-edit-source');
+    if(addChapter&&source){
+      const fresh=source.cloneNode(true); fresh.querySelector('input[name="action"]').value='add'; fresh.querySelector('input[name="id"]')?.remove();
+      const submit=fresh.querySelector('button[type="submit"],button:not([type])'); if(submit)submit.textContent='Save chapter';
+      addChapter.addEventListener('click',()=>{const form=fresh.cloneNode(true);if(selectedSubject!=='0'){const s=form.querySelector('select[name="subject_id"]');if(s)s.value=selectedSubject;}openModal(form,'Add chapter');});
+      source.remove();
+    }
   }
   if(pageName==='subjects.php'){
     main.querySelectorAll('[data-class-filter]').forEach(card=>card.addEventListener('click',()=>{
@@ -110,6 +138,15 @@
       });
       applyClassFilter();
     }
+    if(pageName==='chapters.php'){
+      const doc2=new DOMParser().parseFromString(html,'text/html');
+      const freshRows=doc2.querySelector('.admin-main table'); const currentRows=main.querySelector('.chapter-table-wrap table');
+      if(freshRows&&currentRows)currentRows.replaceWith(freshRows);
+      const chapterRows=[...main.querySelectorAll('tr[data-chapter-subject]')];
+      const counts={};chapterRows.forEach(row=>{const id=row.dataset.chapterSubject;counts[id]=(counts[id]||0)+1;});
+      main.querySelectorAll('[data-subject-filter]').forEach(card=>{const id=card.dataset.subjectFilter;const count=card.querySelector('.chapter-card-count');if(count)count.textContent=(id==='0'?chapterRows.length:(counts[id]||0))+' chapters';});
+      applyClassFilter();
+    }
   }
 
   main.addEventListener('click',async e=>{
@@ -124,7 +161,7 @@
       const doc=new DOMParser().parseFromString(await response.text(),'text/html');
       const form=doc.querySelector('.admin-main form[method="post"]');
       if(!form)throw new Error('Edit form was not found.');
-      openModal(form.cloneNode(true),pageName==='classes.php'?'Edit class':'Edit subject');
+      openModal(form.cloneNode(true),pageName==='classes.php'?'Edit class':pageName==='chapters.php'?'Edit chapter':'Edit subject');
     }catch(err){notify(err.message,true);}
     finally{editLink.textContent=oldText;}
   });
@@ -135,7 +172,9 @@
     e.preventDefault();
     const action=form.querySelector('input[name="action"]')?.value||'';
     const isDelete=action==='delete';
-    if(isDelete&&!confirm(pageName==='classes.php'?'Delete this class? Classes with subjects cannot be deleted.':'Delete this subject? Subjects with chapters cannot be deleted.'))return;
+    if(isDelete&&!confirm('Delete this chapter? Chapters with questions cannot be deleted.'))return;
+    if(action==='move'){}
+    if(isDelete&&!confirm(pageName==='classes.php'?'Delete this class? Classes with subjects cannot be deleted.':pageName==='chapters.php'?'Delete this chapter? Chapters with questions cannot be deleted.':'Delete this subject? Subjects with chapters cannot be deleted.'))return;
     const submit=form.querySelector('button[type="submit"],button:not([type])');
     const oldLabel=submit?.textContent;
     if(submit){submit.disabled=true;submit.textContent=isDelete?'Deleting…':'Saving…';}
