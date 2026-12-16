@@ -427,3 +427,10 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .google-signin{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 10px}
 .google-btn{min-height:44px;display:flex;justify-content:center}
 .google-note{margin:0;color:var(--muted);font-size:13.5px;text-align:center}
+
+/* Complete Files bundle */
+.bundle-paper{max-width:900px}
+.bundle-subject{margin-top:28px;border-bottom:2px solid #333;padding-bottom:6px}
+.bundle-chapter{margin-top:22px}
+.bundle-chapter h4{text-align:left;margin:16px 0 8px}
+@media print{.bundle-chapter{break-before:page}.bundle-chapter:first-of-type{break-before:auto}.bundle-subject{break-before:page}}

@@ -54,6 +54,7 @@ if ($showAnnounce) {
     <?php if ($user): ?>
       <a<?= $base === '' && $currentPage === 'dashboard.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>dashboard.php">Dashboard</a>
       <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
+      <a<?= $base === '' && $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
@@ -61,6 +62,7 @@ if ($showAnnounce) {
     <?php else: ?>
       <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
       <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
+      <a<?= $base === '' && $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
       <a class="btn small ghost" href="<?= e($base) ?>login.php">Log in</a>
       <a class="btn small" href="<?= e($base) ?>register.php">Sign up</a>
     <?php endif; ?>

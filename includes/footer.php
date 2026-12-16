@@ -23,6 +23,7 @@
         <a href="<?= e($base) ?>mcq-bank.php">MCQ Bank</a>
         <a href="<?= e($base) ?>plans.php">Pricing</a>
         <a href="<?= e($base) ?>institute.php">Institute Plan</a>
+        <a href="<?= e($base) ?>bundles.php">Complete Files</a>
         <a href="<?= e($base) ?>referral.php">Referral — commission kamao</a>
         <?php if (function_exists('current_user') && current_user()): ?>
         <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
@@ -57,7 +58,6 @@ if (function_exists('current_user') && function_exists('support_unread_count')) 
   <button id="pwa-install-btn" class="btn small" type="button">Install</button>
   <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
 </div>
-<script type="module" src="<?= e($base) ?>assets/build/modern-ui.js"></script>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <!-- /PWA -->
 </body>

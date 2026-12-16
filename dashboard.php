@@ -57,6 +57,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <a class="btn ghost small" href="make-test.php">Create your own test</a>
 <a class="btn ghost small" href="schedule.php">Test Schedule</a>
 <a class="btn ghost small" href="e-sheet.php">E-Sheet</a>
+<a class="btn ghost small" href="bundles.php">Complete Files</a>
 <?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn ghost small" href="admin/index.php">Admin panel</a>
 <a class="btn ghost small" href="admin/payments.php">Admin: Payments</a>
 <a class="btn ghost small" href="admin/settings.php">Admin: Settings</a><?php endif; ?></p>

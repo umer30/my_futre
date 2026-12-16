@@ -91,3 +91,4 @@ doosray boards (sirf Punjab Board), English-only curriculum.
 - Har chapter mein sawal maujood (MCQ done; short/long baad mein).
 - Payment approve honay par user ko baghair rukawat Pro mil jaye.
 - Paper print bilkul saaf A4 aaye, Urdu sahi dikhe.
+- Complete Files (`bundles.php`): subject/class complete file (MCQ+short+long, answer key), free preview 2 chapters/subject, Pro full + subject Word.

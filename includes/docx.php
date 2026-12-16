@@ -182,3 +182,118 @@ function build_paper_docx(array $opts): ?string {
     @unlink($tmp);
     return $bin === false ? null : $bin;
 }
+
+/** Package document body XML into .docx binary (shared by bundle builder). */
+function docx_package(string $body): ?string {
+    $document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+        . $body
+        . '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
+        . '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>'
+        . '</w:body></w:document>';
+    $styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+        . '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/>'
+        . '<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>'
+        . '<w:sz w:val="22"/><w:szCs w:val="22"/></w:rPr></w:style></w:styles>';
+    $contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+        . '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+        . '<Default Extension="xml" ContentType="application/xml"/>'
+        . '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
+        . '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>'
+        . '</Types>';
+    $rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
+        . '</Relationships>';
+    $docRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        . '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
+        . '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>'
+        . '</Relationships>';
+    $tmp = tempnam(sys_get_temp_dir(), 'docx');
+    if ($tmp === false) return null;
+    $zip = new ZipArchive();
+    if ($zip->open($tmp, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) { @unlink($tmp); return null; }
+    $zip->addFromString('[Content_Types].xml', $contentTypes);
+    $zip->addFromString('_rels/.rels', $rels);
+    $zip->addFromString('word/document.xml', $document);
+    $zip->addFromString('word/styles.xml', $styles);
+    $zip->addFromString('word/_rels/document.xml.rels', $docRels);
+    $zip->close();
+    $bin = file_get_contents($tmp);
+    @unlink($tmp);
+    return $bin === false ? null : $bin;
+}
+
+/**
+ * Complete subject file .docx: every chapter (page break per chapter),
+ * MCQ + short + long, answer key at end.
+ * $opts: subject, user, title, chapters [['chapter'=>row,'questions'=>rows]...], medium, answer_key
+ */
+function build_bundle_docx(array $opts): ?string {
+    if (!class_exists('ZipArchive')) return null;
+    $subject = $opts['subject'];
+    $user = $opts['user'] ?? null;
+    $medium = $opts['medium'] ?? 'dual';
+    $showEn = $medium !== 'urdu';
+    $showUr = $medium !== 'english';
+    $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
+    $body = docx_para((string)$instName, ['bold' => true, 'align' => 'center', 'size' => 32]);
+    if ($user && (!empty($user['address']) || !empty($user['phone']))) {
+        $body .= docx_para(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? '')), ['align' => 'center', 'size' => 20]);
+    }
+    $body .= docx_para(trim(($subject['class_label'] ?? '') . ' — ' . ($subject['name'] ?? '') . ' — ' . ($opts['title'] ?? 'Complete File')),
+        ['bold' => true, 'align' => 'center', 'size' => 26]);
+    $qtext = function (array $q, int $num) use ($showEn, $showUr): string {
+        $en = $showEn ? trim((string)($q['text_en'] ?? '')) : '';
+        $ur = $showUr ? trim((string)($q['text_ur'] ?? '')) : '';
+        $main = $en !== '' ? $en : $ur;
+        $xml = docx_para('Q' . $num . '. ' . $main . ' (' . ($q['marks'] ?? '') . ')', ['size' => 22, 'after' => 40]);
+        if ($en !== '' && $ur !== '') $xml .= docx_para($ur, ['size' => 22, 'rtl' => true, 'align' => 'right', 'after' => 40]);
+        return $xml;
+    };
+    $answerKeys = [];
+    foreach (($opts['chapters'] ?? []) as $idx => $item) {
+        $ch = $item['chapter'];
+        if ($idx > 0) $body .= '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+        $body .= docx_para('Chapter ' . ($ch['number'] ?? '') . ': ' . ($ch['title_en'] ?? ''), ['bold' => true, 'align' => 'center', 'size' => 26]);
+        if (!empty($ch['title_ur'])) $body .= docx_para((string)$ch['title_ur'], ['bold' => true, 'align' => 'center', 'size' => 24, 'rtl' => true]);
+        $mcqs = []; $shorts = []; $longs = []; $others = [];
+        foreach (($item['questions'] ?? []) as $q) {
+            if ($q['type'] === 'mcq') $mcqs[] = $q;
+            elseif ($q['type'] === 'short') $shorts[] = $q;
+            elseif ($q['type'] === 'long') $longs[] = $q;
+            else $others[] = $q;
+        }
+        if ($mcqs) {
+            $body .= docx_para('Section A — MCQs', ['bold' => true, 'align' => 'center', 'size' => 24]);
+            foreach ($mcqs as $i => $q) {
+                $body .= $qtext($q, $i + 1);
+                $qopts = json_decode($q['options_json'] ?? '{}', true) ?: [];
+                foreach (['A', 'B', 'C', 'D'] as $letter) {
+                    if (!isset($qopts[$letter])) continue;
+                    $en = $showEn ? trim((string)($qopts[$letter]['en'] ?? '')) : '';
+                    $ur = $showUr ? trim((string)($qopts[$letter]['ur'] ?? '')) : '';
+                    $body .= docx_para($letter . ') ' . trim($en . ($en !== '' && $ur !== '' ? ' — ' : '') . $ur), ['size' => 22, 'after' => 20]);
+                }
+            }
+            if (!empty($opts['answer_key'])) {
+                $keys = [];
+                foreach ($mcqs as $i => $q) $keys[] = ($i + 1) . ':' . ($q['correct_option'] ?? '-');
+                $answerKeys[] = 'Chapter ' . ($ch['number'] ?? '') . ' — ' . implode('  ', $keys);
+            }
+        }
+        foreach ([['Section B — Short Questions', $shorts], ['Section C — Long Questions', $longs], ['Section D — Other Questions', $others]] as [$heading, $list]) {
+            if (!$list) continue;
+            $body .= docx_para($heading, ['bold' => true, 'align' => 'center', 'size' => 24]);
+            foreach ($list as $i => $q) $body .= $qtext($q, $i + 1);
+        }
+    }
+    if ($answerKeys) {
+        $body .= '<w:p><w:r><w:br w:type="page"/></w:r></w:p>';
+        $body .= docx_para('MCQ Answer Key', ['bold' => true, 'align' => 'center', 'size' => 26]);
+        foreach ($answerKeys as $line) $body .= docx_para($line, ['size' => 22]);
+    }
+    return docx_package($body);
+}

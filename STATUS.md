@@ -159,9 +159,24 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   login test karo. Localhost origin `http://localhost` hai; LAN IP par
   nahi chalega, live par HTTPS domain origin lazmi hai.
 
+## Complete File Bundle — bana diya, user-test pending (16 Dec 2026)
+- `bundles.php`: har class ke subjects ki list (chapters + sawal counts).
+  Subject complete file = saray chapters ke MCQ + short + long, institute
+  naam/logo ke saath, chapter-wise page break, answer key aakhir mein.
+  Poori class ki complete file bhi Print/PDF se milti hai (streamed output,
+  chapter by chapter — memory safe).
+- **Gating:** Free/guest ko har subject ke pehle 2 (free) chapters preview +
+  locked count + Go Pro notice. Pro/institute member (has_active_subscription)
+  ko poori file. Subject ki Word (.docx) sirf Pro, maujooda rozana Word limit
+  (default 5/day, downloads table) lagti hai; class file Word nahi, sirf
+  Print/PDF (bohat bari hoti hai).
+- Header/footer/dashboard mein "Complete Files" link. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` -> Ctrl+F5 -> `bundles.php` kholo -> free
+  account se subject Print (2 chapters + locked notice) -> Pro account se
+  poori subject Print + Word -> ek class complete file Print check karo.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Email verification, Cloudflare Turnstile captcha.
-2. Complete-file / subject bundle downloads.
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;

@@ -48,3 +48,4 @@
 - `/api/` folder, JSON responses, session ya token auth, har endpoint par
   entitlement check server-side, versioning (`/api/v1/`).
 - Pehle PRD/STATUS update karo aur Umer se approval lo.
+- `bundles.php` POST (CSRF): action=print|word, subject_id ya class_id, medium, answer_key. Word sirf Pro subject file, daily limit.
