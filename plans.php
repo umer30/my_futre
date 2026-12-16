@@ -48,6 +48,12 @@ $owned = [];
 foreach ($classes as $c) $owned[(int)$c['id']] = $user ? has_active_subscription($user, (int)$c['id']) : false;
 $allOwned = $user && $classes && !in_array(false, $owned, true);
 $isAdmin = $user && (($user['role'] ?? '') === 'admin');
+// Deep link: class/subject page se Go Pro -> popup seedha khule, woh class select ho.
+$goPro = (($_GET['go'] ?? '') === 'pro');
+$preClassId = (int)($_GET['class_id'] ?? 0);
+if ($preClassId > 0 && !isset($owned[$preClassId])) $preClassId = 0; // ghalat id ignore
+$preOwned = $preClassId > 0 && !empty($owned[$preClassId]);
+$nextUrl = go_pro_url($preClassId);
 // Countdown sirf tab jab admin ne asal early-bird end date set ki ho aur woh future mein ho.
 $earlyEndsTs = 0;
 $earlyEndsRaw = trim(setting('early_bird_ends_at', ''));
@@ -152,7 +158,7 @@ include __DIR__ . '/includes/header.php';
       <?php elseif ($user): ?>
       <button type="button" class="btn plan-cta-btn" id="go-pro-btn">Go Pro — Rs <?= e(number_format($prices[1])) ?> se shuru</button>
       <?php else: ?>
-      <a class="btn plan-cta-btn" id="go-pro-guest" href="register.php">Go Pro — pehle free account banao</a>
+      <a class="btn plan-cta-btn" id="go-pro-guest" href="register.php?next=<?= e(urlencode($nextUrl)) ?>">Go Pro — pehle free account banao</a>
       <?php endif; ?>
     </p>
     <p class="plan-foot">Ek dafa payment, validity <?= e($validUntil) ?> tak. JazzCash / Easypaisa se payment, admin verify karke activate karta hai.</p>
@@ -355,7 +361,7 @@ include __DIR__ . '/includes/header.php';
     guest.addEventListener('click', function (ev) {
       ev.preventDefault();
       showToast('Pehle free account banao, phir Go Pro se class unlock karo.');
-      setTimeout(function () { window.location.href = 'register.php'; }, 900);
+      setTimeout(function () { window.location.href = 'register.php?next=' + encodeURIComponent(<?= json_encode($nextUrl) ?>); }, 900);
     });
   }
 
@@ -365,9 +371,10 @@ include __DIR__ . '/includes/header.php';
     tiles.forEach(function (t) {
       t.addEventListener('click', function () {
         showToast(<?= $user ? "'Ye classes pehle se Pro hain.'" : "'Pehle free account banao, phir bundle select karo.'" ?>);
-        <?php if (!$user): ?>setTimeout(function () { window.location.href = 'register.php'; }, 900);<?php endif; ?>
+        <?php if (!$user): ?>setTimeout(function () { window.location.href = 'register.php?next=' + encodeURIComponent(<?= json_encode($nextUrl) ?>); }, 900);<?php endif; ?>
       });
     });
+    <?php if ($goPro && !$user): ?>showToast('Pehle free account banao — phir ye class select hui milegi.');<?php endif; ?>
     return;
   }
 
@@ -499,9 +506,12 @@ include __DIR__ . '/includes/header.php';
     var first = form.querySelector('[data-step="' + n + '"] input:not([type="hidden"]):not([disabled]), [data-step="' + n + '"] select, [data-step="' + n + '"] button');
     if (first) first.focus();
   };
-  var openModal = function (preselect) {
+  var openModal = function (preselect, preselectClassId) {
     lastFocus = document.activeElement;
-    if (preselect) {
+    if (preselectClassId) {
+      boxes.forEach(function (b) { b.checked = parseInt(b.value, 10) === preselectClassId && !b.disabled; });
+      if (couponState) clearCoupon('');
+    } else if (preselect) {
       var free = boxes.filter(function (b) { return !b.disabled; });
       boxes.forEach(function (b) { b.checked = false; });
       free.slice(0, preselect).forEach(function (b) { b.checked = true; });
@@ -677,6 +687,14 @@ include __DIR__ . '/includes/header.php';
   });
 
   refresh();
+  // Deep link auto-open: class pehle se select, price/tiles refresh() se update.
+  <?php if ($goPro && $user && !$isAdmin && !$allOwned): ?>
+  <?php if ($preOwned): ?>
+  showToast('Ye class pehle se Pro hai.');
+  <?php else: ?>
+  openModal(0, <?= (int)$preClassId ?>);
+  <?php endif; ?>
+  <?php endif; ?>
 })();
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

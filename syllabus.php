@@ -17,9 +17,9 @@ include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
 <h1>Syllabus Division</h1>
-<form data-ajax-form method="get" class="no-print">
+<form method="get" class="no-print">
   <label>Subject select karo</label>
-  <select name="subject_id" onchange="this.form.requestSubmit()">
+  <select name="subject_id" onchange="this.form.submit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $subjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
@@ -66,7 +66,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <?php foreach ($sets as [$label, $cat, $list]): if (!$list) continue; ?>
 <h2><?= e($label) ?> — Chapters <?= $list ? e($list[0]['number']) . '–' . e($list[count($list) - 1]['number']) : '—' ?></h2>
 <p><a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($label) ?> ready tests dekho</a></p>
-<table data-table-filter>
+<table>
 <tr><th>Chapter</th><th>Title</th><th>Group</th><th>Access</th><th></th></tr>
 <?php foreach ($list as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
 <tr>
@@ -80,7 +80,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
       <a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">Chapter test</a> ·
       <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">MCQ</a> ·
       <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">Test banao</a>
-      <?php else: ?><a href="plans.php">Go Pro</a><?php endif; ?></td>
+      <?php else: ?><a href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro</a><?php endif; ?></td>
 </tr>
 <?php endforeach; ?>
 </table>

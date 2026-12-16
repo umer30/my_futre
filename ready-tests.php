@@ -54,7 +54,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </div>
 <form method="get" class="no-print">
   <label>Ya subject seedha select karo</label>
-  <select name="subject_id" onchange="this.form.requestSubmit()">
+  <select name="subject_id" onchange="this.form.submit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>"><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
@@ -69,19 +69,18 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>
   <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank</a>
   <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Create your own</a>
-  <?php if (!$hasPro): ?><a href="plans.php">Go Pro</a><?php endif; ?>
+  <?php if (!$hasPro): ?><a href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro</a><?php endif; ?>
 </div>
 <div class="cat-tabs">
   <a class="<?= $category === '' ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Sab (<?= array_sum($counts) ?>)</a>
   <?php foreach ($categories as $cat): ?>
-  <a data-ajax-nav class="<?= $category === $cat ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($catLabels[$cat]) ?> (<?= (int)($counts[$cat] ?? 0) ?>)</a>
+  <a class="<?= $category === $cat ? 'active' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($catLabels[$cat]) ?> (<?= (int)($counts[$cat] ?? 0) ?>)</a>
   <?php endforeach; ?>
 </div>
 
 <?php if (!$tests): ?>
 <div class="alert">Is subject/category mein abhi ready tests nahi hain. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab subjects ke ready tests ban jayenge.</div>
 <?php else:
-  ?><div id="ready-test-filter"></div><?php
   $grouped = [];
   foreach ($tests as $t) $grouped[$t['category']][] = $t;
   foreach ($categories as $cat): if (empty($grouped[$cat])) continue; ?>
@@ -89,7 +88,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <div class="list-grid">
 <?php foreach ($grouped[$cat] as $t): $open = can_access_ready_test($user, $t, (int)$subject['class_id']);
   $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chCount = is_array($chIds) ? count($chIds) : 0; ?>
-<div class="list-card" data-test-card>
+<div class="list-card">
   <span class="ch-num"><?= $chCount ?: '&#128196;' ?></span>
   <div class="lc-main" style="flex:1">
     <div class="lc-title"><?= e($t['title']) ?></div>
@@ -100,7 +99,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
     <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
     <?php else: ?><span class="badge lock">Pro</span><?php endif; ?>
     <?php if ($open): ?><a class="btn small" href="ready-test.php?id=<?= (int)$t['id'] ?>">View</a>
-    <?php else: ?><a class="btn small amber" href="plans.php">&#128274; Go Pro</a><?php endif; ?>
+    <?php else: ?><a class="btn small amber" href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">&#128274; Go Pro</a><?php endif; ?>
   </div>
 </div>
 <?php endforeach; ?></div><?php endforeach; endif; ?>

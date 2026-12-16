@@ -45,7 +45,7 @@ foreach ($subjects as $s) { $totalReady += (int)$s['ready_count']; $totalQ += (i
 <div class="action-row">
   <a class="btn ghost small" href="schedule.php?class_id=<?= (int)$class['id'] ?>">Test Schedule</a>
   <a class="btn ghost small" href="e-sheet.php">E-Sheet</a>
-  <a class="btn small amber" href="plans.php">Go Pro</a>
+  <a class="btn small amber" href="<?= e(go_pro_url((int)$class['id'])) ?>">Go Pro</a>
 </div>
 <?php if (!$subjects): ?><div class="alert">Abhi subjects seed nahi hue. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab classes ke subjects aur chapters aa jayenge.</div><?php endif; ?>
 <div class="step-label"><span class="dot"><b>1</b></span><span>Choose a subject</span></div>

@@ -460,3 +460,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 Umer Roman Urdu + English technical terms mein short messages likhta hai.
 Jawab usi register mein, short, practical, copy-paste commands ke saath.
 Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
+
+## Go Pro class-context preselection — bana diya, user-test pending (16 Dec 2026)
+- Class/subject (locked chapter samait)/ready-tests/ready-test/syllabus pages
+  ke Go Pro links ab `plans.php?go=pro&class_id=N` deep link hain
+  (`go_pro_url()` helper): logged-in user ke liye plans par popup seedha
+  khul jata hai aur wohi class pehle se select hoti hai (price, bundle
+  tiles, footer sab update). Extra click (plans top -> phir Go Pro) khatam.
+- Ghalat class_id ignore hota hai; class pehle se Pro ho to toast
+  "Ye class pehle se Pro hai" aur popup nahi khulta. Header Go Pro par
+  koi preselect nahi (pehle jaisa).
+- Guest: Go Pro -> register (`next` sirf apni plans Go Pro URL allow hai,
+  open redirect nahi) -> account banne/login ke baad wapas plans popup
+  usi class select ke saath. `sw.js` cache v22. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` -> Ctrl+F5 -> Class 9 -> koi subject ->
+  locked chapter par Go Pro: popup khula aur 9th select hona chahiye.
+  Guest account se bhi yehi flow check karo.

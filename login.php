@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/google.php';
 $base = ''; $pageTitle = 'Log in';
 $pdo = db(); $error = null;
+$nextUrl = safe_go_pro_next($_POST['next'] ?? ($_GET['next'] ?? ''));
 if (!empty($_SESSION['google_error'])) { $error = (string)$_SESSION['google_error']; unset($_SESSION['google_error']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
@@ -29,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             unset($_SESSION['csrf']);
             $_SESSION['user_id'] = (int)$u['id'];
             try { $pdo->prepare('DELETE FROM login_attempts WHERE email=? AND ip=?')->execute([$email, $ip]); } catch (Throwable $ex) {}
-            redirect(($u['role'] ?? '') === 'admin' ? 'admin/index.php' : 'dashboard.php');
+            redirect(($u['role'] ?? '') === 'admin' ? 'admin/index.php' : ($nextUrl !== '' ? $nextUrl : 'dashboard.php'));
         }
         if (!$locked) {
             try { $pdo->prepare('INSERT INTO login_attempts (email,ip) VALUES (?,?)')->execute([$email, $ip]); } catch (Throwable $ex) {}
@@ -46,11 +47,12 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <h1>Log in</h1>
 <form method="post">
 <?= csrf_field() ?>
+<input type="hidden" name="next" value="<?= e($nextUrl) ?>">
 <label>Email</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
 <label>Password</label><input type="password" name="password" required>
 <p><button class="btn" type="submit">Log in</button></p>
 </form>
 <?= google_button_html($pdo, 'login') ?>
-<p><a href="forgot-password.php">Forgot password?</a> · Account nahi hai? <a href="register.php">Sign up</a></p>
+<p><a href="forgot-password.php">Forgot password?</a> · Account nahi hai? <a href="register.php<?= $nextUrl !== '' ? '?next=' . e(urlencode($nextUrl)) : '' ?>">Sign up</a></p>
 </div>
 <?php include __DIR__ . '/includes/footer.php'; ?>

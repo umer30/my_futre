@@ -4,6 +4,7 @@ require_once __DIR__ . '/includes/referral.php';
 require_once __DIR__ . '/includes/google.php';
 $base = ''; $pageTitle = 'Sign up';
 $pdo = db(); $error = null; $codeErr = null;
+$nextUrl = safe_go_pro_next($_POST['next'] ?? ($_GET['next'] ?? ''));
 if (!empty($_SESSION['google_error'])) { $error = (string)$_SESSION['google_error']; unset($_SESSION['google_error']); }
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
 
@@ -64,7 +65,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         : ' Lekin institute join nahi hua: ' . $joinErr;
                 }
                 flash('Account ban gaya. Welcome!' . $joinMsg . ($refNote ? ' ' . $refNote : ''));
-                redirect('dashboard.php');
+                redirect($nextUrl !== '' ? $nextUrl : 'dashboard.php');
             } catch (PDOException $ex) {
                 $error = 'Ye email pehle se registered hai, ya data save nahi hua.';
             }
@@ -82,6 +83,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <form method="post">
 <?= csrf_field() ?>
 <input type="hidden" name="ref" value="<?= e($refCode) ?>">
+<input type="hidden" name="next" value="<?= e($nextUrl) ?>">
 <label>Account type</label>
 <select name="role" id="role">
   <option value="institute">Institute</option>

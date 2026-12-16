@@ -50,7 +50,7 @@ $testTypes = [
     <span class="eyebrow"><?= e($subject['class_label']) ?></span>
     <h1><?= e($subject['name']) ?></h1>
     <p><?= count($chapters) ?> chapters · pehle 2 free<?php if ($hasPro): ?> · Pro active hai<?php endif; ?></p>
-    <?php if (!$hasPro): ?><a class="btn-white" href="plans.php">Go Pro — saray chapters kholo</a><?php endif; ?>
+    <?php if (!$hasPro): ?><a class="btn-white" href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro — saray chapters kholo</a><?php endif; ?>
   </div>
   <div class="banner-stats">
     <span class="glass-stat"><b><?= count($chapters) ?></b><span>Chapters</span></span>
@@ -122,7 +122,7 @@ $testTypes = [
       <a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=chapter&chapter_id=<?= (int)$ch['id'] ?>">View test</a>
       <a class="btn ghost small" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>&chapter_id=<?= (int)$ch['id'] ?>">MCQ</a>
       </span>
-    <?php else: ?><a class="btn small amber" href="plans.php">&#128274; Go Pro</a><?php endif; ?>
+    <?php else: ?><a class="btn small amber" href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">&#128274; Go Pro</a><?php endif; ?>
   </div>
 </div>
 <?php endforeach; ?>

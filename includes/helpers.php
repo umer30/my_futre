@@ -36,6 +36,17 @@ function csrf_check(): void {
 }
 
 function flash(string $msg): void { $_SESSION['flash'] = $msg; }
+
+/** Go Pro deep link: plans popup seedha khule, class pehle se select ho. */
+function go_pro_url(int $classId = 0): string {
+    return 'plans.php?go=pro' . ($classId > 0 ? '&class_id=' . $classId : '');
+}
+
+/** Sirf apni plans Go Pro wali return URL allow hai (open redirect nahi). */
+function safe_go_pro_next($raw): string {
+    if (!is_string($raw)) return '';
+    return preg_match('/^plans\.php\?go=pro(?:&class_id=\d+)?$/', $raw) ? $raw : '';
+}
 function take_flash(): ?string {
     $m = $_SESSION['flash'] ?? null;
     unset($_SESSION['flash']);

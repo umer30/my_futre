@@ -34,7 +34,7 @@ if (!can_access_ready_test($user, $test, (int)$subject['class_id'])) {
 <p><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Ready Tests</a> / <?= e($test['title']) ?></p>
 <h1><?= e($test['title']) ?></h1>
 <div class="alert err">Ye <b>Pro</b> test hai aur aapke account par <?= e($subject['class_label']) ?> ki active subscription nahi hai.
-<a href="plans.php">Plans dekho / Go Pro</a> — payment approve hone ke baad ye test khul jayega.</div>
+<a href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro — <?= e($subject['class_label']) ?> unlock karo</a> — payment approve hone ke baad ye test khul jayega.</div>
     <?php
     include __DIR__ . '/includes/footer.php'; exit;
 }
