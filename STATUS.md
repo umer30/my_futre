@@ -325,6 +325,32 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Uploaded asal PDF par ye popup nahi lagta (us ka rang badal nahi sakta).
   Shared `assets/js/print-flow.js`, `sw.js` cache v20.
 
+## Paper print design board-style — bana diya, user-test pending (16 Dec 2026)
+- Umer ne download ki hui past-paper PDF bheji, paper waisa hi chahiye:
+  login user ke school/college ka naam, logo, shehar paper par aaye.
+- Shared `render_paper()` (`includes/paper.php`) board-style ho gaya, is liye
+  **structured past paper, ready test, make-test aur MCQ bank** sab par naya
+  design hai: Page 1 objective (logo box, institute naam, shehar, OBTAINED
+  MARKS box out of objective marks, navy/gold title bar subject·class | title
+  | board, Name/Roll/Paper Code/Marks/Time, syllabus line, Urdu note,
+  ANSWER SHEET bubble grid, MCQ table D C B A | Questions | No RTL order,
+  har cell mein Urdu upar English neeche), Page 2 subjective (Part-I short
+  groups Q2/Q3/Q4 attempt any FIVE of eight jab 16+ shorts hon ya pattern
+  attempt data ho, Part-II long, English left Urdu right, institute logo ka
+  faint watermark), Page 3 answer key (ANSWER KEY · MCQS, For teachers,
+  test naam + numbered answers table). Har hissa alag print page.
+- Data-driven: obtained/marks objective aur subjective alag, time pattern se
+  ya marks ratio se (12 MCQ = 15 min, 48 subjective = 1:45), paper code
+  existing code (past paper PP-id), attempt rules pattern/admin data se,
+  na ho to board default (short 5/8, past-paper long (a)/(b) pairs attempt
+  ek kam). Medium/answer-key/bubble/layout toggles aur Colour/B&W barkarar.
+  Free par FREE SAMPLE mark + footer note, Pro par sirf institute branding.
+- **Koi SQL nahi.** `sw.js` cache v21.
+- **Umer ke steps:** `git pull` -> Ctrl+F5 -> structured past paper kholo
+  (profile mein institute naam/logo/shehar set ho) -> preview + Download PDF
+  Colour aur B&W dono check karo -> ready test aur make-test paper bhi ek
+  ek check karo ke design theek hai aur kuch toota nahi.
+
 ## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
   class+subject+session_year) + `pairing_scheme_rows` (FK cascade),

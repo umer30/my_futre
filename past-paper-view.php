@@ -325,11 +325,14 @@ include __DIR__ . '/includes/header.php';
           <?php render_paper([
               'subject' => ['class_label' => $paper['class_label'], 'name' => $paper['subject_name']],
               'user' => $user,
-              'title' => trim($boardLabel . ' ' . (int)$paper['year'] . ' ' . $groupLabel) . ' — Past Paper',
+              'title' => trim($boardLabel . ' ' . (int)$paper['year'] . ' ' . $groupLabel) . ' Past Paper',
               'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'],
               'longs' => $parts['longs'], 'others' => $parts['others'],
-              'total_marks' => $counts['marks'], 'time' => 0, 'medium' => $medium,
+              'total_marks' => 0, 'time' => 0, 'medium' => $medium,
               'answer_key' => $answerKey, 'bubble_sheet' => $bubble,
+              'board_label' => $boardLabel,
+              'syllabus_line' => 'Past Paper ' . (int)$paper['year'] . ($groupLabel !== '' ? ' · ' . $groupLabel : ''),
+              'long_parts' => true,
               'code' => 'PP-' . (int)$paper['id'],
               'watermarked' => !$isProClass,
           ]); ?>

@@ -131,9 +131,20 @@ function word_download_form(?array $user, int $classId, string $code, string $me
 }
 
 /**
- * Render a printable paper. $opts keys:
- * subject, user, title, mcqs, shorts, longs, others, total_marks, time, medium,
- * answer_key, code, watermarked, attempt_note, bubble_sheet (bool)
+ * Render a printable board-style paper (shared: ready tests, MCQ bank,
+ * make-test, structured past papers). Layout pages:
+ *  1) Objective — institute header + obtained-marks box, navy/gold title bar,
+ *     Name/Roll/Paper Code/Marks/Time line, Urdu note, bubble ANSWER SHEET,
+ *     MCQ table (dual/Urdu: D C B A | Questions | No — RTL order).
+ *  2) Subjective — same header, Part-I short groups (attempt any FIVE of
+ *     eight when grouped), Part-II long questions, English left / Urdu right,
+ *     faint institute-logo watermark.
+ *  3) Answer key — header + ANSWER KEY title bar + numbered answers table.
+ * $opts keys: subject, user, title, mcqs, shorts, longs, others, total_marks,
+ * time, medium, answer_key, code, watermarked, attempt_note, bubble_sheet,
+ * board_label (title-bar right), syllabus_line, short_attempt, short_total,
+ * long_attempt, long_total, long_parts (pair longs as (a)/(b) of one question),
+ * objective_time, subjective_time (minutes; derived when missing).
  */
 function render_paper(array $opts): void {
     $subject = $opts['subject'];
@@ -141,84 +152,273 @@ function render_paper(array $opts): void {
     $medium = $opts['medium'] ?? 'dual';
     $showEn = $medium !== 'urdu';
     $showUr = $medium !== 'english';
-    $mcqs = $opts['mcqs'] ?? [];
-    $shorts = $opts['shorts'] ?? [];
-    $longs = $opts['longs'] ?? [];
-    $others = $opts['others'] ?? [];
-    $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
-    $totalMarks = $opts['total_marks'] ?? 0;
-    ?>
-<div class="paper">
-  <?php if (!empty($opts['watermarked'])): ?><div class="watermark">FREE SAMPLE</div><?php endif; ?>
-  <?php if ($user && !empty($user['logo_path'])): ?><p style="text-align:center"><img src="<?= e($user['logo_path']) ?>" alt="logo" style="max-height:70px"></p><?php endif; ?>
-  <h2><?= e($instName) ?></h2>
-  <?php if ($user && (!empty($user['address']) || !empty($user['phone']))): ?><h3><?= e($user['address'] ?? '') ?> <?= e($user['phone'] ?? '') ?></h3><?php endif; ?>
-  <h3><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?><?= !empty($opts['title']) ? ' — ' . e($opts['title']) : '' ?></h3>
-  <div class="meta">
-    <span>Name: ____________</span><span>Roll No: ______</span><span>Section: ______</span><span>Date: __________</span>
-  </div>
-  <div class="meta">
-    <span>Total Marks: <?= e(rtrim(rtrim(number_format((float)$totalMarks, 2), '0'), '.')) ?></span>
-    <?php if (!empty($opts['time'])): ?><span>Time: <?= (int)$opts['time'] ?> minutes</span><?php endif; ?>
-    <span>Obtained: ______</span><span>Paper Code: <?= e($opts['code'] ?? '-') ?></span>
-  </div>
-  <?php if (!empty($opts['attempt_note'])): ?><p><i><?= e($opts['attempt_note']) ?></i></p><?php endif; ?>
+    $mcqs = array_values($opts['mcqs'] ?? []);
+    $shorts = array_values($opts['shorts'] ?? []);
+    $longs = array_values($opts['longs'] ?? []);
+    $others = array_values($opts['others'] ?? []);
+    $instName = trim((string)($user['institute_name'] ?? '')) ?: trim((string)($user['name'] ?? '')) ?: 'Your Institute Name';
+    $city = trim((string)($user['city'] ?? ''));
+    $addrLine = trim(trim((string)($user['address'] ?? '')) . ' ' . trim((string)($user['phone'] ?? '')));
+    $logo = $user['logo_path'] ?? null;
+    $watermarked = !empty($opts['watermarked']);
+    $code = (string)($opts['code'] ?? '-');
+    $title = trim((string)($opts['title'] ?? '')) ?: 'Test Paper';
+    $rightLabel = trim((string)($opts['board_label'] ?? '')) ?: 'Test Series';
+    $syllabus = trim((string)($opts['syllabus_line'] ?? ''));
+    $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2), '0'), '.');
+    $sum = fn(array $list) => array_sum(array_map(fn($q) => (float)($q['marks'] ?? 0), $list));
 
-  <?php if ($mcqs && !empty($opts['bubble_sheet'])): ?>
-  <h3>MCQ Bubble Sheet</h3>
-  <table class="bubble-grid">
-    <tr><th>Q</th><th>A</th><th>B</th><th>C</th><th>D</th><th>Q</th><th>A</th><th>B</th><th>C</th><th>D</th></tr>
-    <?php for ($i = 0; $i < count($mcqs); $i += 2): ?>
-    <tr>
-      <td><?= $i + 1 ?></td><td>○</td><td>○</td><td>○</td><td>○</td>
-      <?php if (isset($mcqs[$i + 1])): ?><td><?= $i + 2 ?></td><td>○</td><td>○</td><td>○</td><td>○</td>
-      <?php else: ?><td></td><td></td><td></td><td></td><td></td><?php endif; ?>
-    </tr>
-    <?php endfor; ?>
-  </table>
-  <?php endif; ?>
+    // Short groups: board papers ask Q2/Q3/Q4, eight each, attempt any five.
+    $shortAttemptTotal = (int)($opts['short_attempt'] ?? 0);
+    $shortGroups = [];
+    if (count($shorts) >= 16) {
+        foreach (array_chunk($shorts, 8) as $chunk) $shortGroups[] = $chunk;
+    } elseif ($shorts) {
+        $shortGroups[] = $shorts;
+    }
+    $groupCount = max(1, count($shortGroups));
+    $attemptPerGroup = [];
+    foreach ($shortGroups as $gi => $chunk) {
+        if ($shortAttemptTotal > 0 && $shortAttemptTotal < count($shorts)) {
+            $attemptPerGroup[$gi] = max(1, (int)round($shortAttemptTotal / $groupCount));
+        } elseif (count($chunk) === 8 && count($shorts) >= 16) {
+            $attemptPerGroup[$gi] = 5; // board default jab pattern data na ho
+        } else {
+            $attemptPerGroup[$gi] = count($chunk);
+        }
+        $attemptPerGroup[$gi] = min($attemptPerGroup[$gi], count($chunk));
+    }
+
+    // Long questions: past papers mein (a)/(b) parts pairs mein aate hain.
+    $longParts = !empty($opts['long_parts']) && count($longs) >= 2;
+    $longGroups = $longParts ? array_chunk($longs, 2) : array_map(fn($q) => [$q], $longs);
+    $longAttempt = (int)($opts['long_attempt'] ?? 0);
+    if ($longAttempt <= 0 || $longAttempt > count($longGroups)) {
+        $longAttempt = ($longParts && count($longGroups) >= 3) ? count($longGroups) - 1 : count($longGroups);
+    }
+
+    // Effective section marks (choice ho to sirf attempted share).
+    $objMarks = $sum($mcqs);
+    $shortMarks = 0.0;
+    foreach ($shortGroups as $gi => $chunk) {
+        $per = count($chunk) ? $sum($chunk) / count($chunk) : 0;
+        $shortMarks += $per * $attemptPerGroup[$gi];
+    }
+    $longMarks = 0.0;
+    if ($longGroups) {
+        $groupMarks = array_map(fn($g) => $sum($g), $longGroups);
+        $longMarks = (array_sum($groupMarks) / count($groupMarks)) * $longAttempt;
+    }
+    $otherMarks = $sum($others);
+    $subjMarks = $shortMarks + $longMarks + $otherMarks;
+    $totalMarks = (float)($opts['total_marks'] ?? 0);
+    if ($totalMarks <= 0) $totalMarks = $objMarks + $subjMarks;
+
+    // Time: caller de to wohi, warna marks se andaza (12 MCQ = 15 min,
+    // 48 subjective marks = 1:45 — board ratio).
+    $time = (int)($opts['time'] ?? 0);
+    $objTime = (int)($opts['objective_time'] ?? 0);
+    $subjTime = (int)($opts['subjective_time'] ?? 0);
+    if ($objTime <= 0 && $mcqs) $objTime = max(5, (int)(ceil(count($mcqs) * 1.25 / 5) * 5));
+    if ($subjTime <= 0 && $subjMarks > 0) $subjTime = max(15, (int)(round($subjMarks * 2.2 / 5) * 5));
+    if ($time > 0 && $mcqs && $subjMarks > 0 && empty($opts['objective_time']) && empty($opts['subjective_time'])) {
+        // Caller ka total time pattern se hai — marks ke hisaab se baant do.
+        $share = $totalMarks > 0 ? $objMarks / $totalMarks : 0.2;
+        $objTime = max(5, (int)(round($time * $share / 5) * 5));
+        $subjTime = max(5, $time - $objTime);
+    }
+    $fmtTime = function (int $min): string {
+        if ($min < 60) return $min . ' min';
+        $h = intdiv($min, 60); $m = $min % 60;
+        return $h . ':' . str_pad((string)$m, 2, '0', STR_PAD_LEFT) . ' Hours';
+    };
+    $words = [1 => 'ONE', 2 => 'TWO', 3 => 'THREE', 4 => 'FOUR', 5 => 'FIVE', 6 => 'SIX', 7 => 'SEVEN', 8 => 'EIGHT', 9 => 'NINE', 10 => 'TEN'];
+    $roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
+    $classLabel = (string)($subject['class_label'] ?? '');
+    $subjectName = (string)($subject['name'] ?? '');
+
+    $header = function (?float $obtainedOf) use ($instName, $city, $addrLine, $logo, $subjectName, $classLabel, $title, $rightLabel, $fmt, $watermarked) {
+        ?>
+  <div class="bp-head">
+    <div class="bp-logo"><?php if ($logo): ?><img src="<?= e($logo) ?>" alt="logo"><?php else: ?><span><?= e(mb_strtoupper(mb_substr($instName, 0, 1))) ?></span><?php endif; ?></div>
+    <div class="bp-inst">
+      <div class="bp-inst-name"><?= e(mb_strtoupper($instName)) ?></div>
+      <?php if ($city !== ''): ?><div class="bp-city">&#128205; <?= e($city) ?></div>
+      <?php elseif ($addrLine !== ''): ?><div class="bp-city"><?= e($addrLine) ?></div><?php endif; ?>
+    </div>
+    <?php if ($obtainedOf !== null): ?>
+    <div class="bp-obtained"><div class="bp-obtained-head">OBTAINED MARKS</div><div class="bp-obtained-box"></div><div class="bp-obtained-foot">out of <?= e($fmt($obtainedOf)) ?></div></div>
+    <?php else: ?><div class="bp-obtained-spacer"></div><?php endif; ?>
+  </div>
+  <div class="bp-titlebar">
+    <span class="bp-tb-left"><?= e(mb_strtoupper($subjectName . ($classLabel !== '' ? ' · ' . $classLabel : ''))) ?></span>
+    <span class="bp-tb-mid"><?= e(mb_strtoupper($title)) ?></span>
+    <span class="bp-tb-right"><?= e($rightLabel) ?></span>
+  </div>
+        <?php
+    };
+    $metaLine = function (float $marks, int $minutes) use ($code, $fmt, $fmtTime, $syllabus) {
+        ?>
+  <div class="bp-meta">
+    <span>Name: <i class="bp-line bp-line-wide"></i></span>
+    <span>Roll No: <i class="bp-line"></i></span>
+    <span>Paper Code: <b><?= e($code) ?></b></span>
+    <span>Marks: <b><?= e($fmt($marks)) ?></b></span>
+    <?php if ($minutes > 0): ?><span>Time: <b><?= e($fmtTime($minutes)) ?></b></span><?php endif; ?>
+  </div>
+  <?php if ($syllabus !== ''): ?><div class="bp-syllabus"><?= e($syllabus) ?></div><?php endif; ?>
+        <?php
+    };
+    $qText = function (array $q) use ($showEn, $showUr) {
+        $en = trim((string)($q['text_en'] ?? ''));
+        $ur = trim((string)($q['text_ur'] ?? ''));
+        if ($showUr && $ur !== '') echo '<span class="urdu bp-ur">' . e($ur) . '</span>';
+        if ($showEn && $en !== '') echo '<span class="bp-en">' . e($en) . '</span>';
+        if (!$showEn && $ur === '' && $en !== '') echo '<span class="bp-en">' . e($en) . '</span>';
+        if (!$showUr && $en === '' && $ur !== '') echo '<span class="urdu bp-ur">' . e($ur) . '</span>';
+    };
+    ?>
+<div class="paper board-paper">
+  <?php if ($watermarked): ?><div class="watermark">FREE SAMPLE</div><?php endif; ?>
 
   <?php if ($mcqs): ?>
-  <h3>Section A — MCQs</h3>
-  <?php foreach ($mcqs as $i => $q): $qopts = json_decode($q['options_json'] ?? '{}', true) ?: []; ?>
-    <p><b>Q<?= $i + 1 ?>.</b>
-      <?php if ($showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php elseif ($showUr && empty($q['text_en'])): ?><?php elseif ($showUr && !$showEn): ?><?= e($q['text_en']) ?><?php endif; ?>
-      (<?= e($q['marks']) ?>)</p>
-    <div class="opts">
-    <?php foreach (['A', 'B', 'C', 'D'] as $letter): if (!isset($qopts[$letter])) continue; ?>
-      <div><?= $letter ?>)
-        <?php if ($showEn): ?><?= e($qopts[$letter]['en'] ?? '') ?><?php endif; ?>
-        <?php if ($showUr && !empty($qopts[$letter]['ur'])): ?><span class="urdu"><?= e($qopts[$letter]['ur']) ?></span><?php endif; ?>
+  <section class="bp-page bp-objective">
+    <?php $header($objMarks); $metaLine($objMarks, $objTime); ?>
+    <div class="bp-note urdu">نوٹ: ہر سوال کے چار ممکنہ جوابات A، B، C اور D دیے گئے ہیں۔ جوابی کاپی پر ہر سوال کے سامنے دیے گئے دائروں میں سے درست جواب والے دائرے کو مارکر یا پین سے بھر دیں۔ ایک سے زیادہ دائرے بھرنے یا کاٹنے کی صورت میں وہ جواب غلط تصور ہوگا۔</div>
+    <?php if (!empty($opts['bubble_sheet'])): ?>
+    <div class="bp-answer-sheet">
+      <div class="bp-as-head"><b>ANSWER SHEET</b><span>Fill one circle for each question with a pen</span><span class="urdu">ہر سوال کا ایک دائرہ بھریں</span></div>
+      <div class="bp-bubbles">
+        <?php foreach ($mcqs as $i => $q): ?>
+        <span class="bp-bubble-row"><b><?= $i + 1 ?></b><?php foreach (['A', 'B', 'C', 'D'] as $l): ?><i><?= $l ?></i><?php endforeach; ?></span>
+        <?php endforeach; ?>
       </div>
-    <?php endforeach; ?>
     </div>
-  <?php endforeach; ?>
+    <?php endif; ?>
+    <table class="bp-mcq-table">
+      <thead><tr>
+        <?php if ($showUr): ?><th>D</th><th>C</th><th>B</th><th>A</th><th class="bp-q-head">Questions <span class="urdu">سوالات</span></th><th class="bp-no-head">.No</th>
+        <?php else: ?><th class="bp-no-head">No.</th><th class="bp-q-head">Questions</th><th>A</th><th>B</th><th>C</th><th>D</th><?php endif; ?>
+      </tr></thead>
+      <tbody>
+      <?php foreach ($mcqs as $i => $q): $qopts = json_decode($q['options_json'] ?? '{}', true) ?: []; ?>
+        <tr>
+          <?php if ($showUr): ?>
+            <?php foreach (['D', 'C', 'B', 'A'] as $letter): ?>
+            <td class="bp-opt"><?php if (isset($qopts[$letter])): ?><?php if (!empty($qopts[$letter]['ur'])): ?><span class="urdu bp-ur"><?= e($qopts[$letter]['ur']) ?></span><?php endif; ?><?php if ($showEn && !empty($qopts[$letter]['en'])): ?><span class="bp-en"><?= e($qopts[$letter]['en']) ?></span><?php endif; ?><?php if (!$showEn && empty($qopts[$letter]['ur']) && !empty($qopts[$letter]['en'])): ?><span class="bp-en"><?= e($qopts[$letter]['en']) ?></span><?php endif; ?><?php endif; ?></td>
+            <?php endforeach; ?>
+            <td class="bp-q"><?php $qText($q); ?></td>
+            <td class="bp-no"><b><?= $i + 1 ?></b></td>
+          <?php else: ?>
+            <td class="bp-no"><b><?= $i + 1 ?></b></td>
+            <td class="bp-q"><?php $qText($q); ?></td>
+            <?php foreach (['A', 'B', 'C', 'D'] as $letter): ?>
+            <td class="bp-opt"><?php if (isset($qopts[$letter])): ?><span class="bp-en"><?= e($qopts[$letter]['en'] ?? ($qopts[$letter]['ur'] ?? '')) ?></span><?php endif; ?></td>
+            <?php endforeach; ?>
+          <?php endif; ?>
+        </tr>
+      <?php endforeach; ?>
+      </tbody>
+    </table>
+    <div class="bp-end">— — — &#9734; &#9734; &#9734; &#9734; &#9734; — — —</div>
+  </section>
   <?php endif; ?>
 
-  <?php foreach ([['Section B — Short Questions', $shorts], ['Section C — Long Questions', $longs], ['Section D — Other Questions', $others]] as [$heading, $list]): ?>
-  <?php if ($list): ?>
-  <h3><?= e($heading) ?></h3>
-  <?php foreach ($list as $i => $q): ?>
-    <p><b>Q<?= $i + 1 ?>.</b>
-      <?php if ($showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
-      <?php if ($showUr && !empty($q['text_ur'])): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php elseif ($showUr && !$showEn && !empty($q['text_en'])): ?><?= e($q['text_en']) ?><?php endif; ?>
-      (<?= e($q['marks']) ?>)</p>
-  <?php endforeach; ?>
+  <?php if ($shorts || $longs || $others): ?>
+  <section class="bp-page bp-subjective">
+    <?php if ($logo): ?><img class="bp-watermark-logo" src="<?= e($logo) ?>" alt=""><?php endif; ?>
+    <?php $header($subjMarks); $metaLine($subjMarks, $subjTime); ?>
+    <?php if ($shorts && $longs): ?>
+    <div class="bp-note-line"><span>Note: Part - I is compulsory. Attempt any <?= e($words[$longAttempt] ?? (string)$longAttempt) ?> (<?= $longAttempt ?>) questions from Part - II.</span><span class="urdu">نوٹ: حصہ اول لازمی ہے۔ حصہ دوم میں سے کوئی سے <?= $longAttempt ?> سوالات کے جوابات لکھیں۔</span></div>
+    <?php elseif (!empty($opts['attempt_note'])): ?>
+    <div class="bp-note-line"><span><?= e($opts['attempt_note']) ?></span></div>
+    <?php endif; ?>
+
+    <?php if ($shorts): ?>
+    <h3 class="bp-part">(Part - I : <span class="urdu">حصہ اول</span>)</h3>
+    <?php $qNo = $mcqs ? 2 : 1; foreach ($shortGroups as $gi => $chunk): $attempt = $attemptPerGroup[$gi]; $groupMarks = $sum($chunk) / max(1, count($chunk)) * $attempt; ?>
+    <div class="bp-qgroup">
+      <div class="bp-qgroup-head">
+        <span class="bp-marks-box"><?= e($fmt($groupMarks)) ?></span>
+        <b><?= $qNo ?>. Write short answers to any <?= e($words[$attempt] ?? (string)$attempt) ?> (<?= $attempt ?>) questions.</b>
+        <span class="urdu bp-qgroup-ur"><?= $qNo ?>۔ کوئی سے <?= $attempt ?> سوالات کے مختصر جوابات تحریر کریں۔</span>
+      </div>
+      <?php foreach ($chunk as $i => $q): ?>
+      <div class="bp-subj-row">
+        <div class="bp-subj-en"><?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?></div>
+        <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?><span class="bp-roman">(<?= e($roman[$i] ?? (string)($i + 1)) ?>)</span></div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php $qNo++; endforeach; ?>
+    <?php endif; ?>
+
+    <?php if ($others): ?>
+    <div class="bp-qgroup">
+      <?php foreach ($others as $i => $q): ?>
+      <div class="bp-subj-row">
+        <div class="bp-subj-en"><b>Q<?= $i + 1 ?>.</b> <?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?> <span class="bp-q-marks">(<?= e($fmt($q['marks'] ?? 0)) ?>)</span></div>
+        <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?></div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endif; ?>
+
+    <?php if ($longs): ?>
+    <h3 class="bp-part">Part - II : <span class="urdu">حصہ دوم</span></h3>
+    <div class="bp-note-line"><span><b>Note: Attempt any <?= e($words[$longAttempt] ?? (string)$longAttempt) ?> (<?= $longAttempt ?>) questions.</b></span><span class="urdu">نوٹ: کوئی سے <?= $longAttempt ?> سوالات کے جوابات تحریر کریں۔</span></div>
+    <?php $longStart = ($mcqs ? 2 : 1) + count($shortGroups); foreach ($longGroups as $gi => $group): ?>
+    <div class="bp-long-group">
+      <?php foreach ($group as $pi => $q): ?>
+      <div class="bp-subj-row bp-long-row">
+        <div class="bp-subj-en"><span class="bp-q-marks">(<?= e($fmt($q['marks'] ?? 0)) ?>)</span> <?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?></div>
+        <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
+          <span class="bp-roman"><?php if ($longParts): ?>(<?= $pi === 0 ? 'a' : 'b' ?>)<?php endif; ?><?= $pi === 0 ? ' <b>' . ($longStart + $gi) . '</b>' : '' ?></span></div>
+      </div>
+      <?php endforeach; ?>
+    </div>
+    <?php endforeach; ?>
+    <?php endif; ?>
+    <div class="bp-end">— — — &#9734; &#9734; &#9734; &#9734; &#9734; — — —</div>
+  </section>
   <?php endif; ?>
-  <?php endforeach; ?>
 
   <?php if (!empty($opts['answer_key']) && $mcqs): ?>
-  <h3>MCQ Answer Key</h3>
-  <table class="bubble-grid"><tr><th>Q</th><th>Answer</th><th>Q</th><th>Answer</th><th>Q</th><th>Answer</th><th>Q</th><th>Answer</th><th>Q</th><th>Answer</th></tr>
-  <?php for ($i = 0; $i < count($mcqs); $i += 5): ?><tr>
-    <?php for ($j = 0; $j < 5; $j++): $idx = $i + $j; ?>
-      <?php if (isset($mcqs[$idx])): ?><td><?= $idx + 1 ?></td><td><b><?= e($mcqs[$idx]['correct_option'] ?? '-') ?></b></td>
-      <?php else: ?><td></td><td></td><?php endif; ?>
-    <?php endfor; ?>
-  </tr><?php endfor; ?>
-  </table>
+  <section class="bp-page bp-answer-key">
+    <?php if ($logo): ?><img class="bp-watermark-logo" src="<?= e($logo) ?>" alt=""><?php endif; ?>
+    <?php
+      // Answer key page: obtained box nahi, title bar mein ANSWER KEY.
+      $savedTitle = $title; $savedRight = $rightLabel;
+      $title = 'ANSWER KEY · MCQS'; $rightLabel = 'For teachers';
+      // Closures purani values pakray hue hain, is liye header dobara banao:
+      ?>
+  <div class="bp-head">
+    <div class="bp-logo"><?php if ($logo): ?><img src="<?= e($logo) ?>" alt="logo"><?php else: ?><span><?= e(mb_strtoupper(mb_substr($instName, 0, 1))) ?></span><?php endif; ?></div>
+    <div class="bp-inst">
+      <div class="bp-inst-name"><?= e(mb_strtoupper($instName)) ?></div>
+      <?php if ($city !== ''): ?><div class="bp-city">&#128205; <?= e($city) ?></div>
+      <?php elseif ($addrLine !== ''): ?><div class="bp-city"><?= e($addrLine) ?></div><?php endif; ?>
+    </div>
+    <div class="bp-obtained-spacer"></div>
+  </div>
+  <div class="bp-titlebar">
+    <span class="bp-tb-left"><?= e(mb_strtoupper($subjectName . ($classLabel !== '' ? ' · ' . $classLabel : ''))) ?></span>
+    <span class="bp-tb-mid">ANSWER KEY · MCQS</span>
+    <span class="bp-tb-right">For teachers</span>
+  </div>
+    <?php foreach (array_chunk($mcqs, 15) as $ci => $chunk): ?>
+    <table class="bp-key-table">
+      <thead><tr><th class="bp-key-test">Test</th><?php foreach ($chunk as $j => $q): ?><th><?= $ci * 15 + $j + 1 ?></th><?php endforeach; ?></tr></thead>
+      <tbody><tr>
+        <td class="bp-key-name"><?= $ci === 0 ? e($savedTitle) : e($savedTitle . ' (cont.)') ?></td>
+        <?php foreach ($chunk as $q): ?><td><b><?= e($q['correct_option'] ?? '-') ?></b></td><?php endforeach; ?>
+      </tr></tbody>
+    </table>
+    <?php endforeach; ?>
+  </section>
   <?php endif; ?>
+
+  <?php if ($watermarked): ?><div class="bp-free-foot">Free sample — Test Series · Go Pro par institute ka naam aur logo baghair mark ke aayega</div><?php endif; ?>
 </div>
     <?php
 }

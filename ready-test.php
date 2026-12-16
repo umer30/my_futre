@@ -175,6 +175,11 @@ if ($questions) {
     'total_marks' => $totalMarks, 'time' => $time, 'medium' => $medium,
     'answer_key' => $answerKey, 'code' => $code, 'watermarked' => $watermarked,
     'attempt_note' => trim($attemptNote), 'bubble_sheet' => true,
+    'syllabus_line' => category_label((string)($test['category'] ?? '')) . ' test',
+    'short_attempt' => (int)($test['short_attempt'] ?? 0),
+    'short_total' => (int)($test['short_total'] ?? 0),
+    'long_attempt' => (int)($test['long_attempt'] ?? 0),
+    'long_total' => (int)($test['long_total'] ?? 0),
 ]); ?>
 <?php endif; ?>
 </div>
