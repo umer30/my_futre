@@ -140,10 +140,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import karo (class9, class10, class11, class12) -> Make Test se har
   class ka ek paper banao (short/long ke saath) aur Section B/C check karo.
 
+## Google Sign-In — bana diya, user-setup + test pending (16 Dec 2026)
+- Login/register par Google button (Google Identity Services), sirf tab
+  dikhta hai jab Admin > Settings mein `google_client_id` set ho AUR
+  `database/update-google-signin.sql` import ho chuka ho. Warna pages
+  bilkul pehle jaise, email/password login hamesha chalta hai.
+- Flow: GIS popup -> ID token same-origin POST `google-auth.php` (CSRF +
+  session nonce) -> server Google tokeninfo se verify karta hai
+  (aud/iss/exp/email_verified/sub/nonce) -> google_id se login, warna
+  verified email se existing account link, warna naya student account
+  (random password, referral/institute code register flow se aaya ho to
+  woh bhi lag jata hai). Client secret kahin nahi hai, token store/log
+  nahi hota.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein
+  `database/update-google-signin.sql` import -> Google Cloud Console mein
+  Web OAuth Client banao (README "Google Sign-In" section) -> Client ID
+  Admin > Settings mein lagao -> logout karke login page par Google se
+  login test karo. Localhost origin `http://localhost` hai; LAN IP par
+  nahi chalega, live par HTTPS domain origin lazmi hai.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Email verification, Cloudflare Turnstile captcha.
 2. Complete-file / subject bundle downloads.
-3. Google Sign-in (reference mein hai, hamaray paas nahi).
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;

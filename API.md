@@ -39,9 +39,10 @@
 ## External services
 - Abhi koi external API integration nahi hai. Payment manual hai
   (JazzCash/Easypaisa screenshot + admin approval), koi gateway nahi.
-- PLANNED: Cloudflare Turnstile, Google Sign-in, email sending
-  (verification) — jab banein to yahan document karo, keys `config.php`
-  ya settings mein rakho, code mein hardcode nahi.
+- Google Sign-In: GIS ID token `google-auth.php` (same-origin POST, CSRF +
+  nonce) par aata hai, server `oauth2.googleapis.com/tokeninfo` se verify
+  karta hai. Client ID settings mein hai (public), secret hai hi nahi.
+- PLANNED: Cloudflare Turnstile, email sending (verification).
 
 ## Agar kabhi API banani pare (future)
 - `/api/` folder, JSON responses, session ya token auth, har endpoint par

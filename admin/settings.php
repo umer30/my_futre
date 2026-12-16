@@ -22,6 +22,7 @@ $fields = [
     'institute_plus_teacher_limit' => 'Institute Plus teacher limit (owner alag)',
     'referral_commission_percent' => 'Referral commission percent (maslan 20)',
     'referral_min_withdraw' => 'Referral minimum withdrawal (Rs)',
+    'google_client_id' => 'Google Sign-In Client ID (khaali = Google button band; secret yahan kabhi nahi lagana)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
@@ -53,4 +54,5 @@ include __DIR__ . '/../includes/header.php';
 <?php endforeach; ?>
 <p><button class="btn" type="submit">Save settings</button></p>
 </form>
+<div class="alert">Google Sign-In setup: pehle phpMyAdmin mein <b>database/update-google-signin.sql</b> import karo, phir Google Cloud Console mein Web OAuth Client bana kar us ki <b>Client ID</b> upar wale khane mein lagao. Authorized JavaScript origin localhost ke liye <b>http://localhost</b> aur live site ke liye apna <b>https://</b> domain rakho. Client secret ki zaroorat nahi hai — woh yahan kabhi mat lagana. Mukammal steps README ke "Google Sign-In" section mein hain.</div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

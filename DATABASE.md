@@ -9,7 +9,7 @@
 | `classes` | 4 classes | `name` (9/10/11/12), `label`, `sort_order` |
 | `subjects` | 36 subjects | `class_id` FK, `name`, `slug` |
 | `chapters` | 468 chapters | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
-| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at` (flow PLANNED) |
+| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url` |
 | `questions` | Sawal bank | `chapter_id` FK, `type` (mcq/short/long/composition/grammar/translation), `marks`, `text_en`, `text_ur`, `options_json` (TEXT), `correct_option`, `is_exercise`, `is_active` |
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
 | `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
@@ -67,6 +67,11 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     (1st Year, 130 chapters x 8).
 16. `database/seed-subjective-class12.sql` — 936 short/long sawal
     (2nd Year, 117 chapters x 8). Subjective kul 3,744 (468 chapters x 8).
+
+17. `database/update-google-signin.sql` — users par `google_id` (unique) +
+    `avatar_url` columns aur `google_client_id` setting (default khaali =
+    Google button band). Client ID Admin > Settings se lagti hai; client
+    secret is flow mein hota hi nahi.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

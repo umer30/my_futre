@@ -54,7 +54,8 @@ print ya Word mein.
 - Teacher Referral + commission/payouts (Phase 2) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
 - Short/long questions ki seeding (schema mein type hai, data sirf MCQ hai).
 - Email verification (`email_verified_at` column hai, flow nahi), Turnstile,
-  Google Sign-in, complete-file bundle downloads, coupon codes.
+  complete-file bundle downloads. (Google Sign-in + coupon codes ban gaye,
+  STATUS.md dekho.)
 
 ## Non-functional
 - Plain PHP + MariaDB, koi dependency nahi; XAMPP par offline bhi chale.

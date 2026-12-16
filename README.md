@@ -275,3 +275,50 @@ SVG fallback milta hai. XAMPP mein GD aam taur par on hota hai.
 nahi banta). Har chapter mein 5 short (2 marks) + 3 long (5 marks) sawal
 English + Urdu mein milenge — kul 3,744 sawal. Phir Make Test se har class
 ka paper bana kar Section B (Short) aur Section C (Long) check karo.
+
+## Google Sign-In
+
+Login aur sign-up page par **Google se login** ka button lag gaya hai.
+Button sirf tab dikhta hai jab neeche wala setup mukammal ho; setup se
+pehle pages bilkul pehle jaise hain aur email/password login hamesha
+chalta hai. Client **secret** ki zaroorat nahi hai aur woh kahin lagana
+bhi nahi hai — sirf Client ID chahiye, jo public hoti hai.
+
+Setup steps:
+
+1. `git pull` ke baad phpMyAdmin mein apni database select karke
+   **`database/update-google-signin.sql`** import karo (dobara import
+   safe hai).
+2. [Google Cloud Console](https://console.cloud.google.com/) kholo,
+   apne Google account se login karo, upar se **naya project** banao
+   (naam maslan `Test Series`).
+3. Left menu **APIs & Services > OAuth consent screen**: User type
+   **External** select karo, app name `Test Series`, apna email support
+   aur developer contact mein lagao, Save karo. Scopes mein kuch add
+   karne ki zaroorat nahi (email/profile default hai). Test users mein
+   apna email add kar do, ya app ko **Publish** kar do taake har koi
+   login kar sake.
+4. **APIs & Services > Credentials > Create Credentials > OAuth client
+   ID**: Application type **Web application**, naam maslan
+   `Test Series Web`.
+5. **Authorized JavaScript origins** mein ye add karo:
+   - Localhost test ke liye: `http://localhost`
+   - Live site ke liye: `https://aapka-domain.com` (apna asal domain)
+   Authorized redirect URIs khaali chhod do, is flow mein nahi chahiye.
+6. **Create** dabao, jo **Client ID** mile (`.apps.googleusercontent.com`
+   par khatam hoti hai) woh copy karo. Client secret copy/lagana nahi hai.
+7. Site par admin login karke **Admin > Settings** mein
+   **Google Sign-In Client ID** wale khane mein woh ID paste karke Save
+   karo.
+8. Logout karke login page kholo — Google button aana chahiye. Apne
+   Google account se login karke dashboard check karo.
+
+Notes:
+- **LAN IP** (`192.168.x.x`) par Google login nahi chalega, Google sirf
+  `http://localhost` aur asal **HTTPS** domain ko maanta hai.
+- Pehle se email/password wala account ho aur wahi email Google ki ho
+  to dono khud link ho jate hain; purana password bhi chalta rehta hai.
+- Naya Google account student role se banta hai; referral link ya
+  institute join code register page se aaya ho to woh bhi lag jata hai.
+- Button band karna ho to Admin > Settings mein Client ID khaali karke
+  Save kar do.

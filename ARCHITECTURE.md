@@ -53,7 +53,13 @@ subfolder (`/my_futre/`) mein bhi sahi chalte hain.
 - `require_login()` / `require_admin()` har protected page ke top par.
 - Login throttling: `login_attempts` table.
 - `create-admin.php` sirf pehla admin banata hai, phir khud band.
-- Email verification aur Google Sign-in **PLANNED** hain, abhi nahi.
+- Google Sign-In: GIS button login/register par (sirf jab
+  `google_client_id` setting + google columns ready hon), ID token
+  `google-auth.php` par Google tokeninfo se server-side verify
+  (aud/iss/exp/email_verified/sub/nonce), phir google_id login /
+  verified-email link / naya student account. Client secret nahi hai.
+- Email verification **PLANNED** hai, abhi nahi (Google account ka email
+  verified mark ho jata hai, apna email flow abhi nahi).
 
 ## Entitlement (Free vs Pro)
 - `can_access_chapter()`, `can_access_ready_test()`,

@@ -420,3 +420,10 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .report-bar-val{flex:0 0 118px;text-align:right;font-weight:700;color:var(--navy)}
 @media (max-width:640px){.report-bar-label{flex-basis:76px}.report-bar-val{flex-basis:86px}}
 @media print{.report-filter{display:none!important}.card,table{box-shadow:none;break-inside:avoid}}
+
+/* Google Sign-In */
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0 14px;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+.google-signin{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 10px}
+.google-btn{min-height:44px;display:flex;justify-content:center}
+.google-note{margin:0;color:var(--muted);font-size:13.5px;text-align:center}

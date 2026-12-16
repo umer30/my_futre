@@ -1,8 +1,10 @@
 <?php
 require_once __DIR__ . '/includes/institute.php';
 require_once __DIR__ . '/includes/referral.php';
+require_once __DIR__ . '/includes/google.php';
 $base = ''; $pageTitle = 'Sign up';
 $pdo = db(); $error = null; $codeErr = null;
+if (!empty($_SESSION['google_error'])) { $error = (string)$_SESSION['google_error']; unset($_SESSION['google_error']); }
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
 
 // Referral code: link se (?ref=CODE), form se, ya session se (validation
@@ -109,6 +111,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <label>Confirm password *</label><input type="password" name="password_confirm" required>
 <p><button class="btn" type="submit">Account banao</button></p>
 </form>
+<?= google_button_html($pdo, 'register') ?>
 <p>Pehle se account hai? <a href="login.php">Log in</a></p>
 <script>
 function syncRole(){var r=document.getElementById('role').value;document.querySelectorAll('[data-role]').forEach(function(d){d.style.display=d.getAttribute('data-role')===r?'block':'none';});}
