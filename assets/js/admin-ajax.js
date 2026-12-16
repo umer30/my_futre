@@ -42,6 +42,8 @@
 
   const originalForm = main.querySelector('form[method="post"]');
   if(originalForm){
+    const oldFormHeading = originalForm.previousElementSibling;
+    if(oldFormHeading && /^H2$/.test(oldFormHeading.tagName)) oldFormHeading.remove();
     const addButton = document.createElement('button');
     addButton.type='button'; addButton.className='btn admin-add-button';
     addButton.textContent = pageName==='classes.php' ? '+ Add class' : '+ Add subject';
