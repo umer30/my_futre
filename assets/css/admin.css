@@ -117,3 +117,23 @@ html[data-theme=dark] .admin-alerts .alert a{color:#FDE68A}
 .chapter-free-option{display:flex!important;align-items:center;gap:8px}
 .chapter-free-option input{width:17px;height:17px}
 @media(max-width:560px){.chapter-subject-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.chapter-subject-card{padding:12px;min-height:100px}.chapter-subject-card strong{font-size:14px}.chapter-toolbar{align-items:flex-start;flex-direction:column}.chapter-toolbar .btn{width:100%;justify-content:center}}
+
+.question-class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin:18px 0 15px}
+.question-class-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:105px;padding:15px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:15px;cursor:pointer;text-align:left;box-shadow:0 4px 14px rgba(11,31,58,.04);transition:transform .16s,border-color .16s,box-shadow .16s}
+.question-class-card:hover{transform:translateY(-2px);border-color:#8BBEFF}
+.question-class-card.is-selected{background:linear-gradient(135deg,#0B5ED7,#2F86FF);border-color:#0B5ED7;color:#fff;box-shadow:0 8px 20px rgba(11,94,215,.2)}
+.question-class-card strong{font-size:18px}
+.question-card-kicker{font-size:9px;letter-spacing:.12em;font-weight:900;opacity:.7}
+.question-card-count{font-size:12px;opacity:.8}
+.question-subject-grid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 24px}
+.question-subject-chip{display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:var(--card);color:var(--ink);font-size:12px;font-weight:750;cursor:pointer}
+.question-subject-chip span{font-size:10px;background:var(--track);border-radius:99px;padding:3px 7px}
+.question-subject-chip.is-selected{background:#EAF2FF;border-color:#7DB0FF;color:#1559B7}
+.question-toolbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px 0 15px}
+.question-toolbar h2{margin:0 0 4px}
+.question-toolbar p{margin:0}
+.admin-main textarea{width:100%;resize:vertical;min-height:76px}
+.admin-main tr[hidden],.question-subject-chip[hidden]{display:none}
+.admin-main table{min-width:760px}
+.admin-main{overflow-x:auto}
+@media(max-width:560px){.question-class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.question-class-card{padding:12px;min-height:96px}.question-toolbar{align-items:flex-start;flex-direction:column}.question-toolbar .btn{width:100%;justify-content:center}}
