@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/paper.php';
+require_once __DIR__ . '/includes/pairing-schemes.php';
 $base = ''; $pageTitle = 'Pairing Scheme';
 $pdo = db(); $user = current_user();
 
@@ -54,6 +55,45 @@ function pairing_render_table(array $data, string $medium): void {
            . '</tr>';
     }
     echo '</table>';
+}
+
+function pairing_render_admin_table(array $scheme): void {
+    foreach (pairing_group_rows($scheme['rows']) as $section => $rows) {
+        $sectionMarks = 0.0;
+        foreach ($rows as $row) $sectionMarks += (float)$row['marks'];
+        echo '<section class="pairing-section">';
+        echo '<div class="pairing-section-head"><h3>' . e($section) . '</h3>'
+           . ($sectionMarks > 0 ? '<span class="pairing-marks-badge">' . e(pairing_marks_label($sectionMarks)) . ' marks</span>' : '')
+           . '</div>';
+        echo '<div class="pairing-q-grid">';
+        foreach ($rows as $row) {
+            echo '<article class="pairing-q-card">';
+            echo '<div class="pairing-q-top"><span class="pairing-q-label">' . e($row['question_label']) . '</span>'
+               . ((float)$row['marks'] > 0 ? '<span class="pairing-marks-badge">' . e(pairing_marks_label($row['marks'])) . ' marks</span>' : '')
+               . '</div>';
+            $chapters = trim((string)$row['chapters_text']);
+            if ($chapters !== '') {
+                $chips = preg_split('/\s*,\s*|\s+and\s+/i', $chapters, -1, PREG_SPLIT_NO_EMPTY) ?: [$chapters];
+                echo '<div class="pairing-chips"><small>Chapters</small>';
+                foreach ($chips as $chip) echo '<span class="pairing-chip">' . e(trim($chip)) . '</span>';
+                echo '</div>';
+            }
+            if (trim((string)$row['attempt_rule']) !== '') {
+                echo '<p class="pairing-attempt">' . e($row['attempt_rule']) . '</p>';
+            }
+            echo '</article>';
+        }
+        echo '</div></section>';
+    }
+}
+
+function pairing_admin_line(array $scheme): string {
+    $bits = [];
+    if ((int)$scheme['total_marks'] > 0) $bits[] = 'Total ' . (int)$scheme['total_marks'] . ' marks';
+    if (trim((string)$scheme['duration']) !== '') $bits[] = (string)$scheme['duration'];
+    if ((int)$scheme['objective_marks'] > 0) $bits[] = 'Objective ' . (int)$scheme['objective_marks'];
+    if ((int)$scheme['subjective_marks'] > 0) $bits[] = 'Subjective ' . (int)$scheme['subjective_marks'];
+    return $bits ? implode(' · ', $bits) . '.' : '';
 }
 
 function pairing_pattern_line(?array $pattern): string {
@@ -114,6 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     $subject = $data['subject'];
+    $adminScheme = pairing_admin_scheme($pdo, (int)$subject['id']);
     $isPro = has_active_subscription($user, (int)$subject['class_id']);
     $pageTitle = $subject['class_label'] . ' — ' . $subject['name'] . ' — Pairing Scheme';
     $validUntil = setting('pro_valid_until', '31 July 2027');
@@ -150,36 +191,72 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     echo '</span></div>';
     // Dark title bar + subject pill
-    echo '<div class="pairing-sheet-title">' . e(strtoupper($subject['class_label'])) . ' PAIRING SCHEME ' . e($sessionYear) . ' (ESTIMATED)</div>';
+    echo '<div class="pairing-sheet-title">' . e(strtoupper($subject['class_label'])) . ' PAIRING SCHEME ' . e($adminScheme ? (string)$adminScheme['session_year'] : $sessionYear) . ($adminScheme ? '' : ' (ESTIMATED)') . '</div>';
     echo '<p class="pairing-sheet-subject"><span>SUBJECT</span><b>' . e(strtoupper($subject['name'])) . '</b></p>';
     // Stat boxes (hamaray pattern / bank data se)
     $stats = [];
-    if ($pattern && (int)$pattern['total_marks'] > 0) $stats[] = [(int)$pattern['total_marks'], 'TOTAL MARKS'];
-    if ($pattern && (int)$pattern['time_minutes'] > 0) $stats[] = [pairing_duration_label((int)$pattern['time_minutes']), 'TOTAL TIME'];
-    if ($pattern && (int)$pattern['mcq_count'] > 0) $stats[] = [(int)$pattern['mcq_count'], 'MCQ IN PAPER'];
-    if ($pattern && ((int)$pattern['short_attempt'] > 0 || (int)$pattern['long_attempt'] > 0)) {
+    if ($adminScheme && (int)$adminScheme['total_marks'] > 0) $stats[] = [(int)$adminScheme['total_marks'], 'TOTAL MARKS'];
+    elseif ($pattern && (int)$pattern['total_marks'] > 0) $stats[] = [(int)$pattern['total_marks'], 'TOTAL MARKS'];
+    if ($adminScheme && trim((string)$adminScheme['duration']) !== '') $stats[] = [(string)$adminScheme['duration'], 'TOTAL TIME'];
+    if ($adminScheme && (int)($adminScheme['mcq_count'] ?? 0) > 0) {
+        $stats[] = [(int)$adminScheme['mcq_count'] . ' MCQ · ' . (int)$adminScheme['mcq_marks'] . ' marks', 'OBJECTIVE'];
+    } elseif ($adminScheme && (int)$adminScheme['objective_marks'] > 0) {
+        $stats[] = [(int)$adminScheme['objective_marks'], 'OBJECTIVE'];
+    }
+    if ($adminScheme && (int)($adminScheme['short_total'] ?? 0) > 0) {
+        $stats[] = [(int)$adminScheme['short_attempt'] . ' of ' . (int)$adminScheme['short_total']
+            . ' · ' . pairing_marks_label((int)$adminScheme['short_attempt'] * (float)$adminScheme['short_marks_each']) . ' marks', 'SHORT QUESTIONS'];
+    }
+    if ($adminScheme && (int)($adminScheme['long_total'] ?? 0) > 0) {
+        $stats[] = [(int)$adminScheme['long_attempt'] . ' of ' . (int)$adminScheme['long_total']
+            . ' · ' . pairing_marks_label((int)$adminScheme['long_attempt'] * (float)$adminScheme['long_marks_each']) . ' marks', 'LONG QUESTIONS'];
+    }
+    if ($adminScheme && !(int)($adminScheme['short_total'] ?? 0) && (int)$adminScheme['subjective_marks'] > 0) {
+        $stats[] = [(int)$adminScheme['subjective_marks'], 'SUBJECTIVE'];
+    }
+    if (!$adminScheme && $pattern && (int)$pattern['time_minutes'] > 0) $stats[] = [pairing_duration_label((int)$pattern['time_minutes']), 'TOTAL TIME'];
+    if (!$adminScheme && $pattern && (int)$pattern['mcq_count'] > 0) $stats[] = [(int)$pattern['mcq_count'], 'MCQ IN PAPER'];
+    if (!$adminScheme && $pattern && ((int)$pattern['short_attempt'] > 0 || (int)$pattern['long_attempt'] > 0)) {
         $stats[] = [(int)$pattern['short_attempt'] . ' short · ' . (int)$pattern['long_attempt'] . ' long', 'SUBJECTIVE'];
     }
-    $stats[] = [count($data['chapters']), 'CHAPTERS'];
+    if (!$adminScheme) $stats[] = [count($data['chapters']), 'CHAPTERS'];
     echo '<div class="pairing-stats">';
     foreach ($stats as $stat) echo '<span class="pairing-stat"><b>' . e((string)$stat[0]) . '</b><small>' . e($stat[1]) . '</small></span>';
     echo '</div>';
-    echo '<p class="pairing-pattern-line">' . e(pairing_pattern_line($pattern)) . '</p>';
-    pairing_render_table($data, $medium);
-    echo '<div class="pairing-note"><b>Note:</b> Ye estimated / tajweez weightage hai, hamaray question bank aur pattern se hisaab ki gayi hai. '
-       . 'Ye board ki official pairing scheme nahi hai aur board paper mein marks ki guarantee nahi deti.</div>';
+    if ($adminScheme) {
+        if (pairing_admin_line($adminScheme) !== '') echo '<p class="pairing-pattern-line">' . e(pairing_admin_line($adminScheme)) . '</p>';
+        pairing_render_admin_table($adminScheme);
+        if (trim((string)$adminScheme['note']) !== '') {
+            echo '<div class="pairing-note"><b>Note:</b> ' . e($adminScheme['note']) . '</div>';
+        }
+    } else {
+        echo '<p class="pairing-pattern-line">' . e(pairing_pattern_line($pattern)) . '</p>';
+        pairing_render_table($data, $medium);
+        echo '<div class="pairing-note"><b>Note:</b> Ye estimated / tajweez weightage hai, hamaray question bank aur pattern se hisaab ki gayi hai. '
+           . 'Ye board ki official pairing scheme nahi hai aur board paper mein marks ki guarantee nahi deti.</div>';
+    }
     // Totals bar
-    echo '<div class="pairing-totals">'
-       . '<span><small>MCQ BANK</small><b>' . $totMcq . '</b></span>'
-       . '<span><small>SHORT BANK</small><b>' . $totShort . '</b></span>'
-       . '<span><small>LONG BANK</small><b>' . $totLong . '</b></span>'
-       . '<span class="pairing-totals-main"><small>CHAPTERS</small><b>' . count($data['chapters']) . '</b></span>'
-       . '</div>';
+    if ($adminScheme) {
+        $rowsMarks = 0.0;
+        foreach ($adminScheme['rows'] as $row) $rowsMarks += (float)$row['marks'];
+        echo '<div class="pairing-totals">'
+           . '<span><small>QUESTIONS</small><b>' . count($adminScheme['rows']) . '</b></span>'
+           . '<span><small>ROWS MARKS</small><b>' . e(pairing_marks_label($rowsMarks)) . '</b></span>'
+           . '<span class="pairing-totals-main"><small>TOTAL MARKS</small><b>' . (int)$adminScheme['total_marks'] . '</b></span>'
+           . '</div>';
+    } else {
+        echo '<div class="pairing-totals">'
+           . '<span><small>MCQ BANK</small><b>' . $totMcq . '</b></span>'
+           . '<span><small>SHORT BANK</small><b>' . $totShort . '</b></span>'
+           . '<span><small>LONG BANK</small><b>' . $totLong . '</b></span>'
+           . '<span class="pairing-totals-main"><small>CHAPTERS</small><b>' . count($data['chapters']) . '</b></span>'
+           . '</div>';
+    }
     if (!$isPro) {
         echo '<p class="pairing-mark">Test Series · ' . e($subject['class_label']) . ' ' . e($subject['name'])
-           . ' Pairing Scheme (Estimated) · Pro par institute ka naam, logo aur address</p>';
+           . ' Pairing Scheme' . ($adminScheme ? '' : ' (Estimated)') . ' · Pro par institute ka naam, logo aur address</p>';
     } else {
-        echo '<p class="pairing-mark">' . e($subject['class_label']) . ' ' . e($subject['name']) . ' Pairing Scheme (Estimated)</p>';
+        echo '<p class="pairing-mark">' . e($subject['class_label']) . ' ' . e($subject['name']) . ' Pairing Scheme' . ($adminScheme ? '' : ' (Estimated)') . '</p>';
     }
     echo '</div>';
     // Colour / Black & white download popup
@@ -246,7 +323,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $subjectId = (int)($_GET['subject_id'] ?? 0);
 $classId = (int)($_GET['class_id'] ?? 0);
 $medium = in_array($_GET['medium'] ?? '', ['dual', 'english', 'urdu'], true) ? $_GET['medium'] : 'dual';
-$classes = []; $subjects = []; $subjectsByClass = []; $data = null;
+$classes = []; $subjects = []; $subjectsByClass = []; $data = null; $adminScheme = null;
 if ($pdo) {
     try {
         $classes = $pdo->query(
@@ -283,6 +360,7 @@ if ($pdo) {
     } catch (Throwable $ex) { /* patterns table na ho to marks/time nahi dikhega */ }
     foreach ($subjects as $s) $subjectsByClass[(int)$s['class_id']][] = $s;
     if ($subjectId > 0) $data = pairing_data($pdo, $subjectId);
+    $adminScheme = $data ? pairing_admin_scheme($pdo, $subjectId) : null;
     if ($data) $classId = (int)$data['subject']['class_id'];
 }
 $classById = [];
@@ -297,7 +375,7 @@ include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
 <h1>Pairing Scheme</h1>
-<p>Class aur subject chuno — har chapter ki estimated weightage, question bank counts aur full-book pattern milega.
+<p>Class aur subject chuno — jis subject ki scheme admin ne enter ki hai woh asal scheme milegi, baqi par estimated weightage.
 Free printable par site ka mark aayega; Pro par institute ka naam, logo aur address, baghair mark ke.</p>
 <p class="no-print"><button class="btn" type="button" id="pairing-open">Pairing Scheme kholo</button></p>
 <form method="get" class="no-print">
@@ -319,7 +397,13 @@ Free printable par site ka mark aayega; Pro par institute ka naam, logo aur addr
 <?php if (!$data): ?>
 <p>Upar se subject select karo — saari 4 classes ke 36 subjects ki pairing scheme hamaray chapters aur question bank se banti hai.</p>
 <?php else: $subject = $data['subject']; $canPrint = has_active_subscription($user, (int)$subject['class_id']); ?>
-<h2><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
+<h2><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?>
+<?php if ($adminScheme): ?> <span class="pairing-admin-badge">Admin scheme <?= (int)$adminScheme['session_year'] ?></span><?php endif; ?></h2>
+<?php if ($adminScheme): ?>
+<p><?= e(pairing_admin_line($adminScheme)) ?></p>
+<?php pairing_render_admin_table($adminScheme); ?>
+<?php if (trim((string)$adminScheme['note']) !== ''): ?><div class="alert"><b>Note:</b> <?= e($adminScheme['note']) ?></div><?php endif; ?>
+<?php else: ?>
 <p><?= e(pairing_pattern_line($data['pattern'])) ?></p>
 <?php if (!$data['chapters']): ?>
 <div class="alert">Is subject ke chapters abhi add nahi hue.</div>
@@ -327,6 +411,7 @@ Free printable par site ka mark aayega; Pro par institute ka naam, logo aur addr
 <div class="alert"><b>Note:</b> Ye <b>estimated / tajweez</b> weightage hai — hamaray question bank ke marks share aur
 full-book pattern se hisaab ki gayi hai. Ye board ki official pairing scheme nahi hai aur board paper mein
 marks ki guarantee nahi deti.</div>
+<?php endif; ?>
 <form method="post" class="no-print">
 <?= csrf_field() ?>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
@@ -386,19 +471,25 @@ marks ki guarantee nahi deti.</div>
 
       <section class="pairing-step" data-step="3" hidden>
         <?php if ($data): $subject = $data['subject']; $canPrint = has_active_subscription($user, (int)$subject['class_id']); ?>
-        <h3 class="pairing-scheme-title"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h3>
-        <p><?= e(pairing_pattern_line($data['pattern'])) ?></p>
+        <h3 class="pairing-scheme-title"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?>
+        <?php if ($adminScheme): ?> <span class="pairing-admin-badge">Admin scheme <?= (int)$adminScheme['session_year'] ?></span><?php endif; ?></h3>
+        <p><?= e($adminScheme ? pairing_admin_line($adminScheme) : pairing_pattern_line($data['pattern'])) ?></p>
         <div class="pairing-medium no-print">
           <?php foreach (['dual' => 'Dual', 'english' => 'English', 'urdu' => 'Urdu'] as $v => $label): ?>
           <a class="pairing-medium-pill<?= $medium === $v ? ' active' : '' ?>" href="pairing-scheme.php?class_id=<?= (int)$subject['class_id'] ?>&amp;subject_id=<?= (int)$subject['id'] ?>&amp;medium=<?= e($v) ?>"><?= e($label) ?></a>
           <?php endforeach; ?>
         </div>
         <div class="pairing-table-wrap">
-        <?php if (!$data['chapters']): ?>
+        <?php if ($adminScheme): pairing_render_admin_table($adminScheme);
+        elseif (!$data['chapters']): ?>
           <div class="alert">Is subject ke chapters abhi add nahi hue.</div>
         <?php else: pairing_render_table($data, $medium); endif; ?>
         </div>
+        <?php if ($adminScheme): ?>
+          <?php if (trim((string)$adminScheme['note']) !== ''): ?><div class="alert"><b>Note:</b> <?= e($adminScheme['note']) ?></div><?php endif; ?>
+        <?php else: ?>
         <div class="alert"><b>Note:</b> Ye <b>estimated / tajweez</b> weightage hai, board ki official pairing scheme nahi aur marks ki guarantee nahi deti.</div>
+        <?php endif; ?>
         <form method="post">
         <?= csrf_field() ?>
         <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">

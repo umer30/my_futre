@@ -727,3 +727,21 @@ html[data-theme="dark"] .mint-strip{background:#123324}
  body.print-bw .pairing-sheet-subject span{background:#fff!important;color:#000;border:1.5px solid #000}
  body.print-bw .pairing-watermark{color:rgba(0,0,0,.08)}
 }
+.ps-row{display:grid;grid-template-columns:1.4fr .7fr 1.2fr 1.2fr .6fr auto;gap:8px;margin-bottom:8px}
+.ps-row input{width:100%;box-sizing:border-box}
+@media(max-width:760px){.ps-row{grid-template-columns:1fr 1fr}}
+.pairing-admin-badge{display:inline-block;background:#DCFCE7;color:#166534;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.pairing-section{position:relative;z-index:1;margin:18px 0;border:1px solid #DCE6F2;border-radius:16px;overflow:hidden;background:var(--card)}
+.pairing-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(90deg,#0B3B4F,#065F46);color:#fff;padding:11px 16px}
+.pairing-section-head h3{margin:0;color:#fff;font-size:16px;letter-spacing:.02em}
+.pairing-marks-badge{background:#FEF3C7;color:#92400E;border:1px solid #FDE68A;border-radius:999px;padding:3px 11px;font-size:12px;font-weight:900;white-space:nowrap}
+.pairing-section-head .pairing-marks-badge{background:#FACC15;color:#0B2A4A;border-color:#FACC15}
+.pairing-q-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;padding:14px;background:#F8FAFC}
+.pairing-q-card{background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:13px 14px;box-shadow:0 4px 14px rgba(11,31,58,.05)}
+.pairing-q-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.pairing-q-label{background:#0B5ED7;color:#fff;border-radius:9px;padding:4px 11px;font-weight:900;font-size:14px}
+.pairing-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pairing-chips small{width:100%;color:#64748B;font-weight:800;font-size:10.5px;letter-spacing:.09em;text-transform:uppercase}
+.pairing-chip{background:#EFF6FF;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:999px;padding:3px 10px;font-weight:800;font-size:13px}
+.pairing-attempt{margin:10px 0 0;color:#334155;font-weight:700;font-size:13.5px;background:#ECFDF5;border:1px solid #A7F3D0;border-radius:9px;padding:6px 10px}
+@media print{.pairing-section,.pairing-q-card{break-inside:avoid}.pairing-q-grid{background:#fff}body.print-bw .pairing-section-head{background:#fff!important;color:#000;border-bottom:1.5px solid #000}body.print-bw .pairing-section-head h3{color:#000}body.print-bw .pairing-q-label,body.print-bw .pairing-chip,body.print-bw .pairing-marks-badge,body.print-bw .pairing-attempt{background:#fff!important;color:#000!important;border:1px solid #000}}

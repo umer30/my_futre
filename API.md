@@ -51,4 +51,5 @@
 - Pehle PRD/STATUS update karo aur Umer se approval lo.
 - `bundles.php` POST (CSRF): action=print|word, subject_id ya class_id, medium, answer_key. Word sirf Pro subject file, daily limit.
 - `past-papers.php` GET filters (class_id, subject_id, board, year, group, q); `past-paper-download.php` POST (CSRF) id — entitlement check ke baad private PDF ya external link redirect. `admin/past-papers.php` POST (CSRF, admin) create/update/delete + PDF upload.
-- `pairing-scheme.php` GET subject_id + medium (free summary); POST (CSRF) printable sheet, sirf us class ka Pro.
+- `pairing-scheme.php` GET subject_id + medium (free summary; admin scheme ho to woh, warna estimated); POST (CSRF) printable sheet colour/B&W, free par site mark, Pro par institute branding.
+- `admin/pairing-schemes.php` POST (CSRF, admin) save/delete/copy scheme + paste-rows import.

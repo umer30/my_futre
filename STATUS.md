@@ -238,6 +238,36 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   download check (free guest, Pro baghair subscription lock) ->
   `pairing-scheme.php` har class ka ek subject summary + Pro printable check.
 
+## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
+- `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
+  class+subject+session_year) + `pairing_scheme_rows` (FK cascade),
+  MariaDB idempotent, **koi seed/copied data nahi** — data admin khud
+  official scheme dekh kar enter karta hai.
+- Admin > Pairing Schemes (`admin/pairing-schemes.php`): 36 class/subject
+  combos ki list status ke saath (enter hai / estimated chal rahi hai),
+  dashboard par count (x/36). Edit form structured fields poochta hai:
+  total marks, duration, kitne MCQ + MCQ total marks (per MCQ auto),
+  short total/attempt/marks each, long total/attempt/marks each —
+  **live calculated total** aur warning agar MCQ+short+long total marks
+  se match na kare (save rukta nahi, warning flash mein bhi aati hai).
+  Chapter-wise rows dynamic add/remove (section, label, chapters,
+  attempt rule, marks), paste-rows import
+  (`section|label|chapters|attempt|marks` ek line ek row), kisi doosri
+  scheme se copy, delete, active/inactive toggle.
+- Public `pairing-scheme.php`: jis subject ki active admin scheme hai
+  wahan wohi dikhti hai ("Admin scheme" badge, estimated note nahi) —
+  khoobsurat sheet: institute header, dark title bar, subject pill,
+  stat boxes (total marks, time, MCQ, short/long attempt), section
+  blocks (Q1/Q2/Q3) chapter chips + attempt rule + marks badges ke
+  saath, note box, totals bar, footer. Colour/B&W, free par site mark,
+  Pro par institute naam/logo. Scheme enter na ho to purani estimated
+  fallback saaf label ke saath. Apni branding/copy.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein
+  `database/update-pairing-schemes.sql` import -> Admin > Pairing
+  Schemes -> ek subject (maslan Class 9 Physics) ki scheme enter karo ->
+  public Pairing Scheme par woh subject kholo, sheet + print check karo.
+  `sw.js` cache v16.
+
 ## Plans page + Go Pro popup — bana diya, user-test pending (16 Dec 2026)
 - `plans.php` naya layout: left heading, narrow Free demo card (Rs 0,
   tick/dash checklist, outline CTA), wide Pro card (blue border, big price,

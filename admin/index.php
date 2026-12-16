@@ -3,6 +3,7 @@ require_once __DIR__ . '/../includes/support.php';
 require_once __DIR__ . '/../includes/institute.php';
 require_once __DIR__ . '/../includes/referral.php';
 require_once __DIR__ . '/../includes/coupon.php';
+require_once __DIR__ . '/../includes/pairing-schemes.php';
 $base = '../'; $pageTitle = 'Admin';
 $user = require_admin('../');
 $pdo = db();
@@ -28,6 +29,11 @@ if ($pdo) {
     }
     try { $counts['past_papers'] = (int)$pdo->query('SELECT COUNT(*) FROM past_papers')->fetchColumn(); }
     catch (Throwable $ex) { $counts['past_papers'] = 0; }
+    if (pairing_schemes_table_ready($pdo)) {
+        $st = $pdo->prepare('SELECT COUNT(DISTINCT subject_id) FROM pairing_schemes WHERE session_year = ?');
+        $st->execute([pairing_session_year()]);
+        $counts['pairing_schemes'] = (int)$st->fetchColumn();
+    }
     if (support_tables_ready($pdo)) {
         $counts['support_open_threads'] = (int)$pdo->query("SELECT COUNT(*) FROM support_threads WHERE status='open'")->fetchColumn();
         $counts['support_unread'] = support_unread_count($user);
@@ -47,6 +53,7 @@ include __DIR__ . '/../includes/header.php';
 <a class="btn" href="referrals.php">Referrals<?php if (!empty($counts['pending_referral_payouts'])): ?> (<?= (int)$counts['pending_referral_payouts'] ?> payouts)<?php endif; ?></a>
 <a class="btn" href="coupons.php">Coupons<?php if (!empty($counts['active_coupons'])): ?> (<?= (int)$counts['active_coupons'] ?> active)<?php endif; ?></a>
 <a class="btn" href="past-papers.php">Past Papers<?php if (!empty($counts['past_papers'])): ?> (<?= (int)$counts['past_papers'] ?>)<?php endif; ?></a>
+<a class="btn" href="pairing-schemes.php">Pairing Schemes<?php if (isset($counts['pairing_schemes'])): ?> (<?= (int)$counts['pairing_schemes'] ?>/<?= (int)($counts['subjects'] ?? 36) ?>)<?php endif; ?></a>
 <a class="btn" href="subjects.php">Subjects</a>
 <a class="btn" href="chapters.php">Chapters</a>
 <a class="btn" href="questions.php">Questions</a>
