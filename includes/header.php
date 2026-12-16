@@ -28,6 +28,7 @@ if ($showAnnounce) {
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
+<?php if ($isAdminArea): ?><link rel="stylesheet" href="<?= e($base) ?>assets/css/admin.css"><?php endif; ?>
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
 <meta name="theme-color" content="#0B5ED7">
