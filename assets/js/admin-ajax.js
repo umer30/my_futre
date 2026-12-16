@@ -217,8 +217,6 @@
     e.preventDefault();
     const action=form.querySelector('input[name="action"]')?.value||'';
     const isDelete=action==='delete';
-    if(isDelete&&!confirm('Delete this chapter? Chapters with questions cannot be deleted.'))return;
-    if(action==='move'){}
     if(isDelete&&!confirm(pageName==='questions.php'?'Delete this question?':pageName==='classes.php'?'Delete this class? Classes with subjects cannot be deleted.':pageName==='chapters.php'?'Delete this chapter? Chapters with questions cannot be deleted.':'Delete this subject? Subjects with chapters cannot be deleted.'))return;
     const submit=form.querySelector('button[type="submit"],button:not([type])');
     const oldLabel=submit?.textContent;
