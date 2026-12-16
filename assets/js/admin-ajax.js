@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const path = location.pathname;
-  if (!/\/admin\\/(classes|subjects|chapters)\\.php$/.test(path)) return;
+  if (!/\/admin\/(classes|subjects|chapters)\.php$/.test(path)) return;
   const pageName = path.split('/').pop();
   const main = document.querySelector('.admin-main');
   if (!main) return;
