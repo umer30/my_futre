@@ -74,3 +74,18 @@ html[data-theme=dark] .admin-alerts .alert a{color:#FDE68A}
  .admin-main th,.admin-main td{padding:9px 10px}
 }
 @media(max-width:560px){.admin-modal-backdrop{padding:10px;align-items:flex-end}.admin-modal{max-height:92vh;border-radius:18px}.admin-modal-head,.admin-modal-body{padding-left:18px;padding-right:18px}.admin-modal-foot{padding:10px 18px 18px}.admin-toast{left:12px;right:12px;bottom:12px;max-width:none}}
+
+.subject-class-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:18px 0 24px}
+.subject-class-card{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-height:116px;padding:17px 18px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;cursor:pointer;box-shadow:0 4px 14px rgba(11,31,58,.04);transition:transform .16s,border-color .16s,box-shadow .16s}
+.subject-class-card:hover{transform:translateY(-2px);border-color:#8BBEFF;box-shadow:0 8px 22px rgba(11,94,215,.1)}
+.subject-class-card.is-selected{background:linear-gradient(135deg,#0B5ED7,#2F86FF);border-color:#0B5ED7;color:#fff;box-shadow:0 8px 20px rgba(11,94,215,.2)}
+.subject-class-card strong{font-size:19px;line-height:1.2}
+.subject-class-kicker{font-size:9px;letter-spacing:.12em;font-weight:900;opacity:.7}
+.subject-class-count{font-size:12px;opacity:.82}
+.subject-list-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 10px}
+.subject-list-heading h2{margin:0}
+#subject-visible-count{font-size:12px;font-weight:800;color:var(--muted);background:var(--track);padding:6px 10px;border-radius:99px}
+.subject-table-wrap{width:100%;overflow-x:auto}
+.subject-table-wrap table{min-width:680px}
+.subject-empty{padding:15px;border:1px dashed var(--line);border-radius:12px}
+@media(max-width:560px){.subject-class-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.subject-class-card{padding:13px;min-height:105px}.subject-class-card strong{font-size:16px}.subject-list-heading{align-items:flex-start}}
