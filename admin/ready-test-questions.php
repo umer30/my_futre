@@ -107,13 +107,25 @@ $st = $pdo->prepare($sql);
 $st->execute($params);
 $available = $st->fetchAll();
 ?>
-<h1>Assign Questions — <?= e($test['title']) ?></h1>
-<p><a href="ready-tests.php">Ready Tests</a> · <?= e($subject['class_label']) ?> — <?= e($subject['name']) ?> ·
-<?= e(category_label($test['category'])) ?> · <?= !empty($test['is_free']) ? 'Free' : 'Pro' ?> ·
-<a href="../ready-test.php?id=<?= (int)$test['id'] ?>">Paper dekho</a></p>
-<p>Assigned sawal hon to paper bilkul isi order mein unhi sawalon se banta hai. Koi sawal assign na ho to paper pattern + chapters se auto-generate hota hai.</p>
+<div class="ready-assign-hero">
+  <div><p class="admin-eyebrow">PAPER BUILDER</p><h1>Build your test paper</h1>
+  <p class="ready-assign-subtitle"><?= e($test['title']) ?> <span>·</span> <?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></p></div>
+  <a class="btn ghost" href="ready-tests.php?subject_id=<?= (int)$test['subject_id'] ?>">← Back to ready tests</a>
+</div>
+<div class="ready-assign-meta">
+  <span class="badge"><?= e(category_label($test['category'])) ?></span>
+  <span class="badge <?= !empty($test['is_free']) ? 'free' : 'lock' ?>"><?= !empty($test['is_free']) ? 'Free test' : 'Pro test' ?></span>
+  <a class="btn small ghost" target="_blank" rel="noopener" href="../ready-test.php?id=<?= (int)$test['id'] ?>">Preview paper ↗</a>
+</div>
+<div class="ready-assign-stats">
+  <div><span>Assigned</span><strong id="assigned-total"><?= count($assigned) ?></strong><small>Questions in paper</small></div>
+  <div><span>Available</span><strong><?= count($available) ?></strong><small>Matching this filter</small></div>
+  <div><span>Max results</span><strong>300</strong><small>Per search</small></div>
+</div>
+<p class="ready-assign-help"><strong>How this works:</strong> Tick available questions and assign them. The assigned list controls the paper and its order. If no questions are assigned, the paper is generated automatically from the pattern and selected chapters.</p>
 
-<h2>Assigned questions (<?= count($assigned) ?>)</h2>
+<section class="ready-assign-panel">
+<div class="ready-assign-section-head"><div><h2>1. Questions in this paper</h2><p>Use ↑ ↓ to change order. Remove a question to take it out of this paper.</p></div><span class="ready-assign-count"><?= count($assigned) ?> assigned</span></div>
 <?php if (!$assigned): ?><p>Abhi koi sawal assign nahi hai — paper auto-generate ho raha hai. Neeche se sawal tick karke assign karo.</p>
 <?php else: ?>
 <form method="post"><?= csrf_field() ?>
@@ -148,9 +160,11 @@ $available = $st->fetchAll();
 <input type="hidden" name="question_id" value="<?= (int)$r['id'] ?>"></form>
 <?php endforeach; ?>
 <?php endif; ?>
+</section>
 
-<h2>Add questions (<?= e($subject['name']) ?> ke sawal)</h2>
-<form method="get">
+<section class="ready-assign-panel ready-available-panel">
+<div class="ready-assign-section-head"><div><h2>2. Add questions</h2><p>Only active questions from <?= e($subject['name']) ?> are listed. Already-assigned questions cannot be selected again.</p></div><span class="ready-assign-count"><?= count($available) ?> found</span></div>
+<form method="get" class="ready-question-filters">
 <input type="hidden" name="id" value="<?= (int)$test['id'] ?>">
 <div class="grid">
   <div><label>Chapter</label><select name="chapter_id"><option value="0">— Sab chapters —</option>
@@ -163,15 +177,16 @@ $available = $st->fetchAll();
     <?php endforeach; ?></select></div>
   <div><label>Search text</label><input name="q" value="<?= e($fQ) ?>" placeholder="sawal ka koi lafz"></div>
 </div>
-<p><button class="btn ghost" type="submit">Filter karo</button></p>
+<p class="ready-filter-actions"><button class="btn ghost" type="submit">Apply filters</button> <a class="btn ghost" href="ready-test-questions.php?id=<?= (int)$test['id'] ?>">Clear filters</a></p>
 </form>
 
-<form method="post"><?= csrf_field() ?>
+<form method="post" id="assign-questions-form"><?= csrf_field() ?>
 <input type="hidden" name="action" value="add">
 <input type="hidden" name="ready_test_id" value="<?= (int)$test['id'] ?>">
-<table><tr><th>Tick</th><th>Type</th><th>Ch</th><th>Question</th><th>Marks</th><th>Status</th></tr>
+<div class="ready-select-toolbar"><label><input type="checkbox" id="select-visible-questions"> Select all available questions</label><span><strong id="selected-question-count">0</strong> selected</span></div>
+<div class="ready-question-table-wrap"><table id="available-questions-table"><thead><tr><th>Tick</th><th>Type</th><th>Ch</th><th>Question</th><th>Marks</th><th>Status</th></tr></thead><tbody>
 <?php foreach ($available as $r): $isAssigned = in_array((int)$r['id'], $assignedIds, true); ?>
-<tr>
+<tr data-question-row data-question-type="<?= e($r['type']) ?>" data-question-text="<?= e(mb_strtolower((string)($r['text_en'] ?: $r['text_ur']))) ?>">
   <td><input type="checkbox" name="question_ids[]" value="<?= (int)$r['id'] ?>" <?= $isAssigned ? 'disabled' : '' ?>></td>
   <td><?= e($r['type']) ?></td><td><?= (int)$r['chapter_number'] ?></td>
   <td><?= e(mb_strimwidth((string)($r['text_en'] ?: $r['text_ur']), 0, 160, '…')) ?></td>
@@ -179,8 +194,51 @@ $available = $st->fetchAll();
   <td><?= $isAssigned ? '<span class="badge free">Assigned</span>' : '' ?></td>
 </tr>
 <?php endforeach; ?>
-</table>
-<?php if (!$available): ?><p>Is filter mein koi sawal nahi mila. Admin &gt; Questions / Import se sawal add karo.</p><?php endif; ?>
-<p><button class="btn" type="submit">Tick kiye hue sawal assign karo</button></p>
+</tbody></table></div>
+<?php if (!$available): ?><div class="ready-empty-state"><strong>No questions found</strong><p>Try clearing filters, or add/import questions from Admin → Questions.</p></div><?php endif; ?>
+<div class="ready-assign-submitbar"><span id="assign-submit-hint">Select one or more questions to continue.</span><button class="btn" id="assign-selected-button" type="submit" disabled>Assign selected questions →</button></div>
 </form>
+</section>
+<style>
+.ready-assign-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:8px 0 18px;padding:24px;border-radius:18px;background:linear-gradient(120deg,#152d4d,#245b76);color:#fff}
+.ready-assign-hero h1{margin:0;color:#fff}.ready-assign-hero .admin-eyebrow{margin:0 0 7px;font-size:11px;letter-spacing:1.7px;opacity:.75}.ready-assign-subtitle{margin:8px 0 0;color:#e0edf5}.ready-assign-subtitle span{padding:0 6px;opacity:.7}
+.ready-assign-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px}.ready-assign-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}.ready-assign-stats>div{padding:16px;border:1px solid #e2e8f0;border-radius:13px;background:var(--card-bg,#fff);display:flex;flex-direction:column;gap:4px}.ready-assign-stats span,.ready-assign-stats small{font-size:12px;color:#64748b}.ready-assign-stats strong{font-size:27px;line-height:1.2;color:#163b5c}.ready-assign-help{padding:14px 16px;border-left:4px solid #4b9bca;border-radius:8px;background:#eff7fc;color:#29475e}
+.ready-assign-panel{margin:22px 0;padding:20px;border:1px solid #e2e8f0;border-radius:16px;background:var(--card-bg,#fff);box-shadow:0 5px 18px rgba(15,23,42,.035)}.ready-assign-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.ready-assign-section-head h2{margin:0}.ready-assign-section-head p{margin:5px 0 0;color:#64748b;font-size:13px}.ready-assign-count{white-space:nowrap;border-radius:999px;background:#eaf3fa;padding:7px 11px;color:#245b76;font-weight:700;font-size:12px}
+.ready-question-filters .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ready-filter-actions{display:flex;gap:8px;flex-wrap:wrap}.ready-select-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin:10px 0;background:#f5f8fb;border:1px solid #e2e8f0;border-radius:10px}.ready-select-toolbar label{display:flex;align-items:center;gap:8px;font-weight:600}.ready-question-table-wrap{overflow:auto;max-height:560px;border:1px solid #e2e8f0;border-radius:10px}.ready-question-table-wrap table{width:100%;margin:0}.ready-question-table-wrap thead{position:sticky;top:0;z-index:1}.ready-question-table-wrap td:nth-child(4){min-width:260px}.ready-question-table-wrap tr[data-question-row][hidden]{display:none}.ready-assign-submitbar{position:sticky;bottom:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:13px 15px;border:1px solid #dbe5ee;border-radius:12px;background:rgba(255,255,255,.96);box-shadow:0 8px 24px rgba(15,23,42,.1);z-index:2}.ready-assign-submitbar span{font-size:13px;color:#64748b}.ready-assign-submitbar button:disabled{opacity:.45;cursor:not-allowed}.ready-empty-state{padding:22px;text-align:center;background:#f8fafc;border-radius:10px;color:#64748b}.ready-empty-state strong{color:#334155}
+@media(max-width:760px){.ready-assign-hero{align-items:flex-start;flex-direction:column;padding:18px}.ready-assign-stats{grid-template-columns:1fr}.ready-assign-panel{padding:13px}.ready-assign-section-head{align-items:flex-start;flex-direction:column}.ready-question-filters .grid{grid-template-columns:1fr}.ready-assign-submitbar{align-items:stretch;flex-direction:column}.ready-assign-submitbar button{width:100%}}
+</style>
+<script>
+(function(){
+ const form=document.getElementById('assign-questions-form');
+ if(!form)return;
+ const boxes=[...form.querySelectorAll('input[name="question_ids[]"]:not(:disabled)')];
+ const master=document.getElementById('select-visible-questions');
+ const count=document.getElementById('selected-question-count');
+ const submit=document.getElementById('assign-selected-button');
+ const hint=document.getElementById('assign-submit-hint');
+ function update(){
+   const selected=boxes.filter(b=>b.checked);
+   count.textContent=selected.length;
+   submit.disabled=selected.length===0;
+   hint.textContent=selected.length ? selected.length+' question(s) ready to assign.' : 'Select one or more questions to continue.';
+   if(master){const visible=boxes.filter(b=>!b.closest('tr').hidden);master.checked=visible.length>0&&visible.every(b=>b.checked);master.indeterminate=visible.some(b=>b.checked)&&!master.checked;}
+ }
+ boxes.forEach(b=>b.addEventListener('change',update));
+ if(master)master.addEventListener('change',()=>{boxes.forEach(b=>{if(!b.closest('tr').hidden)b.checked=master.checked;});update();});
+ const filterForm=document.querySelector('.ready-question-filters');
+ if(filterForm){
+   const type=filterForm.querySelector('[name="type"]');
+   const search=filterForm.querySelector('[name="q"]');
+   const rows=[...document.querySelectorAll('[data-question-row]')];
+   function localFilter(){
+     const q=(search?.value||'').trim().toLocaleLowerCase();
+     rows.forEach(row=>{row.hidden=(type?.value&&row.dataset.questionType!==type.value)|| (q&&!row.dataset.questionText.includes(q));});
+     update();
+   }
+   type?.addEventListener('change',localFilter);
+   search?.addEventListener('input',localFilter);
+ }
+ update();
+})();
+</script>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
