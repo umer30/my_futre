@@ -6,7 +6,13 @@ $pdo = db();
 
 // Editable settings with labels. Prices/wallet/expiry were phpMyAdmin-only before.
 $fields = [
-    'wallet_number' => 'JazzCash / Easypaisa number (checkout par dikhta hai)',
+    'wallet_number' => 'JazzCash / Easypaisa number (purana combined — neeche alag number na hon to yehi istemal hota hai)',
+    'jazzcash_number' => 'JazzCash number (khaali = popup mein nahi dikhega)',
+    'easypaisa_number' => 'Easypaisa number (khaali = popup mein nahi dikhega)',
+    'sadapay_number' => 'SadaPay number (khaali = popup mein nahi dikhega)',
+    'nayapay_number' => 'NayaPay number (khaali = popup mein nahi dikhega)',
+    'upaisa_number' => 'UPaisa number (khaali = popup mein nahi dikhega)',
+    'raast_id' => 'Raast ID (khaali = popup mein nahi dikhega)',
     'price_1_class' => 'Price — 1 class (Rs)',
     'price_2_class' => 'Price — 2 classes (Rs)',
     'price_3_class' => 'Price — 3 classes (Rs)',

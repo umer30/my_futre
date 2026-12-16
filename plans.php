@@ -6,6 +6,33 @@ $user = current_user();
 $pdo = db();
 $validUntil = setting('pro_valid_until', '31 July 2027');
 $wallet = setting('wallet_number', '03XX-XXXXXXX (admin settings mein apna number lagao)');
+$validUntilRaw = trim(setting('pro_valid_until', ''));
+// Payment methods: sirf wohi dikhte hain jin ka number Admin > Settings mein set ho.
+// JazzCash/Easypaisa ke liye purana combined wallet_number fallback hai.
+$payMethods = [];
+$methodDefs = [
+    'easypaisa' => ['Easypaisa', 'EP', '#16A34A', 'easypaisa_number'],
+    'jazzcash'  => ['JazzCash', 'JC', '#C62828', 'jazzcash_number'],
+    'sadapay'   => ['SadaPay', 'SP', '#0F766E', 'sadapay_number'],
+    'nayapay'   => ['NayaPay', 'NP', '#7C3AED', 'nayapay_number'],
+    'upaisa'    => ['UPaisa', 'UP', '#F97316', 'upaisa_number'],
+    'raast'     => ['Raast ID', 'RA', '#1266E3', 'raast_id'],
+];
+foreach ($methodDefs as $key => [$label, $initials, $color, $settingKey]) {
+    $num = trim(setting($settingKey, ''));
+    if ($num === '' && in_array($key, ['jazzcash', 'easypaisa'], true)
+        && trim(setting('wallet_number', '')) !== '' && !str_contains(setting('wallet_number', ''), '03XX')) {
+        $num = trim(setting('wallet_number', ''));
+    }
+    if ($num !== '') $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $num];
+}
+if (!$payMethods) { // koi number set nahi — purana behaviour, placeholder ke saath
+    foreach (['easypaisa', 'jazzcash'] as $key) {
+        [$label, $initials, $color] = $methodDefs[$key];
+        $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $wallet];
+    }
+}
+$shortLabels = ['9th', '10th', '1st Year', '2nd Year'];
 $couponReady = coupon_tables_ready($pdo);
 $classes = [];
 if ($pdo) {
@@ -183,37 +210,71 @@ include __DIR__ . '/includes/header.php';
 <div class="modal-backdrop" id="pro-modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
     <button type="button" class="modal-close" id="pro-modal-close" aria-label="Band karo">&times;</button>
-    <h2 id="pro-modal-title">Go Pro</h2>
-    <ol class="modal-steps" aria-label="Steps">
-      <li data-step-dot="1" class="active">1. Classes</li>
-      <li data-step-dot="2">2. Coupon</li>
-      <li data-step-dot="3">3. Payment</li>
-    </ol>
+    <h2 id="pro-modal-title">Apni classes chuno</h2>
+    <p class="modal-subtitle" id="pro-modal-subtitle">Zyada classes add karo, zyada bachat karo.<?php if ($validUntilRaw !== ''): ?> Pro <?= e($validUntilRaw) ?> tak open hai.<?php endif; ?></p>
+    <div class="modal-progress" role="progressbar" aria-label="Checkout progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="modal-progress">
+      <span data-seg="1" class="on"></span><span data-seg="2"></span><span data-seg="3"></span><span data-seg="4"></span>
+    </div>
     <form method="post" action="checkout.php" enctype="multipart/form-data" id="pro-form">
       <?= csrf_field() ?>
       <input type="hidden" name="form_action" value="submit_payment">
 
       <section data-step="1">
-        <p class="modal-hint">Woh class(es) select karo jo unlock karni hain. Zyada classes = kam per-class price.</p>
-        <div class="class-pills">
-          <?php foreach ($classes as $c): $cid = (int)$c['id']; ?>
-          <label class="class-pill<?= $owned[$cid] ? ' owned' : '' ?>">
+        <div class="class-rows">
+          <?php foreach ($classes as $i => $c): $cid = (int)$c['id']; $short = $shortLabels[$i] ?? $c['label']; ?>
+          <label class="class-row<?= $owned[$cid] ? ' owned' : '' ?>" data-short="<?= e($short) ?>">
             <input type="checkbox" name="class_ids[]" value="<?= $cid ?>" <?= $owned[$cid] ? 'disabled' : '' ?>>
-            <span><?= e($c['label']) ?><?= $owned[$cid] ? ' — Pro active' : '' ?></span>
+            <span class="class-row-text"><b><?= e($short) ?></b><small>Har subject ke saray tests</small></span>
+            <?php if ($owned[$cid]): ?><span class="inc-pill owned-pill">Pro active</span><?php else: ?><span class="inc-pill" data-inc-pill></span><?php endif; ?>
           </label>
           <?php endforeach; ?>
         </div>
-        <div class="modal-summary" id="modal-summary-1"></div>
-        <p class="modal-error" id="modal-error-1" role="alert" hidden></p>
-        <div class="modal-actions">
-          <button type="button" class="btn ghost" data-close>Cancel</button>
-          <button type="button" class="btn" id="to-step-2">Agay — coupon / payment</button>
+        <div class="upsell-banner" id="upsell-banner" hidden>
+          <span class="upsell-star" aria-hidden="true">&#9733;</span>
+          <span class="upsell-text"><b id="upsell-title"></b><small id="upsell-sub"></small></span>
+          <button type="button" class="upsell-btn" id="upsell-add"></button>
         </div>
+        <p class="saving-label">&#9733; ZYADA CLASSES, ZYADA BACHAT</p>
+        <div class="modal-bundles" role="group" aria-label="Bundle chuno">
+          <?php for ($n = 1; $n <= 4; $n++): ?>
+          <button type="button" class="modal-bundle-tile<?= $n === 4 ? ' best' : '' ?>" data-count="<?= $n ?>">
+            <?php if ($n === 4): ?><span class="modal-best-badge">Best value</span><?php endif; ?>
+            <span class="mb-n"><?= $n === 4 ? 'All 4 classes' : $n . ' class' . ($n > 1 ? 'es' : '') ?></span>
+            <b>Rs <?= e(number_format($prices[$n])) ?></b>
+            <small><?= $n === 1 ? 'per class' : 'Rs ' . e(number_format((int)round($prices[$n] / $n))) . ' each' ?></small>
+          </button>
+          <?php endfor; ?>
+        </div>
+        <div class="mint-strip" id="mint-strip"></div>
+        <p class="modal-error" id="modal-error-1" role="alert" hidden></p>
+        <div class="modal-footer-bar"><span id="footer-classes">Koi class select nahi hui</span><b id="footer-total">Rs 0</b></div>
+        <button type="button" class="btn modal-continue" id="to-step-2">Continue</button>
       </section>
 
       <section data-step="2" hidden>
+        <button type="button" class="modal-back-link" data-back="1">&lsaquo; Classes badlo</button>
+        <div class="method-rows">
+          <?php foreach ($payMethods as $key => $m): ?>
+          <button type="button" class="method-row" data-method="<?= e($key) ?>" data-number="<?= e($m['number']) ?>" data-label="<?= e($m['label']) ?>">
+            <span class="method-tile" style="background:<?= e($m['color']) ?>"><?= e($m['initials']) ?></span>
+            <span class="method-text"><b><?= e($m['label']) ?></b><small>Hamare account mein payment bhejo</small></span>
+            <span class="method-chev" aria-hidden="true">&rsaquo;</span>
+          </button>
+          <?php endforeach; ?>
+        </div>
+        <p class="plan-foot">Payment ke baad transaction ID aur screenshot agle step mein lagana hai. Admin verify karke Pro activate karega.</p>
+      </section>
+
+      <section data-step="3" hidden>
+        <button type="button" class="modal-back-link" data-back="2">&lsaquo; Payment method badlo</button>
+        <p class="modal-hint">Pehle is number par <b id="pay-amount">Rs 0</b> bhejo, phir transaction ID aur screenshot lagao:</p>
+        <div class="wallet-box">
+          <div><small id="wallet-label">Payment number</small><b id="wallet-number"><?= e($wallet) ?></b></div>
+          <button type="button" class="btn small ghost" id="wallet-copy">Copy</button>
+        </div>
+        <input type="hidden" name="method" id="modal-method" value="">
+        <div class="modal-summary" id="modal-summary-3"></div>
         <?php if ($couponReady): ?>
-        <p class="modal-hint">Coupon code hai to yahan lagao, warna skip karke payment par jao.</p>
         <label for="modal-coupon">Coupon code (optional)</label>
         <div class="coupon-row">
           <input id="modal-coupon" name="coupon_code" maxlength="40" placeholder="Maslan DEMO20" autocomplete="off" style="text-transform:uppercase">
@@ -222,36 +283,15 @@ include __DIR__ . '/includes/header.php';
         </div>
         <p class="modal-coupon-msg" id="coupon-msg" role="status" aria-live="polite"></p>
         <?php else: ?>
-        <p class="modal-hint">Coupon system abhi setup nahi hua — baghair coupon payment kar sakte ho.</p>
         <input type="hidden" name="coupon_code" value="">
         <?php endif; ?>
-        <div class="modal-summary" id="modal-summary-2"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn ghost" data-back="1">Peeche</button>
-          <button type="button" class="btn" id="to-step-3">Agay — payment</button>
-        </div>
-      </section>
-
-      <section data-step="3" hidden>
-        <p class="modal-hint">Pehle is number par <b id="pay-amount">Rs 0</b> bhejo, phir transaction ID aur screenshot lagao:</p>
-        <div class="wallet-box">
-          <div><small>JazzCash / Easypaisa number</small><b id="wallet-number"><?= e($wallet) ?></b></div>
-          <button type="button" class="btn small ghost" id="wallet-copy">Copy</button>
-        </div>
-        <div class="modal-summary" id="modal-summary-3"></div>
-        <label for="modal-method">Method</label>
-        <select id="modal-method" name="method">
-          <option value="jazzcash">JazzCash</option>
-          <option value="easypaisa">Easypaisa</option>
-        </select>
         <label for="modal-txn">Transaction ID</label>
         <input id="modal-txn" name="transaction_id" maxlength="120" autocomplete="off">
         <label for="modal-shot">Payment screenshot (JPG/PNG/WebP, max 2 MB)</label>
         <input id="modal-shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
         <p class="modal-error" id="modal-error-3" role="alert" hidden></p>
         <div class="modal-actions">
-          <button type="button" class="btn ghost" data-back="2">Peeche</button>
-          <button type="submit" class="btn" id="pro-submit">Payment submit karo</button>
+          <button type="submit" class="btn modal-continue" id="pro-submit">Payment submit karo</button>
         </div>
         <p class="plan-foot">Submit ke baad payment pending ho jayegi. Admin verify karke class activate karega. Seedha page chahiye to <a href="checkout.php">checkout page</a> bhi maujood hai.</p>
       </section>
@@ -263,6 +303,8 @@ include __DIR__ . '/includes/header.php';
 <script>
 (function () {
   var prices = <?= json_encode($prices) ?>;
+  var regular = <?= json_encode($regular) ?>;
+  var validUntil = <?= json_encode($validUntilRaw) ?>;
   var fmt = function (n) { return 'Rs ' + Math.round(n).toLocaleString('en-US'); };
 
   // Countdown (sirf jab server ne asal end date di ho)
@@ -343,6 +385,60 @@ include __DIR__ . '/includes/header.php';
     tiles.forEach(function (t) {
       t.classList.toggle('selected', parseInt(t.getAttribute('data-bundle'), 10) === selected().length && selected().length > 0);
     });
+    refreshStep1();
+  };
+  var freeBoxes = function () { return boxes.filter(function (b) { return !b.disabled; }); };
+  var refreshStep1 = function () {
+    var n = selected().length, free = freeBoxes().length;
+    var inc = n === 0 ? (prices[1] || 0) : (n < 4 ? (prices[n + 1] || 0) - (prices[n] || 0) : 0);
+    boxes.forEach(function (b) {
+      var row = b.closest('.class-row'); if (!row) return;
+      var pill = row.querySelector('[data-inc-pill]');
+      if (pill) {
+        pill.hidden = b.checked || n >= free;
+        pill.textContent = '+ ' + fmt(inc);
+      }
+    });
+    // Upsell: agli unselected class
+    var banner = document.getElementById('upsell-banner');
+    var next = boxes.filter(function (b) { return !b.disabled && !b.checked; })[0];
+    if (banner && next && n >= 1 && n < free) {
+      var short = next.closest('.class-row').getAttribute('data-short');
+      var saving = (n + 1) * (prices[1] || 0) - (prices[n + 1] || 0);
+      document.getElementById('upsell-title').textContent = 'Ek aur class sirf ' + fmt(inc) + ' mein add karo';
+      document.getElementById('upsell-sub').textContent = (saving > 0 ? 'Kul bachat ' + fmt(saving) + ' — ' : '') + (n + 1) + ' classes sirf ' + fmt(prices[n + 1]) + ' mein.';
+      var addBtn = document.getElementById('upsell-add');
+      addBtn.textContent = '+ ' + short;
+      addBtn.onclick = function () { next.checked = true; next.dispatchEvent(new Event('change')); };
+      banner.hidden = false;
+    } else if (banner) banner.hidden = true;
+    // Modal bundle tiles
+    document.querySelectorAll('.modal-bundle-tile').forEach(function (t) {
+      var c = parseInt(t.getAttribute('data-count'), 10);
+      t.classList.toggle('selected', c === n && n > 0);
+      t.disabled = c > free;
+    });
+    // Mint summary strip
+    var mint = document.getElementById('mint-strip');
+    if (mint) {
+      if (!n) mint.innerHTML = '<div class="mint-cell"><small>You pay</small><b>Rs 0</b></div>';
+      else if (regular[n] > prices[n]) {
+        var save = regular[n] - prices[n];
+        var pct = Math.round(save / regular[n] * 100);
+        mint.innerHTML = '<div class="mint-cell"><small>Regular price</small><s>' + fmt(regular[n]) + '</s></div>'
+          + '<div class="mint-cell"><small>You pay</small><b>' + fmt(prices[n]) + '</b></div>'
+          + '<div class="mint-cell"><small>You save</small><b class="mint-save">' + fmt(save) + '</b><span class="off-pill">' + pct + '% off</span></div>';
+      } else {
+        mint.innerHTML = '<div class="mint-cell"><small>You pay</small><b>' + fmt(prices[n]) + '</b></div>'
+          + '<div class="mint-cell"><small>Per class</small><b>' + fmt(prices[n] / n) + '</b></div>';
+      }
+    }
+    // Footer bar
+    var names = selected().map(function (b) { return b.closest('.class-row').getAttribute('data-short'); });
+    var fc = document.getElementById('footer-classes');
+    if (fc) fc.textContent = n ? n + ' class' + (n > 1 ? 'es' : '') + ': ' + names.join(', ') : 'Koi class select nahi hui';
+    var ft = document.getElementById('footer-total');
+    if (ft) ft.textContent = fmt(basePrice());
   };
   var clearCoupon = function (msg) {
     couponState = null;
@@ -362,9 +458,19 @@ include __DIR__ . '/includes/header.php';
     form.querySelectorAll('[data-step]').forEach(function (sec) {
       sec.hidden = parseInt(sec.getAttribute('data-step'), 10) !== n;
     });
-    modal.querySelectorAll('[data-step-dot]').forEach(function (dot) {
-      dot.classList.toggle('active', parseInt(dot.getAttribute('data-step-dot'), 10) === n);
+    modal.querySelectorAll('[data-seg]').forEach(function (seg) {
+      seg.classList.toggle('on', parseInt(seg.getAttribute('data-seg'), 10) <= n);
     });
+    var prog = document.getElementById('modal-progress');
+    if (prog) prog.setAttribute('aria-valuenow', String(n));
+    var titles = { 1: 'Apni classes chuno', 2: 'Payment ka tareeqa chuno', 3: 'Payment mukammal karo' };
+    document.getElementById('pro-modal-title').textContent = titles[n] || 'Go Pro';
+    var sub = document.getElementById('pro-modal-subtitle');
+    if (sub) {
+      if (n === 1) sub.innerHTML = 'Zyada classes add karo, zyada bachat karo.' + (validUntil ? ' Pro ' + validUntil + ' tak open hai.' : '');
+      else if (n === 2) sub.textContent = fmt(payable()) + ' — ' + selected().length + ' class' + (selected().length > 1 ? 'es' : '') + (validUntil ? ' — Pro ' + validUntil + ' tak' : '');
+      else sub.textContent = 'Payment bhejo, phir transaction ID aur screenshot lagao.';
+    }
     refresh();
     var first = form.querySelector('[data-step="' + n + '"] input:not([type="hidden"]):not([disabled]), [data-step="' + n + '"] select, [data-step="' + n + '"] button');
     if (first) first.focus();
@@ -393,6 +499,25 @@ include __DIR__ . '/includes/header.php';
   tiles.forEach(function (t) {
     t.addEventListener('click', function () { openModal(parseInt(t.getAttribute('data-bundle'), 10)); });
   });
+  document.querySelectorAll('.modal-bundle-tile').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var c = parseInt(t.getAttribute('data-count'), 10);
+      boxes.forEach(function (b) { b.checked = false; });
+      freeBoxes().slice(0, c).forEach(function (b) { b.checked = true; });
+      if (couponState) clearCoupon('Classes badal gayin — coupon dobara lagao.');
+      else refresh();
+    });
+  });
+  // Payment method rows: select karke payment details step par jao
+  document.querySelectorAll('.method-row').forEach(function (row) {
+    row.addEventListener('click', function () {
+      document.getElementById('modal-method').value = row.getAttribute('data-method');
+      document.getElementById('wallet-number').textContent = row.getAttribute('data-number');
+      document.getElementById('wallet-label').textContent = row.getAttribute('data-label') + ' number';
+      document.querySelectorAll('.method-row').forEach(function (r) { r.classList.toggle('selected', r === row); });
+      showStep(3);
+    });
+  });
   document.getElementById('pro-modal-close').addEventListener('click', closeModal);
   modal.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', closeModal); });
   modal.addEventListener('click', function (ev) { if (ev.target === modal) closeModal(); });
@@ -420,7 +545,6 @@ include __DIR__ . '/includes/header.php';
     err1.hidden = true;
     showStep(2);
   });
-  document.getElementById('to-step-3').addEventListener('click', function () { showStep(3); });
   modal.querySelectorAll('[data-back]').forEach(function (b) {
     b.addEventListener('click', function () { showStep(parseInt(b.getAttribute('data-back'), 10)); });
   });
@@ -487,6 +611,7 @@ include __DIR__ . '/includes/header.php';
     var shot = document.getElementById('modal-shot');
     var problem = '';
     if (!selected().length) problem = 'Kam se kam 1 class select karo.';
+    else if (!document.getElementById('modal-method').value) problem = 'Payment method select karo.';
     else if (!txn) problem = 'Transaction ID likho.';
     else if (!shot.files || !shot.files.length) problem = 'Payment screenshot lagao.';
     else if (shot.files[0].size > 2097152) problem = 'Screenshot bohat bara hai (max 2 MB).';

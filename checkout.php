@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $validIds = array_map(fn($c) => (int)$c['id'], $classes);
     $classIds = $planKey ? [] : array_values(array_intersect(array_unique(array_map('intval', is_array($_POST['class_ids'] ?? null) ? $_POST['class_ids'] : [])), $validIds));
-    $method = in_array($_POST['method'] ?? '', ['jazzcash','easypaisa'], true) ? $_POST['method'] : '';
+    $method = in_array($_POST['method'] ?? '', ['jazzcash','easypaisa','sadapay','nayapay','upaisa','raast'], true) ? $_POST['method'] : '';
     $txn = trim(is_string($_POST['transaction_id'] ?? null) ? $_POST['transaction_id'] : '');
     $formMethod = $method ?: 'jazzcash'; $formTxn = $txn; $selectedClassIds = $classIds;
     $originalAmount = $planKey ? institute_plan_price($planKey) : ($classIds ? bundle_price(count($classIds)) : 0);
@@ -181,7 +181,7 @@ Discount: − Rs <?= e(number_format($couponResult['discount'])) ?><br>
 <?php endif; ?>
 <?php endif; ?>
 <label>Method</label>
-<select name="method"><option value="jazzcash" <?= $formMethod === 'jazzcash' ? 'selected' : '' ?>>JazzCash</option><option value="easypaisa" <?= $formMethod === 'easypaisa' ? 'selected' : '' ?>>Easypaisa</option></select>
+<select name="method"><?php foreach (['jazzcash'=>'JazzCash','easypaisa'=>'Easypaisa','sadapay'=>'SadaPay','nayapay'=>'NayaPay','upaisa'=>'UPaisa','raast'=>'Raast ID'] as $mk=>$ml): ?><option value="<?= $mk ?>" <?= $formMethod === $mk ? 'selected' : '' ?>><?= $ml ?></option><?php endforeach; ?></select>
 <label>Transaction ID</label><input name="transaction_id" value="<?= e($formTxn) ?>">
 <label>Payment screenshot (JPG/PNG/WebP, max 2 MB)</label><input type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
 <p><button class="btn" type="submit" name="form_action" value="submit_payment">Payment submit karo</button></p>

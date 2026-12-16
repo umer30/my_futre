@@ -238,7 +238,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (screenshot dobara lagana hoga). Guest ko toast + register page.
   Modal accessible: Esc/backdrop/X band, focus trap, aria-modal.
   `checkout.php` direct page fallback ke tor par maujood hai.
-- `sw.js` cache v11. **Koi SQL nahi.**
+- Popup Step 1 screenshot-style refine (16 Dec): centered modal, progress
+  segments, class rows (selected pale-blue, unselected par green "+ Rs X"
+  incremental pill settings prices se), orange upsell banner (agli class
+  add button, sab select hon to hide), bundle tiles, mint summary strip
+  (regular/you-pay/you-save sirf jab regular price set ho), footer bar +
+  bara Continue. Step 2 payment-method selection: Easypaisa/JazzCash/
+  SadaPay/NayaPay/UPaisa/Raast rows — sirf wohi method dikhta hai jis ka
+  number Admin > Settings mein set ho (naye fields jazzcash_number,
+  easypaisa_number, sadapay_number, nayapay_number, upaisa_number,
+  raast_id; purana wallet_number JazzCash/Easypaisa fallback). Coupon
+  Step 3 payment details mein merge hai. Checkout backend 6 methods
+  accept karta hai. Apni copy, initial icon tiles (copied logos nahi).
+- `sw.js` cache v12. **Koi SQL nahi.**
 - **Umer ke steps:** `git pull` -> Ctrl+F5 -> guest mein `plans.php` dekho
   (Free/Pro cards, Go Pro -> register) -> login karke Go Pro popup: 2 classes
   select (price live), DEMO20 lagao, payment step par number copy + test
