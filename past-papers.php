@@ -3,6 +3,8 @@ require_once __DIR__ . '/includes/past-papers.php';
 $base = ''; $pageTitle = 'Past Papers';
 $pdo = db(); $user = current_user();
 $ready = past_papers_table_ready($pdo);
+$freeLimit = past_paper_free_limit();
+$freeUsed = past_paper_free_used($pdo, $user);
 
 $classId   = (int)($_GET['class_id'] ?? 0);
 $subjectId = (int)($_GET['subject_id'] ?? 0);
@@ -12,7 +14,8 @@ $year      = (int)($_GET['year'] ?? 0);
 $q         = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
 
 $classes = $subjects = $papers = $years = [];
-$totalPapers = 0;
+$classStats = $subjectStats = $boardPapers = [];
+$totalPapers = 0; $latestYear = (int)date('Y');
 if ($pdo) {
     try { $classes = $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll(); } catch (Throwable $ex) { $classes = []; }
     try {
@@ -23,6 +26,20 @@ if ($ready) {
     try {
         $totalPapers = (int)$pdo->query('SELECT COUNT(*) FROM past_papers')->fetchColumn();
         $years = $pdo->query('SELECT DISTINCT year FROM past_papers ORDER BY year DESC')->fetchAll(PDO::FETCH_COLUMN);
+        if ($years) $latestYear = (int)$years[0];
+        foreach ($pdo->query('SELECT class_id, COUNT(DISTINCT subject_id) AS subjects_ready, COUNT(*) AS papers FROM past_papers GROUP BY class_id')->fetchAll() as $r) {
+            $classStats[(int)$r['class_id']] = $r;
+        }
+        foreach ($pdo->query("SELECT subject_id, COUNT(DISTINCT board) AS boards, COUNT(*) AS papers,
+                GROUP_CONCAT(DISTINCT group_name ORDER BY group_name SEPARATOR ', ') AS groups_list
+                FROM past_papers GROUP BY subject_id")->fetchAll() as $r) {
+            $subjectStats[(int)$r['subject_id']] = $r;
+        }
+        // Board step ke liye saaray papers (class/subject/board/group/year) — modal JS filter karega.
+        $boardPapers = $pdo->query('SELECT p.*, c.label AS class_label, s.name AS subject_name
+            FROM past_papers p JOIN classes c ON c.id = p.class_id JOIN subjects s ON s.id = p.subject_id
+            ORDER BY p.year DESC, p.board, p.group_name, p.id DESC LIMIT 500')->fetchAll();
+
         $where = []; $args = [];
         if ($classId > 0)   { $where[] = 'p.class_id = ?';   $args[] = $classId; }
         if ($subjectId > 0) { $where[] = 'p.subject_id = ?'; $args[] = $subjectId; }
@@ -41,18 +58,222 @@ if ($ready) {
         $papers = $st->fetchAll();
     } catch (Throwable $ex) { $papers = []; }
 }
+
+function pp_class_meta(array $c): array {
+    $name = (string)($c['name'] ?? '');
+    $map = [
+        '9'  => ['9th', '9th Class', 'SSC Part I · Matric', 'c9'],
+        '10' => ['10th', '10th Class', 'SSC Part II · Matric', 'c10'],
+        '11' => ['1st', '1st Year', 'HSSC Part I · Intermediate', 'c11'],
+        '12' => ['2nd', '2nd Year', 'HSSC Part II · Intermediate', 'c12'],
+    ];
+    return $map[$name] ?? [e($c['label']), e($c['label']), '', 'c9'];
+}
+function pp_subject_meta(array $s): array {
+    $map = [
+        'physics' => ['Ph','s-blue'], 'chemistry' => ['Ch','s-purple'], 'biology' => ['Bi','s-teal'],
+        'mathematics' => ['Ma','s-orange'], 'maths' => ['Ma','s-orange'],
+        'computer-science' => ['CS','s-grey'], 'english' => ['En','s-pink'],
+        'urdu' => ['Ur','s-grey'], 'islamiyat' => ['Is','s-grey'], 'islamiat' => ['Is','s-grey'],
+        'tarjuma-tul-quran' => ['TQ','s-green'], 'pakistan-studies' => ['PS','s-teal'],
+    ];
+    $slug = (string)($s['slug'] ?? '');
+    if (isset($map[$slug])) return $map[$slug];
+    $words = preg_split('/[^A-Za-z]+/', (string)($s['name'] ?? 'S'), -1, PREG_SPLIT_NO_EMPTY) ?: ['S'];
+    $abbr = count($words) > 1 ? strtoupper($words[0][0] . $words[1][0]) : ucfirst(strtolower(substr($words[0], 0, 2)));
+    return [$abbr, 's-grey'];
+}
+function pp_board_code(string $board): string {
+    $map = ['Lahore'=>'BISE LHR','Gujranwala'=>'BISE GRW','Rawalpindi'=>'BISE RWP','Faisalabad'=>'BISE FSD',
+            'Multan'=>'BISE MUL','Bahawalpur'=>'BISE BWP','Sargodha'=>'BISE SGD','Sahiwal'=>'BISE SWL','DG Khan'=>'BISE DGK'];
+    return $map[$board] ?? $board;
+}
+$initialStep = $subjectId > 0 ? 3 : ($classId > 0 ? 2 : 1);
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
 <h1>Past Papers</h1>
-<p>Punjab Boards ke puranay papers — class, subject, board, saal aur group se dhoondo.
-Free papers sab ke liye khulay hain, Pro papers us class ki subscription par milte hain.</p>
+<p>Punjab Boards ke puranay papers — class, subject, board aur group choose karo.
+Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
+<p><button class="btn" type="button" id="pp-open">Past Papers kholo</button></p>
 
 <?php if (!$ready): ?>
 <div class="alert">Past Papers abhi setup ho rahe hain. Admin ko phpMyAdmin mein
 <b>database/update-past-papers.sql</b> import karna hai, us ke baad Admin &gt; Past Papers se papers add honge.</div>
 <?php endif; ?>
 
+<!-- Past Papers popup: class -> subject -> board/group -->
+<div class="pairing-backdrop" id="pp-modal" hidden>
+  <div class="pairing-modal" role="dialog" aria-modal="true" aria-labelledby="pp-title">
+    <div class="pairing-head">
+      <button class="pairing-head-btn" type="button" id="pp-back" aria-label="Peeche">&lsaquo;</button>
+      <div class="pairing-head-text">
+        <div class="pairing-eyebrow"><span class="pairing-year"><?= $latestYear ?></span> PAST PAPERS · PUNJAB BOARDS
+          <span class="pairing-class-pill" id="pp-pill-class" hidden></span>
+          <span class="pairing-class-pill" id="pp-pill-subject" hidden></span>
+        </div>
+        <h2 id="pp-title">Choose the class</h2>
+      </div>
+      <button class="pairing-head-btn" type="button" id="pp-close" aria-label="Band karo">&times;</button>
+    </div>
+
+    <div class="pairing-body">
+      <section class="pp-step" data-step="1">
+        <div class="pairing-class-grid">
+          <?php foreach ($classes as $c): [$badge, $title, $sub, $cls] = pp_class_meta($c);
+            $readySubjects = (int)($classStats[(int)$c['id']]['subjects_ready'] ?? 0); ?>
+          <?php if ($readySubjects > 0): ?>
+          <button class="pairing-class-card pp-class" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-label="<?= e($title) ?>">
+            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
+            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
+              <span class="pairing-count <?= $cls ?>"><?= $readySubjects ?> subject<?= $readySubjects === 1 ? '' : 's' ?> ready</span></span>
+            <span class="pairing-arrow <?= $cls ?>">&rarr;</span>
+          </button>
+          <?php else: ?>
+          <div class="pairing-class-card pp-disabled" aria-disabled="true">
+            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
+            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
+              <span class="pairing-count pp-soon">Papers jald aa rahe hain</span></span>
+          </div>
+          <?php endif; endforeach; ?>
+        </div>
+        <?php if ($ready && $totalPapers === 0): ?><p class="modal-hint">Abhi koi past paper add nahi hua — papers jald aa rahe hain.</p><?php endif; ?>
+      </section>
+
+      <section class="pp-step" data-step="2" hidden>
+        <?php foreach ($classes as $c):
+          $classSubjects = array_filter($subjects, fn($s) => (int)$s['class_id'] === (int)$c['id'] && isset($subjectStats[(int)$s['id']]));
+        ?>
+        <div class="pp-subjects" data-class-id="<?= (int)$c['id'] ?>" hidden>
+          <?php if ($classSubjects): ?>
+          <div class="pairing-subject-grid">
+            <?php foreach ($classSubjects as $s): [$abbr, $color] = pp_subject_meta($s); $st = $subjectStats[(int)$s['id']]; ?>
+            <button class="pairing-subject-card pp-subject" type="button" data-subject-id="<?= (int)$s['id'] ?>" data-subject-label="<?= e($s['name']) ?>">
+              <span class="pairing-subject-tile <?= $color ?>"><?= e($abbr) ?></span>
+              <span class="pairing-card-text"><b><?= e($s['name']) ?></b>
+                <small><?= (int)$st['boards'] ?> board<?= (int)$st['boards'] === 1 ? '' : 's' ?><?= $st['groups_list'] ? ' · ' . e(str_replace(['Group I','Group II'], ['Group I','Group II'], (string)$st['groups_list'])) : '' ?></small></span>
+              <span class="pairing-arrow">&rarr;</span>
+            </button>
+            <?php endforeach; ?>
+          </div>
+          <?php if (count($classSubjects) < 9): ?><p class="modal-hint">Baaki subjects jald add ho rahe hain.</p><?php endif; ?>
+          <?php else: ?><p class="modal-hint">Is class ke papers jald aa rahe hain.</p><?php endif; ?>
+        </div>
+        <?php endforeach; ?>
+      </section>
+
+      <section class="pp-step" data-step="3" hidden>
+        <div class="pp-board-grid" id="pp-boards"></div>
+        <p class="modal-hint">Har paper mein objective aur subjective dono hisay hain (PDF admin ne jaisa upload kiya).</p>
+      </section>
+    </div>
+
+    <div class="pairing-foot"><span class="pairing-info">i</span>
+      <span>Free account: <b><?= $freeLimit ?> past papers</b> PDF mein<?php if ($user): ?> (<?= $freeUsed ?>/<?= $freeLimit ?> istemal ho gaye)<?php endif; ?> ·
+      <a href="plans.php"><b>Go Pro</b></a>: unlimited past papers PDF.</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var papers = <?= json_encode(array_map(function ($p) use ($pdo, $user) {
+      return [
+          'id' => (int)$p['id'], 'class_id' => (int)$p['class_id'], 'subject_id' => (int)$p['subject_id'],
+          'board' => (string)$p['board'], 'code' => pp_board_code((string)$p['board']),
+          'year' => (int)$p['year'], 'group' => (string)$p['group_name'],
+          'title' => (string)$p['title'], 'is_pro' => !empty($p['is_pro']),
+          'state' => past_paper_download_state($pdo, $user, $p),
+      ];
+  }, $boardPapers), JSON_UNESCAPED_UNICODE) ?>;
+  var csrf = <?= json_encode(csrf_token()) ?>;
+  var modal = document.getElementById('pp-modal');
+  var title = document.getElementById('pp-title');
+  var pillClass = document.getElementById('pp-pill-class');
+  var pillSubject = document.getElementById('pp-pill-subject');
+  var step = <?= $initialStep ?>, classId = <?= $classId ?>, subjectId = <?= $subjectId ?>;
+  var titles = {1: 'Choose the class', 2: 'Choose the subject', 3: 'Choose board and group'};
+
+  function renderBoards() {
+    var wrap = document.getElementById('pp-boards');
+    var rows = papers.filter(function (p) { return p.class_id === classId && p.subject_id === subjectId; });
+    if (!rows.length) { wrap.innerHTML = '<p class="modal-hint">Is subject ke papers jald aa rahe hain.</p>'; return; }
+    var boards = {};
+    rows.forEach(function (p) { (boards[p.board] = boards[p.board] || []).push(p); });
+    wrap.innerHTML = '';
+    Object.keys(boards).sort().forEach(function (board) {
+      var list = boards[board];
+      var card = document.createElement('div'); card.className = 'pp-board-card';
+      var years = [...new Set(list.map(function (p) { return p.year; }))].sort().reverse();
+      var head = document.createElement('div');
+      head.innerHTML = '<b></b><small></small>';
+      head.querySelector('b').textContent = board + ' Board';
+      head.querySelector('small').textContent = 'Board · ' + years.join(', ') + ' · ' + list[0].code;
+      card.appendChild(head);
+      var btns = document.createElement('div'); btns.className = 'pp-group-btns';
+      list.sort(function (a, b) { return b.year - a.year || a.group.localeCompare(b.group); }).forEach(function (p) {
+        var label = (p.group || 'Paper') + (years.length > 1 ? ' · ' + p.year : '') + (p.is_pro ? ' · Pro' : '');
+        if (p.state === 'open') {
+          var form = document.createElement('form');
+          form.method = 'post'; form.action = 'past-paper-download.php'; form.target = '_blank';
+          form.innerHTML = '<input type="hidden" name="_csrf" value=""><input type="hidden" name="id" value="">';
+          form.querySelector('[name=_csrf]').value = csrf;
+          form.querySelector('[name=id]').value = p.id;
+          var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'btn small'; btn.textContent = label;
+          form.appendChild(btn); btns.appendChild(form);
+        } else {
+          var a = document.createElement('a');
+          a.className = 'btn small ' + (p.state === 'login' ? 'ghost' : 'amber');
+          a.href = p.state === 'login' ? 'login.php' : 'plans.php';
+          a.textContent = label + (p.state === 'login' ? ' — Log in' : p.state === 'limit' ? ' — Limit poori, Go Pro' : ' — Go Pro');
+          btns.appendChild(a);
+        }
+      });
+      card.appendChild(btns);
+      wrap.appendChild(card);
+    });
+  }
+  function show(n) {
+    step = n; title.textContent = titles[n];
+    modal.querySelectorAll('.pp-step').forEach(function (el) {
+      el.hidden = parseInt(el.getAttribute('data-step'), 10) !== n;
+    });
+    modal.querySelectorAll('.pp-subjects').forEach(function (el) {
+      el.hidden = parseInt(el.getAttribute('data-class-id'), 10) !== classId;
+    });
+    pillClass.hidden = n < 2 || !pillClass.textContent;
+    pillSubject.hidden = n < 3 || !pillSubject.textContent;
+    if (n === 3) renderBoards();
+  }
+  function open() { modal.hidden = false; show(step); document.getElementById('pp-close').focus(); }
+  function close() { modal.hidden = true; }
+  document.getElementById('pp-open').addEventListener('click', open);
+  document.getElementById('pp-close').addEventListener('click', close);
+  document.getElementById('pp-back').addEventListener('click', function () { if (step > 1) show(step - 1); else close(); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  modal.querySelectorAll('.pp-class').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      classId = parseInt(btn.getAttribute('data-class-id'), 10);
+      pillClass.textContent = btn.getAttribute('data-class-label');
+      show(2);
+    });
+  });
+  modal.querySelectorAll('.pp-subject').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      subjectId = parseInt(btn.getAttribute('data-subject-id'), 10);
+      pillSubject.textContent = btn.getAttribute('data-subject-label');
+      show(3);
+    });
+  });
+  // Direct URL preselect: class/subject labels pill mein lagao.
+  if (classId) { var cb = modal.querySelector('.pp-class[data-class-id="' + classId + '"]'); if (cb) pillClass.textContent = cb.getAttribute('data-class-label'); }
+  if (subjectId) { var sb = modal.querySelector('.pp-subject[data-subject-id="' + subjectId + '"]'); if (sb) pillSubject.textContent = sb.getAttribute('data-subject-label'); }
+  open();
+})();
+</script>
+
+<h2>Saaray papers (filter se dhoondo)</h2>
 <form method="get" class="no-print">
   <label>Class</label>
   <select name="class_id">
@@ -107,7 +328,7 @@ Tab tak <a href="ready-tests.php">Ready Tests</a> aur <a href="bundles.php">Comp
 <p><b><?= count($papers) ?></b> paper<?= count($papers) === 1 ? '' : 's' ?> mile.</p>
 <table>
 <tr><th>Paper</th><th>Class</th><th>Subject</th><th>Board</th><th>Saal</th><th>Group</th><th>Access</th><th></th></tr>
-<?php foreach ($papers as $p): $open = can_access_past_paper($user, $p); ?>
+<?php foreach ($papers as $p): $state = past_paper_download_state($pdo, $user, $p); ?>
 <tr>
   <td><b><?= e($p['title']) ?></b></td>
   <td><?= e($p['class_label']) ?></td>
@@ -115,11 +336,13 @@ Tab tak <a href="ready-tests.php">Ready Tests</a> aur <a href="bundles.php">Comp
   <td><?= e($p['board'] !== '' ? $p['board'] . ' Board' : '—') ?></td>
   <td><?= (int)$p['year'] ?></td>
   <td><?= e($p['group_name'] !== '' ? $p['group_name'] : '—') ?></td>
-  <td><?php if (empty($p['is_pro'])): ?><span class="badge free">Free</span><?php elseif ($open): ?><span class="badge free">Pro — khula hai</span><?php else: ?><span class="badge lock">Pro</span><?php endif; ?></td>
-  <td><?php if ($open): ?>
+  <td><?php if (empty($p['is_pro'])): ?><span class="badge free">Free</span><?php elseif ($state === 'open'): ?><span class="badge free">Pro — khula hai</span><?php else: ?><span class="badge lock">Pro</span><?php endif; ?></td>
+  <td><?php if ($state === 'open'): ?>
     <form method="post" action="past-paper-download.php" style="margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><button class="btn small" type="submit">PDF kholo</button></form>
-    <?php elseif (!$user): ?>
+    <?php elseif ($state === 'login'): ?>
     <a class="btn small ghost" href="login.php">Log in karo</a>
+    <?php elseif ($state === 'limit'): ?>
+    <a class="btn small amber" href="plans.php">Limit poori — Go Pro</a>
     <?php else: ?>
     <a class="btn small amber" href="plans.php">Go Pro</a>
     <?php endif; ?></td>

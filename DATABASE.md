@@ -31,6 +31,7 @@
 | `pairing_schemes` | Admin-entered pairing scheme per class/subject/year | `class_id`, `subject_id`, `session_year` (unique teeno), `total_marks`, `duration`, structured `mcq_count`/`mcq_marks`, `short_total`/`short_attempt`/`short_marks_each`, `long_total`/`long_attempt`/`long_marks_each`, `note`, `is_active` |
 | `pairing_scheme_rows` | Scheme ki chapter-wise rows | `scheme_id` FK cascade, `section`, `question_label`, `chapters_text`, `attempt_rule`, `marks`, `sort_order` |
 | `past_papers` | Board past papers (admin-added) | `class_id`, `subject_id`, `board`, `year`, `group_name`, `title`, `file_path` (private uploads/past-papers) ya `external_url`, `is_pro` (1 = us class ki subscription lazmi) |
+| `past_paper_downloads` | Free-limit ginne ke liye download log | `user_id` FK, `past_paper_id` FK (dono cascade); free limit alag papers ki ginti par hai |
 | `referral_payouts` | Commission withdrawal | `user_id` FK, `amount`, `method` (jazzcash/easypaisa), `account_number`, `account_title`, `status` (requested/paid/rejected), `paid_at` DATETIME |
 
 `users` mein referral columns bhi hain: `referral_code` unique (existing users
@@ -80,6 +81,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 19. `database/update-pairing-schemes.sql` — pairing_schemes +
     pairing_scheme_rows tables (khali, koi seed nahi; admin editor se
     data enter hota hai, warna estimated scheme fallback).
+20. `database/update-past-paper-limit.sql` — past_paper_downloads table +
+    `past_paper_free_limit` setting (default 5; Pro unlimited).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

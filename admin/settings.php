@@ -31,6 +31,7 @@ $fields = [
     'early_bird_ends_at' => 'Early bird khatam honay ki date/time (maslan: 2027-01-31 23:59, khaali = countdown nahi dikhega)',
     'pro_valid_until' => 'Pro valid until (maslan: 31 July 2027)',
     'word_daily_limit' => 'Word download daily limit (Pro)',
+    'past_paper_free_limit' => 'Past Papers — free account lifetime limit (default 5, Pro unlimited)',
     'support_email' => 'Support email',
     'institute_price_early' => 'Institute Plan early-bird price (Rs)',
     'institute_price' => 'Institute Plan regular price (Rs)',
@@ -48,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $st = $pdo->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
     foreach ($fields as $key => $label) {
         $val = trim(is_string($_POST[$key] ?? null) ? $_POST[$key] : '');
-        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit' || $key === 'referral_min_withdraw') {
+        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit' || $key === 'past_paper_free_limit' || $key === 'referral_min_withdraw') {
             $val = (string)max(0, (int)$val);
         } elseif ($key === 'referral_commission_percent') {
             $val = (string)max(0, min(100, (float)$val));

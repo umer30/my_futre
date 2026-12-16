@@ -238,6 +238,29 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   download check (free guest, Pro baghair subscription lock) ->
   `pairing-scheme.php` har class ka ek subject summary + Pro printable check.
 
+## Past Papers popup flow — bana diya, user-test pending (16 Dec 2026)
+- `past-papers.php` khulte hi green-header modal: Step 1 class cards
+  (chaaron classes; jis class mein papers hain wahan asal "N subjects
+  ready" pill, jis mein nahi wahan disabled "Papers jald aa rahe hain" —
+  maslan 10th/2nd Year naye syllabus ki wajah se abhi khali ho sakte hain),
+  Step 2 subject cards (sirf jin subjects ke papers hain, asal boards
+  count + groups, 9 se kam hon to "baaki subjects jald add ho rahe hain"),
+  Step 3 board cards (board naam, saal, BISE code) Group I/II buttons ke
+  saath — sirf jo group/saal asal mein maujood hai, button seedha wohi
+  paper kholta hai. Back/X/Esc/backdrop, class+subject pills.
+- **Free limit:** download ke liye login lazmi (taake ginti ho sake).
+  Free account default **5 alag papers lifetime** (`past_paper_free_limit`
+  Admin > Settings se), Pro (us class ki subscription/institute/admin)
+  unlimited, `is_pro=1` papers sirf Pro. Pehle download kiya paper dobara
+  khul jata hai, limit nahi khata. Word ka koi dawa nahi (feature nahi hai).
+- SQL: `database/update-past-paper-limit.sql` (past_paper_downloads table
+  + setting, idempotent). Import se pehle bhi page/download chalta hai,
+  bas limit ki ginti nahi hoti. Neeche purana filter/table fallback hai.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein
+  `database/update-past-paper-limit.sql` import -> Ctrl+F5 ->
+  `past-papers.php` popup class -> subject -> board/group download ->
+  free account se 5 ke baad limit message check karo. `sw.js` cache v17.
+
 ## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
   class+subject+session_year) + `pairing_scheme_rows` (FK cascade),

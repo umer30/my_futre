@@ -23,10 +23,48 @@ function past_papers_table_ready(?PDO $pdo): bool {
     }
 }
 
-/** Server-side entitlement: free paper sab ke liye; Pro paper us class ki subscription par. */
+/** Server-side entitlement: Pro paper us class ki subscription par. */
 function can_access_past_paper(?array $user, array $paper): bool {
     if (empty($paper['is_pro'])) return true;
     return has_active_subscription($user, (int)$paper['class_id']);
+}
+
+/** Free account ki lifetime past-paper limit (Admin > Settings, default 5). */
+function past_paper_free_limit(): int {
+    $v = (int)setting('past_paper_free_limit', '5');
+    return $v > 0 ? $v : 5;
+}
+
+/** User ne kitne alag free past papers download kiye (table na ho to 0). */
+function past_paper_free_used(?PDO $pdo, ?array $user): int {
+    if (!$pdo || !$user) return 0;
+    try {
+        $st = $pdo->prepare('SELECT COUNT(DISTINCT past_paper_id) FROM past_paper_downloads WHERE user_id = ?');
+        $st->execute([(int)$user['id']]);
+        return (int)$st->fetchColumn();
+    } catch (Throwable $ex) { return 0; }
+}
+
+function past_paper_already_downloaded(?PDO $pdo, ?array $user, int $paperId): bool {
+    if (!$pdo || !$user) return false;
+    try {
+        $st = $pdo->prepare('SELECT COUNT(*) FROM past_paper_downloads WHERE user_id = ? AND past_paper_id = ?');
+        $st->execute([(int)$user['id'], $paperId]);
+        return (int)$st->fetchColumn() > 0;
+    } catch (Throwable $ex) { return false; }
+}
+
+/**
+ * Download state: open | login | pro | limit.
+ * Login lazmi hai taake free limit gin sakain. Pro (us class ki subscription/
+ * institute/admin) unlimited; free account default 5 alag papers lifetime.
+ */
+function past_paper_download_state(?PDO $pdo, ?array $user, array $paper): string {
+    if (!$user) return 'login';
+    if (has_active_subscription($user, (int)$paper['class_id'])) return 'open';
+    if (!empty($paper['is_pro'])) return 'pro';
+    if (past_paper_already_downloaded($pdo, $user, (int)$paper['id'])) return 'open';
+    return past_paper_free_used($pdo, $user) < past_paper_free_limit() ? 'open' : 'limit';
 }
 
 /**
@@ -64,8 +102,14 @@ function delete_past_paper_file(?string $rel): void {
 }
 
 /** Download log (downloads table ho to; na ho to chup chaap skip). */
-function log_past_paper_download(?PDO $pdo, ?array $user): void {
+function log_past_paper_download(?PDO $pdo, ?array $user, int $paperId = 0): void {
     if (!$pdo || !$user) return;
+    if ($paperId > 0) {
+        try {
+            $st = $pdo->prepare('INSERT INTO past_paper_downloads (user_id, past_paper_id) VALUES (?, ?)');
+            $st->execute([(int)$user['id'], $paperId]);
+        } catch (Throwable $ex) { /* SQL import pending ho to download nahi rukta */ }
+    }
     try {
         $st = $pdo->prepare("INSERT INTO downloads (user_id, paper_id, format) VALUES (?, NULL, 'pdf')");
         $st->execute([(int)$user['id']]);
