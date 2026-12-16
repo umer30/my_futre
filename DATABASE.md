@@ -28,6 +28,7 @@
 | `institute_leads` | Academy lead form | `academy_name`, `owner_name`, `phone`, `city`, `teacher_count`, `classes_wanted`, `status` (new/contacted/converted/rejected) |
 | `referrals` | Teacher referral | `referrer_id` FK, `referred_user_id` FK unique, `status` (pending/paid/rewarded/cancelled), `payment_id` FK, `reward_amount`, `rewarded_at` DATETIME |
 | `coupons` | Discount codes | `code` unique UPPERCASE, `discount_type` (percent/fixed), `discount_value`, `applies_to` (all/class/institute), `max_uses` NULL=unlimited, `used_count` (sirf approval par barhta hai, refund par kam), `per_user_limit`, `starts_at`/`expires_at` DATETIME, `is_active` |
+| `past_papers` | Board past papers (admin-added) | `class_id`, `subject_id`, `board`, `year`, `group_name`, `title`, `file_path` (private uploads/past-papers) ya `external_url`, `is_pro` (1 = us class ki subscription lazmi) |
 | `referral_payouts` | Commission withdrawal | `user_id` FK, `amount`, `method` (jazzcash/easypaisa), `account_number`, `account_title`, `status` (requested/paid/rejected), `paid_at` DATETIME |
 
 `users` mein referral columns bhi hain: `referral_code` unique (existing users
@@ -72,6 +73,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     `avatar_url` columns aur `google_client_id` setting (default khaali =
     Google button band). Client ID Admin > Settings se lagti hai; client
     secret is flow mein hota hi nahi.
+18. `database/update-past-papers.sql` — past_papers table (khali, koi seed
+    nahi; content admin add karta hai).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

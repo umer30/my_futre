@@ -26,6 +26,8 @@ if ($pdo) {
     if (coupon_tables_ready($pdo)) {
         $counts['active_coupons'] = (int)$pdo->query('SELECT COUNT(*) FROM coupons WHERE is_active=1')->fetchColumn();
     }
+    try { $counts['past_papers'] = (int)$pdo->query('SELECT COUNT(*) FROM past_papers')->fetchColumn(); }
+    catch (Throwable $ex) { $counts['past_papers'] = 0; }
     if (support_tables_ready($pdo)) {
         $counts['support_open_threads'] = (int)$pdo->query("SELECT COUNT(*) FROM support_threads WHERE status='open'")->fetchColumn();
         $counts['support_unread'] = support_unread_count($user);
@@ -44,6 +46,7 @@ include __DIR__ . '/../includes/header.php';
 <a class="btn" href="institutes.php">Institutes<?php if (!empty($counts['new_institute_leads'])): ?> (<?= (int)$counts['new_institute_leads'] ?> new leads)<?php endif; ?></a>
 <a class="btn" href="referrals.php">Referrals<?php if (!empty($counts['pending_referral_payouts'])): ?> (<?= (int)$counts['pending_referral_payouts'] ?> payouts)<?php endif; ?></a>
 <a class="btn" href="coupons.php">Coupons<?php if (!empty($counts['active_coupons'])): ?> (<?= (int)$counts['active_coupons'] ?> active)<?php endif; ?></a>
+<a class="btn" href="past-papers.php">Past Papers<?php if (!empty($counts['past_papers'])): ?> (<?= (int)$counts['past_papers'] ?>)<?php endif; ?></a>
 <a class="btn" href="subjects.php">Subjects</a>
 <a class="btn" href="chapters.php">Chapters</a>
 <a class="btn" href="questions.php">Questions</a>

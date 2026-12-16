@@ -92,3 +92,5 @@ doosray boards (sirf Punjab Board), English-only curriculum.
 - Payment approve honay par user ko baghair rukawat Pro mil jaye.
 - Paper print bilkul saaf A4 aaye, Urdu sahi dikhe.
 - Complete Files (`bundles.php`): subject/class complete file (MCQ+short+long, answer key), free preview 2 chapters/subject, Pro full + subject Word.
+- Past Papers (`past-papers.php`): board/year/group filter, admin-added PDF ya external link (koi fake seed nahi), free papers sab ke liye, Pro papers us class ki subscription par, private download.
+- Pairing Scheme (`pairing-scheme.php`): 36 subjects ki estimated chapter weightage (official board scheme nahi, saaf label), summary free, printable institute sheet Pro.

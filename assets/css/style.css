@@ -478,6 +478,8 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .banner-teal{background:linear-gradient(120deg,#0B1F3A,#0F766E);color:#fff}.banner-teal h3{color:#fff}.banner-teal p{color:#CCFBF1}.banner-teal .dash-banner-cta{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#451A03}
 .banner-pink{background:linear-gradient(120deg,#FFF7ED,#FDF2F8);border:1px solid var(--line)}.banner-pink .dash-banner-cta{background:linear-gradient(90deg,#DB2777,#E11D63);color:#fff}
 .banner-light{background:var(--card);border:1px solid var(--line)}.banner-light .dash-banner-cta{background:var(--blue);color:#fff}
+.banner-emerald{background:linear-gradient(120deg,#064E3B,#059669);color:#fff}.banner-emerald h3{color:#fff}.banner-emerald p{color:#D1FAE5}.banner-emerald .dash-banner-cta{background:#fff;color:#064E3B}
+.banner-indigo{background:linear-gradient(120deg,#1E1B4B,#0F766E);color:#fff}.banner-indigo h3{color:#fff}.banner-indigo p{color:#E0E7FF}.banner-indigo .dash-banner-cta{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#451A03}
 html[data-theme="dark"] .banner-green,html[data-theme="dark"] .banner-pink{background:var(--card)}
 @media (max-width:900px){.dash-class-grid{grid-template-columns:repeat(2,1fr)}.dash-stats{grid-template-columns:1fr}.dash-banner{flex-wrap:wrap}.dash-inst{font-size:27px}}
 @media (max-width:520px){.dash-class-grid{grid-template-columns:1fr}.dash-hero{padding:20px}.dash-banner-cta{width:100%;text-align:center}}

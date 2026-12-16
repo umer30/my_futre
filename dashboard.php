@@ -123,6 +123,20 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     <span class="dash-chips"><i>9 subjects</i><i>Print / PDF</i><i>Word</i><i>Answer key</i></span></span>
     <span class="dash-banner-cta">Open Complete Files &rarr;</span>
   </a>
+  <a class="dash-banner banner-emerald" href="past-papers.php">
+    <span class="dash-banner-ic">&#128196;</span>
+    <span class="dash-banner-body"><h3>Past Papers <span class="dash-tag">New</span></h3>
+    <p>Punjab Boards ke puranay papers — board, saal aur group ke hisaab se.</p>
+    <span class="dash-chips"><i>9th</i><i>10th</i><i>1st Year</i><i>2nd Year</i><i>9 boards</i><i>Group I &amp; II</i></span></span>
+    <span class="dash-banner-cta">Open Past Papers &rarr;</span>
+  </a>
+  <a class="dash-banner banner-indigo" href="pairing-scheme.php">
+    <span class="dash-banner-ic">&#128202;</span>
+    <span class="dash-banner-body"><h3>Pairing Scheme <span class="dash-tag">New</span></h3>
+    <p>Har class aur subject ki estimated chapter weightage — institute ke naam ke saath print.</p>
+    <span class="dash-chips"><i>9th</i><i>10th</i><i>1st Year</i><i>2nd Year</i><i>36 subjects</i><i>PDF print</i></span></span>
+    <span class="dash-banner-cta">Open Pairing Scheme &rarr;</span>
+  </a>
   <a class="dash-banner banner-teal" href="schedule.php">
     <span class="dash-banner-ic">&#128197;</span>
     <span class="dash-banner-body"><h3>Test Schedule</h3>

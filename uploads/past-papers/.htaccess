@@ -1,0 +1,4 @@
+# Past paper PDFs are PRIVATE. Download sirf past-paper-download.php se (entitlement check ke baad).
+Require all denied
+Deny from all
+Options -Indexes

@@ -49,3 +49,5 @@
   entitlement check server-side, versioning (`/api/v1/`).
 - Pehle PRD/STATUS update karo aur Umer se approval lo.
 - `bundles.php` POST (CSRF): action=print|word, subject_id ya class_id, medium, answer_key. Word sirf Pro subject file, daily limit.
+- `past-papers.php` GET filters (class_id, subject_id, board, year, group, q); `past-paper-download.php` POST (CSRF) id — entitlement check ke baad private PDF ya external link redirect. `admin/past-papers.php` POST (CSRF, admin) create/update/delete + PDF upload.
+- `pairing-scheme.php` GET subject_id + medium (free summary); POST (CSRF) printable sheet, sirf us class ka Pro.

@@ -70,8 +70,9 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   downloads table se, na ho to zero), Choose a class 4 cards
   (9th/10th/1st/2nd, Matric/Intermediate labels), feature banners
   (Make Test, Complete Files, Schedule, E-Sheet, Ready Tests).
-- Koi fake feature nahi (Past Papers/Pairing/chat-test nahi lagaye — woh
-  hamaray paas nahi hain). Purani saari dashboard functionality neeche
+- Us waqt koi fake feature nahi lagaya tha; Past Papers + Pairing Scheme
+  baad mein asal bana kar banners lagaye gaye (neeche wala section dekho).
+  Chat-test abhi bhi nahi hai. Purani saari dashboard functionality neeche
   maujood hai: institute join/card, referral, subscriptions, payments,
   papers, profile/branding. Apna naam/branding, reference ki copy nahi.
 - **Koi SQL nahi** — `git pull` + Ctrl+F5, phir login karke dashboard dekho.
@@ -187,6 +188,33 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Umer ke steps:** `git pull` -> Ctrl+F5 -> `bundles.php` kholo -> free
   account se subject Print (2 chapters + locked notice) -> Pro account se
   poori subject Print + Word -> ek class complete file Print check karo.
+
+## Past Papers + Pairing Scheme — bana diya, user-test pending (16 Dec 2026)
+- **Past Papers** (`past-papers.php`): class / subject / board (9 Punjab
+  boards: Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Bahawalpur,
+  Sargodha, Sahiwal, DG Khan) / saal / group (I, II) filter + title search.
+  Table `past_papers` (`database/update-past-papers.sql`, idempotent).
+  **Koi seed/fake paper nahi** — content admin Admin > Past Papers
+  (`admin/past-papers.php`) se add karta hai: PDF upload (mime + %PDF check,
+  max 20 MB, random naam, `uploads/past-papers/` private, .htaccess band) ya
+  external http/https link. Download sirf `past-paper-download.php` (POST +
+  CSRF) se, entitlement server-side: `is_pro=0` sab ke liye free, `is_pro=1`
+  sirf us class ki active subscription / institute Pro / admin. Download
+  `downloads` table mein log hota hai (table ho to). Table khali ho ya SQL
+  import pending ho to page par saaf "jald aa rahe hain" / setup notice.
+- **Pairing Scheme** (`pairing-scheme.php`): saari 4 classes ke 36 subjects,
+  koi SQL nahi — chapters + question bank counts (MCQ/short/long) + full-book
+  pattern se **estimated / tajweez** chapter weightage aur estimated marks.
+  Saaf likha hai ke ye board ki official pairing scheme nahi, guarantee nahi.
+  Summary sab ke liye free; institute naam/logo wali printable sheet sirf
+  us class ke Pro (server-side check). Medium Dual/English/Urdu.
+- Dashboard par Past Papers + Pairing Scheme banners, header/footer links,
+  Admin dashboard par Past Papers button + count. `sw.js` cache v10.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein
+  `database/update-past-papers.sql` import -> Admin > Past Papers se ek
+  free + ek Pro paper add karo (PDF ya link) -> `past-papers.php` filter +
+  download check (free guest, Pro baghair subscription lock) ->
+  `pairing-scheme.php` har class ka ek subject summary + Pro printable check.
 
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Email verification, Cloudflare Turnstile captcha.
