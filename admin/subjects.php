@@ -16,25 +16,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             $st->execute([(int)$_POST['class_id'], $name, $slug, (int)($_POST['sort_order'] ?? 0)]);
             flash($st->rowCount() ? 'Subject add ho gaya.' : 'Subject add nahi hua — is class mein ye slug pehle se hai.');
         }
+    } elseif (($_POST['action'] ?? '') === 'edit') {
+        $name = trim(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
+        if ($name === '') { flash('Subject ka naam likho.'); }
+        else {
+            try {
+                $st = $pdo->prepare('UPDATE subjects SET class_id=?, name=?, sort_order=? WHERE id=?');
+                $st->execute([(int)$_POST['class_id'], $name, (int)($_POST['sort_order'] ?? 0), (int)($_POST['id'] ?? 0)]);
+                flash('Subject update ho gaya (slug wohi raha, links nahi toote).');
+            } catch (Throwable $ex) { flash('Update nahi hua.'); }
+        }
     } elseif (($_POST['action'] ?? '') === 'delete') {
-        $st = $pdo->prepare('DELETE FROM subjects WHERE id=?');
-        $st->execute([(int)$_POST['id']]);
-        flash('Subject delete ho gaya (uske chapters/questions bhi).');
+        $id = (int)($_POST['id'] ?? 0);
+        $st = $pdo->prepare('SELECT COUNT(*) FROM chapters WHERE subject_id=?');
+        $st->execute([$id]);
+        if ((int)$st->fetchColumn() > 0) {
+            flash('Subject delete nahi hua — pehle is ke chapters delete karo, warna saaray sawal ur jayenge.');
+        } else {
+            $st = $pdo->prepare('DELETE FROM subjects WHERE id=?');
+            $st->execute([$id]);
+            flash('Subject delete ho gaya.');
+        }
     }
     redirect('subjects.php');
 }
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
 $rows = $pdo ? $pdo->query('SELECT s.*, c.label, (SELECT COUNT(*) FROM chapters ch WHERE ch.subject_id=s.id) AS chapter_count, (SELECT COUNT(*) FROM questions q JOIN chapters ch2 ON ch2.id=q.chapter_id WHERE ch2.subject_id=s.id) AS question_count FROM subjects s JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.sort_order, s.name')->fetchAll() : [];
+$edit = null;
+if ($pdo && !empty($_GET['edit'])) { $st = $pdo->prepare('SELECT * FROM subjects WHERE id=?'); $st->execute([(int)$_GET['edit']]); $edit = $st->fetch() ?: null; }
 include __DIR__ . '/../includes/header.php';
 ?>
-<h1>Subjects</h1><p><a href="index.php">Admin home</a></p>
-<form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="add">
-<label>Class</label><select name="class_id"><?php foreach ($classes as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['label']) ?></option><?php endforeach; ?></select>
-<label>Subject name</label><input name="name" required>
-<label>Sort order</label><input type="number" name="sort_order" value="0">
-<p><button class="btn" type="submit">Add subject</button></p></form>
+<h1>Subjects</h1>
+<h2><?= $edit ? 'Subject edit karo' : 'Subject add karo' ?></h2>
+<form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="<?= $edit ? 'edit' : 'add' ?>"><?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
+<label>Class</label><select name="class_id"><?php foreach ($classes as $c): ?><option value="<?= (int)$c['id'] ?>" <?= (int)$c['id'] === (int)($edit['class_id'] ?? 0) ? 'selected' : '' ?>><?= e($c['label']) ?></option><?php endforeach; ?></select>
+<label>Subject name</label><input name="name" required value="<?= e($edit['name'] ?? '') ?>">
+<label>Sort order</label><input type="number" name="sort_order" value="<?= e($edit['sort_order'] ?? 0) ?>">
+<p><button class="btn" type="submit"><?= $edit ? 'Update subject' : 'Add subject' ?></button><?php if ($edit): ?> <a class="btn ghost" href="subjects.php">Cancel</a><?php endif; ?></p></form>
 <table><tr><th>Class</th><th>Subject</th><th>Slug</th><th>Chapters</th><th>Sawal</th><th></th></tr>
 <?php foreach ($rows as $r): ?><tr><td><?= e($r['label']) ?></td><td><?= e($r['name']) ?></td><td><?= e($r['slug']) ?></td><td><?= (int)$r['chapter_count'] ?></td><td><?= (int)$r['question_count'] ?></td>
-<td><form method="post" onsubmit="return confirm('Delete? Chapters/questions bhi delete honge.')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
+<td><a href="subjects.php?edit=<?= (int)$r['id'] ?>">Edit</a> <a href="chapters.php?subject_id=<?= (int)$r['id'] ?>">Chapters</a> <form method="post" style="display:inline" onsubmit="return confirm('Delete subject?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
 <?php endforeach; ?></table>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

@@ -33,8 +33,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             flash('Chapter save ho gaya (agar pehle se tha to update ho gaya).');
         }
     } elseif ($action === 'delete') {
-        $st = $pdo->prepare('DELETE FROM chapters WHERE id=?');
-        $st->execute([(int)$_POST['id']]); flash('Chapter delete ho gaya.');
+        $id = (int)($_POST['id'] ?? 0);
+        $st = $pdo->prepare('SELECT COUNT(*) FROM questions WHERE chapter_id=?');
+        $st->execute([$id]);
+        if ((int)$st->fetchColumn() > 0) {
+            flash('Chapter delete nahi hua — pehle is ke sawal delete/move karo, warna sawal ur jayenge.');
+        } else {
+            $st = $pdo->prepare('DELETE FROM chapters WHERE id=?');
+            $st->execute([$id]); flash('Chapter delete ho gaya.');
+        }
+    } elseif ($action === 'move') {
+        // Upar/neeche: parosi chapter se number swap (unique key ki wajah se temp number).
+        $id = (int)($_POST['id'] ?? 0); $dir = (($_POST['dir'] ?? '') === 'up') ? '<' : '>';
+        $ord = $dir === '<' ? 'DESC' : 'ASC';
+        $st = $pdo->prepare('SELECT * FROM chapters WHERE id=?'); $st->execute([$id]); $cur = $st->fetch();
+        if ($cur) {
+            $st = $pdo->prepare("SELECT * FROM chapters WHERE subject_id=? AND number $dir ? ORDER BY number $ord LIMIT 1");
+            $st->execute([(int)$cur['subject_id'], (int)$cur['number']]); $other = $st->fetch();
+            if ($other) {
+                $pdo->beginTransaction();
+                $tmp = 900000 + $id;
+                $pdo->prepare('UPDATE chapters SET number=?, sort_order=? WHERE id=?')->execute([$tmp, $tmp, $id]);
+                $pdo->prepare('UPDATE chapters SET number=?, sort_order=? WHERE id=?')->execute([(int)$cur['number'], (int)$cur['number'], (int)$other['id']]);
+                $pdo->prepare('UPDATE chapters SET number=?, sort_order=? WHERE id=?')->execute([(int)$other['number'], (int)$other['number'], $id]);
+                $pdo->commit();
+                flash('Chapter order badal gaya.');
+            }
+        }
     }
     redirect('chapters.php' . ($filterSubject ? '?subject_id=' . $filterSubject : ''));
 }
@@ -93,6 +118,8 @@ include __DIR__ . '/../includes/header.php';
 <table><tr><th>Class / Subject</th><th>#</th><th>Title</th><th>Group</th><th>Free?</th><th>Sawal</th><th></th></tr>
 <?php foreach ($rows as $r): ?><tr><td><?= e($r['label']) ?> / <?= e($r['subject_name']) ?></td><td><?= (int)$r['number'] ?></td><td><?= e($r['title_en']) ?><?php if (preg_match('/^(Chapter|Unit) \d+$/', trim($r['title_en']))): ?> <span class="badge lock">title pending</span><?php endif; ?></td><td><?= e($r['syllabus_group'] ?? '—') ?></td><td><?= $r['is_free'] ? 'Free' : 'Pro' ?></td><td><?= (int)$r['question_count'] ?></td>
 <td><a href="chapters.php?subject_id=<?= (int)$r['subject_id'] ?>&edit=<?= (int)$r['id'] ?>">Edit</a>
-<form method="post" style="display:inline" onsubmit="return confirm('Delete chapter? Uske sawal bhi delete ho jayenge.')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
+<form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="action" value="move"><input type="hidden" name="dir" value="up"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost" title="Upar">↑</button></form>
+<form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="action" value="move"><input type="hidden" name="dir" value="down"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost" title="Neeche">↓</button></form>
+<form method="post" style="display:inline" onsubmit="return confirm('Delete chapter?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
 <?php endforeach; ?></table>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

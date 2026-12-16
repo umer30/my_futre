@@ -47,6 +47,25 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Dashboard: profile, institute naam/logo (paper par aata hai), subscriptions,
   payments, generated papers.
 
+## Admin panel cleanup + CRUD — bana diya, user-test pending (16 Dec 2026 raat)
+- Admin area ab sirf management hai: frontend header/footer (Free demo, Go Pro,
+  Institute Plan, Complete Files, Past Papers/Pairing frontend links, Referral
+  commission footer, floating support, PWA banner) admin pages par nahi aata.
+  Admin header: Admin Panel + Site dekho + Logout. Left sidebar sections:
+  Overview / Content / Papers / Business / System, active state ke saath.
+- Dashboard: management counts + alerts (pending payments, support unread,
+  institute leads, referral payouts) + management links. Test Schedule/E-Sheet
+  frontend links hataye.
+- Naye CRUD pages: `admin/classes.php` (add/edit/delete, subjects hon to delete
+  guard), `admin/patterns.php` (paper pattern full CRUD + subject-to-subject copy).
+- Subjects edit + delete guard (chapters hon to nahi), Chapters delete guard
+  (sawal hon to nahi) + upar/neeche reorder, Questions edit + class/subject/
+  chapter/type filters (MCQ options wala bug bhi fix), Ready Tests edit.
+- Past Papers, Pairing Schemes, Settings, Users, Payments, Institutes,
+  Referrals (payout approve/reject), Coupons, Support, Reports pehle jaisay.
+- **Koi SQL nahi** — `git pull` + Ctrl+F5, admin login karke sidebar, Classes,
+  Patterns aur ek edit/delete-guard check karo.
+
 ## Institute Plan Phase 1 — bana diya, user-test pending (16 Dec 2026)
 - `institute.php` landing + lead form (login zaroori nahi), plans/home/header/footer
   se links. Prices Admin > Settings se: Institute 5 teachers Rs 7,500 early / 12,000,

@@ -42,26 +42,35 @@ if ($pdo) {
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Admin dashboard</h1>
+<p>Yahan sirf management hai: content, papers, payments aur settings. Frontend wali cheezein (Go Pro, referral earning, user dashboard) admin mein nahi hain.</p>
+<?php
+$alerts = [];
+if (!empty($counts['pending_payments'])) $alerts[] = [(int)$counts['pending_payments'] . ' payments approval ke liye pending hain', 'payments.php'];
+if (!empty($counts['support_unread'])) $alerts[] = [(int)$counts['support_unread'] . ' support messages unread hain', 'support.php'];
+if (!empty($counts['new_institute_leads'])) $alerts[] = [(int)$counts['new_institute_leads'] . ' nayi institute leads aayi hain', 'institutes.php'];
+if (!empty($counts['pending_referral_payouts'])) $alerts[] = [(int)$counts['pending_referral_payouts'] . ' referral payouts pending hain', 'referrals.php'];
+?>
+<?php foreach ($alerts as $a): ?><div class="alert"><a href="<?= e($a[1]) ?>"><?= e($a[0]) ?> →</a></div><?php endforeach; ?>
 <div class="grid">
 <?php foreach ($counts as $k => $v): ?><div class="card"><h3><?= e(ucwords(str_replace('_',' ',$k))) ?></h3><p style="font-size:28px;margin:0"><?= (int)$v ?></p></div><?php endforeach; ?>
 </div>
+<h2>Management</h2>
 <p>
-<a class="btn" href="reports.php">Reports</a>
-<a class="btn" href="support.php">Support inbox<?php if (!empty($counts['support_unread'])): ?> (<?= (int)$counts['support_unread'] ?> new)<?php endif; ?></a>
-<a class="btn" href="payments.php">Payments queue</a>
-<a class="btn" href="institutes.php">Institutes<?php if (!empty($counts['new_institute_leads'])): ?> (<?= (int)$counts['new_institute_leads'] ?> new leads)<?php endif; ?></a>
-<a class="btn" href="referrals.php">Referrals<?php if (!empty($counts['pending_referral_payouts'])): ?> (<?= (int)$counts['pending_referral_payouts'] ?> payouts)<?php endif; ?></a>
-<a class="btn" href="coupons.php">Coupons<?php if (!empty($counts['active_coupons'])): ?> (<?= (int)$counts['active_coupons'] ?> active)<?php endif; ?></a>
-<a class="btn" href="past-papers.php">Past Papers<?php if (!empty($counts['past_papers'])): ?> (<?= (int)$counts['past_papers'] ?>)<?php endif; ?></a>
-<a class="btn" href="pairing-schemes.php">Pairing Schemes<?php if (isset($counts['pairing_schemes'])): ?> (<?= (int)$counts['pairing_schemes'] ?>/<?= (int)($counts['subjects'] ?? 36) ?>)<?php endif; ?></a>
+<a class="btn" href="classes.php">Classes</a>
 <a class="btn" href="subjects.php">Subjects</a>
 <a class="btn" href="chapters.php">Chapters</a>
 <a class="btn" href="questions.php">Questions</a>
 <a class="btn" href="ready-tests.php">Ready Tests</a>
-<a class="btn" href="import-questions.php">Import Questions (CSV)</a>
+<a class="btn" href="patterns.php">Paper Patterns</a>
+<a class="btn" href="past-papers.php">Past Papers</a>
+<a class="btn" href="pairing-schemes.php">Pairing Schemes</a>
+<a class="btn" href="payments.php">Payments</a>
+<a class="btn" href="institutes.php">Institutes</a>
+<a class="btn" href="referrals.php">Referrals</a>
+<a class="btn" href="coupons.php">Coupons</a>
 <a class="btn" href="users.php">Users</a>
+<a class="btn" href="support.php">Support</a>
+<a class="btn" href="reports.php">Reports</a>
 <a class="btn" href="settings.php">Settings</a>
-<a class="btn" href="../schedule.php">Test Schedule</a>
-<a class="btn" href="../e-sheet.php">E-Sheet</a>
 </p>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

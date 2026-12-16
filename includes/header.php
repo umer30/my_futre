@@ -7,6 +7,7 @@ $user = function_exists('current_user') ? current_user() : null;
 $supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 // Announcement bar: inner pages only (not home, not paper preview, not admin).
+$isAdminArea = ($base === '../');
 $showAnnounce = ($base === '' && !in_array($currentPage, ['index.php', 'ready-test.php'], true));
 $announceChips = [];
 if ($showAnnounce) {
@@ -38,6 +39,15 @@ if ($showAnnounce) {
 <!-- /PWA -->
 </head>
 <body>
+<?php if ($isAdminArea): ?>
+<header class="top no-print"><div class="top-inner">
+  <a class="brand" href="index.php"><span class="brand-mark">TS</span><span class="brand-text"><span class="brand-name">Admin Panel</span><span class="brand-sub">Test Series management</span></span></a>
+  <nav class="nav-links">
+    <a href="../index.php">Site dekho</a>
+    <?php if ($user): ?><form method="post" action="../logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form><?php endif; ?>
+  </nav>
+</div></header>
+<?php else: ?>
 <header class="top no-print">
   <div class="top-inner">
   <a class="brand" href="<?= e($base) ?>index.php">
@@ -73,6 +83,7 @@ if ($showAnnounce) {
   </nav>
   </div>
 </header>
+<?php endif; ?>
 <?php if ($showAnnounce): ?>
 <div class="announce no-print"><div class="announce-inner">
   <span>Pro offer — tamam classes unlock karo, saray chapters aur full-book tests ke saath</span>
@@ -80,5 +91,5 @@ if ($showAnnounce) {
   <a class="go" href="<?= e($base) ?>plans.php">Go Pro</a>
 </div></div>
 <?php endif; ?>
-<main class="wrap">
+<?php if ($isAdminArea): ?><div class="admin-layout"><?php include __DIR__ . '/admin-nav.php'; ?><main class="wrap admin-main"><?php else: ?><main class="wrap"><?php endif; ?>
 <?php if ($f = take_flash()): ?><div class="alert ok"><?= e($f) ?></div><?php endif; ?>
