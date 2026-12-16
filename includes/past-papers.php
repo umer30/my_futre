@@ -68,6 +68,23 @@ function past_paper_download_state(?PDO $pdo, ?array $user, array $paper): strin
 }
 
 /**
+ * Preview state: open | login | pro.
+ * Preview dekhna free limit nahi khaata — limit sirf Download PDF par lagti hai.
+ * Lekin login lazmi hai aur Pro paper preview bhi sirf Pro ko milta hai.
+ */
+function past_paper_preview_state(?array $user, array $paper): string {
+    if (!$user) return 'login';
+    if (!empty($paper['is_pro']) && !has_active_subscription($user, (int)$paper['class_id'])) return 'pro';
+    return 'open';
+}
+
+function past_paper_board_code(string $board): string {
+    $map = ['Lahore'=>'BISE LHR','Gujranwala'=>'BISE GRW','Rawalpindi'=>'BISE RWP','Faisalabad'=>'BISE FSD',
+            'Multan'=>'BISE MUL','Bahawalpur'=>'BISE BWP','Sargodha'=>'BISE SGD','Sahiwal'=>'BISE SWL','DG Khan'=>'BISE DGK'];
+    return $map[$board] ?? $board;
+}
+
+/**
  * Validate + store an uploaded past-paper PDF (private).
  * Returns relative path like uploads/past-papers/xxx.pdf or null + sets $error.
  */

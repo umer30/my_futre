@@ -9,7 +9,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v17';
+var CACHE_VERSION = 'v18';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 
 // sw.js jis folder mein hai wahi app root hai (localhost/my_futre/ ya hosting root).
@@ -53,7 +53,7 @@ function isNeverCache(url) {
   var path = url.pathname;
   return (
     path.indexOf('/admin/') !== -1 ||
-    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|support-poll|support-image|google-auth)\.php$/.test(path) ||
+    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|past-paper-download|past-paper-preview|support-poll|support-image|google-auth)\.php$/.test(path) ||
     path.indexOf('/uploads/') !== -1
   );
 }

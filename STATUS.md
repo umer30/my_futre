@@ -261,6 +261,29 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `past-papers.php` popup class -> subject -> board/group download ->
   free account se 5 ke baad limit message check karo. `sw.js` cache v17.
 
+## Past Paper view page — bana diya, user-test pending (16 Dec 2026)
+- Board/group button (popup + table) ab seedha download nahi karta,
+  `past-paper-view.php?id=` kholta hai: breadcrumb (Back to Boards popup
+  step par wapas), title + info pills, left sidebar (paper ki maloomat,
+  bara red Download PDF, free limit used/baqi ya Pro unlimited, institute
+  naam wala saaf note), right preview panel (toolbar zoom -/+ %, Download
+  PDF, blurred "Paper chhupa hai · tap karo" overlay — PDF tap ke baad
+  hi load hota hai).
+- **Honest:** medium / answer key / bubble sheet / layout toggles NAHI
+  lagaye — hamaray past papers admin-uploaded asal board PDFs hain, un par
+  ye option kaam nahi karte. Institute naam/logo bhi PDF par nahi lagta,
+  sidebar mein saaf likha hai.
+- Preview `past-paper-preview.php` se inline milta hai, entitlement
+  server-side (login lazmi, Pro paper sirf Pro) aur **preview free limit
+  nahi khaata** — limit sirf Download PDF (`past-paper-download.php`
+  POST + CSRF) par gini jati hai. External-link paper preview mein asal
+  link par redirect hota hai, note page par hai.
+- **Koi SQL nahi.** `sw.js` cache v18 (preview/download kabhi cache nahi).
+- **Umer ke steps:** `git pull` -> Ctrl+F5 -> Past Papers popup se
+  class -> subject -> board/group -> view page par tap karke preview,
+  zoom, sidebar limit aur Download PDF check karo -> guest aur Pro paper
+  par lock wali shakl bhi dekho.
+
 ## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
   class+subject+session_year) + `pairing_scheme_rows` (FK cascade),

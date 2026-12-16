@@ -213,21 +213,13 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
       var btns = document.createElement('div'); btns.className = 'pp-group-btns';
       list.sort(function (a, b) { return b.year - a.year || a.group.localeCompare(b.group); }).forEach(function (p) {
         var label = (p.group || 'Paper') + (years.length > 1 ? ' · ' + p.year : '') + (p.is_pro ? ' · Pro' : '');
-        if (p.state === 'open') {
-          var form = document.createElement('form');
-          form.method = 'post'; form.action = 'past-paper-download.php'; form.target = '_blank';
-          form.innerHTML = '<input type="hidden" name="_csrf" value=""><input type="hidden" name="id" value="">';
-          form.querySelector('[name=_csrf]').value = csrf;
-          form.querySelector('[name=id]').value = p.id;
-          var btn = document.createElement('button'); btn.type = 'submit'; btn.className = 'btn small'; btn.textContent = label;
-          form.appendChild(btn); btns.appendChild(form);
-        } else {
-          var a = document.createElement('a');
-          a.className = 'btn small ' + (p.state === 'login' ? 'ghost' : 'amber');
-          a.href = p.state === 'login' ? 'login.php' : 'plans.php';
-          a.textContent = label + (p.state === 'login' ? ' — Log in' : p.state === 'limit' ? ' — Limit poori, Go Pro' : ' — Go Pro');
-          btns.appendChild(a);
-        }
+        // Board/group button seedha download nahi karta — paper view page khulta hai
+        // (preview + sidebar + download wahan hai, lock/limit bhi wahin samajh aata hai).
+        var a = document.createElement('a');
+        a.className = 'btn small' + (p.state === 'open' ? '' : p.state === 'login' ? ' ghost' : ' amber');
+        a.href = 'past-paper-view.php?id=' + p.id;
+        a.textContent = label;
+        btns.appendChild(a);
       });
       card.appendChild(btns);
       wrap.appendChild(card);
@@ -337,15 +329,8 @@ Tab tak <a href="ready-tests.php">Ready Tests</a> aur <a href="bundles.php">Comp
   <td><?= (int)$p['year'] ?></td>
   <td><?= e($p['group_name'] !== '' ? $p['group_name'] : '—') ?></td>
   <td><?php if (empty($p['is_pro'])): ?><span class="badge free">Free</span><?php elseif ($state === 'open'): ?><span class="badge free">Pro — khula hai</span><?php else: ?><span class="badge lock">Pro</span><?php endif; ?></td>
-  <td><?php if ($state === 'open'): ?>
-    <form method="post" action="past-paper-download.php" style="margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><button class="btn small" type="submit">PDF kholo</button></form>
-    <?php elseif ($state === 'login'): ?>
-    <a class="btn small ghost" href="login.php">Log in karo</a>
-    <?php elseif ($state === 'limit'): ?>
-    <a class="btn small amber" href="plans.php">Limit poori — Go Pro</a>
-    <?php else: ?>
-    <a class="btn small amber" href="plans.php">Go Pro</a>
-    <?php endif; ?></td>
+  <td><a class="btn small<?= $state === 'open' ? '' : ($state === 'login' ? ' ghost' : ' amber') ?>"
+    href="past-paper-view.php?id=<?= (int)$p['id'] ?>">Paper dekho</a></td>
 </tr>
 <?php endforeach; ?>
 </table>
