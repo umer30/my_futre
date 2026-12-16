@@ -250,7 +250,16 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   raast_id; purana wallet_number JazzCash/Easypaisa fallback). Coupon
   Step 3 payment details mein merge hai. Checkout backend 6 methods
   accept karta hai. Apni copy, initial icon tiles (copied logos nahi).
-- `sw.js` cache v12. **Koi SQL nahi.**
+- Popup Step 3 screenshot-style refine (16 Dec): method icon top-center,
+  "X se payment karo" title, white card rows (AMOUNT coupon ke baad payable /
+  PRO FOR classes / ACCOUNT NUMBER + Copy / ACCOUNT TITLE), pale-blue Urdu
+  instructions box (apni wording, amount/method/title dynamic), coupon +
+  transaction ID, bara Upload screenshot button (file picker, filename +
+  preview, submit tab enable hota hai jab screenshot lag jaye). Account title
+  Admin > Settings se: `payment_account_title` general + har method ka
+  `{method}_title` optional (khaali = general; dono khaali hon to title row
+  nahi dikhti). Kisi aur ka number/naam code mein nahi hai.
+  `sw.js` cache v13. **Koi SQL nahi.**
 - **Umer ke steps:** `git pull` -> Ctrl+F5 -> guest mein `plans.php` dekho
   (Free/Pro cards, Go Pro -> register) -> login karke Go Pro popup: 2 classes
   select (price live), DEMO20 lagao, payment step par number copy + test

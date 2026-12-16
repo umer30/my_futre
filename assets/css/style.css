@@ -608,3 +608,19 @@ html[data-theme="dark"] .mint-strip{background:#123324}
 .method-text small{color:var(--muted)}
 .method-chev{margin-left:auto;color:var(--muted);font-size:26px;font-weight:700}
 @media(max-width:640px){.modal-bundles{grid-template-columns:1fr 1fr}.modal-card{padding:24px 16px 18px}.mint-strip{flex-wrap:wrap}}
+/* Go Pro popup Step 3: payment details card + Urdu steps */
+.pay-icon-wrap{display:flex;justify-content:center;margin-bottom:10px}
+.pay-icon{width:62px;height:62px;flex:0 0 62px;border-radius:16px;font-size:20px;box-shadow:0 8px 22px rgba(11,31,58,.18)}
+.pay-card{border:1.5px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:14px;background:var(--card)}
+.pay-row{display:flex;flex-direction:column;gap:2px;padding:13px 17px;border-bottom:1px solid var(--line)}
+.pay-row:last-child{border-bottom:0}
+.pay-row small{color:var(--muted);font-weight:800;font-size:12px;letter-spacing:.06em}
+.pay-row b{color:var(--navy);font-size:20px;word-break:break-all}
+.pay-row-num{flex-direction:row;align-items:center;justify-content:space-between;gap:12px}
+.pay-row-num span{display:flex;flex-direction:column;gap:2px}
+.urdu-steps{background:var(--pale);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:14px;color:var(--navy);line-height:2;font-size:16px}
+.urdu-steps ol{margin:0;padding-inline-start:22px}
+.shot-preview{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:13px;padding:10px 13px;margin-top:12px;background:var(--bg)}
+.shot-preview img{width:54px;height:54px;object-fit:cover;border-radius:9px;border:1px solid var(--line)}
+.shot-preview span{color:var(--muted);font-weight:600;word-break:break-all}
+#pro-submit:disabled{opacity:.45;cursor:not-allowed}

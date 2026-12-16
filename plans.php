@@ -18,18 +18,21 @@ $methodDefs = [
     'upaisa'    => ['UPaisa', 'UP', '#F97316', 'upaisa_number'],
     'raast'     => ['Raast ID', 'RA', '#1266E3', 'raast_id'],
 ];
+$generalTitle = trim(setting('payment_account_title', ''));
 foreach ($methodDefs as $key => [$label, $initials, $color, $settingKey]) {
+    $title = trim(setting($key . '_title', ''));
+    if ($title === '') $title = $generalTitle;
     $num = trim(setting($settingKey, ''));
     if ($num === '' && in_array($key, ['jazzcash', 'easypaisa'], true)
         && trim(setting('wallet_number', '')) !== '' && !str_contains(setting('wallet_number', ''), '03XX')) {
         $num = trim(setting('wallet_number', ''));
     }
-    if ($num !== '') $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $num];
+    if ($num !== '') $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $num, 'title' => $title];
 }
 if (!$payMethods) { // koi number set nahi — purana behaviour, placeholder ke saath
     foreach (['easypaisa', 'jazzcash'] as $key) {
         [$label, $initials, $color] = $methodDefs[$key];
-        $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $wallet];
+        $payMethods[$key] = ['label' => $label, 'initials' => $initials, 'color' => $color, 'number' => $wallet, 'title' => $generalTitle];
     }
 }
 $shortLabels = ['9th', '10th', '1st Year', '2nd Year'];
@@ -255,7 +258,7 @@ include __DIR__ . '/includes/header.php';
         <button type="button" class="modal-back-link" data-back="1">&lsaquo; Classes badlo</button>
         <div class="method-rows">
           <?php foreach ($payMethods as $key => $m): ?>
-          <button type="button" class="method-row" data-method="<?= e($key) ?>" data-number="<?= e($m['number']) ?>" data-label="<?= e($m['label']) ?>">
+          <button type="button" class="method-row" data-method="<?= e($key) ?>" data-number="<?= e($m['number']) ?>" data-label="<?= e($m['label']) ?>" data-title="<?= e($m['title']) ?>" data-initials="<?= e($m['initials']) ?>" data-color="<?= e($m['color']) ?>">
             <span class="method-tile" style="background:<?= e($m['color']) ?>"><?= e($m['initials']) ?></span>
             <span class="method-text"><b><?= e($m['label']) ?></b><small>Hamare account mein payment bhejo</small></span>
             <span class="method-chev" aria-hidden="true">&rsaquo;</span>
@@ -266,14 +269,27 @@ include __DIR__ . '/includes/header.php';
       </section>
 
       <section data-step="3" hidden>
+        <div class="pay-icon-wrap"><span class="method-tile pay-icon" id="pay-icon">EP</span></div>
         <button type="button" class="modal-back-link" data-back="2">&lsaquo; Payment method badlo</button>
-        <p class="modal-hint">Pehle is number par <b id="pay-amount">Rs 0</b> bhejo, phir transaction ID aur screenshot lagao:</p>
-        <div class="wallet-box">
-          <div><small id="wallet-label">Payment number</small><b id="wallet-number"><?= e($wallet) ?></b></div>
-          <button type="button" class="btn small ghost" id="wallet-copy">Copy</button>
+        <div class="pay-card">
+          <div class="pay-row"><small>AMOUNT</small><b id="pay-amount">Rs 0</b></div>
+          <div class="pay-row"><small>PRO FOR</small><b id="pay-classes">—</b></div>
+          <div class="pay-row pay-row-num">
+            <span><small id="wallet-label">ACCOUNT NUMBER</small><b id="wallet-number"><?= e($wallet) ?></b></span>
+            <button type="button" class="btn small ghost" id="wallet-copy">Copy</button>
+          </div>
+          <div class="pay-row" id="wallet-title-row" hidden><small>ACCOUNT TITLE</small><b id="wallet-title"></b></div>
         </div>
         <input type="hidden" name="method" id="modal-method" value="">
-        <div class="modal-summary" id="modal-summary-3"></div>
+        <div class="urdu-steps" dir="rtl" lang="ur">
+          <ol>
+            <li>اپنی <span id="ur-method">payment</span> ایپ کھولیں اور اوپر دیے گئے نمبر پر <b id="ur-amount">Rs 0</b> بھیجیں۔</li>
+            <li>رقم بھیجنے سے پہلے اکاؤنٹ کا نام <b id="ur-title">ضرور ملا لیں</b> تاکہ رقم غلط جگہ نہ جائے۔</li>
+            <li>ادائیگی کے بعد اسکرین شاٹ لیں جس میں رقم، تاریخ اور ٹرانزیکشن آئی ڈی صاف نظر آئے۔</li>
+            <li>نیچے دیے گئے بٹن سے وہ اسکرین شاٹ اپ لوڈ کریں اور ٹرانزیکشن آئی ڈی لکھیں۔</li>
+            <li>تصدیق کے بعد آپ کی منتخب کلاسز کا Pro فعال کر دیا جائے گا۔</li>
+          </ol>
+        </div>
         <?php if ($couponReady): ?>
         <label for="modal-coupon">Coupon code (optional)</label>
         <div class="coupon-row">
@@ -287,13 +303,15 @@ include __DIR__ . '/includes/header.php';
         <?php endif; ?>
         <label for="modal-txn">Transaction ID</label>
         <input id="modal-txn" name="transaction_id" maxlength="120" autocomplete="off">
-        <label for="modal-shot">Payment screenshot (JPG/PNG/WebP, max 2 MB)</label>
-        <input id="modal-shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
-        <p class="modal-error" id="modal-error-3" role="alert" hidden></p>
-        <div class="modal-actions">
-          <button type="submit" class="btn modal-continue" id="pro-submit">Payment submit karo</button>
+        <input id="modal-shot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp" hidden>
+        <div class="shot-preview" id="shot-preview" hidden>
+          <img id="shot-img" alt="Payment screenshot preview">
+          <span id="shot-name"></span>
         </div>
-        <p class="plan-foot">Submit ke baad payment pending ho jayegi. Admin verify karke class activate karega. Seedha page chahiye to <a href="checkout.php">checkout page</a> bhi maujood hai.</p>
+        <p class="modal-error" id="modal-error-3" role="alert" hidden></p>
+        <button type="button" class="btn modal-continue" id="shot-btn">&#8682; Upload screenshot</button>
+        <button type="submit" class="btn modal-continue" id="pro-submit" disabled>Payment submit karo</button>
+        <p class="plan-foot">Screenshot JPG/PNG/WebP, max 2 MB. Submit ke baad payment pending ho jayegi, admin verify karke class activate karega. Seedha page chahiye to <a href="checkout.php">checkout page</a> bhi maujood hai.</p>
       </section>
     </form>
   </div>
@@ -382,6 +400,10 @@ include __DIR__ . '/includes/header.php';
     });
     var pay = document.getElementById('pay-amount');
     if (pay) pay.textContent = fmt(payable());
+    var urAmt = document.getElementById('ur-amount');
+    if (urAmt) urAmt.textContent = fmt(payable());
+    var pc = document.getElementById('pay-classes');
+    if (pc) pc.textContent = selected().map(function (b) { return b.closest('.class-row').getAttribute('data-short'); }).join(', ') || '—';
     tiles.forEach(function (t) {
       t.classList.toggle('selected', parseInt(t.getAttribute('data-bundle'), 10) === selected().length && selected().length > 0);
     });
@@ -464,12 +486,14 @@ include __DIR__ . '/includes/header.php';
     var prog = document.getElementById('modal-progress');
     if (prog) prog.setAttribute('aria-valuenow', String(n));
     var titles = { 1: 'Apni classes chuno', 2: 'Payment ka tareeqa chuno', 3: 'Payment mukammal karo' };
+    var selMethod = form.querySelector('.method-row.selected');
+    if (n === 3 && selMethod) titles[3] = selMethod.getAttribute('data-label') + ' se payment karo';
     document.getElementById('pro-modal-title').textContent = titles[n] || 'Go Pro';
     var sub = document.getElementById('pro-modal-subtitle');
     if (sub) {
       if (n === 1) sub.innerHTML = 'Zyada classes add karo, zyada bachat karo.' + (validUntil ? ' Pro ' + validUntil + ' tak open hai.' : '');
       else if (n === 2) sub.textContent = fmt(payable()) + ' — ' + selected().length + ' class' + (selected().length > 1 ? 'es' : '') + (validUntil ? ' — Pro ' + validUntil + ' tak' : '');
-      else sub.textContent = 'Payment bhejo, phir transaction ID aur screenshot lagao.';
+      else sub.textContent = 'Amount bhejo, phir screenshot upload karo.';
     }
     refresh();
     var first = form.querySelector('[data-step="' + n + '"] input:not([type="hidden"]):not([disabled]), [data-step="' + n + '"] select, [data-step="' + n + '"] button');
@@ -513,7 +537,14 @@ include __DIR__ . '/includes/header.php';
     row.addEventListener('click', function () {
       document.getElementById('modal-method').value = row.getAttribute('data-method');
       document.getElementById('wallet-number').textContent = row.getAttribute('data-number');
-      document.getElementById('wallet-label').textContent = row.getAttribute('data-label') + ' number';
+      document.getElementById('wallet-label').textContent = 'ACCOUNT NUMBER — ' + row.getAttribute('data-label');
+      var icon = document.getElementById('pay-icon');
+      if (icon) { icon.textContent = row.getAttribute('data-initials'); icon.style.background = row.getAttribute('data-color'); }
+      var title = row.getAttribute('data-title') || '';
+      document.getElementById('wallet-title').textContent = title;
+      document.getElementById('wallet-title-row').hidden = !title;
+      document.getElementById('ur-method').textContent = row.getAttribute('data-label');
+      document.getElementById('ur-title').textContent = title || 'ضرور ملا لیں';
       document.querySelectorAll('.method-row').forEach(function (r) { r.classList.toggle('selected', r === row); });
       showStep(3);
     });
@@ -602,6 +633,24 @@ include __DIR__ . '/includes/header.php';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(num).then(done).catch(function () { showToast(num); });
       } else { showToast(num); }
+    });
+  }
+
+  var shotInput = document.getElementById('modal-shot');
+  var shotBtn = document.getElementById('shot-btn');
+  if (shotBtn && shotInput) {
+    shotBtn.addEventListener('click', function () { shotInput.click(); });
+    shotInput.addEventListener('change', function () {
+      var f = shotInput.files && shotInput.files[0];
+      var prev = document.getElementById('shot-preview');
+      var submit = document.getElementById('pro-submit');
+      if (!f) { prev.hidden = true; submit.disabled = true; return; }
+      document.getElementById('shot-name').textContent = f.name;
+      var img = document.getElementById('shot-img');
+      if (window.URL && URL.createObjectURL) img.src = URL.createObjectURL(f);
+      prev.hidden = false;
+      shotBtn.innerHTML = '&#8682; Screenshot badlo';
+      submit.disabled = false;
     });
   }
 
