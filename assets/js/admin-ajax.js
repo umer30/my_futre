@@ -1,7 +1,7 @@
 (function(){
   'use strict';
   const path = location.pathname;
-  if (!/\/admin\/(classes|subjects|chapters)\.php$/.test(path)) return;
+  if (!/\/admin\/(classes|subjects|chapters|questions)\.php$/.test(path)) return;
   const pageName = path.split('/').pop();
   const main = document.querySelector('.admin-main');
   if (!main) return;
@@ -41,9 +41,54 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 
   let selectedClass = 'all';
+  let questionClass = '0';
+  let questionSubject = '0';
   let selectedSubject = new URLSearchParams(location.search).get('subject_id') || '0';
   function applyClassFilter(){
-    if(pageName==='chapters.php'){
+    if(pageName==='questions.php'){
+      const rows=[...main.querySelectorAll('tr[data-question-class-id]')];
+      rows.forEach(row=>{row.hidden=(questionClass!=='0'&&row.dataset.questionClassId!==questionClass)||(questionSubject!=='0'&&row.dataset.questionSubjectId!==questionSubject);});
+      main.querySelectorAll('[data-question-class]').forEach(card=>card.classList.toggle('is-selected',card.dataset.questionClass===questionClass));
+      main.querySelectorAll('[data-question-subject]').forEach(card=>{
+        card.hidden=questionClass!=='0'&&card.dataset.questionSubject!=='0'&&card.dataset.subjectClass!==questionClass;
+        card.classList.toggle('is-selected',card.dataset.questionSubject===questionSubject);
+      });
+      const active=main.querySelector('[data-question-subject="'+questionSubject+'"]');
+      const title=main.querySelector('#question-list-title'), count=main.querySelector('#question-list-count');
+      const visible=rows.filter(row=>!row.hidden).length;
+      if(title)title.textContent=questionSubject!=='0'?(active?.textContent.trim()||'Subject')+' — Questions':questionClass!=='0'?'Class Questions':'All Questions';
+      if(count)count.textContent=visible+' questions shown (maximum 500)';
+      return;
+    }
+    if(pageName==='questions.php'){
+    main.querySelectorAll('[data-question-class]').forEach(card=>card.addEventListener('click',()=>{
+      questionClass=card.dataset.questionClass; questionSubject='0'; applyClassFilter();
+      const cs=main.querySelector('select[name="class_id"]');if(cs)cs.value=questionClass;
+      const ss=main.querySelector('select[name="subject_id"]');if(ss)ss.value='0';
+    }));
+    main.querySelectorAll('[data-question-subject]').forEach(card=>card.addEventListener('click',()=>{
+      questionSubject=card.dataset.questionSubject;
+      if(questionSubject!=='0'){const parent=card.dataset.subjectClass;if(parent)questionClass=parent;}
+      applyClassFilter();
+    }));
+    applyClassFilter();
+    const add=main.querySelector('#question-add-button'), source=main.querySelector('form[method="post"]');
+    if(add&&source){
+      const template=source.cloneNode(true);
+      add.addEventListener('click',()=>{
+        const form=template.cloneNode(true);
+        form.querySelector('input[name="action"]').value='add';form.querySelector('input[name="id"]')?.remove();
+        form.querySelectorAll('textarea,input:not([type="hidden"]):not([type="checkbox"]),select').forEach(el=>{
+          if(el.name==='marks')el.value='1';else if(el.name==='type')el.value='mcq';else if(el.name==='correct_option')el.value='A';else if(el.name.startsWith('opt_')||el.name==='text_en'||el.name==='text_ur')el.value='';
+        });
+        const checkbox=form.querySelector('[name="is_exercise"]');if(checkbox)checkbox.checked=false;
+        const submit=form.querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Save question';
+        openModal(form,'Add question');
+      });
+      source.remove();main.querySelector('.question-form-heading')?.remove();
+    }
+  }
+  if(pageName==='chapters.php'){
       const cards=[...main.querySelectorAll('[data-subject-filter]')];
       const rows=[...main.querySelectorAll('tr[data-chapter-subject]')];
       rows.forEach(row=>{row.hidden=selectedSubject!=='0'&&row.dataset.chapterSubject!==selectedSubject;});
@@ -91,7 +136,7 @@
     applyClassFilter();
   }
 
-  const originalForm = main.querySelector('form[method="post"]');
+  const originalForm = pageName==='questions.php' ? null : main.querySelector('form[method="post"]');
   if(originalForm){
     const oldFormHeading = originalForm.previousElementSibling;
     if(oldFormHeading && /^H2$/.test(oldFormHeading.tagName)) oldFormHeading.remove();
@@ -174,7 +219,7 @@
     const isDelete=action==='delete';
     if(isDelete&&!confirm('Delete this chapter? Chapters with questions cannot be deleted.'))return;
     if(action==='move'){}
-    if(isDelete&&!confirm(pageName==='classes.php'?'Delete this class? Classes with subjects cannot be deleted.':pageName==='chapters.php'?'Delete this chapter? Chapters with questions cannot be deleted.':'Delete this subject? Subjects with chapters cannot be deleted.'))return;
+    if(isDelete&&!confirm(pageName==='questions.php'?'Delete this question?':pageName==='classes.php'?'Delete this class? Classes with subjects cannot be deleted.':pageName==='chapters.php'?'Delete this chapter? Chapters with questions cannot be deleted.':'Delete this subject? Subjects with chapters cannot be deleted.'))return;
     const submit=form.querySelector('button[type="submit"],button:not([type])');
     const oldLabel=submit?.textContent;
     if(submit){submit.disabled=true;submit.textContent=isDelete?'Deleting…':'Saving…';}
