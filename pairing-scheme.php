@@ -67,7 +67,41 @@ function pairing_pattern_line(?array $pattern): string {
     return 'Full-book pattern: ' . implode(' · ', $bits) . '.';
 }
 
-// Printable pairing scheme — Pro gated (server-side), summary sab ke liye free.
+
+function pairing_class_meta(array $class): array {
+    $map = [
+        '9'  => ['badge' => '9th', 'title' => '9th Class',  'sub' => 'SSC Part I · Matric',        'color' => 'c9'],
+        '10' => ['badge' => '10th','title' => '10th Class', 'sub' => 'SSC Part II · Matric',       'color' => 'c10'],
+        '11' => ['badge' => '1st', 'title' => '1st Year',   'sub' => 'HSSC Part I · Intermediate', 'color' => 'c11'],
+        '12' => ['badge' => '2nd', 'title' => '2nd Year',   'sub' => 'HSSC Part II · Intermediate','color' => 'c12'],
+    ];
+    return $map[(string)($class['name'] ?? '')] ?? ['badge' => (string)($class['label'] ?? ''), 'title' => (string)($class['label'] ?? ''), 'sub' => 'Punjab Boards', 'color' => 'c9'];
+}
+
+function pairing_subject_meta(array $subject): array {
+    $map = [
+        'physics' => ['Ph', 's-blue'], 'chemistry' => ['Ch', 's-purple'],
+        'biology' => ['Bi', 's-teal'], 'mathematics' => ['Ma', 's-orange'],
+        'computer-science' => ['CS', 's-grey'], 'english' => ['En', 's-pink'],
+        'urdu' => ['Ur', 's-grey'], 'islamiyat' => ['Is', 's-grey'],
+        'tarjuma-tul-quran' => ['TQ', 's-green'], 'pakistan-studies' => ['PS', 's-teal'],
+    ];
+    $slug = (string)($subject['slug'] ?? '');
+    if (isset($map[$slug])) return ['abbr' => $map[$slug][0], 'color' => $map[$slug][1]];
+    $words = preg_split('/[^A-Za-z]+/', (string)($subject['name'] ?? 'S'), -1, PREG_SPLIT_NO_EMPTY) ?: ['S'];
+    $abbr = count($words) > 1 ? strtoupper($words[0][0] . $words[1][0]) : ucfirst(strtolower(substr($words[0], 0, 2)));
+    return ['abbr' => $abbr, 'color' => 's-grey'];
+}
+
+function pairing_duration_label(int $minutes): string {
+    if ($minutes <= 0) return '';
+    $h = intdiv($minutes, 60); $m = $minutes % 60;
+    if ($h > 0 && $m === 0) return $h . ($h === 1 ? ' hour' : ' hours');
+    if ($h > 0) return $h . 'h ' . $m . 'm';
+    return $m . ' minutes';
+}
+
+// Printable pairing scheme: free = site mark ke saath, Pro = institute branding, baghair mark.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $subjectId = (int)($_POST['subject_id'] ?? 0);
@@ -80,50 +114,90 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
     $subject = $data['subject'];
-    if (!has_active_subscription($user, (int)$subject['class_id'])) {
-        include __DIR__ . '/includes/header.php';
-        echo '<h1>Pairing Scheme</h1><div class="alert err">Printable pairing scheme sirf Pro ke liye hai'
-           . ($user ? ' aur aapke account par ' . e($subject['class_label']) . ' ki active subscription nahi hai.' : '. Pehle log in karo.')
-           . ' Summary neeche free dekh sakte ho.</div>'
-           . '<p><a class="btn" href="plans.php">Plans dekho / Go Pro</a> '
-           . '<a class="btn ghost" href="pairing-scheme.php?subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Summary par wapas</a></p>';
-        include __DIR__ . '/includes/footer.php';
-        exit;
-    }
+    $isPro = has_active_subscription($user, (int)$subject['class_id']);
     $pageTitle = $subject['class_label'] . ' — ' . $subject['name'] . ' — Pairing Scheme';
     include __DIR__ . '/includes/header.php';
-    $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
     echo '<div class="no-print" style="margin:16px 0"><button class="btn" onclick="window.print()">Print / PDF save karo</button> '
-       . '<a class="btn ghost" href="pairing-scheme.php?subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Pairing Scheme par wapas</a></div>';
-    echo '<div class="paper">';
-    if ($user && !empty($user['logo_path'])) echo '<p style="text-align:center"><img src="' . e($user['logo_path']) . '" alt="logo" style="max-height:70px"></p>';
-    echo '<h2>' . e($instName) . '</h2>';
-    if ($user && (!empty($user['address']) || !empty($user['phone']))) echo '<h3>' . e(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? ''))) . '</h3>';
+       . '<a class="btn ghost" href="pairing-scheme.php?class_id=' . (int)$subject['class_id'] . '&subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Pairing Scheme par wapas</a>'
+       . ($isPro ? '' : ' <a class="btn amber" href="plans.php">Go Pro — apna naam/logo lagao</a>') . '</div>';
+    echo '<div class="paper pairing-paper">';
+    if ($isPro) {
+        $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
+        if ($user && !empty($user['logo_path'])) echo '<p style="text-align:center"><img src="' . e($user['logo_path']) . '" alt="logo" style="max-height:70px"></p>';
+        echo '<h2>' . e($instName) . '</h2>';
+        if ($user && (!empty($user['address']) || !empty($user['phone']))) echo '<h3>' . e(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? ''))) . '</h3>';
+    } else {
+        echo '<div class="pairing-watermark" aria-hidden="true">Test Series</div>';
+        echo '<h2>Test Series</h2><h3>Punjab Board Test Series</h3>';
+    }
     echo '<h3>' . e($subject['class_label']) . ' — ' . e($subject['name']) . ' — Pairing Scheme (Estimated)</h3>';
     echo '<p>' . e(pairing_pattern_line($data['pattern'])) . '</p>';
     pairing_render_table($data, $medium);
     echo '<p><b>Note:</b> Ye estimated / tajweez weightage hai, hamaray question bank aur pattern se hisaab ki gayi hai. '
        . 'Ye board ki official pairing scheme nahi hai aur board paper mein marks ki guarantee nahi deti.</p>';
+    if (!$isPro) echo '<p class="pairing-mark">Test Series · Punjab Board Pairing Scheme (Estimated) · Pro par institute ka naam, logo aur address</p>';
     echo '</div>';
     include __DIR__ . '/includes/footer.php';
     exit;
 }
 
 $subjectId = (int)($_GET['subject_id'] ?? 0);
+$classId = (int)($_GET['class_id'] ?? 0);
 $medium = in_array($_GET['medium'] ?? '', ['dual', 'english', 'urdu'], true) ? $_GET['medium'] : 'dual';
-$subjects = []; $data = null;
+$classes = []; $subjects = []; $subjectsByClass = []; $data = null;
 if ($pdo) {
     try {
-        $subjects = $pdo->query('SELECT s.*, c.label AS class_label FROM subjects s JOIN classes c ON c.id = s.class_id ORDER BY c.sort_order, s.sort_order, s.name')->fetchAll();
+        $classes = $pdo->query(
+            'SELECT c.*, COUNT(s.id) AS subject_count FROM classes c
+             LEFT JOIN subjects s ON s.class_id = c.id
+             GROUP BY c.id ORDER BY c.sort_order, c.id'
+        )->fetchAll();
+    } catch (Throwable $ex) { $classes = []; }
+    try {
+        $subjects = $pdo->query(
+            'SELECT s.*, c.label AS class_label, c.name AS class_name,
+                    (SELECT COUNT(*) FROM chapters ch WHERE ch.subject_id = s.id) AS chapter_count
+             FROM subjects s JOIN classes c ON c.id = s.class_id
+             ORDER BY c.sort_order, s.sort_order, s.name'
+        )->fetchAll();
     } catch (Throwable $ex) { $subjects = []; }
+    // Full-book pattern marks/time hamari apni patterns table se (na ho to khaali).
+    try {
+        $patterns = $pdo->query(
+            "SELECT subject_id, total_marks, time_minutes FROM patterns
+             WHERE category = 'full' ORDER BY total_marks DESC"
+        )->fetchAll();
+        $patternBySubject = [];
+        foreach ($patterns as $pat) {
+            $sid = (int)$pat['subject_id'];
+            if (!isset($patternBySubject[$sid])) $patternBySubject[$sid] = $pat;
+        }
+        foreach ($subjects as &$s) {
+            $pat = $patternBySubject[(int)$s['id']] ?? null;
+            $s['pattern_marks'] = $pat ? (int)$pat['total_marks'] : 0;
+            $s['pattern_minutes'] = $pat ? (int)$pat['time_minutes'] : 0;
+        }
+        unset($s);
+    } catch (Throwable $ex) { /* patterns table na ho to marks/time nahi dikhega */ }
+    foreach ($subjects as $s) $subjectsByClass[(int)$s['class_id']][] = $s;
     if ($subjectId > 0) $data = pairing_data($pdo, $subjectId);
+    if ($data) $classId = (int)$data['subject']['class_id'];
 }
+$classById = [];
+foreach ($classes as $c) $classById[(int)$c['id']] = $c;
+if ($classId > 0 && !isset($classById[$classId])) $classId = 0;
+$initialStep = $data ? 3 : ($classId > 0 ? 2 : 1);
+$selectedClass = $classId > 0 ? ($classById[$classId] ?? null) : null;
+$selectedClassTitle = $selectedClass ? pairing_class_meta($selectedClass)['title'] : '';
+$validUntil = setting('pro_valid_until', '31 July 2027');
+$sessionYear = preg_match('/(20\d{2})/', $validUntil, $m) ? $m[1] : '2027';
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
 <h1>Pairing Scheme</h1>
 <p>Class aur subject chuno — har chapter ki estimated weightage, question bank counts aur full-book pattern milega.
-Summary sab ke liye free hai; institute ke naam wali printable sheet Pro ke liye hai.</p>
+Free printable par site ka mark aayega; Pro par institute ka naam, logo aur address, baghair mark ke.</p>
+<p class="no-print"><button class="btn" type="button" id="pairing-open">Pairing Scheme kholo</button></p>
 <form method="get" class="no-print">
   <label>Subject</label>
   <select name="subject_id" onchange="this.form.submit()">
@@ -155,13 +229,153 @@ marks ki guarantee nahi deti.</div>
 <?= csrf_field() ?>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
 <input type="hidden" name="medium" value="<?= e($medium) ?>">
-<?php if ($canPrint): ?>
-<p><button class="btn" type="submit">Printable sheet kholo (institute naam ke saath)</button></p>
-<?php elseif (!$user): ?>
-<p><a class="btn" href="login.php">Log in karo</a> <span>Printable sheet Pro ke liye hai.</span></p>
-<?php else: ?>
-<p><button class="btn amber" type="submit">Printable sheet — Pro</button> <a class="btn ghost" href="plans.php">Plans dekho</a></p>
-<?php endif; ?>
+<p><button class="btn" type="submit">Printable sheet kholo<?= $canPrint ? ' (institute naam ke saath)' : ' (site mark ke saath)' ?></button>
+<?php if (!$canPrint): ?> <a class="btn amber" href="plans.php">Go Pro</a><?php endif; ?></p>
 </form>
 <?php endif; ?>
+
+<!-- Pairing Scheme popup: class -> subject -> scheme -->
+<div class="pairing-backdrop" id="pairing-modal" hidden>
+  <div class="pairing-modal" role="dialog" aria-modal="true" aria-labelledby="pairing-title">
+    <div class="pairing-head">
+      <button class="pairing-head-btn" type="button" id="pairing-back" aria-label="Wapas">&lsaquo;</button>
+      <div class="pairing-head-text">
+        <div class="pairing-eyebrow"><span class="pairing-year"><?= e($sessionYear) ?></span> PAIRING SCHEME · PUNJAB BOARDS
+          <span class="pairing-class-pill" id="pairing-class-pill" <?= $selectedClassTitle === '' ? 'hidden' : '' ?>><?= e($selectedClassTitle) ?></span></div>
+        <h2 id="pairing-title">Choose the class</h2>
+      </div>
+      <button class="pairing-head-btn" type="button" id="pairing-close" aria-label="Band karo">&times;</button>
+    </div>
+
+    <div class="pairing-body">
+      <section class="pairing-step" data-step="1">
+        <div class="pairing-class-grid">
+          <?php foreach ($classes as $c): $meta = pairing_class_meta($c); ?>
+          <button class="pairing-class-card" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-title="<?= e($meta['title']) ?>">
+            <span class="pairing-class-badge <?= e($meta['color']) ?>"><?= e($meta['badge']) ?></span>
+            <span class="pairing-card-text"><b><?= e($meta['title']) ?></b><small><?= e($meta['sub']) ?></small>
+              <span class="pairing-count <?= e($meta['color']) ?>"><?= (int)$c['subject_count'] ?> subjects</span></span>
+            <span class="pairing-arrow <?= e($meta['color']) ?>">&rarr;</span>
+          </button>
+          <?php endforeach; ?>
+          <?php if (!$classes): ?><p>Classes abhi add nahi huin.</p><?php endif; ?>
+        </div>
+      </section>
+
+      <section class="pairing-step" data-step="2" hidden>
+        <?php foreach ($classes as $c): ?>
+        <div class="pairing-subject-grid" data-class-subjects="<?= (int)$c['id'] ?>" <?= (int)$c['id'] === $classId ? '' : 'hidden' ?>>
+          <?php foreach ($subjectsByClass[(int)$c['id']] ?? [] as $s): $sm = pairing_subject_meta($s);
+            $bits = [];
+            if (!empty($s['pattern_marks'])) $bits[] = (int)$s['pattern_marks'] . ' marks';
+            if (!empty($s['pattern_minutes'])) $bits[] = pairing_duration_label((int)$s['pattern_minutes']);
+            if (!$bits && isset($s['chapter_count'])) $bits[] = (int)$s['chapter_count'] . ' chapters';
+          ?>
+          <a class="pairing-subject-card" href="pairing-scheme.php?class_id=<?= (int)$c['id'] ?>&amp;subject_id=<?= (int)$s['id'] ?>&amp;medium=<?= e($medium) ?>">
+            <span class="pairing-subject-tile <?= e($sm['color']) ?>"><?= e($sm['abbr']) ?></span>
+            <span class="pairing-card-text"><b><?= e($s['name']) ?></b><small><?= e(implode(' · ', $bits)) ?></small></span>
+            <span class="pairing-arrow">&rarr;</span>
+          </a>
+          <?php endforeach; ?>
+          <?php if (empty($subjectsByClass[(int)$c['id']])): ?><p>Is class ke subjects abhi add nahi hue.</p><?php endif; ?>
+        </div>
+        <?php endforeach; ?>
+      </section>
+
+      <section class="pairing-step" data-step="3" hidden>
+        <?php if ($data): $subject = $data['subject']; $canPrint = has_active_subscription($user, (int)$subject['class_id']); ?>
+        <h3 class="pairing-scheme-title"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h3>
+        <p><?= e(pairing_pattern_line($data['pattern'])) ?></p>
+        <div class="pairing-medium no-print">
+          <?php foreach (['dual' => 'Dual', 'english' => 'English', 'urdu' => 'Urdu'] as $v => $label): ?>
+          <a class="pairing-medium-pill<?= $medium === $v ? ' active' : '' ?>" href="pairing-scheme.php?class_id=<?= (int)$subject['class_id'] ?>&amp;subject_id=<?= (int)$subject['id'] ?>&amp;medium=<?= e($v) ?>"><?= e($label) ?></a>
+          <?php endforeach; ?>
+        </div>
+        <div class="pairing-table-wrap">
+        <?php if (!$data['chapters']): ?>
+          <div class="alert">Is subject ke chapters abhi add nahi hue.</div>
+        <?php else: pairing_render_table($data, $medium); endif; ?>
+        </div>
+        <div class="alert"><b>Note:</b> Ye <b>estimated / tajweez</b> weightage hai, board ki official pairing scheme nahi aur marks ki guarantee nahi deti.</div>
+        <form method="post">
+        <?= csrf_field() ?>
+        <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
+        <input type="hidden" name="medium" value="<?= e($medium) ?>">
+        <p><button class="btn" type="submit">Printable sheet kholo<?= $canPrint ? ' (institute naam ke saath)' : ' (site mark ke saath)' ?></button>
+        <?php if (!$canPrint): ?> <a class="btn amber" href="plans.php">Go Pro</a><?php endif; ?></p>
+        </form>
+        <?php else: ?>
+        <p>Pehle class aur subject chuno.</p>
+        <?php endif; ?>
+      </section>
+    </div>
+
+    <div class="pairing-foot">
+      <span class="pairing-info">i</span>
+      <span>Free account: PDF par <b>Test Series</b> ka mark aayega · <a href="plans.php"><b>Go Pro</b></a>:
+      har scheme par <b>aapke institute ka naam, logo aur address</b>, unlimited PDF.</span>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('pairing-modal');
+  if (!modal) return;
+  var title = document.getElementById('pairing-title');
+  var pill = document.getElementById('pairing-class-pill');
+  var step = <?= (int)$initialStep ?>;
+  var titles = {1: 'Choose the class', 2: 'Choose the subject', 3: 'Pairing scheme'};
+  var lastFocus = null;
+  function show(next) {
+    step = next;
+    modal.querySelectorAll('.pairing-step').forEach(function (el) {
+      el.hidden = parseInt(el.getAttribute('data-step'), 10) !== step;
+    });
+    title.textContent = titles[step] || titles[1];
+    pill.hidden = step === 1 || !pill.textContent.trim();
+  }
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    show(step);
+    document.getElementById('pairing-close').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  modal.querySelectorAll('[data-class-id]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var id = btn.getAttribute('data-class-id');
+      pill.textContent = btn.getAttribute('data-class-title') || '';
+      modal.querySelectorAll('[data-class-subjects]').forEach(function (grid) {
+        grid.hidden = grid.getAttribute('data-class-subjects') !== id;
+      });
+      show(2);
+    });
+  });
+  document.getElementById('pairing-back').addEventListener('click', function () {
+    if (step > 1) show(step - 1); else close();
+  });
+  document.getElementById('pairing-close').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (modal.hidden) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      var focusable = modal.querySelectorAll('button, a[href]');
+      var visible = Array.prototype.filter.call(focusable, function (el) { return el.offsetParent !== null; });
+      if (!visible.length) return;
+      var first = visible[0], last = visible[visible.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  var openBtn = document.getElementById('pairing-open');
+  if (openBtn) openBtn.addEventListener('click', open);
+  open();
+})();
+</script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

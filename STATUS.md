@@ -206,8 +206,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   koi SQL nahi — chapters + question bank counts (MCQ/short/long) + full-book
   pattern se **estimated / tajweez** chapter weightage aur estimated marks.
   Saaf likha hai ke ye board ki official pairing scheme nahi, guarantee nahi.
-  Summary sab ke liye free; institute naam/logo wali printable sheet sirf
-  us class ke Pro (server-side check). Medium Dual/English/Urdu.
+  Summary sab ke liye free; printable sheet free account par site mark/
+  watermark ke saath, Pro par institute naam/logo/address baghair mark ke
+  (server-side entitlement check). Medium Dual/English/Urdu.
+- **Pairing Scheme popup flow (16 Dec):** page khulte hi wide modal
+  (dark-green header, session-year pill settings se, back/X, Esc/backdrop):
+  Step 1 class cards 2x2 (9th blue/10th purple/1st teal/2nd orange,
+  SSC/HSSC label, asal subject count DB se), Step 2 subject cards 3x3
+  (abbreviation tile, naam, full-book pattern marks/time hamari patterns
+  table se — na ho to chapter count), Step 3 scheme summary + medium +
+  printable sheet. Footer free/Pro strip. Direct URL
+  `pairing-scheme.php?class_id=&subject_id=&medium=` preselect karke
+  sahi step par khulta hai; baghair JS purana form/summary fallback hai.
+  Apni branding/copy. `sw.js` cache v14. **Koi SQL nahi.**
 - Dashboard par Past Papers + Pairing Scheme banners, header/footer links,
   Admin dashboard par Past Papers button + count. `sw.js` cache v10.
 - **Umer ke steps:** `git pull` -> phpMyAdmin mein
