@@ -4,40 +4,43 @@ $base = '../'; $pageTitle = 'Admin — Subjects';
 $user = require_admin('../');
 $pdo = db();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
+    $isAjax = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
+    $ajaxMessage = '';
     csrf_check();
     if (($_POST['action'] ?? '') === 'add') {
         $name = trim(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
         $slug = strtolower(trim(preg_replace('/[^a-z0-9]+/i', '-', $name), '-'));
         if ($slug === '') $slug = 'subject-' . substr(md5($name), 0, 8);
         if ($name === '') {
-            flash('Subject ka naam likho.');
+            $ajaxMessage = 'Subject ka naam likho.'; flash('Subject ka naam likho.');
         } else {
             $st = $pdo->prepare('INSERT IGNORE INTO subjects (class_id,name,slug,sort_order) VALUES (?,?,?,?)');
             $st->execute([(int)$_POST['class_id'], $name, $slug, (int)($_POST['sort_order'] ?? 0)]);
-            flash($st->rowCount() ? 'Subject add ho gaya.' : 'Subject add nahi hua — is class mein ye slug pehle se hai.');
+            $ajaxMessage = $st->rowCount() ? 'Subject add ho gaya.' : 'Subject add nahi hua — is class mein ye slug pehle se hai.'; flash($ajaxMessage);
         }
     } elseif (($_POST['action'] ?? '') === 'edit') {
         $name = trim(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
-        if ($name === '') { flash('Subject ka naam likho.'); }
+        if ($name === '') { $ajaxMessage = 'Subject ka naam likho.'; flash('Subject ka naam likho.'); }
         else {
             try {
                 $st = $pdo->prepare('UPDATE subjects SET class_id=?, name=?, sort_order=? WHERE id=?');
                 $st->execute([(int)$_POST['class_id'], $name, (int)($_POST['sort_order'] ?? 0), (int)($_POST['id'] ?? 0)]);
-                flash('Subject update ho gaya (slug wohi raha, links nahi toote).');
-            } catch (Throwable $ex) { flash('Update nahi hua.'); }
+                $ajaxMessage = 'Subject update ho gaya.'; flash($ajaxMessage);
+            } catch (Throwable $ex) { $ajaxMessage = 'Update nahi hua.'; flash($ajaxMessage); }
         }
     } elseif (($_POST['action'] ?? '') === 'delete') {
         $id = (int)($_POST['id'] ?? 0);
         $st = $pdo->prepare('SELECT COUNT(*) FROM chapters WHERE subject_id=?');
         $st->execute([$id]);
         if ((int)$st->fetchColumn() > 0) {
-            flash('Subject delete nahi hua — pehle is ke chapters delete karo, warna saaray sawal ur jayenge.');
+            $ajaxMessage = 'Subject delete nahi hua — pehle is ke chapters delete karo.'; flash($ajaxMessage);
         } else {
             $st = $pdo->prepare('DELETE FROM subjects WHERE id=?');
             $st->execute([$id]);
-            flash('Subject delete ho gaya.');
+            $ajaxMessage = 'Subject delete ho gaya.'; flash($ajaxMessage);
         }
     }
+    if ($isAjax) { header('Content-Type: application/json; charset=utf-8'); echo json_encode(['ok'=>true,'message'=>$ajaxMessage]); exit; }
     redirect('subjects.php');
 }
 $classes = $pdo ? $pdo->query('SELECT * FROM classes ORDER BY sort_order')->fetchAll() : [];
