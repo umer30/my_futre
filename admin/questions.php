@@ -57,7 +57,7 @@ if ($pdo) {
     if ($filterSubject) { $where[] = 's.id=?'; $args[] = $filterSubject; }
     if ($filterChapter) { $where[] = 'ch.id=?'; $args[] = $filterChapter; }
     if ($filterType) { $where[] = 'q.type=?'; $args[] = $filterType; }
-    $sql = 'SELECT q.*, ch.number, s.name AS subject_name, c.label FROM questions q JOIN chapters ch ON ch.id=q.chapter_id JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id'
+    $sql = 'SELECT q.*, ch.id AS chapter_id, ch.number, s.id AS subject_id, s.name AS subject_name, c.id AS class_id, c.label FROM questions q JOIN chapters ch ON ch.id=q.chapter_id JOIN subjects s ON s.id=ch.subject_id JOIN classes c ON c.id=s.class_id'
         . ($where ? ' WHERE ' . implode(' AND ', $where) : '')
         . ' ORDER BY c.sort_order, s.sort_order, ch.number, q.id LIMIT 500';
     $st = $pdo->prepare($sql); $st->execute($args); $rows = $st->fetchAll();
@@ -70,8 +70,17 @@ if ($pdo && !empty($_GET['edit'])) {
 }
 include __DIR__ . '/../includes/header.php';
 ?>
-<h1>Questions</h1><p><a href="import-questions.php">Bulk import (CSV)</a></p>
-<h2><?= $edit ? 'Question edit karo' : 'Question add karo' ?></h2>
+<h1>Questions</h1><p class="hint">Class aur subject choose karein, phir sawal add ya manage karein. <a href="import-questions.php">Bulk import (CSV)</a></p>
+<section class="question-class-grid" aria-label="Filter by class">
+<button type="button" class="question-class-card is-selected" data-question-class="0"><span class="question-card-kicker">OVERVIEW</span><strong>All Classes</strong><span class="question-card-count"><?= count($rows) ?> questions</span></button>
+<?php foreach ($classes as $c): ?><button type="button" class="question-class-card" data-question-class="<?= (int)$c['id'] ?>"><span class="question-card-kicker">SELECT CLASS</span><strong><?= e($c['label']) ?></strong><span class="question-card-count">View questions</span></button><?php endforeach; ?>
+</section>
+<section class="question-subject-grid" aria-label="Filter by subject">
+<button type="button" class="question-subject-chip is-selected" data-question-subject="0">All subjects</button>
+<?php foreach ($subjects as $s): ?><button type="button" class="question-subject-chip" data-question-subject="<?= (int)$s['id'] ?>" data-subject-class="<?= (int)$s['class_id'] ?>"><?= e($s['label']) ?> · <?= e($s['name']) ?> <span><?= (int)$s['qcount'] ?></span></button><?php endforeach; ?>
+</section>
+<div class="question-toolbar"><div><h2 id="question-list-title">All Questions</h2><p class="hint" id="question-list-count"><?= count($rows) ?> questions shown (maximum 500)</p></div><button type="button" class="btn" id="question-add-button">+ Add Question</button></div>
+<h2 class="question-form-heading"><?= $edit ? 'Question edit karo' : 'Question add karo' ?></h2>
 <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="<?= $edit ? 'edit' : 'add' ?>"><?php if ($edit): ?><input type="hidden" name="id" value="<?= (int)$edit['id'] ?>"><?php endif; ?>
 <label>Chapter</label><select name="chapter_id"><?php foreach ($chapters as $ch): ?><option value="<?= (int)$ch['id'] ?>" <?= (int)$ch['id'] === (int)($edit['chapter_id'] ?? 0) ? 'selected' : '' ?>><?= e($ch['label']) ?> <?= e($ch['subject_name']) ?> — Ch <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?></option><?php endforeach; ?></select>
 <label>Type</label><select name="type"><?php foreach (['mcq','short','long','composition','grammar','translation'] as $t): ?><option value="<?= $t ?>" <?= ($edit['type'] ?? 'mcq') === $t ? 'selected' : '' ?>><?= ucfirst($t) ?></option><?php endforeach; ?></select>
@@ -98,7 +107,7 @@ include __DIR__ . '/../includes/header.php';
 <label>Type filter</label><select name="type"><option value="">— Sab types —</option><?php foreach (['mcq','short','long','composition','grammar','translation'] as $t): ?><option value="<?= $t ?>" <?= $filterType === $t ? 'selected' : '' ?>><?= ucfirst($t) ?></option><?php endforeach; ?></select>
 <p><button class="btn" type="submit">Filter karo</button> <a class="btn ghost" href="questions.php">Reset</a></p></form>
 <table><tr><th>ID</th><th>Class/Subject/Ch</th><th>Type</th><th>Question</th><th>Ans</th><th></th></tr>
-<?php foreach ($rows as $r): ?><tr><td><?= (int)$r['id'] ?></td><td><?= e($r['label']) ?> <?= e($r['subject_name']) ?> Ch<?= (int)$r['number'] ?></td><td><?= e($r['type']) ?></td><td><?= e($r['text_en'] ?? '') ?><div class="urdu"><?= e($r['text_ur'] ?? '') ?></div></td><td><?= e($r['correct_option'] ?? '-') ?></td>
+<?php foreach ($rows as $r): ?><tr data-question-class-id="<?= (int)$r['class_id'] ?>" data-question-subject-id="<?= (int)$r['subject_id'] ?>" data-question-chapter-id="<?= (int)$r['chapter_id'] ?>" data-question-type="<?= e($r['type']) ?>"><td><?= (int)$r['id'] ?></td><td><?= e($r['label']) ?> <?= e($r['subject_name']) ?> Ch<?= (int)$r['number'] ?></td><td><?= e($r['type']) ?></td><td><?= e($r['text_en'] ?? '') ?><div class="urdu"><?= e($r['text_ur'] ?? '') ?></div></td><td><?= e($r['correct_option'] ?? '-') ?></td>
 <td><a href="questions.php?edit=<?= (int)$r['id'] ?>">Edit</a> <form method="post" style="display:inline" onsubmit="return confirm('Delete question?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
 <?php endforeach; ?></table>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
