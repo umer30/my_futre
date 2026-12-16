@@ -150,7 +150,7 @@
   }
 
   main.addEventListener('click',async e=>{
-    const editLink=e.target.closest('a[href*="?edit="]');
+    const editLink=e.target.closest('a[href*="edit="]');
     if(!editLink)return;
     e.preventDefault();
     const oldText=editLink.textContent;
