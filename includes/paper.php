@@ -159,7 +159,7 @@ function render_paper(array $opts): void {
   </div>
   <div class="meta">
     <span>Total Marks: <?= e(rtrim(rtrim(number_format((float)$totalMarks, 2), '0'), '.')) ?></span>
-    <span>Time: <?= (int)($opts['time'] ?? 40) ?> minutes</span>
+    <?php if (!empty($opts['time'])): ?><span>Time: <?= (int)$opts['time'] ?> minutes</span><?php endif; ?>
     <span>Obtained: ______</span><span>Paper Code: <?= e($opts['code'] ?? '-') ?></span>
   </div>
   <?php if (!empty($opts['attempt_note'])): ?><p><i><?= e($opts['attempt_note']) ?></i></p><?php endif; ?>

@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/past-papers.php';
+require_once __DIR__ . '/includes/paper.php';
 $base = '';
 $pdo = db(); $user = current_user();
 $id = (int)($_GET['id'] ?? 0);
@@ -41,8 +42,21 @@ $downloadState = past_paper_download_state($pdo, $user, $paper);
 $previewState = past_paper_preview_state($user, $paper);
 $already = past_paper_already_downloaded($pdo, $user, (int)$paper['id']);
 $isExternal = empty($paper['file_path']) && !empty($paper['external_url']);
+$hasPdf = !empty($paper['file_path']) || $isExternal;
 $backUrl = 'past-papers.php?class_id=' . (int)$paper['class_id'] . '&subject_id=' . (int)$paper['subject_id'];
 $instituteName = $user ? trim((string)($user['institute_name'] ?? '')) : '';
+
+// Structured data ho to paper yahin banta hai (medium/answer key/bubble/layout,
+// institute header, Print/PDF + Word). Na ho to sirf uploaded PDF chalta hai.
+$questions = past_paper_questions($pdo, (int)$paper['id']);
+$hasData = !empty($questions);
+$counts = past_paper_question_counts($questions);
+$parts = split_questions_by_type($questions);
+$medium = in_array($_GET['medium'] ?? '', ['dual', 'english', 'urdu'], true) ? $_GET['medium'] : 'dual';
+$answerKey = !isset($_GET['answer_key']) || !empty($_GET['answer_key']);
+$bubble = !isset($_GET['bubble']) || !empty($_GET['bubble']);
+$layout = in_array($_GET['layout'] ?? '', ['normal', 'fit'], true) ? $_GET['layout'] : 'normal';
+$autoPrint = !empty($_GET['print']) && $hasData && $previewState === 'open';
 
 include __DIR__ . '/includes/header.php';
 ?>
@@ -55,15 +69,53 @@ include __DIR__ . '/includes/header.php';
   </span>
 </nav>
 
-<h1 class="ppv-title"><?= e($heading) ?></h1>
-<div class="ppv-pills">
-  <span class="ppv-pill">Past paper · <?= e($boardLabel) ?> <?= (int)$paper['year'] ?><?= $groupLabel !== '' ? ' · ' . e($groupLabel) : '' ?></span>
-  <span class="ppv-pill ppv-pill-green">Board paper · jaisa admin ne upload kiya</span>
+<h1 class="ppv-title no-print"><?= e($heading) ?></h1>
+<div class="ppv-pills no-print">
+  <span class="ppv-pill">Past paper · <?= e($boardLabel) ?> <?= (int)$paper['year'] ?><?= $groupLabel !== '' ? ' · ' . e($groupLabel) : '' ?><?= $hasData ? ' · ' . e(rtrim(rtrim(number_format($counts['marks'], 2), '0'), '.')) . ' marks' : '' ?></span>
+  <?php if ($hasData): ?><span class="ppv-pill ppv-pill-green">Paper data ke saath — PDF aur Word dono</span>
+  <?php else: ?><span class="ppv-pill ppv-pill-green">Board paper · jaisa admin ne upload kiya</span><?php endif; ?>
   <?php if (!empty($paper['is_pro'])): ?><span class="badge lock">Pro paper</span><?php else: ?><span class="badge free">Free paper</span><?php endif; ?>
 </div>
 
 <div class="ppv-layout">
-  <aside class="ppv-side">
+  <aside class="ppv-side no-print">
+    <?php if ($hasData): ?>
+    <form method="get" class="ppv-card" id="ppv-controls">
+      <input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+      <h2 class="ppv-card-head">Medium</h2>
+      <div class="ppv-seg" role="group" aria-label="Medium">
+        <?php foreach (['dual' => 'Dual', 'english' => 'English', 'urdu' => 'اردو'] as $v => $label): ?>
+        <label class="<?= $medium === $v ? 'active' : '' ?>">
+          <input type="radio" name="medium" value="<?= $v ?>" <?= $medium === $v ? 'checked' : '' ?>><?= e($label) ?>
+        </label>
+        <?php endforeach; ?>
+      </div>
+
+      <h2 class="ppv-card-head" style="margin-top:20px">MCQ extras</h2>
+      <label class="ppv-toggle">
+        <span><b>Answer key</b><small>Sahi jawab aakhri hisay mein</small></span>
+        <input type="checkbox" name="answer_key" value="1" <?= $answerKey ? 'checked' : '' ?>>
+        <i></i>
+      </label>
+      <label class="ppv-toggle">
+        <span><b>Bubble sheet</b><small>Har MCQ ke saath gol dairay</small></span>
+        <input type="checkbox" name="bubble" value="1" <?= $bubble ? 'checked' : '' ?>>
+        <i></i>
+      </label>
+      <input type="hidden" name="answer_key" value="0" disabled>
+      <input type="hidden" name="bubble" value="0" disabled>
+
+      <h2 class="ppv-card-head" style="margin-top:20px">Layout</h2>
+      <div class="ppv-seg" role="group" aria-label="Layout">
+        <?php foreach (['normal' => 'Normal size', 'fit' => 'Fit to page'] as $v => $label): ?>
+        <label class="<?= $layout === $v ? 'active' : '' ?>">
+          <input type="radio" name="layout" value="<?= $v ?>" <?= $layout === $v ? 'checked' : '' ?>><?= e($label) ?>
+        </label>
+        <?php endforeach; ?>
+      </div>
+      <p class="ppv-note">Fit to page mein font chhota ho jata hai taake paper kam pages par aaye.</p>
+    </form>
+    <?php else: ?>
     <section class="ppv-card">
       <h2 class="ppv-card-head">Paper ki maloomat</h2>
       <dl class="ppv-info">
@@ -74,74 +126,159 @@ include __DIR__ . '/includes/header.php';
         <?php if ($groupLabel !== ''): ?><div><dt>Group</dt><dd><?= e($groupLabel) ?></dd></div><?php endif; ?>
         <div><dt>Access</dt><dd><?= !empty($paper['is_pro']) ? 'Pro' : 'Free' ?></dd></div>
       </dl>
-      <p class="ppv-note">Ye asal board paper ki PDF hai jo admin ne upload ki hai — is par
-      medium, answer key ya bubble sheet wale option nahi lagte, paper jaisa hai waisa hi milega.</p>
+      <p class="ppv-note">Is paper ka structured data abhi add nahi hua, is liye medium,
+      answer key aur bubble sheet wale option nahi hain — paper asal PDF ki shakl mein milega.
+      Admin data add karega to ye sab option aur Word bhi aa jayega.</p>
     </section>
+    <?php endif; ?>
 
     <section class="ppv-card">
       <h2 class="ppv-card-head">Download</h2>
-      <?php if ($downloadState === 'open'): ?>
-      <form method="post" action="past-paper-download.php" target="_blank" style="margin:0">
-        <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
-        <button class="btn red ppv-download" type="submit">
+      <?php if ($hasData): ?>
+        <?php if ($downloadState === 'open'): ?>
+        <form method="post" action="past-paper-print.php" style="margin:0 0 12px">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <input type="hidden" name="medium" value="<?= e($medium) ?>">
+          <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <input type="hidden" name="bubble" value="<?= $bubble ? 1 : 0 ?>">
+          <input type="hidden" name="layout" value="<?= e($layout) ?>">
+          <button class="btn red ppv-download" type="submit">
+            <span class="ppv-pdf-badge">PDF</span>
+            <span><b>Download PDF</b><small>Print window se Save as PDF karo</small></span>
+          </button>
+        </form>
+        <?php elseif ($downloadState === 'login'): ?>
+        <a class="btn red ppv-download" href="login.php" style="margin-bottom:12px">
           <span class="ppv-pdf-badge">PDF</span>
-          <span><b>Download PDF</b><small>Save karo, print karo ya WhatsApp par bhejo</small></span>
-        </button>
-      </form>
-      <?php elseif ($downloadState === 'login'): ?>
-      <a class="btn red ppv-download" href="login.php">
-        <span class="ppv-pdf-badge">PDF</span>
-        <span><b>Log in karke download karo</b><small>Free account par <?= $freeLimit ?> past papers milte hain</small></span>
-      </a>
-      <?php elseif ($downloadState === 'limit'): ?>
-      <a class="btn amber ppv-download" href="plans.php">
-        <span class="ppv-pdf-badge">PDF</span>
-        <span><b>Free limit poori — Go Pro</b><small>Pro par unlimited past papers</small></span>
-      </a>
+          <span><b>Log in karke download karo</b><small>Free account par <?= $freeLimit ?> past papers milte hain</small></span>
+        </a>
+        <?php elseif ($downloadState === 'limit'): ?>
+        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+          <span class="ppv-pdf-badge">PDF</span>
+          <span><b>Free limit poori — Go Pro</b><small>Pro par unlimited past papers</small></span>
+        </a>
+        <?php else: ?>
+        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+          <span class="ppv-pdf-badge">PDF</span>
+          <span><b>Ye Pro paper hai — Go Pro</b><small>Is class ki subscription par khulega</small></span>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($isProClass): ?>
+        <form method="post" action="past-paper-word.php" style="margin:0">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <input type="hidden" name="medium" value="<?= e($medium) ?>">
+          <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <button class="btn ghost ppv-download" type="submit">
+            <span class="ppv-pdf-badge ppv-word-badge">DOC</span>
+            <span><b>Download Word</b><small>Editable .docx — rozana <?= max(1, (int)setting('word_daily_limit', '5')) ?> files</small></span>
+          </button>
+        </form>
+        <?php else: ?>
+        <a class="btn ghost ppv-download" href="<?= $user ? 'plans.php' : 'login.php' ?>">
+          <span class="ppv-pdf-badge ppv-word-badge">DOC</span>
+          <span><b>Download Word</b><small>Word sirf Pro par milta hai</small></span>
+        </a>
+        <?php endif; ?>
+
+        <?php if ($hasPdf && $downloadState === 'open'): ?>
+        <form method="post" action="past-paper-download.php" target="_blank" style="margin:12px 0 0">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <button class="btn ghost ppv-download" type="submit">
+            <span class="ppv-pdf-badge ppv-word-badge">PDF</span>
+            <span><b>Asal board PDF</b><small>Jo PDF admin ne upload ki thi</small></span>
+          </button>
+        </form>
+        <?php endif; ?>
       <?php else: ?>
-      <a class="btn amber ppv-download" href="plans.php">
-        <span class="ppv-pdf-badge">PDF</span>
-        <span><b>Ye Pro paper hai — Go Pro</b><small>Is class ki subscription par khulega</small></span>
-      </a>
+        <?php if ($downloadState === 'open' && $hasPdf): ?>
+        <form method="post" action="past-paper-download.php" target="_blank" style="margin:0 0 12px">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <button class="btn red ppv-download" type="submit">
+            <span class="ppv-pdf-badge">PDF</span>
+            <span><b>Download PDF</b><small>Save karo, print karo ya WhatsApp par bhejo</small></span>
+          </button>
+        </form>
+        <?php elseif (!$hasPdf): ?>
+        <div class="ppv-limit" style="margin-top:0">Is paper ki PDF bhi abhi add nahi hui aur data bhi nahi —
+        admin add karega to yahan download aa jayega.</div>
+        <?php elseif ($downloadState === 'login'): ?>
+        <a class="btn red ppv-download" href="login.php" style="margin-bottom:12px">
+          <span class="ppv-pdf-badge">PDF</span>
+          <span><b>Log in karke download karo</b><small>Free account par <?= $freeLimit ?> past papers milte hain</small></span>
+        </a>
+        <?php elseif ($downloadState === 'limit'): ?>
+        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+          <span class="ppv-pdf-badge">PDF</span>
+          <span><b>Free limit poori — Go Pro</b><small>Pro par unlimited past papers</small></span>
+        </a>
+        <?php else: ?>
+        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+          <span class="ppv-pdf-badge">PDF</span>
+          <span><b>Ye Pro paper hai — Go Pro</b><small>Is class ki subscription par khulega</small></span>
+        </a>
+        <?php endif; ?>
+        <div class="ppv-download ppv-word-off" aria-disabled="true">
+          <span class="ppv-pdf-badge ppv-word-badge">DOC</span>
+          <span><b>Download Word</b><small>Paper ka data add hone par Word milega</small></span>
+        </div>
       <?php endif; ?>
 
       <div class="ppv-limit">
         <?php if (!$user): ?>
           <b>Free account:</b> <?= $freeLimit ?> past papers PDF mein.
-          <a href="plans.php"><b>Go Pro</b></a> par unlimited past papers.
+          <a href="plans.php"><b>Go Pro</b></a> par unlimited past papers aur Word.
         <?php elseif ($isProClass): ?>
-          <b>Pro active hai</b> is class ke liye — past papers <b>unlimited</b> download karo.
+          <b>Pro active hai</b> is class ke liye — past papers <b>unlimited</b>,
+          Word rozana <?= max(1, (int)setting('word_daily_limit', '5')) ?> files.
         <?php elseif ($already): ?>
           Ye paper pehle download ho chuka hai — dobara download free limit nahi khaata.
           Free limit: <b><?= $freeUsed ?>/<?= $freeLimit ?></b> istemal, <b><?= $freeLeft ?></b> baqi.
         <?php else: ?>
           <b>Free account:</b> <?= $freeLimit ?> past papers mein se <b><?= $freeUsed ?></b> istemal ho gaye,
-          <b><?= $freeLeft ?></b> baqi hain. Paper <b>dekhna</b> (preview) limit nahi khaata, sirf download gina jata hai.
-          <a href="plans.php"><b>Go Pro</b></a> par unlimited.
+          <b><?= $freeLeft ?></b> baqi hain. Paper <b>dekhna</b> (preview) limit nahi khaata,
+          sirf PDF/Word download gina jata hai. <a href="plans.php"><b>Go Pro</b></a> par unlimited + Word.
         <?php endif; ?>
       </div>
     </section>
 
     <section class="ppv-card">
       <h2 class="ppv-card-head">Institute ka naam</h2>
-      <p class="ppv-note" style="margin-top:0">Past paper ki PDF par institute ka naam/logo
-      <b>nahi</b> lagta — ye board ki asal PDF hai.
-      <?php if ($instituteName !== ''): ?>Apne naam walay papers ke liye
-      <a href="ready-tests.php">Ready Tests</a> aur <a href="make-test.php">Make Test</a> mein
-      <b><?= e($instituteName) ?></b> ka naam khud aa jata hai.
-      <?php else: ?>Apne naam walay papers ke liye <a href="ready-tests.php">Ready Tests</a>
-      aur <a href="make-test.php">Make Test</a> dekho, wahan institute ka naam lag jata hai.<?php endif; ?></p>
+      <?php if ($hasData): ?>
+      <p class="ppv-note" style="margin-top:0">
+        <?php if ($isProClass): ?>
+          Pro par paper ke upar <b><?= e($instituteName !== '' ? $instituteName : 'aapke institute') ?></b>
+          ka naam<?= $user && !empty($user['logo_path']) ? ' aur logo' : '' ?> aata hai, koi site mark nahi.
+        <?php else: ?>
+          Free account par paper par site ka mark (FREE SAMPLE) aata hai.
+          <a href="plans.php"><b>Go Pro</b></a> par institute ka naam aur logo lagega, mark hat jayega.
+        <?php endif; ?>
+      </p>
+      <?php else: ?>
+      <p class="ppv-note" style="margin-top:0">Uploaded board PDF par institute ka naam/logo
+      <b>nahi</b> lagta — ye board ki asal PDF hai. Data wala paper bane to naam lag jata hai.</p>
+      <?php endif; ?>
     </section>
   </aside>
 
   <section class="ppv-preview">
-    <div class="ppv-toolbar">
-      <span class="ppv-pages"><span class="ppv-dot"></span> PDF preview</span>
+    <div class="ppv-toolbar no-print">
+      <span class="ppv-pages"><span class="ppv-dot"></span>
+        <?= $hasData ? $counts['total'] . ' sawal · MCQ ' . $counts['mcq'] . ' · Short ' . $counts['short'] . ' · Long ' . $counts['long'] : 'PDF preview' ?></span>
       <span class="ppv-tools">
         <button type="button" class="ppv-zoom-btn" id="ppv-zoom-out" aria-label="Zoom kam karo">&minus;</button>
         <span id="ppv-zoom-label">100%</span>
         <button type="button" class="ppv-zoom-btn" id="ppv-zoom-in" aria-label="Zoom zyada karo">+</button>
-        <?php if ($downloadState === 'open'): ?>
+        <?php if ($hasData && $downloadState === 'open'): ?>
+        <form method="post" action="past-paper-print.php" style="margin:0">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <input type="hidden" name="medium" value="<?= e($medium) ?>">
+          <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <input type="hidden" name="bubble" value="<?= $bubble ? 1 : 0 ?>">
+          <input type="hidden" name="layout" value="<?= e($layout) ?>">
+          <button class="btn red small" type="submit">Download PDF</button>
+        </form>
+        <?php elseif (!$hasData && $downloadState === 'open' && $hasPdf): ?>
         <form method="post" action="past-paper-download.php" target="_blank" style="margin:0">
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
           <button class="btn red small" type="submit">Download PDF</button>
@@ -151,11 +288,55 @@ include __DIR__ . '/includes/header.php';
         <?php else: ?>
         <a class="btn amber small" href="plans.php">Download PDF — Go Pro</a>
         <?php endif; ?>
+        <?php if ($hasData && $isProClass): ?>
+        <form method="post" action="past-paper-word.php" style="margin:0">
+          <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
+          <input type="hidden" name="medium" value="<?= e($medium) ?>">
+          <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <button class="btn ghost small" type="submit">Download Word</button>
+        </form>
+        <?php elseif ($hasData): ?>
+        <a class="btn ghost small" href="<?= $user ? 'plans.php' : 'login.php' ?>">Download Word — Pro</a>
+        <?php endif; ?>
       </span>
     </div>
 
     <div class="ppv-stage" id="ppv-stage">
-      <?php if ($previewState === 'open'): ?>
+      <?php if ($previewState !== 'open'): ?>
+      <div class="ppv-locked">
+        <div class="ppv-fake-paper" aria-hidden="true">
+          <i class="ppv-fake-head"></i><i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i>
+        </div>
+        <div class="ppv-locked-box">
+          <?php if ($previewState === 'login'): ?>
+          <b>Paper dekhne ke liye log in karo</b>
+          <span>Free account par <?= $freeLimit ?> past papers download milte hain, preview limit nahi khaata.</span>
+          <a class="btn" href="login.php">Log in karo</a>
+          <?php else: ?>
+          <b>Ye Pro paper hai</b>
+          <span>Is class ki subscription lo, phir paper preview aur download dono khul jayenge.</span>
+          <a class="btn amber" href="plans.php">Go Pro</a>
+          <?php endif; ?>
+        </div>
+      </div>
+      <?php elseif ($hasData): ?>
+      <div class="ppv-frame-wrap ppv-structured<?= $layout === 'fit' ? ' ppv-fit' : '' ?>" id="ppv-frame-wrap">
+        <div class="ppv-blur" id="ppv-blur">
+          <?php render_paper([
+              'subject' => ['class_label' => $paper['class_label'], 'name' => $paper['subject_name']],
+              'user' => $user,
+              'title' => trim($boardLabel . ' ' . (int)$paper['year'] . ' ' . $groupLabel) . ' — Past Paper',
+              'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'],
+              'longs' => $parts['longs'], 'others' => $parts['others'],
+              'total_marks' => $counts['marks'], 'time' => 0, 'medium' => $medium,
+              'answer_key' => $answerKey, 'bubble_sheet' => $bubble,
+              'code' => 'PP-' . (int)$paper['id'],
+              'watermarked' => !$isProClass,
+          ]); ?>
+        </div>
+        <button type="button" class="ppv-tap ppv-tap-float" id="ppv-tap">Paper chhupa hai · Dekhne ke liye tap karo</button>
+      </div>
+      <?php elseif ($hasPdf): ?>
       <div class="ppv-frame-wrap" id="ppv-frame-wrap">
         <iframe id="ppv-frame" title="<?= e($heading) ?> — PDF preview" hidden></iframe>
         <div class="ppv-hidden" id="ppv-hidden">
@@ -170,26 +351,13 @@ include __DIR__ . '/includes/header.php';
       <p class="ppv-note">Ye paper external link par hai — preview na khule to
       <b>Download PDF</b> button se asal paper khul jayega.</p>
       <?php endif; ?>
-      <?php elseif ($previewState === 'login'): ?>
-      <div class="ppv-locked">
-        <div class="ppv-fake-paper" aria-hidden="true">
-          <i class="ppv-fake-head"></i><i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i>
-        </div>
-        <div class="ppv-locked-box">
-          <b>Paper dekhne ke liye log in karo</b>
-          <span>Free account par <?= $freeLimit ?> past papers download milte hain, preview limit nahi khaata.</span>
-          <a class="btn" href="login.php">Log in karo</a>
-        </div>
-      </div>
       <?php else: ?>
       <div class="ppv-locked">
-        <div class="ppv-fake-paper" aria-hidden="true">
-          <i class="ppv-fake-head"></i><i></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i>
-        </div>
         <div class="ppv-locked-box">
-          <b>Ye Pro paper hai</b>
-          <span>Is class ki subscription lo, phir paper preview aur download dono khul jayenge.</span>
-          <a class="btn amber" href="plans.php">Go Pro</a>
+          <b>Paper abhi tayyar nahi hai</b>
+          <span>Is paper ki PDF bhi add nahi hui aur structured data bhi nahi.
+          Admin add karega to preview, PDF aur Word yahin milenge.</span>
+          <a class="btn ghost" href="past-papers.php">Baaki past papers dekho</a>
         </div>
       </div>
       <?php endif; ?>
@@ -212,16 +380,40 @@ include __DIR__ . '/includes/header.php';
   document.getElementById('ppv-zoom-out').addEventListener('click', function () {
     zoom = Math.max(50, zoom - 25); applyZoom();
   });
-  var tap = document.getElementById('ppv-tap');
-  if (tap) {
-    tap.addEventListener('click', function () {
-      var frame = document.getElementById('ppv-frame');
-      // PDF sirf tap ke baad load hota hai — preview free limit nahi khaata.
-      frame.src = 'past-paper-preview.php?id=<?= (int)$paper['id'] ?>';
-      frame.hidden = false;
-      document.getElementById('ppv-hidden').hidden = true;
+
+  // Sidebar controls badalte hi page reload (medium/answer key/bubble/layout).
+  var controls = document.getElementById('ppv-controls');
+  if (controls) {
+    controls.addEventListener('change', function (e) {
+      // Checkbox off ho to 0 bhejna hai, warna purani value reh jati hai.
+      if (e.target.type === 'checkbox' && !e.target.checked) {
+        var hidden = controls.querySelector('input[type=hidden][name="' + e.target.name + '"]');
+        if (hidden) hidden.disabled = false;
+      }
+      controls.submit();
     });
   }
+
+  var tap = document.getElementById('ppv-tap');
+  function reveal() {
+    var frame = document.getElementById('ppv-frame');
+    if (frame) {
+      // PDF sirf tap ke baad load hota hai — preview free limit nahi khaata.
+      if (!frame.src) frame.src = 'past-paper-preview.php?id=<?= (int)$paper['id'] ?>';
+      frame.hidden = false;
+      var hidden = document.getElementById('ppv-hidden');
+      if (hidden) hidden.hidden = true;
+    }
+    var blur = document.getElementById('ppv-blur');
+    if (blur) blur.classList.add('ppv-unblurred');
+    if (tap) tap.hidden = true;
+  }
+  if (tap) tap.addEventListener('click', reveal);
+  <?php if ($autoPrint): ?>
+  // Download PDF ke baad wapas aaye hain: paper kholo aur print window lao.
+  reveal();
+  setTimeout(function () { window.print(); }, 350);
+  <?php endif; ?>
 })();
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

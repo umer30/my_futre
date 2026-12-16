@@ -119,7 +119,7 @@ function delete_past_paper_file(?string $rel): void {
 }
 
 /** Download log (downloads table ho to; na ho to chup chaap skip). */
-function log_past_paper_download(?PDO $pdo, ?array $user, int $paperId = 0): void {
+function log_past_paper_download(?PDO $pdo, ?array $user, int $paperId = 0, string $format = 'pdf'): void {
     if (!$pdo || !$user) return;
     if ($paperId > 0) {
         try {
@@ -128,7 +128,109 @@ function log_past_paper_download(?PDO $pdo, ?array $user, int $paperId = 0): voi
         } catch (Throwable $ex) { /* SQL import pending ho to download nahi rukta */ }
     }
     try {
-        $st = $pdo->prepare("INSERT INTO downloads (user_id, paper_id, format) VALUES (?, NULL, 'pdf')");
-        $st->execute([(int)$user['id']]);
+        $st = $pdo->prepare('INSERT INTO downloads (user_id, paper_id, format) VALUES (?, NULL, ?)');
+        $st->execute([(int)$user['id'], $format === 'docx' ? 'docx' : 'pdf']);
     } catch (Throwable $ex) { /* log na ho to download nahi rukta */ }
+}
+
+/** Structured past-paper questions table ready hai? */
+function past_paper_questions_ready(?PDO $pdo): bool {
+    if (!$pdo) return false;
+    try {
+        $pdo->query('SELECT 1 FROM past_paper_questions LIMIT 1');
+        return true;
+    } catch (Throwable $ex) {
+        return false;
+    }
+}
+
+/**
+ * Paper ke structured sawal, render_paper()/build_paper_docx() wali shakl mein
+ * (text_en/text_ur/options_json/correct_option/marks/type).
+ */
+function past_paper_questions(?PDO $pdo, int $paperId): array {
+    if (!past_paper_questions_ready($pdo)) return [];
+    try {
+        $st = $pdo->prepare('SELECT * FROM past_paper_questions WHERE past_paper_id = ? ORDER BY sort_order, id');
+        $st->execute([$paperId]);
+        return array_map(function (array $r): array {
+            return [
+                'id' => (int)$r['id'],
+                'type' => (string)$r['type'],
+                'text_en' => (string)($r['question_en'] ?? ''),
+                'text_ur' => (string)($r['question_ur'] ?? ''),
+                'options_json' => (string)($r['options_json'] ?? ''),
+                'correct_option' => $r['correct_option'] !== null ? (string)$r['correct_option'] : null,
+                'marks' => $r['marks'],
+                'sort_order' => (int)$r['sort_order'],
+            ];
+        }, $st->fetchAll());
+    } catch (Throwable $ex) {
+        return [];
+    }
+}
+
+/** Counts: ['mcq'=>n,'short'=>n,'long'=>n,'total'=>n,'marks'=>float] */
+function past_paper_question_counts(array $questions): array {
+    $out = ['mcq' => 0, 'short' => 0, 'long' => 0, 'total' => 0, 'marks' => 0.0];
+    foreach ($questions as $q) {
+        if (isset($out[$q['type']])) $out[$q['type']]++;
+        $out['total']++;
+        $out['marks'] += (float)$q['marks'];
+    }
+    return $out;
+}
+
+/**
+ * Bulk paste ki ek line parse karo. Format (Admin page par bhi likha hai):
+ *   mcq|Question EN|Question UR|A EN|A UR|B EN|B UR|C EN|C UR|D EN|D UR|Correct(A-D)|Marks
+ *   short|Question EN|Question UR|Marks
+ *   long|Question EN|Question UR|Marks
+ * Urdu khana khali chhor sakte ho. Returns row array ya null + $error.
+ */
+function past_paper_parse_bulk_line(string $line, ?string &$error): ?array {
+    $error = null;
+    $parts = array_map('trim', explode('|', $line));
+    $type = strtolower($parts[0] ?? '');
+    if (!in_array($type, ['mcq', 'short', 'long'], true)) {
+        $error = 'Type mcq, short ya long hona chahiye: ' . mb_substr($line, 0, 60);
+        return null;
+    }
+    $en = $parts[1] ?? '';
+    $ur = $parts[2] ?? '';
+    if ($en === '' && $ur === '') {
+        $error = 'Sawal ka text (EN ya UR) lazmi hai: ' . mb_substr($line, 0, 60);
+        return null;
+    }
+    if ($type === 'mcq') {
+        if (count($parts) < 13) {
+            $error = 'MCQ line mein 13 hisay chahiyein (type|EN|UR|A EN|A UR|B EN|B UR|C EN|C UR|D EN|D UR|Correct|Marks): ' . mb_substr($line, 0, 60);
+            return null;
+        }
+        $options = [];
+        foreach (['A', 'B', 'C', 'D'] as $i => $letter) {
+            $options[$letter] = ['en' => $parts[3 + $i * 2], 'ur' => $parts[4 + $i * 2]];
+        }
+        if ($options['A']['en'] === '' && $options['A']['ur'] === '') {
+            $error = 'MCQ ka pehla option (A) lazmi hai: ' . mb_substr($line, 0, 60);
+            return null;
+        }
+        $correct = strtoupper($parts[11]);
+        if (!in_array($correct, ['A', 'B', 'C', 'D'], true)) {
+            $error = 'MCQ ka correct option A, B, C ya D likho: ' . mb_substr($line, 0, 60);
+            return null;
+        }
+        $marks = (float)$parts[12];
+        return [
+            'type' => 'mcq', 'question_en' => $en, 'question_ur' => $ur,
+            'options_json' => json_encode($options, JSON_UNESCAPED_UNICODE),
+            'correct_option' => $correct, 'marks' => $marks > 0 ? $marks : 1,
+        ];
+    }
+    $marks = (float)($parts[3] ?? 0);
+    return [
+        'type' => $type, 'question_en' => $en, 'question_ur' => $ur,
+        'options_json' => null, 'correct_option' => null,
+        'marks' => $marks > 0 ? $marks : ($type === 'short' ? 2 : 5),
+    ];
 }

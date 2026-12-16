@@ -284,6 +284,38 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   zoom, sidebar limit aur Download PDF check karo -> guest aur Pro paper
   par lock wali shakl bhi dekho.
 
+## Past Paper structured data + PDF/Word — bana diya, user-test pending (16 Dec 2026)
+- Umer ki hidayat: PDF aur Word dono, paper ka data add karna hai, backend
+  bhi banana hai. SQL: `database/update-past-paper-questions.sql`
+  (`past_paper_questions`: type mcq/short/long, question_en/ur,
+  options_json, correct_option, marks, sort_order; FK cascade, idempotent,
+  koi seed/copied sawal nahi).
+- **Admin data entry:** Admin > Past Papers > Edit > "Paper ka data":
+  counts (MCQ/short/long/total marks), ek ek sawal add/edit/delete,
+  upar/neeche reorder, aur **bulk paste import** (format page par likha hai:
+  `mcq|EN|UR|A EN|A UR|B EN|B UR|C EN|C UR|D EN|D UR|Correct|Marks`,
+  `short|EN|UR|Marks`, `long|EN|UR|Marks`; replace checkbox optional).
+  Paper sirf data se bhi ban sakta hai (PDF/link lazmi nahi raha).
+- **View page data ke saath:** medium Dual/English/Urdu, Answer key toggle,
+  Bubble sheet toggle, Layout Normal/Fit, institute header (free par FREE
+  SAMPLE mark, Pro par naam/logo), blurred preview tap-to-view,
+  **Download PDF** (`past-paper-print.php`: entitlement + free-limit log,
+  phir print window, Save as PDF) aur **Download Word**
+  (`past-paper-word.php`: .docx existing builder se, sirf Pro, rozana Word
+  limit, free-limit ginti bhi). Asal uploaded PDF ho to woh bhi alag button
+  se milta hai.
+- **Data na ho to honest shakl:** sirf uploaded PDF preview/download,
+  Word button par "data add hone par Word milega", medium/answer-key
+  toggles nahi dikhte.
+- Entitlement/free limit PDF aur Word dono par lagti hai; preview limit
+  nahi khaata. `sw.js` cache v19.
+- **Umer ke steps:** `git pull` -> phpMyAdmin mein
+  `database/update-past-paper-questions.sql` import -> Ctrl+F5 ->
+  Admin > Past Papers > ek paper Edit -> bulk paste se kuch sawal add karo
+  -> user page se woh paper kholo -> medium/answer key/bubble/layout
+  badlo, tap preview, Download PDF (print) aur Pro se Download Word check
+  karo -> data ke baghair walay paper par Word wala note dekho.
+
 ## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
   class+subject+session_year) + `pairing_scheme_rows` (FK cascade),

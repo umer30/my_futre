@@ -43,8 +43,8 @@ function pp_validate_input(array $in, bool $hasFile, ?array $existing): ?string 
             return 'External link http:// ya https:// se shuru ho.';
         }
     }
-    $willHaveFile = $hasFile || !empty($existing['file_path']);
-    if (!$willHaveFile && $in['external_url'] === '') return 'PDF upload karo ya external link do — dono khali nahi ho sakte.';
+    // PDF/link lazmi nahi: sirf structured sawal wala paper bhi ban sakta hai
+    // (data Edit page se add hota hai, phir PDF/Word dono bante hain).
     return null;
 }
 
@@ -103,6 +103,108 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && $ready) {
             flash('Paper nahi mila.');
         }
         redirect('past-papers.php');
+    } elseif (in_array($action, ['q_save', 'q_delete', 'q_move', 'q_bulk'], true) && $id > 0) {
+        if (!past_paper_questions_ready($pdo)) {
+            flash('Structured data ke liye pehle database/update-past-paper-questions.sql import karo.');
+            redirect('past-papers.php?edit=' . $id);
+        }
+        $st = $pdo->prepare('SELECT id FROM past_papers WHERE id = ?');
+        $st->execute([$id]);
+        if (!$st->fetch()) { flash('Paper nahi mila.'); redirect('past-papers.php'); }
+
+        if ($action === 'q_save') {
+            $qid = (int)($_POST['question_id'] ?? 0);
+            $type = in_array($_POST['q_type'] ?? '', ['mcq', 'short', 'long'], true) ? $_POST['q_type'] : 'mcq';
+            $en = trim(is_string($_POST['question_en'] ?? null) ? $_POST['question_en'] : '');
+            $ur = trim(is_string($_POST['question_ur'] ?? null) ? $_POST['question_ur'] : '');
+            $marks = (float)($_POST['marks'] ?? 0);
+            if ($marks <= 0) $marks = $type === 'mcq' ? 1 : ($type === 'short' ? 2 : 5);
+            $optionsJson = null; $correct = null;
+            if ($type === 'mcq') {
+                $options = [];
+                foreach (['A', 'B', 'C', 'D'] as $letter) {
+                    $options[$letter] = [
+                        'en' => trim(is_string($_POST['opt_' . $letter . '_en'] ?? null) ? $_POST['opt_' . $letter . '_en'] : ''),
+                        'ur' => trim(is_string($_POST['opt_' . $letter . '_ur'] ?? null) ? $_POST['opt_' . $letter . '_ur'] : ''),
+                    ];
+                }
+                $optionsJson = json_encode($options, JSON_UNESCAPED_UNICODE);
+                $correct = in_array($_POST['correct_option'] ?? '', ['A', 'B', 'C', 'D'], true) ? $_POST['correct_option'] : 'A';
+            }
+            if ($en === '' && $ur === '') {
+                flash('Sawal ka text (English ya Urdu) lazmi hai.');
+            } elseif ($qid > 0) {
+                $pdo->prepare('UPDATE past_paper_questions SET type=?, question_en=?, question_ur=?, options_json=?, correct_option=?, marks=? WHERE id=? AND past_paper_id=?')
+                    ->execute([$type, $en ?: null, $ur ?: null, $optionsJson, $correct, $marks, $qid, $id]);
+                flash('Sawal update ho gaya.');
+            } else {
+                $st = $pdo->prepare('SELECT COALESCE(MAX(sort_order),0)+1 FROM past_paper_questions WHERE past_paper_id = ?');
+                $st->execute([$id]);
+                $pdo->prepare('INSERT INTO past_paper_questions (past_paper_id, type, question_en, question_ur, options_json, correct_option, marks, sort_order) VALUES (?,?,?,?,?,?,?,?)')
+                    ->execute([$id, $type, $en ?: null, $ur ?: null, $optionsJson, $correct, $marks, (int)$st->fetchColumn()]);
+                flash('Sawal add ho gaya.');
+            }
+        } elseif ($action === 'q_delete') {
+            $pdo->prepare('DELETE FROM past_paper_questions WHERE id=? AND past_paper_id=?')
+                ->execute([(int)($_POST['question_id'] ?? 0), $id]);
+            flash('Sawal delete ho gaya.');
+        } elseif ($action === 'q_move') {
+            $qid = (int)($_POST['question_id'] ?? 0);
+            $dir = ($_POST['dir'] ?? '') === 'up' ? 'up' : 'down';
+            $st = $pdo->prepare('SELECT id, sort_order FROM past_paper_questions WHERE past_paper_id=? ORDER BY sort_order, id');
+            $st->execute([$id]);
+            $rows = $st->fetchAll();
+            foreach ($rows as $i => $row) {
+                if ((int)$row['id'] !== $qid) continue;
+                $j = $dir === 'up' ? $i - 1 : $i + 1;
+                if (isset($rows[$j])) {
+                    $pdo->prepare('UPDATE past_paper_questions SET sort_order=? WHERE id=?')->execute([(int)$rows[$j]['sort_order'], $qid]);
+                    $pdo->prepare('UPDATE past_paper_questions SET sort_order=? WHERE id=?')->execute([(int)$row['sort_order'], (int)$rows[$j]['id']]);
+                    // Sort barabar hon to bhi order badle: dobara number de do.
+                    if ((int)$rows[$j]['sort_order'] === (int)$row['sort_order']) {
+                        $tmp = $rows[$i]; $rows[$i] = $rows[$j]; $rows[$j] = $tmp;
+                        foreach ($rows as $k => $r) $pdo->prepare('UPDATE past_paper_questions SET sort_order=? WHERE id=?')->execute([$k + 1, (int)$r['id']]);
+                    }
+                }
+                break;
+            }
+            flash('Order badal gaya.');
+        } elseif ($action === 'q_bulk') {
+            $text = is_string($_POST['bulk'] ?? null) ? $_POST['bulk'] : '';
+            $rows = []; $errors = [];
+            foreach (preg_split('/\r\n|\r|\n/', $text) as $line) {
+                $line = trim($line);
+                if ($line === '' || $line[0] === '#') continue;
+                $err = null;
+                $row = past_paper_parse_bulk_line($line, $err);
+                if ($row) $rows[] = $row; else $errors[] = $err;
+            }
+            if (!$rows) {
+                flash('Bulk import: koi sahi line nahi mili. ' . implode(' ', array_slice($errors, 0, 3)));
+            } else {
+                $pdo->beginTransaction();
+                try {
+                    if (!empty($_POST['replace'])) {
+                        $pdo->prepare('DELETE FROM past_paper_questions WHERE past_paper_id=?')->execute([$id]);
+                    }
+                    $st = $pdo->prepare('SELECT COALESCE(MAX(sort_order),0) FROM past_paper_questions WHERE past_paper_id=?');
+                    $st->execute([$id]);
+                    $sort = (int)$st->fetchColumn();
+                    $ins = $pdo->prepare('INSERT INTO past_paper_questions (past_paper_id, type, question_en, question_ur, options_json, correct_option, marks, sort_order) VALUES (?,?,?,?,?,?,?,?)');
+                    foreach ($rows as $row) {
+                        $ins->execute([$id, $row['type'], $row['question_en'] ?: null, $row['question_ur'] ?: null,
+                            $row['options_json'], $row['correct_option'], $row['marks'], ++$sort]);
+                    }
+                    $pdo->commit();
+                    flash('Bulk import: ' . count($rows) . ' sawal add ho gaye.'
+                        . ($errors ? ' ' . count($errors) . ' linein chhoot gayin: ' . implode(' ', array_slice($errors, 0, 3)) : ''));
+                } catch (Throwable $ex) {
+                    $pdo->rollBack();
+                    flash('Bulk import fail ho gaya, koi sawal add nahi hua.');
+                }
+            }
+        }
+        redirect('past-papers.php?edit=' . $id . '#questions');
     }
 }
 
@@ -119,6 +221,20 @@ if ($ready) {
 }
 $edit = null;
 if ($editId > 0) foreach ($papers as $p) if ((int)$p['id'] === $editId) { $edit = $p; break; }
+$qReady = past_paper_questions_ready($pdo);
+$editQuestions = $edit ? past_paper_questions($pdo, (int)$edit['id']) : [];
+$editCounts = past_paper_question_counts($editQuestions);
+$editQ = null;
+$editQid = (int)($_GET['q'] ?? 0);
+if ($editQid > 0) foreach ($editQuestions as $qq) if ((int)$qq['id'] === $editQid) { $editQ = $qq; break; }
+$paperQCounts = [];
+if ($qReady && $papers) {
+    try {
+        foreach ($pdo->query('SELECT past_paper_id, COUNT(*) AS n FROM past_paper_questions GROUP BY past_paper_id')->fetchAll() as $r) {
+            $paperQCounts[(int)$r['past_paper_id']] = (int)$r['n'];
+        }
+    } catch (Throwable $ex) { $paperQCounts = []; }
+}
 include __DIR__ . '/../includes/header.php';
 ?>
 <h1>Admin — Past Papers</h1>
@@ -171,6 +287,107 @@ include __DIR__ . '/../includes/header.php';
 <?php if ($edit): ?><a class="btn ghost" href="past-papers.php">Cancel</a><?php endif; ?></p>
 </form>
 
+
+<?php if ($edit): ?>
+<h2 id="questions">Paper ka data (structured sawal) — <?= e($edit['title']) ?></h2>
+<?php if (!$qReady): ?>
+<div class="alert">Structured data ke liye phpMyAdmin mein <b>database/update-past-paper-questions.sql</b> import karo.
+Us ke baad yahan sawal add honge aur user ko medium / answer key / bubble sheet ke saath
+<b>PDF aur Word dono</b> milenge. Tab tak sirf uploaded PDF chalta hai.</div>
+<?php else: ?>
+<p><b><?= $editCounts['total'] ?></b> sawal data mein hain —
+MCQ <?= $editCounts['mcq'] ?>, Short <?= $editCounts['short'] ?>, Long <?= $editCounts['long'] ?>,
+kul marks <?= e(rtrim(rtrim(number_format($editCounts['marks'], 2), '0'), '.')) ?>.
+Data ho to user page par paper dobara banta hai (medium, answer key, bubble sheet, institute naam,
+Print/PDF + Word). Data na ho to sirf uploaded PDF milta hai.</p>
+
+<h3><?= $editQ ? 'Sawal edit karo' : 'Naya sawal add karo' ?></h3>
+<form method="post">
+<?= csrf_field() ?>
+<input type="hidden" name="action" value="q_save">
+<input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>">
+<?php if ($editQ): ?><input type="hidden" name="question_id" value="<?= (int)$editQ['id'] ?>"><?php endif; ?>
+<label>Type</label>
+<select name="q_type" id="q-type">
+  <?php foreach (['mcq' => 'MCQ', 'short' => 'Short question', 'long' => 'Long question'] as $v => $label): ?>
+  <option value="<?= $v ?>" <?= ($editQ['type'] ?? 'mcq') === $v ? 'selected' : '' ?>><?= $label ?></option>
+  <?php endforeach; ?>
+</select>
+<label>Sawal (English)</label>
+<textarea name="question_en" rows="2"><?= e($editQ['text_en'] ?? '') ?></textarea>
+<label>Sawal (Urdu)</label>
+<textarea name="question_ur" rows="2" dir="rtl"><?= e($editQ['text_ur'] ?? '') ?></textarea>
+<div id="q-mcq-fields">
+<?php $editOpts = $editQ ? (json_decode($editQ['options_json'] ?? '{}', true) ?: []) : []; ?>
+<?php foreach (['A', 'B', 'C', 'D'] as $letter): ?>
+<label>Option <?= $letter ?> (English)</label>
+<input name="opt_<?= $letter ?>_en" value="<?= e($editOpts[$letter]['en'] ?? '') ?>">
+<label>Option <?= $letter ?> (Urdu)</label>
+<input name="opt_<?= $letter ?>_ur" dir="rtl" value="<?= e($editOpts[$letter]['ur'] ?? '') ?>">
+<?php endforeach; ?>
+<label>Sahi jawab (correct option)</label>
+<select name="correct_option">
+  <?php foreach (['A', 'B', 'C', 'D'] as $letter): ?>
+  <option value="<?= $letter ?>" <?= ($editQ['correct_option'] ?? 'A') === $letter ? 'selected' : '' ?>><?= $letter ?></option>
+  <?php endforeach; ?>
+</select>
+</div>
+<label>Marks</label>
+<input name="marks" type="number" step="0.5" min="0" value="<?= e($editQ['marks'] ?? 1) ?>">
+<p><button class="btn" type="submit"><?= $editQ ? 'Sawal save karo' : 'Sawal add karo' ?></button>
+<?php if ($editQ): ?><a class="btn ghost" href="past-papers.php?edit=<?= (int)$edit['id'] ?>#questions">Cancel</a><?php endif; ?></p>
+</form>
+<script>
+(function () {
+  var type = document.getElementById('q-type'), box = document.getElementById('q-mcq-fields');
+  function sync() { box.style.display = type.value === 'mcq' ? '' : 'none'; }
+  type.addEventListener('change', sync); sync();
+})();
+</script>
+
+<h3>Bulk paste import (ek saath saaray sawal)</h3>
+<p>Har line ek sawal, hisay <b>|</b> se alag. Urdu wala khana khali chhor sakte ho, lekin <b>|</b> lazmi lagao.</p>
+<pre style="white-space:pre-wrap;background:var(--track);padding:12px;border-radius:12px">mcq|Question EN|سوال اردو|A EN|A اردو|B EN|B اردو|C EN|C اردو|D EN|D اردو|A|1
+short|Question EN|سوال اردو|2
+long|Question EN|سوال اردو|5</pre>
+<form method="post">
+<?= csrf_field() ?>
+<input type="hidden" name="action" value="q_bulk">
+<input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>">
+<label>Sawal paste karo (har line ek sawal)</label>
+<textarea name="bulk" rows="10" placeholder="mcq|What is SI unit of force?|قوت کی SI اکائی کیا ہے?|Newton|نیوٹن|Joule|جول|Watt|واٹ|Pascal|پاسکل|A|1"></textarea>
+<label style="font-weight:normal"><input type="checkbox" name="replace" value="1" style="width:auto">
+Purana data hata kar naya lagao (replace — na lagao to sawal aakhir mein jud jayenge)</label>
+<p><button class="btn" type="submit">Bulk import karo</button></p>
+</form>
+
+<h3>Added sawal (<?= $editCounts['total'] ?>)</h3>
+<?php if (!$editQuestions): ?>
+<p>Abhi is paper ka structured data nahi hai. Upar form ya bulk paste se sawal add karo —
+data aate hi user ko PDF ke saath Word bhi milega.</p>
+<?php else: ?>
+<table>
+<tr><th>#</th><th>Type</th><th>Sawal</th><th>Marks</th><th>Sahi</th><th></th></tr>
+<?php foreach ($editQuestions as $i => $qq): ?>
+<tr>
+  <td><?= $i + 1 ?></td>
+  <td><?= e(strtoupper($qq['type'])) ?></td>
+  <td><?= e(mb_substr($qq['text_en'] !== '' ? $qq['text_en'] : $qq['text_ur'], 0, 110)) ?></td>
+  <td><?= e($qq['marks']) ?></td>
+  <td><?= e($qq['correct_option'] ?? '—') ?></td>
+  <td style="white-space:nowrap">
+    <form method="post" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="action" value="q_move"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><input type="hidden" name="dir" value="up"><button class="btn small ghost" type="submit" title="Upar">&uarr;</button></form>
+    <form method="post" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="action" value="q_move"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><input type="hidden" name="dir" value="down"><button class="btn small ghost" type="submit" title="Neeche">&darr;</button></form>
+    <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$edit['id'] ?>&amp;q=<?= (int)$qq['id'] ?>#questions">Edit</a>
+    <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye sawal delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="q_delete"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><button class="btn small ghost" type="submit">Delete</button></form>
+  </td>
+</tr>
+<?php endforeach; ?>
+</table>
+<?php endif; ?>
+<?php endif; ?>
+<?php endif; ?>
+
 <h2>Added papers (<?= count($papers) ?>)</h2>
 <?php if (!$papers): ?>
 <p>Abhi koi past paper add nahi hua. Upar form se pehla paper add karo — tab tak user page par "jald aa rahe hain" dikhega.</p>
@@ -185,11 +402,12 @@ include __DIR__ . '/../includes/header.php';
   <td><?= e($p['board'] !== '' ? $p['board'] : '—') ?></td>
   <td><?= (int)$p['year'] ?></td>
   <td><?= e($p['group_name'] !== '' ? $p['group_name'] : '—') ?></td>
-  <td><?= !empty($p['file_path']) ? 'PDF upload' : 'External link' ?></td>
+  <td><?= !empty($p['file_path']) ? 'PDF upload' : (!empty($p['external_url']) ? 'External link' : 'Sirf data') ?><?= ($paperQCounts[(int)$p['id']] ?? 0) > 0 ? '<br><span class="badge free">' . (int)$paperQCounts[(int)$p['id']] . ' sawal data</span>' : '' ?></td>
   <td><?= empty($p['is_pro']) ? '<span class="badge free">Free</span>' : '<span class="badge lock">Pro</span>' ?></td>
   <td style="white-space:nowrap">
     <form method="post" action="../past-paper-download.php" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost" type="submit">Dekho</button></form>
     <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$p['id'] ?>">Edit</a>
+    <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$p['id'] ?>#questions">Data (<?= (int)($paperQCounts[(int)$p['id']] ?? 0) ?>)</a>
     <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye past paper delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="paper_id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost" type="submit">Delete</button></form>
   </td>
 </tr>

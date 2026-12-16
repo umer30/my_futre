@@ -73,8 +73,9 @@ function build_paper_docx(array $opts): ?string {
     $body .= docx_para($title, ['bold' => true, 'align' => 'center', 'size' => 26]);
     $body .= docx_para('Name: ____________    Roll No: ______    Section: ______    Date: __________', ['size' => 20]);
     $marks = rtrim(rtrim(number_format((float)($opts['total_marks'] ?? 0), 2), '0'), '.');
-    $body .= docx_para('Total Marks: ' . $marks . '    Time: ' . (int)($opts['time'] ?? 40)
-        . ' minutes    Obtained: ______    Paper Code: ' . ($opts['code'] ?? '-'), ['size' => 20]);
+    $body .= docx_para('Total Marks: ' . $marks
+        . (!empty($opts['time']) ? '    Time: ' . (int)$opts['time'] . ' minutes' : '')
+        . '    Obtained: ______    Paper Code: ' . ($opts['code'] ?? '-'), ['size' => 20]);
     if (!empty($opts['attempt_note'])) $body .= docx_para((string)$opts['attempt_note'], ['size' => 20]);
 
     if ($mcqs) {
