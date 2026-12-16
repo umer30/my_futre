@@ -47,44 +47,111 @@ if ($pdo) {
     $st = $pdo->prepare('SELECT g.*, s.name AS subject_name FROM generated_papers g JOIN subjects s ON s.id=g.subject_id WHERE g.user_id=? ORDER BY g.created_at DESC LIMIT 10');
     $st->execute([(int)$user['id']]); $papers = $st->fetchAll();
 }
+// Dashboard hero data (reference-style layout, own branding/copy)
+$tzHour = (int)(new DateTime('now', new DateTimeZone('Asia/Karachi')))->format('G');
+$greeting = $tzHour < 12 ? 'Good morning' : ($tzHour < 17 ? 'Good afternoon' : 'Good evening');
+$instMembership = institute_membership($user);
+$proClasses = 0;
+foreach ($dashClasses as $c) { if (has_active_subscription($user, (int)$c['id'])) $proClasses++; }
+$isPro = $proClasses > 0;
+$planLabel = ($user['role'] ?? '') === 'admin' ? 'Admin' : ($instMembership && institute_is_active($instMembership) ? 'Institute Pro' : ($isPro ? 'Pro (' . $proClasses . ' class' . ($proClasses > 1 ? 'es' : '') . ')' : 'Free demo'));
+$goProPrice = bundle_price(1);
+$dlStats = ['total'=>0,'pdf'=>0,'docx'=>0,'today'=>0];
+if ($pdo) { try {
+    $st = $pdo->prepare("SELECT COUNT(*) total, SUM(format='pdf') pdf, SUM(format='docx') docx, SUM(DATE(created_at)=CURDATE()) today FROM downloads WHERE user_id=?");
+    $st->execute([(int)$user['id']]); $r = $st->fetch();
+    if ($r) foreach ($dlStats as $k=>$v) $dlStats[$k] = (int)($r[$k] ?? 0);
+} catch (Throwable $ex) { /* downloads table na ho to zeros */ } }
+$classMeta = ['9'=>['9th','Matric Part I'],'10'=>['10th','Matric Part II'],'1st'=>['1st','Intermediate Part I'],'2nd'=>['2nd','Intermediate Part II']];
 include __DIR__ . '/includes/header.php';
 if (!empty($_SESSION['flash_err'])) { echo '<div class="alert err">' . e($_SESSION['flash_err']) . '</div>'; unset($_SESSION['flash_err']); }
 if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 ?>
-<h1>Dashboard — <?= e($user['name']) ?> (<?= e($user['role']) ?>)</h1>
-<p><a class="btn small" href="ready-tests.php">Ready Tests</a>
-<a class="btn small" href="mcq-bank.php">MCQ Bank</a>
-<a class="btn ghost small" href="make-test.php">Create your own test</a>
-<a class="btn ghost small" href="schedule.php">Test Schedule</a>
-<a class="btn ghost small" href="e-sheet.php">E-Sheet</a>
-<a class="btn ghost small" href="bundles.php">Complete Files</a>
-<?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn ghost small" href="admin/index.php">Admin panel</a>
-<a class="btn ghost small" href="admin/payments.php">Admin: Payments</a>
-<a class="btn ghost small" href="admin/settings.php">Admin: Settings</a><?php endif; ?></p>
+<section class="dash-hero no-print">
+  <div class="dash-hero-top">
+    <div class="dash-hero-id">
+      <?php if (!empty($user['logo_path'])): ?><img class="dash-logo" src="<?= e($user['logo_path']) ?>" alt="logo"><?php else: ?><span class="dash-logo dash-logo-fallback"><?= e(mb_strtoupper(mb_substr(trim($user['institute_name'] ?? '') ?: $user['name'], 0, 1))) ?></span><?php endif; ?>
+      <div>
+        <p class="dash-greet"><?= e($greeting) ?>, <b><?= e($user['name']) ?></b></p>
+        <h1 class="dash-inst"><?= e(trim($user['institute_name'] ?? '') ?: $user['name']) ?></h1>
+        <?php if (!empty($user['city'])): ?><p class="dash-city">&#128205; <?= e($user['city']) ?></p><?php endif; ?>
+      </div>
+    </div>
+    <div class="dash-plan">
+      <span class="dash-plan-label">YOUR PLAN</span>
+      <span class="dash-plan-name"><?= e($planLabel) ?></span>
+      <?php if (!$isPro): ?><a class="dash-gopro" href="plans.php">&#9733; Go Pro &middot; Rs <?= e(number_format($goProPrice)) ?></a>
+      <?php elseif (($user['role'] ?? '') === 'admin'): ?><a class="dash-gopro" href="admin/index.php">Admin panel</a>
+      <?php else: ?><a class="dash-gopro" href="plans.php">Plan dekho</a><?php endif; ?>
+    </div>
+  </div>
+  <div class="dash-stats">
+    <div class="dash-stat"><span class="dash-stat-ic ic-amber">&#11015;</span><span><b><?= (int)$dlStats['total'] ?></b> Total downloads<small><?= $dlStats['today'] > 0 ? (int)$dlStats['today'] . ' aaj' : 'None today' ?></small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-red">&#128196;</span><span><b><?= (int)$dlStats['pdf'] ?></b> PDF files<small>Print / PDF</small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-blue">&#128196;</span><span><b><?= (int)$dlStats['docx'] ?></b> Word files<small>Pro download</small></span></div>
+  </div>
+</section>
 
 <?php if ($dashClasses): ?>
-<div class="section-title"><h2>Choose your class</h2><p>Subject chuno, test print karo</p></div>
-<div class="class-grid">
-<?php $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0;
-foreach ($dashClasses as $c): $owned = has_active_subscription($user, (int)$c['id']); ?>
-  <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$c['id'] ?>">
-    <span class="class-tile"><?= e((stripos($c['label'], '1st') !== false ? '11' : (stripos($c['label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$c['label']) ?: 'TS')))) ?></span>
+<div class="section-title"><h2>Choose a class</h2><p>Ready test series and schedule.</p></div>
+<div class="dash-class-grid">
+<?php foreach ($dashClasses as $c): $owned = has_active_subscription($user, (int)$c['id']);
+  $key = stripos($c['label'],'1st')!==false ? '1st' : (stripos($c['label'],'2nd')!==false ? '2nd' : (preg_replace('/\D+/','',(string)$c['label']) ?: '9'));
+  $meta = $classMeta[$key] ?? [$c['label'],'']; ?>
+  <a class="dash-class-card" href="class.php?id=<?= (int)$c['id'] ?>">
+    <span class="dash-class-big"><?= e($meta[0]) ?></span>
     <h3><?= e($c['label']) ?></h3>
-    <p><?= $owned ? 'Pro active hai — saray chapters open' : 'Free chapters open hain' ?></p>
-    <span class="pill"><?= $owned ? 'Pro active' : '2 chapters free' ?></span>
-    <span class="chev">&rsaquo;</span>
+    <p><?= e($meta[1]) ?><?= $owned ? ' &middot; Pro active' : '' ?></p>
+    <span class="dash-class-link">Test series &amp; schedule</span>
   </a>
 <?php endforeach; ?>
 </div>
-<div class="resource-grid">
-  <a class="resource-card" href="schedule.php"><span class="res-tile green">&#128197;</span><span><h3>Test Schedule</h3><p>Poori dated schedule ek saath banao aur print karo.</p><span class="pill">Free tool</span></span><span class="chev">&rsaquo;</span></a>
-  <a class="resource-card" href="e-sheet.php"><span class="res-tile pink">&#9998;</span><span><h3>E-Sheet</h3><p>Practice answer sheet, free print.</p><span class="pill">Free tool</span></span><span class="chev">&rsaquo;</span></a>
-  <a class="resource-card" href="support.php"><span class="res-tile blue">&#128172;</span><span><h3>Support chat</h3><p>Sawal ya masla hai? Screenshot ke saath message bhejo.</p><span class="pill">Support</span></span><span class="chev">&rsaquo;</span></a>
-  <a class="resource-card" href="plans.php"><span class="res-tile" style="background:linear-gradient(140deg,#EA580C,#F97316)">&#9733;</span><span><h3>Go Pro</h3><p>Saray chapters, full-book tests aur Word download unlock karo.</p><span class="pill">Pricing dekho</span></span><span class="chev">&rsaquo;</span></a>
-</div>
 <?php endif; ?>
 
-<?php $instMembership = institute_membership($user); ?>
+<div class="dash-banners no-print">
+  <a class="dash-banner banner-navy" href="make-test.php">
+    <span class="dash-banner-ic">&#9998;</span>
+    <span class="dash-banner-body"><h3>Apna test banao <span class="dash-tag">Wizard</span></h3>
+    <p>Class, subject aur chapters chuno — board-pattern paper institute ke naam ke saath tayyar.</p>
+    <span class="dash-chips"><i>Class 9</i><i>Class 10</i><i>1st Year</i><i>2nd Year</i><i>MCQ + Short + Long</i></span></span>
+    <span class="dash-banner-cta">Make my test &rsaquo;</span>
+  </a>
+  <a class="dash-banner banner-green" href="bundles.php">
+    <span class="dash-banner-ic">&#128218;</span>
+    <span class="dash-banner-body"><h3>Complete Files <span class="dash-tag">New</span></h3>
+    <p>Poori subject ya poori class ki ek file — saray chapters, answer key ke saath.</p>
+    <span class="dash-chips"><i>9 subjects</i><i>Print / PDF</i><i>Word</i><i>Answer key</i></span></span>
+    <span class="dash-banner-cta">Open Complete Files &rarr;</span>
+  </a>
+  <a class="dash-banner banner-teal" href="schedule.php">
+    <span class="dash-banner-ic">&#128197;</span>
+    <span class="dash-banner-body"><h3>Test Schedule</h3>
+    <p>Poori dated test schedule ek saath banao aur print karo.</p>
+    <span class="dash-chips"><i>9th</i><i>10th</i><i>1st Year</i><i>2nd Year</i><i>Free tool</i></span></span>
+    <span class="dash-banner-cta">Open Schedule &rarr;</span>
+  </a>
+  <a class="dash-banner banner-pink" href="e-sheet.php">
+    <span class="dash-banner-ic">&#128203;</span>
+    <span class="dash-banner-body"><h3>E-Sheet <span class="dash-tag">Free</span></h3>
+    <p>Mock test answer sheet — free demo print.</p>
+    <span class="dash-chips"><i>Maths</i><i>Physics</i><i>Chemistry</i><i>Biology</i><i>Computer</i></span></span>
+    <span class="dash-banner-cta">Open E-Sheet &rarr;</span>
+  </a>
+  <a class="dash-banner banner-light" href="ready-tests.php">
+    <span class="dash-banner-ic">&#128214;</span>
+    <span class="dash-banner-body"><h3>Ready Tests &amp; MCQ Bank</h3>
+    <p>Chapter, quarter, half aur full-book tests — Dual / English / Urdu medium.</p>
+    <span class="dash-chips"><i>468 chapters</i><i>36 subjects</i><i>Answer key</i></span></span>
+    <span class="dash-banner-cta">Open Ready Tests &rarr;</span>
+  </a>
+</div>
+<p class="no-print" style="margin-top:14px"><a class="btn small ghost" href="mcq-bank.php">MCQ Bank</a>
+<a class="btn small ghost" href="support.php">Support chat</a>
+<a class="btn small ghost" href="institute.php">Institute Plan</a>
+<?php if (($user['role'] ?? '') === 'admin'): ?><a class="btn small ghost" href="admin/index.php">Admin panel</a>
+<a class="btn small ghost" href="admin/payments.php">Admin: Payments</a>
+<a class="btn small ghost" href="admin/settings.php">Admin: Settings</a><?php endif; ?></p>
+
 <h2>Institute Plan</h2>
 <?php if ($instMembership): $instActive = institute_is_active($instMembership); ?>
 <div class="panel">

@@ -63,6 +63,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import → lead form test → admin lead convert/activate → teacher join code → Pro check.
   SQL import se pehle bhi site chalti hai (setup notice dikhta hai).
 
+## Dashboard redesign — bana diya, user-test pending (16 Dec 2026)
+- Login ke baad dashboard reference-style layout mein: blue gradient hero
+  (greeting time ke hisaab se Asia/Karachi, institute naam/logo/city profile se,
+  YOUR PLAN + Go Pro price settings se), downloads stats (total/PDF/Word,
+  downloads table se, na ho to zero), Choose a class 4 cards
+  (9th/10th/1st/2nd, Matric/Intermediate labels), feature banners
+  (Make Test, Complete Files, Schedule, E-Sheet, Ready Tests).
+- Koi fake feature nahi (Past Papers/Pairing/chat-test nahi lagaye — woh
+  hamaray paas nahi hain). Purani saari dashboard functionality neeche
+  maujood hai: institute join/card, referral, subscriptions, payments,
+  papers, profile/branding. Apna naam/branding, reference ki copy nahi.
+- **Koi SQL nahi** — `git pull` + Ctrl+F5, phir login karke dashboard dekho.
+
 ## PUSHED, lekin user-test abhi pending
 - **Royal-blue restyle + dark mode + PWA** (14 Dec push): Umer ko `git pull` +
   Ctrl+F5 karke check karna hai ke design reference se kitna match karta hai;

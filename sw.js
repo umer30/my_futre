@@ -9,7 +9,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v8';
+var CACHE_VERSION = 'v9';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 
 // sw.js jis folder mein hai wahi app root hai (localhost/my_futre/ ya hosting root).
