@@ -4,6 +4,8 @@ $base = '../'; $pageTitle = 'Admin — Classes';
 $user = require_admin('../');
 $pdo = db();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
+    $isAjax = strtolower($_SERVER['HTTP_X_REQUESTED_WITH'] ?? '') === 'xmlhttprequest';
+    $ajaxMessage = '';
     csrf_check();
     $action = $_POST['action'] ?? '';
     $name = trim(is_string($_POST['name'] ?? null) ? $_POST['name'] : '');
@@ -11,30 +13,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $sort = (int)($_POST['sort_order'] ?? 0);
     if ($action === 'add' || $action === 'edit') {
         if ($name === '' || $label === '') {
-            flash('Class name (9/10/11/12) aur label (Class 9) dono lazmi hain.');
+            $ajaxMessage = 'Class name aur label dono lazmi hain.'; flash('Class name (9/10/11/12) aur label (Class 9) dono lazmi hain.');
         } elseif ($action === 'add') {
             $st = $pdo->prepare('INSERT IGNORE INTO classes (name,label,sort_order) VALUES (?,?,?)');
             $st->execute([$name, $label, $sort]);
-            flash($st->rowCount() ? 'Class add ho gayi.' : 'Class add nahi hui — ye name pehle se hai.');
+            $ajaxMessage = $st->rowCount() ? 'Class add ho gayi.' : 'Class add nahi hui — ye name pehle se hai.'; flash($ajaxMessage);
         } else {
             try {
                 $st = $pdo->prepare('UPDATE classes SET name=?, label=?, sort_order=? WHERE id=?');
                 $st->execute([$name, $label, $sort, (int)($_POST['id'] ?? 0)]);
-                flash('Class update ho gayi.');
-            } catch (Throwable $ex) { flash('Update nahi hua — ye name kisi aur class ka hai.'); }
+                $ajaxMessage = 'Class update ho gayi.'; flash($ajaxMessage);
+            } catch (Throwable $ex) { $ajaxMessage = 'Update nahi hua — ye name kisi aur class ka hai.'; flash($ajaxMessage); }
         }
     } elseif ($action === 'delete') {
         $id = (int)($_POST['id'] ?? 0);
         $st = $pdo->prepare('SELECT COUNT(*) FROM subjects WHERE class_id=?');
         $st->execute([$id]);
         if ((int)$st->fetchColumn() > 0) {
-            flash('Class delete nahi hui — pehle is ke subjects delete/move karo, warna saara data ur jayega.');
+            $ajaxMessage = 'Class delete nahi hui — pehle is ke subjects delete/move karo.'; flash($ajaxMessage);
         } else {
             $st = $pdo->prepare('DELETE FROM classes WHERE id=?');
             $st->execute([$id]);
-            flash('Class delete ho gayi.');
+            $ajaxMessage = 'Class delete ho gayi.'; flash($ajaxMessage);
         }
     }
+    if ($isAjax) { header('Content-Type: application/json; charset=utf-8'); echo json_encode(['ok'=>true,'message'=>$ajaxMessage]); exit; }
     redirect('classes.php');
 }
 $rows = $pdo ? $pdo->query('SELECT c.*, (SELECT COUNT(*) FROM subjects s WHERE s.class_id=c.id) AS subject_count, (SELECT COUNT(*) FROM chapters ch JOIN subjects s2 ON s2.id=ch.subject_id WHERE s2.class_id=c.id) AS chapter_count FROM classes c ORDER BY c.sort_order, c.id')->fetchAll() : [];
