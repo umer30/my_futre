@@ -86,7 +86,7 @@
     finally{editLink.textContent=oldText;}
   });
 
-  main.addEventListener('submit',async e=>{
+  document.addEventListener('submit',async e=>{
     const form=e.target.closest('form[method="post"]');
     if(!form)return;
     e.preventDefault();
