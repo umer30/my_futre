@@ -40,6 +40,29 @@
   modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 
+  let selectedClass = 'all';
+  function applyClassFilter(){
+    if(pageName!=='subjects.php') return;
+    const cards=[...main.querySelectorAll('[data-class-filter]')];
+    const rows=[...main.querySelectorAll('tr[data-subject-class]')];
+    rows.forEach(row=>{row.hidden=selectedClass!=='all'&&row.dataset.subjectClass!==selectedClass;});
+    cards.forEach(card=>card.classList.toggle('is-selected',card.dataset.classFilter===selectedClass));
+    const active=cards.find(card=>card.dataset.classFilter===selectedClass);
+    const label=active?.querySelector('strong')?.textContent||'All Subjects';
+    const title=main.querySelector('#subject-list-title');
+    const count=main.querySelector('#subject-visible-count');
+    const visible=rows.filter(row=>!row.hidden).length;
+    if(title) title.textContent=selectedClass==='all'?'All Subjects':label+' Subjects';
+    if(count) count.textContent=visible+' subjects';
+  }
+  if(pageName==='subjects.php'){
+    main.querySelectorAll('[data-class-filter]').forEach(card=>card.addEventListener('click',()=>{
+      selectedClass=card.dataset.classFilter;
+      applyClassFilter();
+    }));
+    applyClassFilter();
+  }
+
   const originalForm = main.querySelector('form[method="post"]');
   if(originalForm){
     const oldFormHeading = originalForm.previousElementSibling;
@@ -57,7 +80,14 @@
     if(action) action.value='add';
     const submit = addForm.querySelector('button[type="submit"],button:not([type])');
     if(submit) submit.textContent = pageName==='classes.php' ? 'Save class' : 'Save subject';
-    addButton.addEventListener('click',()=>openModal(addForm.cloneNode(true),pageName==='classes.php'?'Add class':'Add subject'));
+    addButton.addEventListener('click',()=>{
+      const freshForm=addForm.cloneNode(true);
+      if(pageName==='subjects.php'&&selectedClass!=='all'){
+        const classSelect=freshForm.querySelector('select[name="class_id"]');
+        if(classSelect) classSelect.value=selectedClass;
+      }
+      openModal(freshForm,pageName==='classes.php'?'Add class':'Add subject');
+    });
     originalForm.remove();
   }
 
@@ -69,6 +99,17 @@
     const fresh=doc.querySelector('.admin-main table');
     const current=main.querySelector('table');
     if(fresh&&current) current.replaceWith(fresh);
+    if(pageName==='subjects.php'){
+      const newRows=[...main.querySelectorAll('tr[data-subject-class]')];
+      const counts={};
+      newRows.forEach(row=>{const id=row.dataset.subjectClass;counts[id]=(counts[id]||0)+1;});
+      main.querySelectorAll('[data-class-filter]').forEach(card=>{
+        const id=card.dataset.classFilter;
+        const countEl=card.querySelector('.subject-class-count');
+        if(countEl) countEl.textContent=(id==='all'?newRows.length:(counts[id]||0))+' subjects';
+      });
+      applyClassFilter();
+    }
   }
 
   main.addEventListener('click',async e=>{
