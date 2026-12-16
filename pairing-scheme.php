@@ -116,27 +116,129 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $subject = $data['subject'];
     $isPro = has_active_subscription($user, (int)$subject['class_id']);
     $pageTitle = $subject['class_label'] . ' — ' . $subject['name'] . ' — Pairing Scheme';
+    $validUntil = setting('pro_valid_until', '31 July 2027');
+    $sessionYear = preg_match('/(20\d{2})/', $validUntil, $m) ? $m[1] : '2027';
+    $pattern = $data['pattern'];
+    $totMcq = $totShort = $totLong = 0;
+    foreach ($data['chapters'] as $ch) {
+        $totMcq += (int)($ch['mcq_count'] ?? 0);
+        $totShort += (int)($ch['short_count'] ?? 0);
+        $totLong += (int)($ch['long_count'] ?? 0);
+    }
     include __DIR__ . '/includes/header.php';
-    echo '<div class="no-print" style="margin:16px 0"><button class="btn" onclick="window.print()">Print / PDF save karo</button> '
+    echo '<div class="no-print" style="margin:16px 0"><button class="btn" type="button" id="pairing-download-open">Download PDF / Print</button> '
        . '<a class="btn ghost" href="pairing-scheme.php?class_id=' . (int)$subject['class_id'] . '&subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Pairing Scheme par wapas</a>'
        . ($isPro ? '' : ' <a class="btn amber" href="plans.php">Go Pro — apna naam/logo lagao</a>') . '</div>';
-    echo '<div class="paper pairing-paper">';
+    echo '<div class="paper pairing-paper" id="pairing-sheet">';
+    if (!$isPro) echo '<div class="pairing-watermark" aria-hidden="true">Test Series</div>';
+    // Institute header
+    echo '<div class="pairing-sheet-head">';
+    if ($isPro && $user && !empty($user['logo_path'])) {
+        echo '<span class="pairing-sheet-logo"><img src="' . e($user['logo_path']) . '" alt="logo"></span>';
+    } else {
+        echo '<span class="pairing-sheet-logo pairing-sheet-logo-text">' . ($isPro ? 'Logo' : 'TS') . '</span>';
+    }
+    echo '<span class="pairing-sheet-inst">';
     if ($isPro) {
         $instName = $user['institute_name'] ?? $user['name'] ?? 'Your Institute Name';
-        if ($user && !empty($user['logo_path'])) echo '<p style="text-align:center"><img src="' . e($user['logo_path']) . '" alt="logo" style="max-height:70px"></p>';
-        echo '<h2>' . e($instName) . '</h2>';
-        if ($user && (!empty($user['address']) || !empty($user['phone']))) echo '<h3>' . e(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? ''))) . '</h3>';
+        echo '<span class="pairing-sheet-name">' . e($instName) . '</span>';
+        if ($user && (!empty($user['address']) || !empty($user['phone']))) {
+            echo '<small>' . e(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? ''))) . '</small>';
+        }
     } else {
-        echo '<div class="pairing-watermark" aria-hidden="true">Test Series</div>';
-        echo '<h2>Test Series</h2><h3>Punjab Board Test Series</h3>';
+        echo '<span class="pairing-sheet-name">Test Series</span><small>Punjab Board Test Series</small>';
     }
-    echo '<h3>' . e($subject['class_label']) . ' — ' . e($subject['name']) . ' — Pairing Scheme (Estimated)</h3>';
-    echo '<p>' . e(pairing_pattern_line($data['pattern'])) . '</p>';
-    pairing_render_table($data, $medium);
-    echo '<p><b>Note:</b> Ye estimated / tajweez weightage hai, hamaray question bank aur pattern se hisaab ki gayi hai. '
-       . 'Ye board ki official pairing scheme nahi hai aur board paper mein marks ki guarantee nahi deti.</p>';
-    if (!$isPro) echo '<p class="pairing-mark">Test Series · Punjab Board Pairing Scheme (Estimated) · Pro par institute ka naam, logo aur address</p>';
+    echo '</span></div>';
+    // Dark title bar + subject pill
+    echo '<div class="pairing-sheet-title">' . e(strtoupper($subject['class_label'])) . ' PAIRING SCHEME ' . e($sessionYear) . ' (ESTIMATED)</div>';
+    echo '<p class="pairing-sheet-subject"><span>SUBJECT</span><b>' . e(strtoupper($subject['name'])) . '</b></p>';
+    // Stat boxes (hamaray pattern / bank data se)
+    $stats = [];
+    if ($pattern && (int)$pattern['total_marks'] > 0) $stats[] = [(int)$pattern['total_marks'], 'TOTAL MARKS'];
+    if ($pattern && (int)$pattern['time_minutes'] > 0) $stats[] = [pairing_duration_label((int)$pattern['time_minutes']), 'TOTAL TIME'];
+    if ($pattern && (int)$pattern['mcq_count'] > 0) $stats[] = [(int)$pattern['mcq_count'], 'MCQ IN PAPER'];
+    if ($pattern && ((int)$pattern['short_attempt'] > 0 || (int)$pattern['long_attempt'] > 0)) {
+        $stats[] = [(int)$pattern['short_attempt'] . ' short · ' . (int)$pattern['long_attempt'] . ' long', 'SUBJECTIVE'];
+    }
+    $stats[] = [count($data['chapters']), 'CHAPTERS'];
+    echo '<div class="pairing-stats">';
+    foreach ($stats as $stat) echo '<span class="pairing-stat"><b>' . e((string)$stat[0]) . '</b><small>' . e($stat[1]) . '</small></span>';
     echo '</div>';
+    echo '<p class="pairing-pattern-line">' . e(pairing_pattern_line($pattern)) . '</p>';
+    pairing_render_table($data, $medium);
+    echo '<div class="pairing-note"><b>Note:</b> Ye estimated / tajweez weightage hai, hamaray question bank aur pattern se hisaab ki gayi hai. '
+       . 'Ye board ki official pairing scheme nahi hai aur board paper mein marks ki guarantee nahi deti.</div>';
+    // Totals bar
+    echo '<div class="pairing-totals">'
+       . '<span><small>MCQ BANK</small><b>' . $totMcq . '</b></span>'
+       . '<span><small>SHORT BANK</small><b>' . $totShort . '</b></span>'
+       . '<span><small>LONG BANK</small><b>' . $totLong . '</b></span>'
+       . '<span class="pairing-totals-main"><small>CHAPTERS</small><b>' . count($data['chapters']) . '</b></span>'
+       . '</div>';
+    if (!$isPro) {
+        echo '<p class="pairing-mark">Test Series · ' . e($subject['class_label']) . ' ' . e($subject['name'])
+           . ' Pairing Scheme (Estimated) · Pro par institute ka naam, logo aur address</p>';
+    } else {
+        echo '<p class="pairing-mark">' . e($subject['class_label']) . ' ' . e($subject['name']) . ' Pairing Scheme (Estimated)</p>';
+    }
+    echo '</div>';
+    // Colour / Black & white download popup
+    ?>
+<div class="pairing-dl-backdrop no-print" id="pairing-dl-modal" hidden>
+  <div class="pairing-dl-modal" role="dialog" aria-modal="true" aria-labelledby="pairing-dl-title">
+    <button class="pairing-dl-close" type="button" id="pairing-dl-close" aria-label="Band karo">&times;</button>
+    <div class="pairing-dl-eyebrow">DOWNLOAD PDF</div>
+    <h2 id="pairing-dl-title">Colour ya black &amp; white?</h2>
+    <p class="pairing-dl-note"><?php if ($isPro): ?>Pro sheet par aapke institute ka naam aur logo aayega.<?php else: ?>Free PDF par <b>Test Series</b> ka mark aayega. Pro par aapke institute ka naam aur logo lag jayega.<?php endif; ?></p>
+    <div class="pairing-dl-options">
+      <button class="pairing-dl-option" type="button" data-print-mode="colour">
+        <span class="pairing-dl-preview colour" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <b>Colour</b><small>Jaisa screen par dikh raha hai</small>
+      </button>
+      <button class="pairing-dl-option" type="button" data-print-mode="bw">
+        <span class="pairing-dl-preview bw" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <b>Black &amp; white</b><small>Har printer ke liye, kam ink lagegi</small>
+      </button>
+    </div>
+  </div>
+</div>
+<script>
+(function () {
+  var modal = document.getElementById('pairing-dl-modal');
+  var openBtn = document.getElementById('pairing-download-open');
+  if (!modal || !openBtn) return;
+  var lastFocus = null;
+  function open() {
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.style.overflow = 'hidden';
+    document.getElementById('pairing-dl-close').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.style.overflow = '';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  openBtn.addEventListener('click', open);
+  document.getElementById('pairing-dl-close').addEventListener('click', close);
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!modal.hidden && e.key === 'Escape') close();
+  });
+  modal.querySelectorAll('[data-print-mode]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var bw = btn.getAttribute('data-print-mode') === 'bw';
+      document.body.classList.toggle('print-bw', bw);
+      close();
+      setTimeout(function () { window.print(); }, 60);
+    });
+  });
+  window.addEventListener('afterprint', function () {
+    document.body.classList.remove('print-bw');
+  });
+})();
+</script>
+<?php
     include __DIR__ . '/includes/footer.php';
     exit;
 }

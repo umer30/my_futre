@@ -219,6 +219,17 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `pairing-scheme.php?class_id=&subject_id=&medium=` preselect karke
   sahi step par khulta hai; baghair JS purana form/summary fallback hai.
   Apni branding/copy. `sw.js` cache v14. **Koi SQL nahi.**
+- **Pairing Scheme Colour/B&W download popup (16 Dec):** printable sheet par
+  **Download PDF / Print** dabane se chhota modal khulta hai (DOWNLOAD PDF,
+  "Colour ya black & white?", free mark / Pro institute naam-logo note,
+  mini page preview walay 2 option cards, X/Esc/backdrop band). Colour =
+  jaisa screen par; Black & white = print CSS grayscale + safed background
+  (kam ink), `afterprint` par class hat jati hai. Sheet polish: institute
+  header (logo box + naam pill + address), dark title bar (class + saal
+  settings se + ESTIMATED), subject pill, stat boxes (total marks/time/
+  MCQ/subjective/chapters — hamaray pattern/bank data se), note box,
+  totals bar (MCQ/short/long bank + chapters), footer mark. Estimated note
+  barkarar. `sw.js` cache v15. **Koi SQL nahi.**
 - Dashboard par Past Papers + Pairing Scheme banners, header/footer links,
   Admin dashboard par Past Papers button + count. `sw.js` cache v10.
 - **Umer ke steps:** `git pull` -> phpMyAdmin mein
