@@ -19,6 +19,7 @@
 
 ## Form POST endpoints (pages khud handle karte hain)
 `login.php`, `register.php`, `checkout.php` (payment submit),
+`coupon-check.php` (plans popup coupon AJAX, JSON, login + CSRF),
 `make-test.php` (paper generate), `support.php` / `admin/support.php`
 (message send, close/reopen), `dashboard.php` (profile/logo),
 `schedule.php`, aur admin pages ke CRUD forms. Sab par CSRF token lazmi hai.
@@ -27,7 +28,7 @@
 - **Auth:** PHP session cookie. Authorization hamesha server-side
   (`require_login`, `require_admin`, ownership checks) — client par bharosa nahi.
 - **CSRF:** har POST form mein `csrf_field()`, handler mein `csrf_check()`.
-- **JSON:** sirf `support-poll.php` JSON deta hai; error par bhi JSON,
+- **JSON:** `support-poll.php` aur `coupon-check.php` JSON dete hain; error par bhi JSON,
   HTML error page nahi.
 - **Validation:** server-side har input; upload mime whitelist + size limit.
 - **Secrets:** koi API key client-side nahi; config sirf `config.php` mein

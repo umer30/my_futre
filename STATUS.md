@@ -216,6 +216,36 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   download check (free guest, Pro baghair subscription lock) ->
   `pairing-scheme.php` har class ka ek subject summary + Pro printable check.
 
+## Plans page + Go Pro popup — bana diya, user-test pending (16 Dec 2026)
+- `plans.php` naya layout: left heading, narrow Free demo card (Rs 0,
+  tick/dash checklist, outline CTA), wide Pro card (blue border, big price,
+  bundle tiles 1/2/3/4 classes per-class price ke saath, Best value 4-class,
+  feature rows icon+title+desc+tick, full-width CTA, one-time payment
+  footnote, trust row). Institute plans section, compare table, how-it-works
+  aur FAQ neeche maujood hain. Apni branding/copy, prices Admin > Settings se.
+- **Strikethrough/Save pill sirf tab** jab admin Admin > Settings mein
+  `price_N_class_regular` set kare (0 = nahi dikhta). **Countdown strip sirf
+  tab** jab `early_bird_ends_at` future date set ho — fake countdown nahi.
+  Dono naye settings fields hain, SQL nahi chahiye (settings key-value hai).
+- **Go Pro popup (logged-in):** 3 steps — (1) class checkbox pills, bundle
+  price live auto-calc, owned classes disabled; (2) coupon optional,
+  `coupon-check.php` AJAX (login+CSRF, JSON) se validate, classes badlein to
+  coupon dobara lagana parta hai; (3) JazzCash/Easypaisa number settings se
+  copy button ke saath, payable amount, method + transaction ID + screenshot.
+  Form asal `checkout.php` ko submit hota hai — wahi CSRF/validation/pending
+  payment/admin approval flow, coupon submit par server dobara validate karta
+  hai. Error aaye to checkout page par error + selection wapas dikhta hai
+  (screenshot dobara lagana hoga). Guest ko toast + register page.
+  Modal accessible: Esc/backdrop/X band, focus trap, aria-modal.
+  `checkout.php` direct page fallback ke tor par maujood hai.
+- `sw.js` cache v11. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` -> Ctrl+F5 -> guest mein `plans.php` dekho
+  (Free/Pro cards, Go Pro -> register) -> login karke Go Pro popup: 2 classes
+  select (price live), DEMO20 lagao, payment step par number copy + test
+  screenshot submit -> dashboard par pending flash -> Admin > Payments mein
+  pending payment dekho. Chaho to Admin > Settings mein regular prices +
+  early bird end date laga kar strikethrough/countdown bhi check karo.
+
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
 1. Email verification, Cloudflare Turnstile captcha.
 

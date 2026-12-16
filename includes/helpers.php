@@ -60,6 +60,12 @@ function bundle_price(int $count): int {
     return (int) setting('price_' . $count . '_class', (string)$defaults[$count]);
 }
 
+/** Regular (strikethrough) bundle price — 0 = admin ne set nahi ki, plans par nahi dikhta. */
+function bundle_regular_price(int $count): int {
+    if ($count < 1 || $count > 4) return 0;
+    return max(0, (int) setting('price_' . $count . '_class_regular', '0'));
+}
+
 /** Validate + store an uploaded image. Returns relative path like uploads/payments/xxx.jpg or null + sets $error. */
 function store_image_upload(array $file, string $subdir, ?string &$error, int $maxBytes = 2097152): ?string {
     $error = null;
