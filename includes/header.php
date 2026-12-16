@@ -27,7 +27,6 @@ if ($showAnnounce) {
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
-<link rel="stylesheet" href="<?= e($base) ?>assets/css/modern-ui.css">
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
 <meta name="theme-color" content="#0B5ED7">
@@ -58,7 +57,7 @@ if ($showAnnounce) {
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
-      <a class="btn small ghost" href="<?= e($base) ?>logout.php">Logout (<?= e($user['name']) ?>)</a>
+      <form method="post" action="<?= e($base) ?>logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form>
     <?php else: ?>
       <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
       <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
