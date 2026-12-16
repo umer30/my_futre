@@ -1,5 +1,5 @@
 <?php $base = $base ?? ''; $isAdminArea = ($base === '../'); ?>
-</main><?php if ($isAdminArea): ?></div><footer class="foot no-print"><div class="foot-bottom"><span>Admin Panel — Test Series management</span></div></footer></body></html><?php return; endif; ?>
+</main><?php if ($isAdminArea): ?></div><footer class="foot no-print"><div class="foot-bottom"><span>Admin Panel — Test Series management</span></div></footer><script src="<?= e($base) ?>assets/js/admin-ajax.js" defer></script></body></html><?php return; endif; ?>
 <footer class="foot no-print">
   <div class="foot-inner">
     <div>
