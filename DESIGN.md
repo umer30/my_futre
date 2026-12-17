@@ -97,6 +97,19 @@ Naya breakpoint banane se pehle maujooda values reuse karo (1100/1020/900/760/56
 admin mein sidebar ki wajah se content-driven 1200 (dashboard tables) aur 1320
 (Questions filter row) bhi hain.
 
+## Accessibility (focus, touch, motion)
+- **Keyboard focus:** global `:focus-visible` = 3px `var(--bright)` outline, offset 2px
+  (sirf keyboard par, mouse click par nahi). Dark surfaces (`.hero`, `.foot`,
+  `.announce`, `.summary-bar`) par ring safed. Chhupe input wale toggles
+  (`.switch`, `.ppv-toggle`, `.ppv-seg`) mein ring nazar aane wale hisse par.
+  `outline:none` kabhi mat lagao.
+- **Touch targets:** `@media (pointer:coarse)` mein har button/tab/pill/footer/
+  breadcrumb/admin link kam az kam 44px. Desktop (mouse) par compact density
+  wesi hi. Jahan height barhane se bar/row phailti (announce "Go Pro", switch),
+  wahan `::after` se hit area barhao. Naya control banao to isi block mein daalo.
+- **Reduced motion:** `prefers-reduced-motion:reduce` par animations/transitions
+  band, hover lift band, smooth scroll band; loading spinner chalta rehta hai.
+
 ## States
 Loading/empty/error: saaf Roman-Urdu-friendly message (maslan chapters mein sawal
 na hon to wajah + agla step). Dead button kabhi nahi — jo feature nahi, woh

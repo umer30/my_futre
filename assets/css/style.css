@@ -1148,3 +1148,53 @@ body.admin-body .admin-filter-bar-chapters{grid-template-columns:minmax(150px,1f
 body.admin-body .admin-cell-sub{color:var(--muted);font-size:13px}
 @media(max-width:1100px){body.admin-body .admin-filter-bar-chapters{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){body.admin-body .admin-filter-bar-chapters{grid-template-columns:1fr}}
+
+/* ===== Accessibility (Design review Phase 2): keyboard focus, touch targets, reduced motion ===== */
+/* Keyboard focus: ring sirf keyboard (Tab) par, mouse click par nahi. Inputs ka apna :focus ring upar hai, wo wesa hi rehta hai. */
+:focus-visible{outline:3px solid var(--bright);outline-offset:2px}
+.hero :focus-visible,.foot :focus-visible,.announce :focus-visible,.summary-bar :focus-visible{outline-color:#fff}
+/* Chhupe hue inputs wale toggles: ring nazar aane wale hisse par */
+/* Rang aur offset pehle se, kyunke in par transition:all hai; warna ring navy se blue animate hoti */
+.switch i,.ppv-toggle i{outline:0 solid var(--bright);outline-offset:2px}
+.switch input:focus-visible+i,.ppv-toggle input:focus-visible+i{outline-width:3px}
+.ppv-seg label:has(input:focus-visible){outline-style:solid;outline-width:3px;outline-color:var(--bright);outline-offset:2px}
+/* Har pointer par chhota sa hit area (WCAG 24px): breadcrumb aur admin row ke Edit/Chapters links Delete button ki height ke barabar */
+.breadcrumb a{padding:4px 0}
+body.admin-body .admin-row-actions a{display:inline-block;padding:4px 6px}
+/* Touch screens (ungli): har tap target kam az kam 44px. Mouse wale desktop par density wesi hi rehti hai. */
+@media (pointer:coarse){
+ .btn,.btn.small,.nav-toggle,.theme-btn,.tabs a,.cat-tabs a,.segmented a,.foot-pills a,.nav-more-btn{min-height:44px;min-width:44px}
+ .theme-btn{width:44px;height:44px}
+ .tabs a,.cat-tabs a,.segmented a,.foot-pills a{display:inline-flex;align-items:center}
+ .foot-links{gap:0}
+ .foot-links a,.foot-bottom a,.breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
+ .foot-bottom a,.breadcrumb a{justify-content:center;min-width:44px}
+ .btn-white{min-height:44px}
+ .breadcrumb a{padding:0}
+ .pwa-install-close{min-width:44px;min-height:44px}
+ /* Layout badle baghair hit area barhao (bar/row ki height wesi hi) */
+ .announce .go,.switch{position:relative}
+ .announce .go::after{content:"";position:absolute;inset:-7px -4px}
+ .switch::after{content:"";position:absolute;inset:-9px 0}
+ input[type=checkbox]:not(.switch input,.ppv-toggle input),input[type=radio]:not(.ppv-seg input){width:22px;height:22px}
+ .faq details{padding-top:4px;padding-bottom:4px}
+ .faq details[open]{padding-bottom:15px}
+ .faq summary{padding:10px 0}
+ body.admin-body .btn,body.admin-body .btn.small,body.admin-body .admin-side nav a{min-height:44px}
+ body.admin-body .admin-menu-btn{width:44px;height:44px}
+ body.admin-body .admin-topbar-actions>a,body.admin-body .admin-row-actions a,body.admin-body td>a{display:inline-flex;align-items:center;min-height:44px;justify-content:center;min-width:44px}
+ body.admin-body .admin-pagination a,body.admin-body .admin-pagination span{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px}
+}
+/* Mobile menu khula ho to links ek ke neeche ek, 44px ke; gap ki zaroorat nahi */
+@media (pointer:coarse) and (max-width:1100px){
+ .nav-links{gap:0}
+ .nav-links>a,.nav-more-menu a{display:flex;align-items:center;min-height:44px}
+ .nav-links .btn{margin:6px 0}
+}
+/* Reduced motion (frontend): background animation aur hover lift band, spinner chalta rehta hai kyunke wo loading batata hai */
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .making-spinner{animation-duration:1.6s!important;animation-iteration-count:infinite!important}
+ .class-card:hover,.resource-card:hover,.subject-card:hover,.dash-class-card:hover,.dash-banner:hover,.pairing-class-card:hover,.pairing-subject-card:hover{transform:none}
+}

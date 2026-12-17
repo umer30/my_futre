@@ -59,6 +59,30 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Accessibility (Design review Phase 2) — bana diya, user-test pending (17 Dec 2026)
+- Mobile audit (25 pages, 390px, touch emulation) mein ~55 qisam ke tap targets
+  44px se chhote thay: Menu button, footer links/pills, breadcrumb, `.btn.small`,
+  tabs, PWA install ka ×, FAQ, checkboxes (13px), admin sidebar/Edit/pagination.
+- **Touch:** `style.css` ke aakhir mein naya block. `@media (pointer:coarse)` mein
+  sab 44px (desktop mouse par admin ki compact density wesi hi). Announce "Go Pro"
+  aur answer-key switch ka hit area `::after` se (bar ki height nahi barhi).
+  Mobile menu links 44px ke, gap 0. Checkbox/radio 22px. Har pointer par:
+  breadcrumb links aur admin row ke Edit/Chapters links ko thori padding (Delete
+  button ki height ke barabar).
+- **Keyboard focus:** global `:focus-visible` ring (3px `--bright`, dark surfaces par
+  safed); `.switch`/`.ppv-toggle`/`.ppv-seg` ke chhupe inputs ki ring nazar aane
+  wale hisse par. Mouse click par ring nahi aati.
+- **Reduced motion (frontend):** hero background animation, hover lift, transitions
+  aur smooth scroll band; "paper ban raha hai" spinner chalta rehta hai.
+- Verify (headless Edge): 44px se chhote targets ab sirf jumle ke andar wale
+  inline links (WCAG exception), labels ke andar checkboxes (label poora tap hota
+  hai), aur `::after` wale do; 26 pages × 5 widths par overflow 0; Tab se focus
+  ring blue, footer par safed, mouse click par nahi; reduced-motion emulation mein
+  animations band aur spinner chalu. `sw.js` CACHE_VERSION v33. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` → Ctrl+F5 → phone par footer links, breadcrumb,
+  buttons aasani se tap hon; desktop par Tab dabate jao, har link/button par blue
+  ring dikhe; admin Questions table mein Edit aur Delete ek height ke.
+
 ## Responsive fixes (Design review Phase 1) — bana diya, user-test pending (17 Dec 2026)
 - Senior design review (24 pages × 390/768/1440, headless Edge) mein mila: tablet
   (768) par har public page sideways scroll hota tha (header nav 760 par collapse
