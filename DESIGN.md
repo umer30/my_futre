@@ -47,12 +47,28 @@ Urdu glyphs khud Segoe UI / Nastaliq stack par girte hain.
 Headings 800, `font-stretch:106%`, letter-spacing `-.025em` (h1) / `-.015em` (h2).
 Home hero h1: `font-stretch:112%`, `clamp(34px,4.5vw,60px)`, line-height 1.03.
 **Kalam** (400) — sirf home hero ke "Pehle" haath-se-likhe note ke liye; kahin aur nahi.
+**Urdu (screen):** `.urdu`, `.urdu-steps` → self-hosted Noto Nastaliq Urdu (family naam
+`"TS Nastaliq"`, Arabic subset, ~160KB). **Paper ke andar** (`:where(.paper) .urdu`) purana
+stack hi rehta hai, taake paper ki lines/page count na badlein.
+**Numerals:** Mona Sans ka tabular zero slashed hai (Ø jaisa), is liye UI mein `tabular-nums`
+nahi; proportional lining figures. Paper apne Arial/Georgia par.
+**Specificity rule:** paper-guard rules hamesha `:where(...)` mein (specificity 0), warna wo
+`.board-paper` ke apne fonts ko override kar dete hain (18 Dec ko yehi bug pakda gaya).
 **Paper font kabhi nahi badalta:** `.paper` aur `.ppv-fake-paper` `--font-legacy`
 (Segoe UI stack) par hain, board paper apna Arial/Georgia rakhta hai, aur `@media print`
 mein body bhi `--font-legacy` par. Naya font sirf screen UI ke liye.
 Licence: SIL OFL (`assets/fonts/OFL-*.txt`). Font file badlo to `sw.js` PRECACHE + CACHE_VERSION.
 Eyebrow labels 11px uppercase, letter-spacing `.14em`, blue.
 Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
+
+## Surfaces / states (polish layer, 18 Dec 2026)
+- Shadows layered: `--shadow-sm` (1px + 4px/12px soft), `--shadow` (2px + 14px/30px soft); dark mein gehre.
+- `--muted` light `#56677D` (bg `#EEF3F8` par ≥4.5:1).
+- Buttons: hover darker blue `#0A53C0` + soft blue shadow, `:active` 1px neeche; ghost hover = pale bg.
+- Inputs: hover border `#B9CDE6`, focus = outline (a11y) + 4px soft ring; placeholder `#66768C`.
+- Tables: `th` 13px/700; row hover sirf non-paper tables par (`tbody tr:not(.paper tr):hover`).
+- Nav: active link ke neeche 2px blue bar; dark mode mein nav/footer links light (`#E3ECF7`/`#DCE8F7`).
+- Ye sab `style.css` ke aakhir mein "Polish layer" block mein. `assets/css/admin.css` kahin load nahi hota (admin bhi `style.css` use karta hai).
 
 ## Components
 - **Header:** sticky white, 72px, halki bottom border. Left logo lockup

@@ -59,6 +59,22 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Site-wide polish + paper font fix — bana diya, user-test pending (18 Dec 2026)
+- **Bug fix (kal ke push ka):** `.paper{font-family}` guard ne board paper ka Georgia font override
+  kar diya tha (paper Segoe UI mein dikh raha tha). Ab guard `:where()` mein hai — paper ke computed
+  fonts/sizes 47475bd (pehle) wale CSS se match karte hain (sirf random Paper Code ki chaurai ka farq).
+- **Urdu:** screen UI par self-hosted Noto Nastaliq (`assets/fonts/noto-nastaliq-urdu-arabic-400.woff2`);
+  paper ka Urdu pehle jaisa.
+- **Polish layer** (`style.css` aakhir): layered shadows, muted text contrast, button hover/active,
+  input hover/focus ring, placeholder contrast, table header + row hover (paper se bahar), nav active bar,
+  dark mode mein nav/footer/brand/free-demo contrast fix.
+- `tabular-nums` hataya: Mona Sans ka tabular zero slashed (Ø) tha — prices/admin numbers ajeeb lagte the.
+- `admin.css` kahin load nahi hota — usay nahi chheda; admin polish `style.css` se.
+- `sw.js` CACHE_VERSION **v38**, Nastaliq font precache mein.
+- Check: 26 pages × 5 widths overflow 0; paper computed-style diff (screen+print, 1440/390, 3 mediums);
+  home/dashboard/pricing/ready-test/admin light+dark screenshots. **Live test Umer ke XAMPP par.**
+- **Koi SQL nahi.**
+
 ## Home page + naya font — bana diya, user-test pending (17 Dec 2026)
 - **Font:** poori site ab **Mona Sans** (self-hosted, `assets/fonts/`, offline chalta hai).
   Paper/print font **nahi** badla (`.paper`, board paper, `@media print` purane stack par).

@@ -1,22 +1,23 @@
 /* Test Series — royal blue design system (blue design, own brand) */
-/* Fonts — self-hosted (offline XAMPP par bhi chalein). Mona Sans + Kalam, SIL OFL (assets/fonts/OFL-*.txt) */
+/* Fonts — self-hosted (offline XAMPP par bhi chalein). Mona Sans + Kalam + Noto Nastaliq Urdu ("TS Nastaliq", sirf screen UI), SIL OFL (assets/fonts/OFL-*.txt) */
 @font-face{font-family:"Mona Sans";src:url("../fonts/mona-sans-latin-wdth.woff2") format("woff2-variations"),url("../fonts/mona-sans-latin-wdth.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Mona Sans";src:url("../fonts/mona-sans-latin-wdth-italic.woff2") format("woff2-variations"),url("../fonts/mona-sans-latin-wdth-italic.woff2") format("woff2");font-weight:200 900;font-stretch:75% 125%;font-style:italic;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"TS Nastaliq";src:url("../fonts/noto-nastaliq-urdu-arabic-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Kalam";src:url("../fonts/kalam-latin-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
  --font-ui:"Mona Sans","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
  --font-legacy:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
  --blue:#0B5ED7;--blue2:#1266E3;--bright:#2F86FF;--navy:#0B1F3A;--footer:#0A1730;
- --bg:#EEF3F8;--card:#fff;--panel:#fff;--muted:#64748B;--line:#DCE6F2;--ink:#0B1F3A;
+ --bg:#EEF3F8;--card:#fff;--panel:#fff;--muted:#56677D;--line:#DCE6F2;--ink:#0B1F3A;
  --purple:#7C3AED;--teal:#0F766E;--green:#16A34A;--orange:#F97316;--pink:#E11D63;--maroon:#9F1239;
  --free-bg:#DCFCE7;--pro-bg:#FFF7ED;--pro-ink:#EA580C;--red:#C62828;--pale:#EAF2FE;
- --shadow:0 6px 24px rgba(11,31,58,.07);--shadow-sm:0 2px 10px rgba(11,31,58,.06);
+ --shadow:0 2px 4px rgba(11,31,58,.04),0 14px 30px -12px rgba(11,31,58,.16);--shadow-sm:0 1px 2px rgba(11,31,58,.05),0 4px 12px -4px rgba(11,31,58,.08);
  --header-bg:#fff;--input-bg:#fff;--track:#E8EFF8;
 }
 html[data-theme="dark"]{
  --bg:#071426;--card:#0D1B30;--panel:#0D1B30;--ink:#fff;--navy:#fff;--muted:#9FB3C8;
  --line:#1E3555;--header-bg:#0E1E38;--input-bg:#0A1830;--track:#13263F;--pale:#12294A;
- --free-bg:#0E2E1B;--pro-bg:#33200E;--shadow:0 6px 24px rgba(0,0,0,.35);--shadow-sm:0 2px 10px rgba(0,0,0,.3);
+ --free-bg:#0E2E1B;--pro-bg:#33200E;--shadow:0 2px 4px rgba(0,0,0,.3),0 16px 32px -12px rgba(0,0,0,.6);--shadow-sm:0 1px 2px rgba(0,0,0,.35),0 4px 12px -4px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -1229,7 +1230,6 @@ html[data-theme="dark"] .btn.btn-delete:hover,html[data-theme="dark"] .btn.btn-d
 
 /* ===== Type + browser surfaces (Dec 2026) ===== */
 button,input,select,textarea{font-family:inherit}
-table{font-variant-numeric:tabular-nums}
 ::selection{background:#CFE2FF;color:#0B1F3A}
 html[data-theme="dark"] ::selection{background:#1F4F96;color:#fff}
 input,textarea{caret-color:var(--blue)}
@@ -1237,7 +1237,7 @@ html{scrollbar-color:#B9CBE2 var(--bg)}
 html[data-theme="dark"]{scrollbar-color:#2A4670 var(--bg)}
 .brand-name{font-stretch:108%}
 /* Paper ka font kabhi na badle: printable papers purane system stack par */
-.paper,.ppv-fake-paper{font-family:var(--font-legacy)}
+:where(.paper,.ppv-fake-paper){font-family:var(--font-legacy)}
 @media print{body{font-family:var(--font-legacy)}}
 
 /* ===== Home: "Pehle / Ab" hero + class picker (Dec 2026) ===== */
@@ -1367,3 +1367,83 @@ html[data-theme="dark"] .t-pink{background:#3A1022;color:#F472B6}
  .tool-row{grid-template-columns:40px minmax(0,1fr) 18px;grid-template-areas:"ico text chev" ". badge chev";padding:16px}
  .tool-ico{width:40px;height:40px;align-self:start}
 }
+
+/* ===== Polish layer (18 Dec 2026): type, surfaces, states, dark contrast =====
+   Sirf screen UI. .paper / .board-paper / @media print ko yeh layer nahi chhoti. */
+/* Urdu: screen UI par self-hosted Nastaliq. Paper ke andar purana stack hi (neeche .paper .urdu). */
+.urdu,.urdu-steps{font-family:"TS Nastaliq","Noto Nastaliq Urdu","Urdu Typesetting","Segoe UI",serif}
+.urdu-steps{line-height:2.3}
+:where(.paper) .urdu{font-family:"Noto Nastaliq Urdu","Urdu Typesetting","Segoe UI",serif}
+
+/* Type scale + numerals */
+body{text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+h3{font-stretch:104%;letter-spacing:-.01em}
+h4{font-stretch:104%}
+.section-title h2{letter-spacing:-.02em}
+/* Mona Sans ka tabular zero slashed hai (tnum -> zero.tf), is liye UI mein proportional lining figures; admin .num bhi */
+.dash-code,.countdown-strip .cd-val,body.admin-body table,body.admin-body .num,body.admin-body .admin-stat strong,body.admin-body .admin-content-row strong,body.admin-body .admin-result-count,body.admin-body .admin-pagination{font-variant-numeric:normal}
+.price{letter-spacing:-.03em;font-stretch:106%}
+.hint,.card p,.section-title p{line-height:1.6}
+a:hover{text-decoration-thickness:1.5px;text-underline-offset:3px}
+
+/* Header / nav */
+.top{box-shadow:0 1px 0 rgba(11,31,58,.02),0 6px 18px -14px rgba(11,31,58,.18)}
+.nav-links a:not(.btn):not(.free-demo),.nav-more-btn{position:relative;transition:color .15s}
+.nav-links a:not(.btn):not(.free-demo):hover,.nav-more-btn:hover{color:var(--blue2);text-decoration:none}
+.nav-links a.active:not(.btn):not(.free-demo):after,.nav-more-btn.active:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue2)}
+.nav-more-menu a:after{display:none}
+.free-demo{transition:background-color .15s}
+.free-demo:hover{background:#DCE9FD;text-decoration:none}
+.theme-btn,.nav-toggle{transition:border-color .15s,background-color .15s}
+.theme-btn:hover,.nav-toggle:hover{border-color:#B9CDE6}
+
+/* Buttons: clear hover / active / focus */
+.btn{transition:background-color .15s,border-color .15s,box-shadow .15s,transform .12s;box-shadow:0 1px 2px rgba(11,31,58,.12)}
+.btn:hover{background:#0A53C0;border-color:#0A53C0;box-shadow:0 8px 18px -8px rgba(11,94,215,.55)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 2px rgba(11,31,58,.12)}
+.btn.ghost{box-shadow:none}
+.btn.ghost:hover{background:var(--pale);border-color:#B9CDE6;box-shadow:none}
+.btn.amber:hover{background:#EA580C;border-color:#EA580C;box-shadow:0 8px 18px -8px rgba(234,88,12,.55)}
+.btn.red:hover{background:#B71C1C;border-color:#B71C1C;box-shadow:0 8px 18px -8px rgba(198,40,40,.5)}
+.btn:disabled:active,.btn[aria-disabled="true"]:active{transform:none}
+
+/* Surfaces */
+.card{border-radius:16px}
+.card,.class-card,.resource-card,.stats .stat,.tool-list,.cp-item{border-color:var(--line)}
+
+/* Forms */
+label{letter-spacing:-.005em}
+input,select,textarea{transition:border-color .15s,box-shadow .15s}
+input:hover,select:hover,textarea:hover{border-color:#B9CDE6}
+input:focus,select:focus,textarea:focus{box-shadow:0 0 0 4px rgba(47,134,255,.16)}
+::placeholder{color:#66768C;opacity:1}
+input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
+
+/* Tables (screen only; paper tables untouched) */
+th{font-size:13px;font-weight:700;letter-spacing:.01em}
+tbody tr:not(.paper tr):hover{background:rgba(234,242,254,.55)}
+
+/* Badges */
+.badge{letter-spacing:.01em}
+
+/* Focus ring stays white on blue surfaces (new home hero too) */
+.home-hero :focus-visible{outline-color:#fff}
+
+/* ----- Dark mode contrast ----- */
+html[data-theme="dark"] .top{box-shadow:0 1px 0 rgba(255,255,255,.02),0 8px 20px -14px rgba(0,0,0,.6)}
+html[data-theme="dark"] .nav-links a:not(.btn):not(.free-demo),html[data-theme="dark"] .nav-more-btn{color:#E3ECF7}
+html[data-theme="dark"] .nav-links a.active:not(.btn):not(.free-demo),html[data-theme="dark"] .nav-more-btn.active,html[data-theme="dark"] .nav-links a:not(.btn):not(.free-demo):hover{color:#7DB8FF}
+html[data-theme="dark"] .nav-links a.active:after,html[data-theme="dark"] .nav-more-btn.active:after{background:#7DB8FF}
+html[data-theme="dark"] .free-demo{color:#9CCBFF!important}
+html[data-theme="dark"] .brand-name{color:#5AA6FF}
+html[data-theme="dark"] .free-demo:hover{background:#18365E}
+html[data-theme="dark"] .theme-btn:hover,html[data-theme="dark"] .nav-toggle:hover{border-color:#2E4D78}
+html[data-theme="dark"] .foot a,html[data-theme="dark"] .foot-links a,html[data-theme="dark"] .foot-pills a{color:#DCE8F7}
+html[data-theme="dark"] .foot-bottom a{color:#C7D5E8}
+html[data-theme="dark"] .btn.ghost:hover{background:#12294A;border-color:#2E4D78}
+html[data-theme="dark"] input:hover,html[data-theme="dark"] select:hover,html[data-theme="dark"] textarea:hover{border-color:#2E4D78}
+html[data-theme="dark"] ::placeholder{color:#8299B3}
+html[data-theme="dark"] tbody tr:not(.paper tr):hover{background:rgba(18,41,74,.55)}
+
+@media (prefers-reduced-motion:reduce){.btn:active{transform:none}}
+@media print{tbody tr:hover{background:none}.btn{box-shadow:none}}
