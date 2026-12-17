@@ -1,10 +1,11 @@
 // Board paper ko A4 width (210mm) par rakh kar screen ki chaurai mein scale karta hai,
 // taake mobile par bhi paper bilkul print jaisa dikhe. Print par zoom CSS se 1 ho jata hai.
 (function () {
-  var papers = document.querySelectorAll('.board-paper');
   // shortcut: CSS zoom nahi (Firefox < 126) to purana fluid/reflow paper hi rehta hai.
-  if (!papers.length || !('zoom' in document.documentElement.style)) return;
-  papers.forEach(function (paper) {
+  if (!('zoom' in document.documentElement.style)) return;
+  function init() {
+  // nav.js page badalne par dobara chalata hai; jo paper pehle se fit ho chuka, usay chhor do.
+  document.querySelectorAll('.board-paper:not(.bp-fit)').forEach(function (paper) {
     var bar = document.createElement('div');
     bar.className = 'paper-fit-bar no-print';
     var btn = document.createElement('button');
@@ -28,7 +29,10 @@
       btn.setAttribute('aria-pressed', full ? 'true' : 'false');
     }
     btn.addEventListener('click', function () { full = !full; fit(); });
-    window.addEventListener('resize', fit);
+    window.addEventListener('resize', function () { if (paper.isConnected) fit(); });
     fit();
   });
+  }
+  init();
+  document.addEventListener('ts:page', init);
 })();

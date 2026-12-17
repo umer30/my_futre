@@ -59,6 +59,21 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Bina refresh navigation (waqax-style Phase A) — bana diya, user-test pending (18 Dec 2026)
+- Reference (waqax.com) live dekha: SPA hai — hash routes, JSON prefetch, client-side paper. Hum ne
+  SPA rewrite nahi kiya (Pro sawal browser ko bhejna AGENTS rule ke khilaf); PHP pages waise hi.
+- Naya `assets/js/nav.js` (footer mein, non-admin): in pages par link click se poora reload nahi,
+  sirf `<main>` + header nav badalte hain: index, class, subject, ready-tests, ready-test, syllabus, policy.
+  History/Back/Forward, scroll yaad, hover/touch par prefetch (ready-test.php ka prefetch NAHI — wo paper
+  record banata hai), View Transition animation (fade + halka upar), 3px progress line, h1 par focus.
+  Redirect/error/script wala page → normal navigation (fallback). Allowlist se bahar ke pages normal.
+- `paper-fit.js` ab page badalne par bhi chalta hai (`ts:page` event), dobara wrap nahi karta.
+- `sw.js` CACHE_VERSION **v39**, `nav.js` precache mein.
+- Check (headless Edge, 1440 + 390): index→class→subject→tests→paper→Urdu medium, document reload 0;
+  Back/Forward sahi page + scroll; dashboard normal reload aur wapas scroll; console errors 0.
+  **Live test Umer ke XAMPP par.** **Koi SQL nahi.**
+- Agle phases (planned, abhi nahi): B modal system, C paper edit (swap/delete), D skeletons.
+
 ## Site-wide polish + paper font fix — bana diya, user-test pending (18 Dec 2026)
 - **Bug fix (kal ke push ka):** `.paper{font-family}` guard ne board paper ka Georgia font override
   kar diya tha (paper Segoe UI mein dikh raha tha). Ab guard `:where()` mein hai — paper ke computed

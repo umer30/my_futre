@@ -70,6 +70,12 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Nav: active link ke neeche 2px blue bar; dark mode mein nav/footer links light (`#E3ECF7`/`#DCE8F7`).
 - Ye sab `style.css` ke aakhir mein "Polish layer" block mein. `assets/css/admin.css` kahin load nahi hota (admin bhi `style.css` use karta hai).
 
+## Navigation motion (nav.js)
+- Allowlist pages bina reload: purana `<main>` 0.12s fade-out, naya 0.24s fade + 10px upar (ease-out-expo).
+  `view-transition-name` sirf transition ke dauran (warna `<main>` stacking context ban kar modals dabata).
+- Load 120ms se lamba ho to upar 3px blue progress line. Reduced motion par koi animation nahi.
+- Kisi link ko normal reload chahiye to `data-no-nav` lagao.
+
 ## Components
 - **Header:** sticky white, 72px, halki bottom border. Left logo lockup
   (44px white rounded-square mark + bold italic blue wordmark + letter-spaced
