@@ -74,6 +74,25 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   **Live test Umer ke XAMPP par.** **Koi SQL nahi.**
 - Agle phases (planned, abhi nahi): B modal system, C paper edit (swap/delete), D skeletons.
 
+## Go Pro offer + guest popup (waqax #plans jaisa) — bana diya, user-test pending (18 Dec 2026)
+- `plans.php?go=pro&class_id=N` ab **guest ko bhi popup** dikhata hai (pehle sirf toast + register redirect):
+  classes, bundles, offer, countdown. Guest ko payment steps / wallet number / csrf form nahi milta.
+  Guest CTA "Free account banao aur Go Pro" → `register.php?next=plans.php?go=pro&classes=1,2`;
+  "Login karo" link bhi wahi next. Account ke baad popup wahi classes select karke khulta hai.
+- `safe_go_pro_next()` ab `classes=1,2[,3,4]` bhi allow karta hai (bahar ka URL ab bhi reject).
+- Offer block (sirf Admin > Settings ki asal values, koi fake timer nahi):
+  - `price_N_class_regular` > price → kati hui regular price, "% OFF" stamp, bachat pill.
+  - `early_bird_ends_at` (Pakistan time, future) → "Jaldi karo — offer khatam honay mein" card:
+    din/ghantay/min/sec tiles, LIVE, progress bar (aakhri 7 din), "Offer ka aakhri din" jab < 24 ghantay.
+    Khatam ho jaye to khud chhup jata hai. Pro card par purani orange strip ki jagah yahi card.
+  - Abhi local DB mein dono settings khaali hain → offer/countdown nazar nahi aayega jab tak admin set na kare.
+- Popup motion: backdrop fade + blur, card slide-up, band honay par fade-out; mobile (≤640px) bottom sheet.
+- `admin/settings.php` label mein "Pakistan time" (server timezone Europe/Berlin ho to bhi sahi waqt).
+- `sw.js` CACHE_VERSION **v40**. **Koi SQL nahi.**
+- Check (headless Edge): guest/student popup 1440 + 390 light/dark, guest → register next=classes=1,2,
+  student wapas → 9th+10th select (Rs 1,500) → step 2; last-day aur expired states; evil next reject;
+  overflow audit 130/130; console errors 0. **Live test Umer ke XAMPP par.**
+
 ## Site-wide polish + paper font fix — bana diya, user-test pending (18 Dec 2026)
 - **Bug fix (kal ke push ka):** `.paper{font-family}` guard ne board paper ka Georgia font override
   kar diya tha (paper Segoe UI mein dikh raha tha). Ab guard `:where()` mein hai — paper ke computed

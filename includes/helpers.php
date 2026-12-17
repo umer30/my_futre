@@ -45,7 +45,8 @@ function go_pro_url(int $classId = 0): string {
 /** Sirf apni plans Go Pro wali return URL allow hai (open redirect nahi). */
 function safe_go_pro_next($raw): string {
     if (!is_string($raw)) return '';
-    return preg_match('/^plans\.php\?go=pro(?:&class_id=\d+)?$/', $raw) ? $raw : '';
+    // class_id=1 (ek class) ya classes=1,2,3 (guest popup se chuni hui classes, max 4)
+    return preg_match('/^plans\.php\?go=pro(?:&class_id=\d+|&classes=\d+(?:,\d+){1,3})?$/', $raw) ? $raw : '';
 }
 function take_flash(): ?string {
     $m = $_SESSION['flash'] ?? null;

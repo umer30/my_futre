@@ -28,7 +28,7 @@ $fields = [
     'price_2_class_regular' => 'Regular price — 2 classes (Rs, 0 = nahi dikhega)',
     'price_3_class_regular' => 'Regular price — 3 classes (Rs, 0 = nahi dikhega)',
     'price_4_class_regular' => 'Regular price — 4 classes (Rs, 0 = nahi dikhega)',
-    'early_bird_ends_at' => 'Early bird khatam honay ki date/time (maslan: 2027-01-31 23:59, khaali = countdown nahi dikhega)',
+    'early_bird_ends_at' => 'Early bird khatam honay ki date/time, Pakistan time (maslan: 2027-01-31 23:59, khaali = countdown nahi dikhega). Plans page aur Go Pro popup par countdown + "Offer ka aakhri din" isi se chalta hai',
     'pro_valid_until' => 'Pro valid until (maslan: 31 July 2027)',
     'word_daily_limit' => 'Word download daily limit (Pro)',
     'past_paper_free_limit' => 'Past Papers — free account lifetime limit (default 5, Pro unlimited)',

@@ -52,17 +52,53 @@ $isAdmin = $user && (($user['role'] ?? '') === 'admin');
 $goPro = (($_GET['go'] ?? '') === 'pro');
 $preClassId = (int)($_GET['class_id'] ?? 0);
 if ($preClassId > 0 && !isset($owned[$preClassId])) $preClassId = 0; // ghalat id ignore
-$preOwned = $preClassId > 0 && !empty($owned[$preClassId]);
+// Guest popup se register/login ke baad: classes=1,2 wali saari classes dobara select hon.
+$preClassIds = $preClassId > 0 ? [$preClassId] : [];
+foreach (explode(',', (string)($_GET['classes'] ?? '')) as $cidRaw) {
+    $cid = (int)$cidRaw;
+    if ($cid > 0 && isset($owned[$cid]) && !in_array($cid, $preClassIds, true)) $preClassIds[] = $cid;
+}
+$preClassIds = array_slice($preClassIds, 0, 4);
+$preFree = array_values(array_filter($preClassIds, fn($cid) => empty($owned[$cid])));
+$preOwned = $preClassIds && !$preFree;
 $nextUrl = go_pro_url($preClassId);
+// Popup guest ko bhi dikhta hai (classes/price/offer); payment steps sirf login ke baad.
+$showModal = !$isAdmin && !$allOwned;
 // Countdown sirf tab jab admin ne asal early-bird end date set ki ho aur woh future mein ho.
 $earlyEndsTs = 0;
 $earlyEndsRaw = trim(setting('early_bird_ends_at', ''));
+// Admin Pakistan time mein likhta hai; server (XAMPP) ka default timezone Europe/Berlin ho sakta hai.
+$pkTz = new DateTimeZone('Asia/Karachi');
 if ($earlyEndsRaw !== '') {
-    $ts = strtotime($earlyEndsRaw);
+    try { $ts = (new DateTime($earlyEndsRaw, $pkTz))->getTimestamp(); } catch (Throwable $ex) { $ts = 0; }
     if ($ts && $ts > time()) $earlyEndsTs = $ts;
 }
 $savePct = ($regular[1] > $prices[1] && $regular[1] > 0)
     ? (int)round((($regular[1] - $prices[1]) / $regular[1]) * 100) : 0;
+// Offer block: sirf Admin > Settings ki asal values se (regular price / early_bird_ends_at). Koi fake timer nahi.
+$save1 = max(0, $regular[1] - $prices[1]);
+$save4 = max(0, $regular[4] - $prices[4]);
+$renderCountdown = function (string $variant) use ($earlyEndsTs, $pkTz): void {
+    if (!$earlyEndsTs) return;
+    $left = $earlyEndsTs - time();
+    $label = $left < 86400 ? 'Offer ka aakhri din' : ((int)floor($left / 86400)) . ' din baqi';
+    ?>
+    <div class="offer-cd offer-cd--<?= e($variant) ?>" data-ends="<?= (int)$earlyEndsTs ?>">
+      <p class="offer-tag<?= $left < 86400 ? ' last-day' : '' ?>"><span class="offer-tag-dot" aria-hidden="true"></span>Early bird offer &middot; <b data-cd-label><?= e($label) ?></b></p>
+      <div class="offer-cd-card" role="timer" aria-label="Offer khatam honay mein baqi waqt">
+        <div class="offer-cd-head"><span class="offer-cd-pulse" aria-hidden="true"></span><span>Jaldi karo — offer khatam honay mein</span><span class="offer-live">Live</span></div>
+        <div class="offer-cd-tiles">
+          <span class="cd-tile"><b data-cd="d">--</b><small>Din</small></span>
+          <span class="cd-tile"><b data-cd="h">--</b><small>Ghantay</small></span>
+          <span class="cd-tile"><b data-cd="m">--</b><small>Min</small></span>
+          <span class="cd-tile cd-sec"><b data-cd="s">--</b><small>Sec</small></span>
+        </div>
+        <div class="offer-cd-bar" aria-hidden="true"><span data-cd-bar></span></div>
+        <p class="offer-cd-foot">Offer <b><?= e((new DateTime('@' . $earlyEndsTs))->setTimezone($pkTz)->format('j M Y, g:i A')) ?></b> (Pakistan time) par khatam hoga.</p>
+      </div>
+    </div>
+    <?php
+};
 
 $freeFeats = [
     ['#16A34A', '&#128214;', 'Har subject ke pehle 2 chapters', 'Chapter tests aur MCQ bank try karo', true],
@@ -134,15 +170,7 @@ include __DIR__ . '/includes/header.php';
       </button>
       <?php endfor; ?>
     </div>
-    <?php if ($earlyEndsTs): ?>
-    <div class="countdown-strip" id="early-countdown" data-ends="<?= $earlyEndsTs ?>">
-      <span>&#9200; Early bird price khatam honay mein:</span>
-      <b class="cd-val" data-cd="d">--</b><span>din</span>
-      <b class="cd-val" data-cd="h">--</b><span>ghantay</span>
-      <b class="cd-val" data-cd="m">--</b><span>min</span>
-      <b class="cd-val" data-cd="s">--</b><span>sec</span>
-    </div>
-    <?php endif; ?>
+    <?php $renderCountdown('card'); ?>
     <?php foreach ($proFeats as [$color, $icon, $title, $desc]): ?>
     <div class="feat-row">
       <span class="feat-tile" style="background:<?= e($color) ?>"><?= $icon ?></span>
@@ -214,21 +242,39 @@ include __DIR__ . '/includes/header.php';
 
 <div class="plans-toast" id="plans-toast" role="status" aria-live="polite" hidden></div>
 
-<?php if ($user && !$isAdmin && !$allOwned): ?>
-<!-- Go Pro popup: form asal checkout.php ko hi submit hota hai (wahi validation/approval flow) -->
+<?php if ($showModal): ?>
+<!-- Go Pro popup: login user ka form asal checkout.php ko hi submit hota hai (wahi validation/approval flow).
+     Guest ko sirf step 1 (classes + offer) milta hai; payment steps login ke baad. -->
 <div class="modal-backdrop" id="pro-modal" hidden>
   <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
     <button type="button" class="modal-close" id="pro-modal-close" aria-label="Band karo">&times;</button>
+    <p class="modal-eyebrow"><span aria-hidden="true">&#9733;</span> Go Pro<?= $earlyEndsTs ? ' &middot; Early bird offer' : '' ?></p>
     <h2 id="pro-modal-title">Apni classes chuno</h2>
     <p class="modal-subtitle" id="pro-modal-subtitle">Zyada classes add karo, zyada bachat karo.<?php if ($validUntilRaw !== ''): ?> Pro <?= e($validUntilRaw) ?> tak open hai.<?php endif; ?></p>
     <div class="modal-progress" role="progressbar" aria-label="Checkout progress" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" id="modal-progress">
       <span data-seg="1" class="on"></span><span data-seg="2"></span><span data-seg="3"></span><span data-seg="4"></span>
     </div>
+    <?php if ($user): ?>
     <form method="post" action="checkout.php" enctype="multipart/form-data" id="pro-form">
       <?= csrf_field() ?>
       <input type="hidden" name="form_action" value="submit_payment">
+    <?php else: ?>
+    <div id="pro-form" class="pro-form-guest">
+    <?php endif; ?>
 
       <section data-step="1">
+        <?php if ($save1 > 0): ?>
+        <div class="offer-price">
+          <div class="op-main">
+            <small class="op-label">Regular price</small>
+            <s class="op-regular">Rs <?= e(number_format($regular[1])) ?></s>
+            <small class="op-label op-early"><?= $earlyEndsTs ? 'Early bird price' : 'Abhi ki price' ?></small>
+            <div class="op-now"><b>Rs <?= e(number_format($prices[1])) ?></b><span>/ class</span></div>
+          </div>
+          <div class="offer-stamp" role="img" aria-label="<?= $savePct ?>% off"><b><?= $savePct ?>%</b><span>OFF</span></div>
+        </div>
+        <p class="offer-save-pill">&#10003; 1 class par Rs <?= e(number_format($save1)) ?> bachat<?= $save4 > $save1 ? ' — 4 classes par Rs ' . e(number_format($save4)) : '' ?></p>
+        <?php endif; ?>
         <div class="class-rows">
           <?php foreach ($classes as $i => $c): $cid = (int)$c['id']; $short = $shortLabels[$i] ?? $c['label']; ?>
           <label class="class-row<?= $owned[$cid] ? ' owned' : '' ?>" data-short="<?= e($short) ?>">
@@ -254,11 +300,18 @@ include __DIR__ . '/includes/header.php';
           </button>
           <?php endfor; ?>
         </div>
+        <?php $renderCountdown('modal'); ?>
         <div class="mint-strip" id="mint-strip"></div>
         <p class="modal-error" id="modal-error-1" role="alert" hidden></p>
         <div class="modal-footer-bar"><span id="footer-classes">Koi class select nahi hui</span><b id="footer-total">Rs 0</b></div>
+        <?php if ($user): ?>
         <button type="button" class="btn modal-continue" id="to-step-2">Continue</button>
+        <?php else: ?>
+        <button type="button" class="btn modal-continue" id="guest-continue">Free account banao aur Go Pro</button>
+        <p class="modal-guest-note">Account pehle se hai? <a href="login.php?next=<?= e(urlencode($nextUrl)) ?>" id="guest-login">Login karo</a> &middot; Chuni hui classes account ke baad bhi select milengi.</p>
+        <?php endif; ?>
       </section>
+      <?php if ($user): ?>
 
       <section data-step="2" hidden>
         <button type="button" class="modal-back-link" data-back="1">&lsaquo; Classes badlo</button>
@@ -320,6 +373,9 @@ include __DIR__ . '/includes/header.php';
         <p class="plan-foot">Screenshot JPG/PNG/WebP, max 2 MB. Submit ke baad payment pending ho jayegi, admin verify karke class activate karega. Seedha page chahiye to <a href="checkout.php">checkout page</a> bhi maujood hai.</p>
       </section>
     </form>
+    <?php else: ?>
+    </div>
+    <?php endif; ?>
   </div>
 </div>
 <?php endif; ?>
@@ -331,19 +387,38 @@ include __DIR__ . '/includes/header.php';
   var validUntil = <?= json_encode($validUntilRaw) ?>;
   var fmt = function (n) { return 'Rs ' + Math.round(n).toLocaleString('en-US'); };
 
-  // Countdown (sirf jab server ne asal end date di ho)
-  var cd = document.getElementById('early-countdown');
-  if (cd) {
-    var ends = parseInt(cd.getAttribute('data-ends'), 10) * 1000;
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Countdown (sirf jab server ne asal early_bird_ends_at di ho). Khatam ho jaye to chhup jata hai.
+  var cds = Array.prototype.slice.call(document.querySelectorAll('.offer-cd[data-ends]'));
+  if (cds.length) {
+    var WEEK = 7 * 86400 * 1000;
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var tick = function () {
-      var diff = ends - Date.now();
-      if (diff <= 0) { cd.hidden = true; return; }
-      var s = Math.floor(diff / 1000);
-      var vals = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
-      cd.querySelectorAll('[data-cd]').forEach(function (el) {
-        el.textContent = String(vals[el.getAttribute('data-cd')]).padStart(2, '0');
+      var now = Date.now(), live = false;
+      cds.forEach(function (cd) {
+        var diff = parseInt(cd.getAttribute('data-ends'), 10) * 1000 - now;
+        if (diff <= 0) { cd.hidden = true; return; }
+        live = true;
+        var s = Math.floor(diff / 1000);
+        var vals = { d: Math.floor(s / 86400), h: Math.floor(s % 86400 / 3600), m: Math.floor(s % 3600 / 60), s: s % 60 };
+        cd.querySelectorAll('[data-cd]').forEach(function (el) {
+          var v = pad(vals[el.getAttribute('data-cd')]);
+          if (el.textContent === v) return;
+          el.textContent = v;
+          if (!reduceMotion && el.animate && el.offsetParent !== null) {
+            el.animate([{ transform: 'translateY(-35%)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 280, easing: 'cubic-bezier(.16,1,.3,1)' });
+          }
+        });
+        var bar = cd.querySelector('[data-cd-bar]');
+        if (bar) bar.style.width = Math.max(2, Math.min(100, diff / WEEK * 100)) + '%';
+        var label = cd.querySelector('[data-cd-label]');
+        var lastDay = diff < 86400000;
+        if (label) label.textContent = lastDay ? 'Offer ka aakhri din' : vals.d + ' din baqi';
+        var tag = cd.querySelector('.offer-tag');
+        if (tag) tag.classList.toggle('last-day', lastDay);
       });
-      setTimeout(tick, 1000);
+      if (live) setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
     };
     tick();
   }
@@ -356,27 +431,15 @@ include __DIR__ . '/includes/header.php';
     setTimeout(function () { toast.hidden = true; }, 3500);
   };
 
-  var guest = document.getElementById('go-pro-guest');
-  if (guest) {
-    guest.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      showToast('Pehle free account banao, phir Go Pro se class unlock karo.');
-      setTimeout(function () { window.location.href = 'register.php?next=' + encodeURIComponent(<?= json_encode($nextUrl) ?>); }, 900);
-    });
-  }
-
   var modal = document.getElementById('pro-modal');
   var tiles = document.querySelectorAll('.bundle-tile');
   if (!modal) {
     tiles.forEach(function (t) {
-      t.addEventListener('click', function () {
-        showToast(<?= $user ? "'Ye classes pehle se Pro hain.'" : "'Pehle free account banao, phir bundle select karo.'" ?>);
-        <?php if (!$user): ?>setTimeout(function () { window.location.href = 'register.php?next=' + encodeURIComponent(<?= json_encode($nextUrl) ?>); }, 900);<?php endif; ?>
-      });
+      t.addEventListener('click', function () { showToast('Ye classes pehle se Pro hain.'); });
     });
-    <?php if ($goPro && !$user): ?>showToast('Pehle free account banao — phir ye class select hui milegi.');<?php endif; ?>
     return;
   }
+  var isGuest = <?= $user ? 'false' : 'true' ?>;
 
   var form = document.getElementById('pro-form');
   var boxes = Array.prototype.slice.call(form.querySelectorAll('input[name="class_ids[]"]'));
@@ -468,6 +531,13 @@ include __DIR__ . '/includes/header.php';
     if (fc) fc.textContent = n ? n + ' class' + (n > 1 ? 'es' : '') + ': ' + names.join(', ') : 'Koi class select nahi hui';
     var ft = document.getElementById('footer-total');
     if (ft) ft.textContent = fmt(basePrice());
+    var gl = document.getElementById('guest-login');
+    if (gl) gl.href = 'login.php?next=' + encodeURIComponent(guestNext());
+  };
+  // Guest ki chuni classes register/login ke baad wapas isi popup mein select milti hain.
+  var guestNext = function () {
+    var ids = selected().map(function (b) { return b.value; });
+    return 'plans.php?go=pro' + (ids.length > 1 ? '&classes=' + ids.join(',') : (ids.length ? '&class_id=' + ids[0] : ''));
   };
   var clearCoupon = function (msg) {
     couponState = null;
@@ -506,10 +576,14 @@ include __DIR__ . '/includes/header.php';
     var first = form.querySelector('[data-step="' + n + '"] input:not([type="hidden"]):not([disabled]), [data-step="' + n + '"] select, [data-step="' + n + '"] button');
     if (first) first.focus();
   };
-  var openModal = function (preselect, preselectClassId) {
+  var closeTimer = null;
+  var openModal = function (preselect, preselectIds) {
+    openedOnce = true;
     lastFocus = document.activeElement;
-    if (preselectClassId) {
-      boxes.forEach(function (b) { b.checked = parseInt(b.value, 10) === preselectClassId && !b.disabled; });
+    if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+    modal.classList.remove('is-closing');
+    if (preselectIds && preselectIds.length) {
+      boxes.forEach(function (b) { b.checked = preselectIds.indexOf(parseInt(b.value, 10)) !== -1 && !b.disabled; });
       if (couponState) clearCoupon('');
     } else if (preselect) {
       var free = boxes.filter(function (b) { return !b.disabled; });
@@ -523,13 +597,22 @@ include __DIR__ . '/includes/header.php';
     document.getElementById('pro-modal-close').focus();
   };
   var closeModal = function () {
-    modal.hidden = true;
-    document.body.style.overflow = '';
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (modal.hidden || closeTimer) return;
+    var finish = function () {
+      closeTimer = null;
+      modal.hidden = true;
+      modal.classList.remove('is-closing');
+      document.body.style.overflow = '';
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    };
+    if (reduceMotion) { finish(); return; }
+    modal.classList.add('is-closing');
+    closeTimer = setTimeout(finish, 170);
   };
 
-  var goBtn = document.getElementById('go-pro-btn');
-  if (goBtn) goBtn.addEventListener('click', function () { openModal(0); });
+  var goBtn = document.getElementById('go-pro-btn') || document.getElementById('go-pro-guest');
+  var preFree = <?= json_encode($preFree) ?>, openedOnce = false;
+  if (goBtn) goBtn.addEventListener('click', function (ev) { ev.preventDefault(); openModal(0, openedOnce ? null : preFree); });
   tiles.forEach(function (t) {
     t.addEventListener('click', function () { openModal(parseInt(t.getAttribute('data-bundle'), 10)); });
   });
@@ -577,14 +660,20 @@ include __DIR__ . '/includes/header.php';
   });
 
   var err1 = document.getElementById('modal-error-1');
-  document.getElementById('to-step-2').addEventListener('click', function () {
-    if (!selected().length) {
-      err1.textContent = 'Kam se kam 1 class select karo.';
-      err1.hidden = false;
-      return;
-    }
-    err1.hidden = true;
-    showStep(2);
+  var needOne = function () {
+    if (selected().length) { err1.hidden = true; return true; }
+    err1.textContent = 'Kam se kam 1 class select karo.';
+    err1.hidden = false;
+    return false;
+  };
+  var toStep2 = document.getElementById('to-step-2');
+  if (toStep2) toStep2.addEventListener('click', function () { if (needOne()) showStep(2); });
+  var guestBtn = document.getElementById('guest-continue');
+  if (guestBtn) guestBtn.addEventListener('click', function () {
+    if (!needOne()) return;
+    guestBtn.disabled = true;
+    guestBtn.textContent = 'Account page khul raha hai...';
+    window.location.href = 'register.php?next=' + encodeURIComponent(guestNext());
   });
   modal.querySelectorAll('[data-back]').forEach(function (b) {
     b.addEventListener('click', function () { showStep(parseInt(b.getAttribute('data-back'), 10)); });
@@ -664,7 +753,7 @@ include __DIR__ . '/includes/header.php';
     });
   }
 
-  form.addEventListener('submit', function (ev) {
+  if (!isGuest) form.addEventListener('submit', function (ev) {
     var err3 = document.getElementById('modal-error-3');
     var txn = document.getElementById('modal-txn').value.trim();
     var shot = document.getElementById('modal-shot');
@@ -688,11 +777,11 @@ include __DIR__ . '/includes/header.php';
 
   refresh();
   // Deep link auto-open: class pehle se select, price/tiles refresh() se update.
-  <?php if ($goPro && $user && !$isAdmin && !$allOwned): ?>
+  <?php if ($goPro && $showModal): ?>
   <?php if ($preOwned): ?>
   showToast('Ye class pehle se Pro hai.');
   <?php else: ?>
-  openModal(0, <?= (int)$preClassId ?>);
+  openModal(0, <?= json_encode($preFree) ?>);
   <?php endif; ?>
   <?php endif; ?>
 })();

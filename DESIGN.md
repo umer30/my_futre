@@ -76,6 +76,16 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Load 120ms se lamba ho to upar 3px blue progress line. Reduced motion par koi animation nahi.
 - Kisi link ko normal reload chahiye to `data-no-nav` lagao.
 
+## Offer + popup motion (plans.php)
+- Popup: backdrop `rgba(7,17,36,.58)` + 4px blur, 0.18s fade; card 0.28s slide-up (22px, ease-out-expo);
+  band honay par 0.17s. ≤640px par bottom sheet (upar radius 22, grab handle, card khud scroll).
+- Price hero: pro-bg → card gradient, kati hui regular price (red line), badi price 32–42px/900,
+  gol orange "% OFF" stamp (-12deg, spring entry). Bachat pill = free-bg/green.
+- Countdown card: navy `#0B1F3A` + blue/orange radial glow, 4 tiles (sec tile orange), LIVE tag,
+  pulsing dot, 6px amber→orange bar. Label "Offer ka aakhri din" red jab < 24h.
+- Honesty rule: offer/countdown sirf admin settings se; khaali ho to kuch nahi dikhta. Fake reset timer kabhi nahi.
+- Reduced motion: stamp/pulse/slide sab band; print mein offer blocks hidden.
+
 ## Components
 - **Header:** sticky white, 72px, halki bottom border. Left logo lockup
   (44px white rounded-square mark + bold italic blue wordmark + letter-spaced

@@ -1461,3 +1461,81 @@ html[data-theme="dark"] tbody tr:not(.paper tr):hover{background:rgba(18,41,74,.
 .ts-enter{animation:tsIn .24s cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.ts-progress.on{animation:none;transform:scaleX(.85)}::view-transition-group(ts-page),::view-transition-old(ts-page),::view-transition-new(ts-page){animation:none}.ts-enter{animation:none}}
 @media print{.ts-progress{display:none!important}}
+
+/* ===== Go Pro offer: price stamp + live countdown + modal motion (plans.php) ===== */
+.modal-backdrop{background:rgba(7,17,36,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:tsFadeIn .18s ease-out both}
+.modal-backdrop .modal-card{box-shadow:0 30px 80px -20px rgba(4,12,28,.55);animation:tsCardUp .28s cubic-bezier(.16,1,.3,1) both}
+.modal-backdrop.is-closing{animation:tsFadeOut .17s ease-in both}
+.modal-backdrop.is-closing .modal-card{animation:tsCardDown .17s ease-in both}
+@keyframes tsFadeIn{from{opacity:0}}
+@keyframes tsFadeOut{to{opacity:0}}
+@keyframes tsCardUp{from{opacity:0;transform:translateY(22px) scale(.985)}}
+@keyframes tsCardDown{to{opacity:0;transform:translateY(14px)}}
+.modal-eyebrow{display:flex;width:max-content;max-width:100%;align-items:center;gap:6px;margin:0 auto 10px;background:var(--pro-bg);color:var(--pro-ink);border:1px solid #FED7AA;border-radius:99px;padding:4px 13px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+html[data-theme="dark"] .modal-eyebrow{border-color:#7C2D12;color:#FDBA74}
+.modal-guest-note{text-align:center;color:var(--muted);font-size:14px;margin:12px 0 0}
+.modal-guest-note a{font-weight:800}
+
+/* Price hero: regular (kata hua) -> abhi ki price + % OFF stamp */
+.offer-price{display:flex;align-items:center;gap:16px;border:1.5px solid #FED7AA;background:linear-gradient(135deg,var(--pro-bg) 0%,var(--card) 75%);border-radius:18px;padding:16px 18px}
+html[data-theme="dark"] .offer-price{border-color:#7C2D12}
+.op-main{display:flex;flex-direction:column;min-width:0}
+.op-label{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.op-regular{font-size:18px;font-weight:700;color:var(--muted);text-decoration-thickness:2px;text-decoration-color:var(--red)}
+.op-early{color:var(--pro-ink);margin-top:7px}
+html[data-theme="dark"] .op-early{color:#FDBA74}
+.op-now{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.op-now b{font-size:clamp(32px,7vw,42px);font-weight:900;color:var(--navy);letter-spacing:-.02em;line-height:1.05}
+.op-now span{color:var(--muted);font-weight:700}
+.offer-stamp{margin-left:auto;width:90px;height:90px;flex:0 0 90px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FDBA74 0%,#F97316 38%,#C2410C 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 0 0 4px var(--card),0 0 0 6px #FDBA74,0 14px 26px -10px rgba(194,65,12,.7);animation:tsStamp .55s cubic-bezier(.34,1.56,.64,1) .15s both}
+.offer-stamp b{font-size:25px;font-weight:900;line-height:1}
+.offer-stamp span{font-size:12px;font-weight:900;letter-spacing:.16em;margin-top:2px}
+@keyframes tsStamp{from{opacity:0;transform:rotate(-34deg) scale(.55)}}
+.offer-save-pill{display:flex;width:max-content;max-width:100%;margin:10px auto 14px;background:var(--free-bg);color:var(--green);font-weight:800;font-size:14px;border-radius:99px;padding:7px 15px;text-align:center}
+html[data-theme="dark"] .offer-save-pill{color:#4ADE80}
+
+/* Live countdown card */
+.offer-cd{margin:16px 0 4px}
+.offer-cd[hidden]{display:none}
+.offer-tag{display:flex;align-items:center;gap:7px;margin:0 0 8px;color:var(--pro-ink);font-weight:800;font-size:14px}
+.offer-tag b{font-weight:900}
+.offer-tag-dot{width:8px;height:8px;border-radius:50%;background:var(--orange);flex:0 0 8px}
+.offer-tag.last-day{color:var(--red)}
+.offer-tag.last-day .offer-tag-dot{background:var(--red);animation:tsPulse 1.4s ease-out infinite}
+html[data-theme="dark"] .offer-tag{color:#FDBA74}
+html[data-theme="dark"] .offer-tag.last-day{color:#FCA5A5}
+.offer-cd-card{position:relative;overflow:hidden;border-radius:18px;padding:16px 16px 14px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,rgba(37,99,235,.55) 0%,transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(249,115,22,.22) 0%,transparent 60%),#0B1F3A;border:1px solid rgba(255,255,255,.08)}
+.offer-cd-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.86)}
+.offer-cd-pulse{width:8px;height:8px;border-radius:50%;background:#FB923C;flex:0 0 8px;animation:tsPulse 1.4s ease-out infinite}
+@keyframes tsPulse{0%{box-shadow:0 0 0 0 rgba(251,146,60,.65)}80%,100%{box-shadow:0 0 0 9px rgba(251,146,60,0)}}
+.offer-live{margin-left:auto;background:rgba(239,68,68,.18);color:#FCA5A5;border:1px solid rgba(252,165,165,.35);border-radius:6px;padding:2px 7px;font-size:10.5px;letter-spacing:.14em}
+.offer-cd-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:13px 0 12px}
+.cd-tile{display:flex;flex-direction:column;align-items:center;gap:3px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:10px 4px 8px;overflow:hidden}
+.cd-tile b{display:block;font-size:clamp(24px,6vw,31px);font-weight:900;line-height:1.05;letter-spacing:-.01em}
+.cd-tile small{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.66)}
+.cd-tile.cd-sec{background:linear-gradient(160deg,#FB923C,#EA580C);border-color:transparent;box-shadow:0 8px 20px -8px rgba(234,88,12,.8)}
+.cd-tile.cd-sec small{color:rgba(255,255,255,.88)}
+.offer-cd-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.offer-cd-bar span{display:block;height:100%;width:100%;border-radius:inherit;background:linear-gradient(90deg,#FBBF24,#F97316);transition:width .9s linear}
+.offer-cd-foot{margin:10px 0 0;font-size:13px;color:rgba(255,255,255,.72)}
+.offer-cd-foot b{color:#fff}
+.offer-cd-card .offer-cd-foot{text-align:left}
+.plan-box .offer-cd{margin:16px 0}
+
+@media(max-width:640px){
+ .modal-backdrop{align-items:flex-end;padding:14px 0 0;overflow:hidden}
+ .modal-backdrop .modal-card{width:100%;max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;border-bottom:0;padding-bottom:calc(18px + env(safe-area-inset-bottom));animation-name:tsSheetUp;animation-duration:.32s}
+ .modal-backdrop.is-closing .modal-card{animation:tsSheetDown .17s ease-in both}
+ .modal-backdrop .modal-card::before{content:"";display:block;width:42px;height:5px;border-radius:99px;background:var(--line);margin:-12px auto 12px}
+ .offer-price{padding:14px}
+ .offer-stamp{width:76px;height:76px;flex-basis:76px}
+ .offer-stamp b{font-size:21px}
+ .offer-cd-tiles{gap:6px}
+}
+@keyframes tsSheetUp{from{transform:translateY(100%)}}
+@keyframes tsSheetDown{to{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){
+ .modal-backdrop,.modal-backdrop .modal-card,.modal-backdrop.is-closing,.modal-backdrop.is-closing .modal-card,.offer-stamp,.offer-cd-pulse,.offer-tag.last-day .offer-tag-dot{animation:none}
+ .offer-cd-bar span{transition:none}
+}
+@media print{.offer-cd,.offer-price,.offer-save-pill,.modal-eyebrow{display:none!important}}
