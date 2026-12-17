@@ -5,11 +5,11 @@ require_once __DIR__ . '/includes/past-papers.php';
 require_once __DIR__ . '/includes/paper.php';
 require_once __DIR__ . '/includes/docx.php';
 
-function pp_word_blocked(string $msg): void {
+function pp_word_blocked(string $msg, int $classId = 0): void {
     $base = ''; $pageTitle = 'Word Download (Pro)';
     include __DIR__ . '/includes/header.php';
     echo '<h1>Word Download — Pro</h1><div class="alert err">' . e($msg) . '</div>'
-        . '<p><a class="btn" href="plans.php">Plans dekho / Go Pro</a> '
+        . '<p><a class="btn" href="' . e(go_pro_url($classId)) . '">Plans dekho / Go Pro</a> '
         . '<a class="btn ghost" href="past-papers.php">Past Papers</a></p>';
     include __DIR__ . '/includes/footer.php';
     exit;
@@ -41,12 +41,12 @@ if (!$questions) {
 // Pro entitlement is class ke liye (server-side, form par bharosa nahi).
 if (!has_active_subscription($user, (int)$paper['class_id'])) {
     pp_word_blocked('Word download sirf Pro ke liye hai aur aapke account par ' . $paper['class_label']
-        . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.');
+        . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.', (int)$paper['class_id']);
 }
 
 // Free-limit wali ginti bhi (Pro unlimited hai, ye check Pro ko nahi rokta).
 if (past_paper_download_state($pdo, $user, $paper) !== 'open') {
-    pp_word_blocked('Free account ki past papers wali limit poori ho gayi hai. Go Pro par unlimited papers milenge.');
+    pp_word_blocked('Free account ki past papers wali limit poori ho gayi hai. Go Pro par unlimited papers milenge.', (int)$paper['class_id']);
 }
 
 if (!class_exists('ZipArchive')) {

@@ -170,7 +170,7 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
 
     <div class="pairing-foot"><span class="pairing-info">i</span>
       <span>Free account: <b><?= $freeLimit ?> past papers</b> PDF mein<?php if ($user): ?> (<?= $freeUsed ?>/<?= $freeLimit ?> istemal ho gaye)<?php endif; ?> ·
-      <a href="plans.php"><b>Go Pro</b></a>: unlimited past papers PDF.</span>
+      <a id="pp-gopro" href="<?= e(go_pro_url($classId)) ?>"><b>Go Pro</b></a>: unlimited past papers PDF.</span>
     </div>
   </div>
 </div>
@@ -248,6 +248,7 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
     btn.addEventListener('click', function () {
       classId = parseInt(btn.getAttribute('data-class-id'), 10);
       pillClass.textContent = btn.getAttribute('data-class-label');
+      var gp = document.getElementById('pp-gopro'); if (gp) gp.href = 'plans.php?go=pro&class_id=' + classId;
       show(2);
     });
   });

@@ -4,11 +4,11 @@ require_once __DIR__ . '/includes/docx.php';
 $base = ''; $pageTitle = 'Word Download (Pro)';
 $pdo = db(); $user = current_user();
 
-function word_blocked(string $msg): void {
+function word_blocked(string $msg, int $classId = 0): void {
     global $base, $pageTitle;
     include __DIR__ . '/includes/header.php';
     echo '<h1>Word Download — Pro</h1><div class="alert err">' . e($msg) . '</div>'
-        . '<p><a class="btn" href="plans.php">Plans dekho / Go Pro</a> '
+        . '<p><a class="btn" href="' . e(go_pro_url($classId)) . '">Plans dekho / Go Pro</a> '
         . '<a class="btn ghost" href="login.php">Log in</a></p>';
     include __DIR__ . '/includes/footer.php';
     exit;
@@ -47,7 +47,7 @@ if (!$subject) word_blocked('Subject nahi mila.');
 // Server-side Pro entitlement for this paper's class — never trust the form.
 if (!has_active_subscription($user, (int)$subject['class_id'])) {
     word_blocked('Word download sirf Pro ke liye hai aur aapke account par ' . $subject['class_label']
-        . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.');
+        . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.', (int)$subject['class_id']);
 }
 
 if (!class_exists('ZipArchive')) {

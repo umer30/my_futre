@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **16 Dec 2026**
+> Last updated: **17 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
@@ -495,3 +495,18 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 - **Umer ke steps:** `git pull` -> Ctrl+F5 -> Class 9 -> koi subject ->
   locked chapter par Go Pro: popup khula aur 9th select hona chahiye.
   Guest account se bhi yehi flow check karo.
+
+## Go Pro preselect baqi 5 jaghen — bana diya, user-test pending (17 Dec 2026)
+- Audit ki baqi 5 jaghen bhi `go_pro_url(class_id)` deep link par hain:
+  past-paper view (saaray Go Pro/Word/PDF buttons), complete file bundle
+  (Word button, locked preview, blocked page), pairing scheme (buttons +
+  popup footer, class choose karne par link update), paper Word button
+  (`word_download_form`, make-test/MCQ bank), blocked pages
+  (`download-word.php`, `past-paper-word.php` — class maloom ho to wohi
+  preselect). Past papers popup footer bhi class ke hisaab se update hota hai.
+- Header/dashboard/pricing Go Pro generic rehta hai (class context nahi).
+- `sw.js` cache v24. **Koi SQL nahi.**
+- **Umer ke steps:** pehle PC par ChatGPT walay local changes ka khayal
+  (divergence) — pull se pehle audit/reconcile, phir Ctrl+F5 karke past
+  paper, bundle, pairing aur Word button se Go Pro check karo, popup mein
+  wohi class select honi chahiye.

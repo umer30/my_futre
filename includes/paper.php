@@ -120,7 +120,7 @@ function paper_medium_from_request(): string {
 /** Word (Pro) download button for a generated paper preview. Free/guest see Go Pro. */
 function word_download_form(?array $user, int $classId, string $code, string $medium, bool $answerKey): string {
     if (!$user || !has_active_subscription($user, $classId)) {
-        return '<a class="btn ghost" href="plans.php">Download Word (Pro)</a>';
+        return '<a class="btn ghost" href="' . e(go_pro_url($classId)) . '">Download Word (Pro)</a>';
     }
     return '<form method="post" action="download-word.php" style="display:inline">'
         . csrf_field()

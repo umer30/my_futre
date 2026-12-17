@@ -153,12 +153,12 @@ include __DIR__ . '/includes/header.php';
           <span><b>Log in karke download karo</b><small>Free account par <?= $freeLimit ?> past papers milte hain</small></span>
         </a>
         <?php elseif ($downloadState === 'limit'): ?>
-        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+        <a class="btn amber ppv-download" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" style="margin-bottom:12px">
           <span class="ppv-pdf-badge">PDF</span>
           <span><b>Free limit poori — Go Pro</b><small>Pro par unlimited past papers</small></span>
         </a>
         <?php else: ?>
-        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+        <a class="btn amber ppv-download" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" style="margin-bottom:12px">
           <span class="ppv-pdf-badge">PDF</span>
           <span><b>Ye Pro paper hai — Go Pro</b><small>Is class ki subscription par khulega</small></span>
         </a>
@@ -175,7 +175,7 @@ include __DIR__ . '/includes/header.php';
           </button>
         </form>
         <?php else: ?>
-        <a class="btn ghost ppv-download" href="<?= $user ? 'plans.php' : 'login.php' ?>">
+        <a class="btn ghost ppv-download" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">
           <span class="ppv-pdf-badge ppv-word-badge">DOC</span>
           <span><b>Download Word</b><small>Word sirf Pro par milta hai</small></span>
         </a>
@@ -208,12 +208,12 @@ include __DIR__ . '/includes/header.php';
           <span><b>Log in karke download karo</b><small>Free account par <?= $freeLimit ?> past papers milte hain</small></span>
         </a>
         <?php elseif ($downloadState === 'limit'): ?>
-        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+        <a class="btn amber ppv-download" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" style="margin-bottom:12px">
           <span class="ppv-pdf-badge">PDF</span>
           <span><b>Free limit poori — Go Pro</b><small>Pro par unlimited past papers</small></span>
         </a>
         <?php else: ?>
-        <a class="btn amber ppv-download" href="plans.php" style="margin-bottom:12px">
+        <a class="btn amber ppv-download" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" style="margin-bottom:12px">
           <span class="ppv-pdf-badge">PDF</span>
           <span><b>Ye Pro paper hai — Go Pro</b><small>Is class ki subscription par khulega</small></span>
         </a>
@@ -227,7 +227,7 @@ include __DIR__ . '/includes/header.php';
       <div class="ppv-limit">
         <?php if (!$user): ?>
           <b>Free account:</b> <?= $freeLimit ?> past papers PDF mein.
-          <a href="plans.php"><b>Go Pro</b></a> par unlimited past papers aur Word.
+          <a href="<?= e(go_pro_url((int)$paper['class_id'])) ?>"><b>Go Pro</b></a> par unlimited past papers aur Word.
         <?php elseif ($isProClass): ?>
           <b>Pro active hai</b> is class ke liye — past papers <b>unlimited</b>,
           Word rozana <?= max(1, (int)setting('word_daily_limit', '5')) ?> files.
@@ -237,7 +237,7 @@ include __DIR__ . '/includes/header.php';
         <?php else: ?>
           <b>Free account:</b> <?= $freeLimit ?> past papers mein se <b><?= $freeUsed ?></b> istemal ho gaye,
           <b><?= $freeLeft ?></b> baqi hain. Paper <b>dekhna</b> (preview) limit nahi khaata,
-          sirf PDF/Word download gina jata hai. <a href="plans.php"><b>Go Pro</b></a> par unlimited + Word.
+          sirf PDF/Word download gina jata hai. <a href="<?= e(go_pro_url((int)$paper['class_id'])) ?>"><b>Go Pro</b></a> par unlimited + Word.
         <?php endif; ?>
       </div>
     </section>
@@ -251,7 +251,7 @@ include __DIR__ . '/includes/header.php';
           ka naam<?= $user && !empty($user['logo_path']) ? ' aur logo' : '' ?> aata hai, koi site mark nahi.
         <?php else: ?>
           Free account par paper par site ka mark (FREE SAMPLE) aata hai.
-          <a href="plans.php"><b>Go Pro</b></a> par institute ka naam aur logo lagega, mark hat jayega.
+          <a href="<?= e(go_pro_url((int)$paper['class_id'])) ?>"><b>Go Pro</b></a> par institute ka naam aur logo lagega, mark hat jayega.
         <?php endif; ?>
       </p>
       <?php else: ?>
@@ -286,7 +286,7 @@ include __DIR__ . '/includes/header.php';
         <?php elseif ($downloadState === 'login'): ?>
         <a class="btn red small" href="login.php">Download PDF</a>
         <?php else: ?>
-        <a class="btn amber small" href="plans.php">Download PDF — Go Pro</a>
+        <a class="btn amber small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">Download PDF — Go Pro</a>
         <?php endif; ?>
         <?php if ($hasData && $isProClass): ?>
         <form method="post" action="past-paper-word.php" style="margin:0">
@@ -296,7 +296,7 @@ include __DIR__ . '/includes/header.php';
           <button class="btn ghost small" type="submit">Download Word</button>
         </form>
         <?php elseif ($hasData): ?>
-        <a class="btn ghost small" href="<?= $user ? 'plans.php' : 'login.php' ?>">Download Word — Pro</a>
+        <a class="btn ghost small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">Download Word — Pro</a>
         <?php endif; ?>
       </span>
     </div>
@@ -315,7 +315,7 @@ include __DIR__ . '/includes/header.php';
           <?php else: ?>
           <b>Ye Pro paper hai</b>
           <span>Is class ki subscription lo, phir paper preview aur download dono khul jayenge.</span>
-          <a class="btn amber" href="plans.php">Go Pro</a>
+          <a class="btn amber" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">Go Pro</a>
           <?php endif; ?>
         </div>
       </div>

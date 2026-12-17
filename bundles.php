@@ -4,11 +4,11 @@ require_once __DIR__ . '/includes/docx.php';
 $base = ''; $pageTitle = 'Complete Files';
 $pdo = db(); $user = current_user();
 
-function bundle_blocked(string $msg): void {
+function bundle_blocked(string $msg, int $classId = 0): void {
     global $base, $pageTitle;
     include __DIR__ . '/includes/header.php';
     echo '<h1>Complete Files</h1><div class="alert err">' . e($msg) . '</div>'
-        . '<p><a class="btn" href="plans.php">Plans dekho / Go Pro</a> '
+        . '<p><a class="btn" href="' . e(go_pro_url($classId)) . '">Plans dekho / Go Pro</a> '
         . '<a class="btn ghost" href="bundles.php">Complete Files par wapas</a></p>';
     include __DIR__ . '/includes/footer.php';
     exit;
@@ -61,10 +61,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'word') {
         // Word = Pro only, subject file only (class file print/PDF se lo — bohat bari hoti hai).
         if ($subjectId <= 0) bundle_blocked('Word file sirf subject complete file ki milti hai. Poori class ke liye Print / PDF use karo.');
-        if (!$user) bundle_blocked('Word complete file sirf Pro users ke liye hai. Pehle log in karo.');
+        if (!$user) bundle_blocked('Word complete file sirf Pro users ke liye hai. Pehle log in karo.', (int)$subjects[0]['class_id']);
         $subject = $subjects[0];
         if (!has_active_subscription($user, (int)$subject['class_id'])) {
-            bundle_blocked('Word complete file sirf Pro ke liye hai aur aapke account par ' . $subject['class_label'] . ' ki active subscription nahi hai. Plans se Go Pro karo.');
+            bundle_blocked('Word complete file sirf Pro ke liye hai aur aapke account par ' . $subject['class_label'] . ' ki active subscription nahi hai. Plans se Go Pro karo.', (int)$subject['class_id']);
         }
         if (!class_exists('ZipArchive')) bundle_blocked('Server par PHP ZipArchive extension on nahi hai. XAMPP php.ini mein extension=zip enable karke Apache restart karo.');
         $limit = max(1, (int)setting('word_daily_limit', '5'));
@@ -154,7 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($lockedChapters > 0) {
         echo '<div class="alert" style="margin-top:20px"><b>Free preview:</b> pehle 2 chapters har subject ke dikhaye gaye hain. '
             . $lockedChapters . ' chapters Pro mein unlock hote hain. '
-            . '<a href="plans.php"><b>Go Pro</b></a> karke poori complete file lo.</div>';
+            . '<a href="' . e(go_pro_url((int)($subjects[0]['class_id'] ?? $classId))) . '"><b>Go Pro</b></a> karke poori complete file lo.</div>';
     }
     if ($answerKey && $answerKeys) {
         echo '<div class="bundle-chapter"><h3>MCQ Answer Key</h3>';
@@ -215,7 +215,7 @@ preview milte hain; <b>Pro / Institute members ko poori file</b> aur subject ki 
     <?php if ($pro): ?>
     <button class="btn small ghost" type="submit" name="action" value="word">Word (Pro)</button>
     <?php else: ?>
-    <a class="btn small ghost" href="plans.php">Word (Pro)</a>
+    <a class="btn small ghost" href="<?= e(go_pro_url((int)$cls['id'])) ?>">Word (Pro)</a>
     <?php endif; ?>
   </form>
 <?php endforeach; ?>

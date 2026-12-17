@@ -169,7 +169,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     include __DIR__ . '/includes/header.php';
     echo '<div class="no-print" style="margin:16px 0"><button class="btn" type="button" id="pairing-download-open">Download PDF / Print</button> '
        . '<a class="btn ghost" href="pairing-scheme.php?class_id=' . (int)$subject['class_id'] . '&subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Pairing Scheme par wapas</a>'
-       . ($isPro ? '' : ' <a class="btn amber" href="plans.php">Go Pro — apna naam/logo lagao</a>') . '</div>';
+       . ($isPro ? '' : ' <a class="btn amber" href="' . e(go_pro_url((int)$subject['class_id'])) . '">Go Pro — apna naam/logo lagao</a>') . '</div>';
     echo '<div class="paper pairing-paper" id="pairing-sheet">';
     if (!$isPro) echo '<div class="pairing-watermark" aria-hidden="true">Test Series</div>';
     // Institute header
@@ -424,7 +424,7 @@ marks ki guarantee nahi deti.</div>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
 <input type="hidden" name="medium" value="<?= e($medium) ?>">
 <p><button class="btn" type="submit">Printable sheet kholo<?= $canPrint ? ' (institute naam ke saath)' : ' (site mark ke saath)' ?></button>
-<?php if (!$canPrint): ?> <a class="btn amber" href="plans.php">Go Pro</a><?php endif; ?></p>
+<?php if (!$canPrint): ?> <a class="btn amber" href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro</a><?php endif; ?></p>
 </form>
 <?php endif; ?>
 
@@ -502,7 +502,7 @@ marks ki guarantee nahi deti.</div>
         <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
         <input type="hidden" name="medium" value="<?= e($medium) ?>">
         <p><button class="btn" type="submit">Printable sheet kholo<?= $canPrint ? ' (institute naam ke saath)' : ' (site mark ke saath)' ?></button>
-        <?php if (!$canPrint): ?> <a class="btn amber" href="plans.php">Go Pro</a><?php endif; ?></p>
+        <?php if (!$canPrint): ?> <a class="btn amber" href="<?= e(go_pro_url((int)$subject['class_id'])) ?>">Go Pro</a><?php endif; ?></p>
         </form>
         <?php else: ?>
         <p>Pehle class aur subject chuno.</p>
@@ -512,7 +512,7 @@ marks ki guarantee nahi deti.</div>
 
     <div class="pairing-foot">
       <span class="pairing-info">i</span>
-      <span>Free account: PDF par <b>Test Series</b> ka mark aayega · <a href="plans.php"><b>Go Pro</b></a>:
+      <span>Free account: PDF par <b>Test Series</b> ka mark aayega · <a id="pairing-gopro" href="<?= e(go_pro_url($classId)) ?>"><b>Go Pro</b></a>:
       har scheme par <b>aapke institute ka naam, logo aur address</b>, unlimited PDF.</span>
     </div>
   </div>
@@ -550,6 +550,7 @@ marks ki guarantee nahi deti.</div>
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-class-id');
       pill.textContent = btn.getAttribute('data-class-title') || '';
+      var gp = document.getElementById('pairing-gopro'); if (gp) gp.href = 'plans.php?go=pro&class_id=' + id;
       modal.querySelectorAll('[data-class-subjects]').forEach(function (grid) {
         grid.hidden = grid.getAttribute('data-class-subjects') !== id;
       });
