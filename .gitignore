@@ -8,5 +8,3 @@ uploads/*
 !uploads/past-papers/.htaccess
 !uploads/past-papers/index.html
 *.log
-
-node_modules/
