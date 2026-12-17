@@ -1,4 +1,4 @@
-﻿# STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
+# STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
 > Last updated: **17 Dec 2026**
@@ -58,6 +58,41 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   "user-test pending" notes is verification se superseded hain; asal pending
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
+
+## Admin Chapters page redesign — bana diya, user-test pending (17 Dec 2026)
+- Umer ne kaha `admin/chapters.php` bohat messy hai; Phase 1/2 (Dashboard/
+  Questions/Subjects) wala saaf, compact, data-first style lagaya. Kaam se
+  pehle workspace ki chapters.php GitHub se sync ki (ChatGPT ke AJAX +
+  subject-cards wali version); baqi files remote se barabar theen.
+- Purani 36 subject cards wali grid hata di. Ab Class + Subject dropdown
+  filters (cascade) aur search (`q`, title_en/title_ur LIKE, prepared)
+  ek hi row mein. Table upar hai: No., Chapter (English + Urdu title,
+  Title pending badge), Class — Subject, Group, Access (Free/Pro pill),
+  Sawal count, actions; result count "X of 468 chapters", empty state saaf.
+- Add/Edit form sirf button par side drawer mein (overlay, Esc, focus trap,
+  focus wapas opener par). Filter wala subject Add drawer mein preselect;
+  edit/save/delete/move ke baad wohi filtered list par wapas
+  (return_query whitelisted: class_id/subject_id/q).
+- Reorder Up/Down barqarar hai (number swap, transaction), delete guard
+  barqarar hai (sawal hon to chapter delete nahi), Sawal link seedha
+  `questions.php?chapter_id=` par jata hai.
+- forms-pro: labels `for`, inline errors `aria-describedby` +
+  `aria-invalid`, error summary links, pehle error par focus, server
+  validation (subject maujood, number 1-999, English title lazmi,
+  duplicate number) par input preserve, double-submit disable (drawer
+  form + Up/Down/Delete), wazeh labels ("Save chapter"/"Update chapter").
+  Motion tokens + reduced-motion pehle se admin scope mein; dark mode
+  CSS variables se.
+- PHP logic/CSRF/field names barqarar (sirf naye GET `class_id`/`q` filter
+  aur hidden `return_query` add hue); AJAX JSON response server par
+  barqarar hai lekin page ab native submit hai (Questions/Subjects ki
+  tarah) — `admin-ajax.js` mein `initChapters()` add, purana cards/modal
+  wala chapters code hata diya, classes ke hooks nahi chhue.
+- `sw.js` CACHE_VERSION v31. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` → Ctrl+F5 → Admin > Chapters: class/
+  subject filter + search ek row, Add Chapter drawer (filter subject
+  preselect), ek Edit, ek ghalat submit (khaali title) par inline error +
+  input preserve, Up/Down reorder, Sawal link aur delete confirm check karo.
 
 ## Admin Subjects page redesign — bana diya, user-test pending (17 Dec 2026)
 - Umer ne `admin/subjects.php` ka design acha karne ko kaha; Phase 1/2 wala

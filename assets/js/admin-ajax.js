@@ -43,19 +43,6 @@
   let selectedClass = 'all';
   let selectedSubject = new URLSearchParams(location.search).get('subject_id') || '0';
   function applyClassFilter(){
-  if(pageName==='chapters.php'){
-      const cards=[...main.querySelectorAll('[data-subject-filter]')];
-      const rows=[...main.querySelectorAll('tr[data-chapter-subject]')];
-      rows.forEach(row=>{row.hidden=selectedSubject!=='0'&&row.dataset.chapterSubject!==selectedSubject;});
-      cards.forEach(card=>card.classList.toggle('is-selected',card.dataset.subjectFilter===selectedSubject));
-      const active=cards.find(card=>card.dataset.subjectFilter===selectedSubject);
-      const label=active?.querySelector('strong')?.textContent||'All Subjects';
-      const title=main.querySelector('#chapter-list-title'); const hint=main.querySelector('#chapter-list-hint');
-      const visible=rows.filter(row=>!row.hidden).length;
-      if(title) title.textContent=selectedSubject==='0'?'All Chapters':label+' Chapters';
-      if(hint) hint.textContent=visible+' chapters listed';
-      return;
-    }
     if(pageName!=='subjects.php') return;
     const cards=[...main.querySelectorAll('[data-class-filter]')];
     const rows=[...main.querySelectorAll('tr[data-subject-class]')];
@@ -69,21 +56,6 @@
     if(title) title.textContent=selectedClass==='all'?'All Subjects':label+' Subjects';
     if(count) count.textContent=visible+' subjects';
   }
-  if(pageName==='chapters.php'){
-    main.querySelectorAll('[data-subject-filter]').forEach(card=>card.addEventListener('click',()=>{
-      selectedSubject=card.dataset.subjectFilter; applyClassFilter();
-    }));
-    applyClassFilter();
-    const addChapter=main.querySelector('#chapter-add-button');
-    const source=main.querySelector('.chapter-edit-source');
-    if(addChapter&&source){
-      const fresh=source.cloneNode(true); fresh.querySelector('input[name="action"]').value='add'; fresh.querySelector('input[name="id"]')?.remove();
-      const submit=fresh.querySelector('button[type="submit"],button:not([type])'); if(submit)submit.textContent='Save chapter';
-      addChapter.addEventListener('click',()=>{const form=fresh.cloneNode(true);if(selectedSubject!=='0'){const s=form.querySelector('select[name="subject_id"]');if(s)s.value=selectedSubject;}openModal(form,'Add chapter');});
-      source.remove();
-    }
-  }
-
   // Questions page (Phase 2): server-side filters/search/pagination,
   // Add/Edit side drawer, inline validation. Form native submit hota hai
   // (CSRF + flash + input-preserve server par), is liye neeche wala AJAX
@@ -308,7 +280,107 @@
   }
   if(pageName==='subjects.php') initSubjects();
 
-  const originalForm = (pageName==='questions.php'||pageName==='subjects.php') ? null : main.querySelector('form[method="post"]');
+  // Chapters page: server-side class/subject filter + search, Add/Edit
+  // side drawer, inline validation, native submit (CSRF + flash +
+  // input-preserve). Move/Delete bhi native hain, sirf double-submit rukta hai.
+  function initChapters(){
+    const drawer=main.querySelector('#chapter-drawer');
+    const overlay=main.querySelector('#chapter-drawer-overlay');
+    const form=main.querySelector('#chapter-form');
+    const addBtn=main.querySelector('#chapter-add-button');
+    if(!drawer||!form)return;
+    let opener=null;
+    // Filter cascade: Class -> Subject options
+    const classSel=main.querySelector('#filter-class');
+    const subjectSel=main.querySelector('#filter-subject');
+    function cascade(reset){
+      if(!classSel||!subjectSel)return;
+      [...subjectSel.options].forEach(o=>{
+        o.hidden=o.value!=='0'&&classSel.value!=='0'&&o.dataset.classId!==classSel.value;
+      });
+      if(reset&&subjectSel.selectedOptions[0]?.hidden)subjectSel.value='0';
+    }
+    classSel?.addEventListener('change',()=>cascade(true));
+    cascade(false);
+    function clearErrors(){
+      form.querySelectorAll('.admin-field-error').forEach(el=>{el.hidden=true;el.textContent='';});
+      form.querySelectorAll('[aria-invalid="true"]').forEach(el=>el.removeAttribute('aria-invalid'));
+      form.querySelector('.admin-form-summary')?.remove();
+    }
+    function setError(fieldId,errorId,message){
+      const field=form.querySelector('#'+fieldId);
+      const err=form.querySelector('#'+errorId);
+      if(err){err.textContent=message;err.hidden=false;}
+      if(field){field.setAttribute('aria-invalid','true');
+        const d=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+        if(!d.includes(errorId))d.push(errorId);
+        field.setAttribute('aria-describedby',d.join(' '));}
+      return field;
+    }
+    function openDrawer(from){
+      opener=from||addBtn;
+      drawer.hidden=false; if(overlay)overlay.hidden=false;
+      document.body.classList.add('admin-drawer-open');
+      (form.querySelector('[aria-invalid="true"]')||form.querySelector('#ch-subject-id'))?.focus();
+    }
+    function closeDrawer(){
+      drawer.hidden=true; if(overlay)overlay.hidden=true;
+      document.body.classList.remove('admin-drawer-open');
+      opener?.focus();
+    }
+    addBtn?.addEventListener('click',()=>{
+      clearErrors();
+      form.querySelector('input[name="action"]').value='add';
+      form.querySelector('input[name="id"]')?.remove();
+      const subject=form.querySelector('#ch-subject-id');
+      if(subject)subject.value=subjectSel?.value||'0';
+      ['#ch-number','#ch-title-en','#ch-title-ur'].forEach(sel=>{
+        const el=form.querySelector(sel); if(el)el.value='';
+      });
+      const group=form.querySelector('#ch-syllabus-group'); if(group)group.value='';
+      const free=form.querySelector('#ch-is-free'); if(free)free.checked=false;
+      const title=drawer.querySelector('#chapter-drawer-title'); if(title)title.textContent='Add chapter';
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){submit.disabled=false;submit.textContent='Save chapter';}
+      openDrawer(addBtn);
+    });
+    drawer.querySelectorAll('[data-drawer-close]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();closeDrawer();}));
+    overlay?.addEventListener('click',closeDrawer);
+    document.addEventListener('keydown',e=>{
+      if(drawer.hidden)return;
+      if(e.key==='Escape'){closeDrawer();return;}
+      if(e.key!=='Tab')return;
+      const f=[...drawer.querySelectorAll('a[href],button:not([disabled]),input:not([type="hidden"]),select,textarea')].filter(el=>!el.hidden&&el.offsetParent!==null);
+      if(!f.length)return;
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
+    if(!drawer.hidden)openDrawer(addBtn);
+    form.addEventListener('submit',e=>{
+      clearErrors();
+      let firstBad=null; const markBad=f=>{if(!firstBad)firstBad=f;};
+      const subject=form.querySelector('#ch-subject-id');
+      if(!subject||subject.value==='0')markBad(setError('ch-subject-id','ch-subject-id-error','Subject select karo.'));
+      const number=parseInt(form.querySelector('#ch-number')?.value||'',10);
+      if(!(number>=1)||number>999)markBad(setError('ch-number','ch-number-error','Chapter number 1 se 999 ke darmiyan rakho.'));
+      if(!(form.querySelector('#ch-title-en')?.value.trim()))markBad(setError('ch-title-en','ch-title-en-error','Chapter ka English title likho.'));
+      if(firstBad){e.preventDefault();firstBad.focus();return;}
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){submit.disabled=true;submit.textContent='Saving…';}
+    });
+    // Move/Delete: double-submit rokna, label wohi rahe (Up/Down/Delete)
+    main.querySelectorAll('form[method="post"]').forEach(f=>{
+      if(f===form)return;
+      f.addEventListener('submit',()=>{
+        const submit=f.querySelector('button[type="submit"]');
+        if(submit)submit.disabled=true;
+      });
+    });
+  }
+  if(pageName==='chapters.php') initChapters();
+
+  const originalForm = (pageName==='questions.php'||pageName==='subjects.php'||pageName==='chapters.php') ? null : main.querySelector('form[method="post"]');
   if(originalForm){
     const oldFormHeading = originalForm.previousElementSibling;
     if(oldFormHeading && /^H2$/.test(oldFormHeading.tagName)) oldFormHeading.remove();
@@ -367,7 +439,7 @@
   }
 
   main.addEventListener('click',async e=>{
-    if(pageName==='questions.php'||pageName==='subjects.php') return;
+    if(pageName==='questions.php'||pageName==='subjects.php'||pageName==='chapters.php') return;
     const editLink=e.target.closest('a[href*="edit="]');
     if(!editLink)return;
     e.preventDefault();
@@ -385,7 +457,7 @@
   });
 
   document.addEventListener('submit',async e=>{
-    if(pageName==='questions.php'||pageName==='subjects.php') return;
+    if(pageName==='questions.php'||pageName==='subjects.php'||pageName==='chapters.php') return;
     const form=e.target.closest('form[method="post"]');
     if(!form)return;
     e.preventDefault();
