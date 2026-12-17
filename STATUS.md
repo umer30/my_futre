@@ -59,6 +59,35 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Dashboard tartib (Design review Phase 3) — bana diya, user-test pending (17 Dec 2026)
+- Review mein mila: dashboard ~5200px lamba tha. 7 alag rang ke bare banners
+  ek ke neeche ek thay, "Apna test banao" baqi sab ke barabar tha, aur
+  paper ka naam/logo set karne wala form sab se neeche tha.
+- **Nayi tartib (`dashboard.php`):** hero waisa hi → branding adhoori ho
+  (institute naam ya logo nahi) to setup card "Branding set karo" → "Apna test
+  banao" bara card + Recent papers (aakhri 4, Word download) → Choose a class →
+  Tools: 8 ek jaisi tiles (Ready Tests, MCQ Bank, Complete Files, Past Papers,
+  Pairing Scheme, Test Schedule, E-Sheet, Support chat) → "Mera account" tabs.
+- **Tabs (naya `assets/js/dashboard.js`):** Branding | Papers | Plan & payments
+  | Institute | Referral. Branding adhoori ho to Branding tab khula, warna
+  Papers. Arrow/Home/End keys, `#acc-plan` jaisa link seedha us tab par. JS na ho
+  to saare panels ek ke neeche ek (har panel ka apna heading).
+- **Branding tab:** form 2 columns mein, saath "Paper ke upar aise dikhega"
+  live preview (naam/shehar/phone/logo likhte hi). Form fields, POST, CSRF aur
+  join-code form bilkul wahi; sirf labels ko `for`/`id` diye.
+- Mobile par hero ke 3 stats ek row mein (pehle 3 bare cards ek ke neeche ek).
+- Purane banner CSS (`.dash-banner*`, `.banner-*`) hata diye (sirf dashboard
+  mein use thay). `sw.js` v34 (dashboard.js precache). **Koi SQL nahi.**
+- Verify (headless Edge): dashboard 390/768/1024/1440 par overflow 0, desktop
+  page ~5200 → ~3000px; tab click/arrow/End, setup link (Branding tab + Name par
+  focus), live preview, admin view, `#acc-plan` deep link, JS-off fallback check
+  kiye; 26 pages × 5 widths overflow 0; design detector saaf.
+- **Umer ke steps:** `git pull` → Ctrl+F5 → Dashboard kholo. Institute naam/logo
+  khali ho to upar amber card; "Branding set karo" se form khule. Naam likho to
+  preview badle; Save profile karo, flash aaye aur card gayab ho. Tabs badal kar
+  Plan & payments, Institute (join code), Referral check karo. Recent papers ka
+  Word button chalao.
+
 ## Accessibility (Design review Phase 2) — bana diya, user-test pending (17 Dec 2026)
 - Mobile audit (25 pages, 390px, touch emulation) mein ~55 qisam ke tap targets
   44px se chhote thay: Menu button, footer links/pills, breadcrumb, `.btn.small`,

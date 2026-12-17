@@ -478,27 +478,71 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .dash-class-big{font-size:42px;font-weight:900;color:var(--blue);line-height:1}
 .dash-class-card h3{margin:10px 0 2px}.dash-class-card p{color:var(--muted);margin:0 0 14px;font-size:14px}
 .dash-class-link{color:var(--blue2);font-weight:700;font-size:14px}
-.dash-banners{display:flex;flex-direction:column;gap:16px;margin-top:26px}
-.dash-banner{display:flex;align-items:center;gap:20px;border-radius:20px;padding:24px 26px;text-decoration:none!important;box-shadow:var(--shadow-sm);transition:.15s}
-.dash-banner:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.dash-banner h3{margin:0 0 4px;font-size:23px}
-.dash-banner p{margin:0 0 10px;font-size:15px}
-.dash-banner-ic{width:64px;height:64px;border-radius:16px;background:rgba(255,255,255,.92);display:inline-flex;align-items:center;justify-content:center;font-size:30px;flex:none}
-.dash-banner-body{flex:1;min-width:0}
+/* Dashboard tartib (Design review Phase 3): branding setup card, "Apna test banao" + recent papers, ek jaisi tools tiles, account tabs */
 .dash-tag{font-size:11px;font-weight:900;background:#F59E0B;color:#451A03;border-radius:99px;padding:2px 9px;vertical-align:middle}
-.dash-chips{display:flex;gap:7px;flex-wrap:wrap}
-.dash-chips i{font-style:normal;font-size:12.5px;font-weight:700;border:1px solid rgba(127,150,180,.45);border-radius:99px;padding:2px 11px}
-.dash-banner-cta{background:#fff;color:#0B1F3A;font-weight:800;border-radius:12px;padding:12px 20px;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.15)}
-.banner-navy{background:linear-gradient(120deg,#0B1F3A,#1D4ED8);color:#fff}.banner-navy h3{color:#fff}.banner-navy p{color:#BFDBFE}
-.banner-green{background:linear-gradient(120deg,#ECFDF5,#FEF9E7);border:1px solid var(--line)}.banner-green .dash-banner-cta{background:linear-gradient(90deg,#047857,#059669);color:#fff}
-.banner-teal{background:linear-gradient(120deg,#0B1F3A,#0F766E);color:#fff}.banner-teal h3{color:#fff}.banner-teal p{color:#CCFBF1}.banner-teal .dash-banner-cta{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#451A03}
-.banner-pink{background:linear-gradient(120deg,#FFF7ED,#FDF2F8);border:1px solid var(--line)}.banner-pink .dash-banner-cta{background:linear-gradient(90deg,#DB2777,#E11D63);color:#fff}
-.banner-light{background:var(--card);border:1px solid var(--line)}.banner-light .dash-banner-cta{background:var(--blue);color:#fff}
-.banner-emerald{background:linear-gradient(120deg,#064E3B,#059669);color:#fff}.banner-emerald h3{color:#fff}.banner-emerald p{color:#D1FAE5}.banner-emerald .dash-banner-cta{background:#fff;color:#064E3B}
-.banner-indigo{background:linear-gradient(120deg,#1E1B4B,#0F766E);color:#fff}.banner-indigo h3{color:#fff}.banner-indigo p{color:#E0E7FF}.banner-indigo .dash-banner-cta{background:linear-gradient(90deg,#F59E0B,#FBBF24);color:#451A03}
-html[data-theme="dark"] .banner-green,html[data-theme="dark"] .banner-pink{background:var(--card)}
-@media (max-width:900px){.dash-class-grid{grid-template-columns:repeat(2,1fr)}.dash-stats{grid-template-columns:1fr}.dash-banner{flex-wrap:wrap}.dash-inst{font-size:27px}}
-@media (max-width:520px){.dash-class-grid{grid-template-columns:1fr}.dash-hero{padding:20px}.dash-banner-cta{width:100%;text-align:center}}
+.dash-setup{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:18px;padding:18px 22px}
+html[data-theme="dark"] .dash-setup{background:var(--card);border-color:#92400E}
+.dash-setup-ic{width:52px;height:52px;border-radius:14px;background:#FEF3C7;display:inline-flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.dash-setup-body{flex:1;min-width:220px}
+.dash-setup h2{margin:0 0 4px;font-size:19px}
+.dash-setup p{margin:0;color:var(--muted)}
+.dash-start{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.dash-primary{display:flex;flex-direction:column;align-items:flex-start;gap:14px;border-radius:20px;padding:26px;background:linear-gradient(120deg,#0B1F3A,#1D4ED8);color:#fff;text-decoration:none!important;box-shadow:var(--shadow-sm);transition:.15s}
+.dash-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.dash-primary-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.92);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:26px}
+.dash-primary h2{color:#fff;margin:0 0 6px;font-size:26px}
+.dash-primary p{margin:0;color:#BFDBFE;font-size:15.5px;max-width:46ch}
+.dash-primary-meta{display:block;margin-top:10px;color:#DBEAFE;font-size:13.5px;font-weight:700}
+.dash-primary-cta{margin-top:auto;background:#fff;color:var(--navy);font-weight:800;border-radius:12px;padding:12px 20px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.dash-recent{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow-sm)}
+.dash-recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.dash-recent-head h2{margin:0;font-size:19px}
+.dash-recent-head a{font-weight:700;font-size:14px}
+.dash-recent-list{list-style:none;margin:8px 0 0;padding:0}
+.dash-recent-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.dash-recent-list li:first-child{border-top:0}
+.dash-recent-main{min-width:0}
+.dash-recent-main b{display:block;color:var(--navy)}
+.dash-recent-main small{color:var(--muted);font-size:13px}
+.dash-code{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.dash-recent form{margin:0;flex:none}
+.dash-empty{color:var(--muted)}
+.dash-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.dash-tool{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none!important;color:var(--ink);box-shadow:var(--shadow-sm);transition:.15s}
+.dash-tool:hover{border-color:var(--bright);box-shadow:var(--shadow);transform:translateY(-2px)}
+.dash-tool h3{margin:0 0 4px;font-size:16.5px;color:var(--navy)}
+.dash-tool p{margin:0;color:var(--muted);font-size:14px;line-height:1.45}
+.dash-tool-ic{width:44px;height:44px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;font-size:21px;flex:none}
+.t-blue{background:#DBEAFE}.t-indigo{background:#E0E7FF}.t-green{background:#DCFCE7}.t-emerald{background:#D1FAE5}.t-violet{background:#EDE9FE}.t-teal{background:#CCFBF1}.t-pink{background:#FCE7F3}.t-amber{background:#FEF3C7}
+html[data-theme="dark"] .dash-tool-ic{background:rgba(255,255,255,.08)}
+.dash-admin-links{margin:14px 0 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);font-weight:700}
+.dash-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.dash-tabs [role=tab]{font:inherit;font-weight:700;font-size:14.5px;background:var(--card);border:1px solid var(--line);color:var(--navy);border-radius:99px;padding:8px 18px;cursor:pointer}
+.dash-tabs [role=tab][aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.dash-tabpanel{margin:0 0 16px}
+.dash-tabpanel-title{margin-top:0}
+.dash-tabpanel h4{margin:18px 0 0;color:var(--navy)}
+.dash-tabpanel table{margin:10px 0}
+/* Tabs chal rahe hon to panel ka heading sirf screen reader ke liye (tab ka naam wahi kaam karta hai) */
+.dash-account.is-tabbed .dash-tabpanel-title{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.dash-account.is-tabbed .dash-tabpanel-title+h4{margin-top:0}
+.dash-brand{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.dash-brand-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.dash-brand-form label{margin-top:10px}
+.dash-brand-full{grid-column:1/-1}
+.dash-brand-preview{position:sticky;top:90px;background:var(--bg);border:1px dashed var(--line);border-radius:16px;padding:16px}
+.dash-brand-preview-label{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+/* Paper ka header hamesha safed kaghaz par (dark mode mein bhi), bilkul print jaisa */
+.dash-brand-head{display:flex;gap:12px;align-items:center;background:#fff;color:#0B2A4A;border-bottom:2.5px solid #0B2A4A;padding:14px 12px;font-family:Arial,Helvetica,sans-serif}
+.dash-brand-head b{display:block;font-size:19px;font-weight:900;line-height:1.2;overflow-wrap:anywhere}
+.dash-brand-head small{display:block;color:#334155;font-size:12.5px;margin-top:3px}
+.dash-brand-logo{width:52px;height:52px;flex:none;border:1.5px dashed #94A3B8;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;color:#64748B;overflow:hidden}
+.dash-brand-logo img{width:100%;height:100%;object-fit:contain}
+@media (max-width:1020px){.dash-tools{grid-template-columns:repeat(2,minmax(0,1fr))}.dash-start{grid-template-columns:1fr}.dash-brand{grid-template-columns:1fr}.dash-brand-preview{position:static;order:-1}}
+@media (max-width:900px){.dash-class-grid{grid-template-columns:repeat(2,1fr)}.dash-inst{font-size:27px}}
+/* Mobile: teen stats ek ke neeche poori screen le lete thay; ab 3 chhote columns */
+@media (max-width:760px){.dash-stats{gap:8px;margin-top:18px}.dash-stat{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.dash-stat-ic{width:36px;height:36px;font-size:17px;border-radius:10px}.dash-stat b{display:block;font-size:22px}.dash-stat>span:last-child{font-size:13px;line-height:1.3}}
+@media (max-width:560px){.dash-class-grid{grid-template-columns:1fr}.dash-hero{padding:20px}.dash-tools{grid-template-columns:1fr}.dash-tool{flex-direction:row;align-items:flex-start}.dash-brand-form{grid-template-columns:1fr}.dash-primary{padding:22px}.dash-primary-cta{align-self:stretch;text-align:center}.dash-setup .btn{width:100%;justify-content:center}}
 
 /* Plans page + Go Pro popup (16 Dec 2026) */
 .plans-head{max-width:720px}
@@ -1196,5 +1240,5 @@ body.admin-body .admin-row-actions a{display:inline-block;padding:4px 6px}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .making-spinner{animation-duration:1.6s!important;animation-iteration-count:infinite!important}
- .class-card:hover,.resource-card:hover,.subject-card:hover,.dash-class-card:hover,.dash-banner:hover,.pairing-class-card:hover,.pairing-subject-card:hover{transform:none}
+ .class-card:hover,.resource-card:hover,.subject-card:hover,.dash-class-card:hover,.dash-primary:hover,.dash-tool:hover,.pairing-class-card:hover,.pairing-subject-card:hover{transform:none}
 }

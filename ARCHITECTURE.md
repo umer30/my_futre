@@ -33,6 +33,8 @@ my_futre/
 │   └── referral.php       # referral commission/payout helpers
 ├── assets/css/style.css   # poora design system
 ├── assets/js/pwa.js       # service worker register + install prompt
+├── assets/js/paper-fit.js # board paper ko A4 rakh kar screen mein scale (zoom)
+├── assets/js/dashboard.js # dashboard "Mera account" tabs + branding preview
 ├── assets/icons/icon.php  # GD se PNG icon generate (192/512/180, maskable)
 ├── database/*.sql         # schema + seeds + updates (DATABASE.md dekho)
 ├── manifest.webmanifest / sw.js / offline.html

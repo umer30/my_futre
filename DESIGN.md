@@ -65,6 +65,12 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   icon tile, subject-count pill, circular chevron.
 - **Chapter/test cards:** 2 columns, pale-blue number square, title, grey meta,
   right par green Free pill + blue View, ya amber Pro pill + locked Go Pro.
+- **Dashboard (`dashboard.php`) ki tartib:** hero (naam/logo, plan, stats) →
+  branding adhoori ho to amber setup card ("Branding set karo") → "Apna test
+  banao" navy card + Recent papers (aakhri 4, Word button) → classes → Tools
+  (8 ek jaisi white tiles, tinted icon chip, 4/2/1 columns) → "Mera account"
+  tabs (Branding + live paper-header preview, Papers, Plan & payments,
+  Institute, Referral). Naya tool = nayi tile, alag rang ka bara banner nahi.
 - **Buttons:** semibold, 8–12px radius; primary solid blue, ghost/bordered,
   small variant. Pills sirf badges/Free demo/announcement CTA ke liye.
 - **Forms:** inputs 10px radius, pale border, focus ring; labels small semibold navy.
