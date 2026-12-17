@@ -59,6 +59,38 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Admin UI redesign Phase 2 (Questions page) — bana diya, user-test pending (17 Dec 2026)
+- Class / Subject / Chapter / Type dropdown filters + search (`q`, text_en/text_ur
+  LIKE, prepared) ek hi filter row mein; purani class cards aur subject chips
+  hata diye. Class -> Subject -> Chapter options cascade hote hain.
+- Table upar hai, **50 per page** server-side pagination (COUNT + LIMIT/OFFSET),
+  result count "X–Y of Z", Previous/Next + page numbers, filters har link mein
+  preserve hote hain. Purani LIMIT 500 wali list khatam.
+- Add/Edit form sirf button par **side drawer** mein khulta hai (overlay, Esc,
+  focus trap, focus wapas opener par). Edit link wohi filtered page par drawer
+  khula laata hai; save/delete ke baad wohi filter/page par wapas (return_query
+  whitelisted params).
+- forms-pro: labels `for` ke saath, inline errors `aria-describedby` +
+  `aria-invalid`, error summary links, pehle error par focus, server validation
+  par input preserve (drawer khula, values waisay hi), double-submit disable,
+  wazeh button labels ("Save question" / "Update question"), autocomplete off,
+  marks par inputmode decimal. MCQ options fieldset mein, type MCQ na ho to
+  chhup jate hain.
+- Motion tokens (`--admin-motion-fast` 150ms, `--admin-motion-ui` 200ms,
+  transform/opacity only) + `prefers-reduced-motion` query. Design tokens
+  CSS variables mein hi hain; koi Tailwind/Framer framework ya CDN nahi.
+- PHP logic/CSRF/queries/field names barqarar (sirf naye GET `q`/`page` aur
+  hidden `return_query` add hue). `admin-ajax.js` ke baqi pages (classes/
+  subjects/chapters) ke hooks nahi chhue; Questions par purana dead card code
+  aur JSON-expecting AJAX intercept hata diya (PHP redirect deta tha, is liye
+  woh intercept toast error deta tha) — ab native submit hai. Modal/toast ki
+  CSS pehle thi hi nahi, woh bhi admin scope mein add kar di.
+- `sw.js` CACHE_VERSION v29. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` → Ctrl+F5 → Admin > Questions: filters ek row,
+  search, pagination, Add Question drawer, ek Edit, ek ghalat submit (khaali
+  sawal) par inline error + input preserve check karo. "next" kaho to baqi
+  admin pages par wohi style.
+
 ## Admin UI redesign Phase 1 (layout + dashboard) — bana diya, user-test pending (17 Dec 2026)
 - Sirf layout + dashboard; baqi admin pages ko naya layout mil gaya hai lekin
   un ka content redesign aglay phases mein hoga ("next" = Questions page).

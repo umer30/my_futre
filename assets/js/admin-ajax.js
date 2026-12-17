@@ -41,53 +41,8 @@
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)closeModal();});
 
   let selectedClass = 'all';
-  let questionClass = '0';
-  let questionSubject = '0';
   let selectedSubject = new URLSearchParams(location.search).get('subject_id') || '0';
   function applyClassFilter(){
-    if(pageName==='questions.php'){
-      const rows=[...main.querySelectorAll('tr[data-question-class-id]')];
-      rows.forEach(row=>{row.hidden=(questionClass!=='0'&&row.dataset.questionClassId!==questionClass)||(questionSubject!=='0'&&row.dataset.questionSubjectId!==questionSubject);});
-      main.querySelectorAll('[data-question-class]').forEach(card=>card.classList.toggle('is-selected',card.dataset.questionClass===questionClass));
-      main.querySelectorAll('[data-question-subject]').forEach(card=>{
-        card.hidden=questionClass!=='0'&&card.dataset.questionSubject!=='0'&&card.dataset.subjectClass!==questionClass;
-        card.classList.toggle('is-selected',card.dataset.questionSubject===questionSubject);
-      });
-      const active=main.querySelector('[data-question-subject="'+questionSubject+'"]');
-      const title=main.querySelector('#question-list-title'), count=main.querySelector('#question-list-count');
-      const visible=rows.filter(row=>!row.hidden).length;
-      if(title)title.textContent=questionSubject!=='0'?(active?.textContent.trim()||'Subject')+' — Questions':questionClass!=='0'?'Class Questions':'All Questions';
-      if(count)count.textContent=visible+' questions shown (maximum 500)';
-      return;
-    }
-    if(pageName==='questions.php'){
-    main.querySelectorAll('[data-question-class]').forEach(card=>card.addEventListener('click',()=>{
-      questionClass=card.dataset.questionClass; questionSubject='0'; applyClassFilter();
-      const cs=main.querySelector('select[name="class_id"]');if(cs)cs.value=questionClass;
-      const ss=main.querySelector('select[name="subject_id"]');if(ss)ss.value='0';
-    }));
-    main.querySelectorAll('[data-question-subject]').forEach(card=>card.addEventListener('click',()=>{
-      questionSubject=card.dataset.questionSubject;
-      if(questionSubject!=='0'){const parent=card.dataset.subjectClass;if(parent)questionClass=parent;}
-      applyClassFilter();
-    }));
-    applyClassFilter();
-    const add=main.querySelector('#question-add-button'), source=main.querySelector('form[method="post"]');
-    if(add&&source){
-      const template=source.cloneNode(true);
-      add.addEventListener('click',()=>{
-        const form=template.cloneNode(true);
-        form.querySelector('input[name="action"]').value='add';form.querySelector('input[name="id"]')?.remove();
-        form.querySelectorAll('textarea,input:not([type="hidden"]):not([type="checkbox"]),select').forEach(el=>{
-          if(el.name==='marks')el.value='1';else if(el.name==='type')el.value='mcq';else if(el.name==='correct_option')el.value='A';else if(el.name.startsWith('opt_')||el.name==='text_en'||el.name==='text_ur')el.value='';
-        });
-        const checkbox=form.querySelector('[name="is_exercise"]');if(checkbox)checkbox.checked=false;
-        const submit=form.querySelector('button[type="submit"],button:not([type])');if(submit)submit.textContent='Save question';
-        openModal(form,'Add question');
-      });
-      source.remove();main.querySelector('.question-form-heading')?.remove();
-    }
-  }
   if(pageName==='chapters.php'){
       const cards=[...main.querySelectorAll('[data-subject-filter]')];
       const rows=[...main.querySelectorAll('tr[data-chapter-subject]')];
@@ -135,6 +90,145 @@
     }));
     applyClassFilter();
   }
+
+  // Questions page (Phase 2): server-side filters/search/pagination,
+  // Add/Edit side drawer, inline validation. Form native submit hota hai
+  // (CSRF + flash + input-preserve server par), is liye neeche wala AJAX
+  // submit/edit intercept is page par nahi chalta.
+  function initQuestions(){
+    const drawer = main.querySelector('#question-drawer');
+    const overlay = main.querySelector('#question-drawer-overlay');
+    const form = main.querySelector('#question-form');
+    const addBtn = main.querySelector('#question-add-button');
+    if(!drawer || !form) return;
+    let opener = null;
+
+    // Filter cascade: Class -> Subject -> Chapter options
+    const classSel = main.querySelector('#filter-class');
+    const subjectSel = main.querySelector('#filter-subject');
+    const chapterSel = main.querySelector('#filter-chapter');
+    function cascade(reset){
+      if(!classSel || !subjectSel || !chapterSel) return;
+      [...subjectSel.options].forEach(o=>{
+        o.hidden = o.value!=='0' && classSel.value!=='0' && o.dataset.classId!==classSel.value;
+      });
+      if(reset && subjectSel.selectedOptions[0]?.hidden) subjectSel.value='0';
+      [...chapterSel.options].forEach(o=>{
+        o.hidden = o.value!=='0' && (
+          (subjectSel.value!=='0' && o.dataset.subjectId!==subjectSel.value) ||
+          (subjectSel.value==='0' && classSel.value!=='0' && o.dataset.classId!==classSel.value));
+      });
+      if(reset && chapterSel.selectedOptions[0]?.hidden) chapterSel.value='0';
+    }
+    classSel?.addEventListener('change',()=>cascade(true));
+    subjectSel?.addEventListener('change',()=>cascade(true));
+    cascade(false);
+
+    const typeSel = form.querySelector('#q-type');
+    const mcqBox = form.querySelector('#mcq-options');
+    function toggleMcq(){ if(mcqBox) mcqBox.hidden = typeSel?.value !== 'mcq'; }
+    typeSel?.addEventListener('change',toggleMcq);
+    toggleMcq();
+
+    function clearErrors(){
+      form.querySelectorAll('.admin-field-error').forEach(p=>{p.hidden=true;p.textContent='';});
+      form.querySelectorAll('[aria-invalid="true"]').forEach(el=>el.removeAttribute('aria-invalid'));
+      form.querySelector('.admin-form-summary')?.remove();
+    }
+    function setError(fieldId, errorId, message){
+      const field = form.querySelector('#'+fieldId);
+      const err = form.querySelector('#'+errorId);
+      if(err){ err.textContent=message; err.hidden=false; }
+      if(field){
+        field.setAttribute('aria-invalid','true');
+        const described = (field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+        if(!described.includes(errorId)) described.push(errorId);
+        field.setAttribute('aria-describedby',described.join(' '));
+      }
+      return field;
+    }
+    function openDrawer(from){
+      opener = from || addBtn;
+      drawer.hidden = false;
+      if(overlay) overlay.hidden = false;
+      document.body.classList.add('admin-drawer-open');
+      const firstError = form.querySelector('[aria-invalid="true"]');
+      (firstError || form.querySelector('#q-chapter-id'))?.focus();
+    }
+    function closeDrawer(){
+      drawer.hidden = true;
+      if(overlay) overlay.hidden = true;
+      document.body.classList.remove('admin-drawer-open');
+      opener?.focus();
+    }
+    addBtn?.addEventListener('click',()=>{
+      clearErrors();
+      form.querySelector('input[name="action"]').value='add';
+      form.querySelector('input[name="id"]')?.remove();
+      form.querySelectorAll('textarea,input:not([type="hidden"]):not([type="checkbox"]),select').forEach(el=>{
+        if(el.name==='marks') el.value='1';
+        else if(el.name==='type') el.value='mcq';
+        else if(el.name==='correct_option') el.value='A';
+        else if(el.name==='chapter_id') el.value = chapterSel?.value && chapterSel.value!=='0' ? chapterSel.value : '0';
+        else el.value='';
+      });
+      const checkbox=form.querySelector('[name="is_exercise"]'); if(checkbox) checkbox.checked=false;
+      const title=drawer.querySelector('#question-drawer-title'); if(title) title.textContent='Add question';
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){ submit.disabled=false; submit.textContent='Save question'; }
+      toggleMcq();
+      openDrawer(addBtn);
+    });
+    drawer.querySelectorAll('[data-drawer-close]').forEach(el=>el.addEventListener('click',e=>{
+      e.preventDefault(); closeDrawer();
+    }));
+    overlay?.addEventListener('click',closeDrawer);
+    document.addEventListener('keydown',e=>{
+      if(drawer.hidden) return;
+      if(e.key==='Escape'){ closeDrawer(); return; }
+      if(e.key!=='Tab') return;
+      const focusable=[...drawer.querySelectorAll('a[href],button:not([disabled]),input:not([type="hidden"]),select,textarea')].filter(el=>!el.hidden && el.offsetParent!==null);
+      if(!focusable.length) return;
+      const first=focusable[0], last=focusable[focusable.length-1];
+      if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+      else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+    });
+    // Edit ya server validation error par drawer server se khula aata hai.
+    if(!drawer.hidden) openDrawer(addBtn);
+
+    form.addEventListener('submit',e=>{
+      clearErrors();
+      let firstBad=null;
+      const markBad=field=>{ if(!firstBad) firstBad=field; };
+      const chapter=form.querySelector('#q-chapter-id');
+      if(!chapter || chapter.value==='0') markBad(setError('q-chapter-id','q-chapter-id-error','Chapter select karo.'));
+      const textEn=form.querySelector('#q-text-en')?.value.trim()||'';
+      const textUr=form.querySelector('#q-text-ur')?.value.trim()||'';
+      if(textEn==='' && textUr==='') markBad(setError('q-text-en','q-text-en-error','Sawal English ya Urdu mein likho, khaali sawal add nahi hoga.'));
+      const marks=parseFloat(form.querySelector('#q-marks')?.value||'');
+      if(!(marks>0) || marks>100) markBad(setError('q-marks','q-marks-error','Marks 0 se zyada aur 100 se kam rakho.'));
+      if(typeSel?.value==='mcq'){
+        const missing=['A','B','C','D'].some(L=>{
+          const en=form.querySelector('[name="opt_'+L+'_en"]')?.value.trim()||'';
+          const ur=form.querySelector('[name="opt_'+L+'_ur"]')?.value.trim()||'';
+          return en==='' && ur==='';
+        });
+        if(missing) markBad(setError('q-opt-A-en','q-options-error','MCQ ke chaaron options (A-D) bharo.'));
+      }
+      if(firstBad){ e.preventDefault(); firstBad.focus(); return; }
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){ submit.disabled=true; submit.textContent='Saving…'; }
+    });
+    // Delete: double-submit rokna (confirm inline onsubmit se pehle ho chuka hota hai)
+    main.querySelectorAll('form[method="post"]').forEach(f=>{
+      if(f===form) return;
+      f.addEventListener('submit',()=>{
+        const submit=f.querySelector('button[type="submit"]');
+        if(submit){ submit.disabled=true; submit.textContent='Deleting…'; }
+      });
+    });
+  }
+  if(pageName==='questions.php') initQuestions();
 
   const originalForm = pageName==='questions.php' ? null : main.querySelector('form[method="post"]');
   if(originalForm){
@@ -195,6 +289,7 @@
   }
 
   main.addEventListener('click',async e=>{
+    if(pageName==='questions.php') return;
     const editLink=e.target.closest('a[href*="edit="]');
     if(!editLink)return;
     e.preventDefault();
@@ -212,6 +307,7 @@
   });
 
   document.addEventListener('submit',async e=>{
+    if(pageName==='questions.php') return;
     const form=e.target.closest('form[method="post"]');
     if(!form)return;
     e.preventDefault();

@@ -1053,3 +1053,71 @@ body.admin-body .admin-content-row{display:flex;flex-wrap:wrap;gap:8px 28px;marg
 body.admin-body .admin-content-row strong{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:5px}
 @media(max-width:1000px){body.admin-body .admin-stats{grid-template-columns:repeat(2,1fr)}body.admin-body .admin-two-col{grid-template-columns:1fr}}
 @media(max-width:520px){body.admin-body .admin-stats{grid-template-columns:1fr 1fr;gap:10px}body.admin-body .admin-stat strong{font-size:20px}}
+
+/* ===== Admin UI redesign Phase 2: Questions page =====
+   Tokens (tailwind-patterns sabak: utility soup nahi, semantic tokens +
+   consistency) aur motion tokens (framer-motion-ui sabak: 150ms micro,
+   200ms drawer/modal, transform+opacity only) — sab vanilla CSS mein. */
+body.admin-body{--admin-radius:8px;--admin-motion-fast:150ms;--admin-motion-ui:200ms;--admin-ease:cubic-bezier(.22,1,.36,1);--admin-error:#B91C1C}
+html[data-theme="dark"] body.admin-body{--admin-error:#FCA5A5}
+body.admin-body .admin-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+body.admin-body .admin-page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+body.admin-body .admin-page-head h1{margin:0}
+body.admin-body .admin-page-actions{display:flex;gap:10px;flex-wrap:wrap}
+/* filter bar: ek row, mobile par wrap */
+body.admin-body .admin-filter-bar{display:grid;grid-template-columns:repeat(4,minmax(130px,1fr)) minmax(180px,1.4fr) auto;gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:var(--admin-radius);padding:12px 14px;margin-bottom:12px}
+body.admin-body .admin-filter-field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+body.admin-body .admin-filter-field select,body.admin-body .admin-filter-field input{width:100%;margin:0}
+body.admin-body .admin-filter-actions{display:flex;gap:8px}
+body.admin-body .admin-result-count{color:var(--muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
+body.admin-body .admin-table-panel{padding:0;overflow:hidden}
+body.admin-body .admin-table-wrap{overflow-x:auto}
+body.admin-body .admin-table-panel .admin-table th:first-child,body.admin-body .admin-table-panel .admin-table td:first-child{padding-left:14px}
+body.admin-body .admin-table-panel .admin-table th:last-child,body.admin-body .admin-table-panel .admin-table td:last-child{padding-right:14px}
+body.admin-body .admin-row-actions{white-space:nowrap}
+body.admin-body .admin-pagination{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+body.admin-body .admin-pagination a,body.admin-body .admin-pagination span{padding:5px 10px;border:1px solid var(--line);border-radius:var(--admin-radius);color:var(--ink);text-decoration:none}
+body.admin-body .admin-pagination a:hover{background:var(--pale);text-decoration:none}
+body.admin-body .admin-pagination a.is-current{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+body.admin-body .admin-pagination span[aria-disabled="true"]{color:var(--muted);opacity:.6}
+/* side drawer (Add/Edit form sirf button par khulta hai) */
+body.admin-body .admin-drawer-overlay{position:fixed;inset:0;background:rgba(11,31,58,.45);z-index:90;opacity:1;transition:opacity var(--admin-motion-ui) var(--admin-ease)}
+body.admin-body .admin-drawer-overlay[hidden]{display:none}
+body.admin-body .admin-drawer{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 32px rgba(11,31,58,.18);z-index:95;overflow-y:auto;padding:18px 20px 24px;transform:translateX(0);transition:transform var(--admin-motion-ui) var(--admin-ease)}
+body.admin-body .admin-drawer[hidden]{display:none}
+body.admin-body.admin-drawer-open{overflow:hidden}
+body.admin-body .admin-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+body.admin-body .admin-drawer-head h2{margin:0;font-size:17px}
+body.admin-body .admin-drawer-close{width:34px;height:34px;border:1px solid var(--line);border-radius:var(--admin-radius);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+body.admin-body .admin-drawer-close:hover{background:var(--pale)}
+body.admin-body .admin-drawer-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+body.admin-body .admin-field{margin-bottom:12px}
+body.admin-body .admin-field label{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:4px}
+body.admin-body .admin-field input,body.admin-body .admin-field select,body.admin-body .admin-field textarea{width:100%;margin:0}
+body.admin-body .admin-field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body.admin-body .admin-fieldset{border:1px solid var(--line);border-radius:var(--admin-radius);padding:12px 14px 4px;margin:0 0 14px}
+body.admin-body .admin-fieldset legend{font-size:13px;font-weight:600;color:var(--ink);padding:0 6px}
+body.admin-body .admin-field-hint{color:var(--muted);font-size:12.5px;margin:4px 0 0}
+body.admin-body .admin-field-error{color:var(--admin-error);font-size:13px;font-weight:600;margin:5px 0 0}
+body.admin-body .admin-field-error[hidden]{display:none}
+body.admin-body [aria-invalid="true"]{border-color:var(--admin-error)!important}
+body.admin-body .admin-form-summary ul{margin:6px 0 0;padding-left:18px}
+body.admin-body .admin-check{display:flex;align-items:center;gap:8px;font-weight:500;cursor:pointer}
+body.admin-body .admin-check input{width:auto;margin:0}
+/* admin-ajax modal/toast (classes/IDs waisay hi, sirf style — pehle CSS thi hi nahi) */
+body.admin-body .admin-modal-backdrop{position:fixed;inset:0;background:rgba(11,31,58,.45);z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:32px 16px;overflow-y:auto}
+body.admin-body .admin-modal-backdrop[hidden]{display:none}
+body.admin-body .admin-modal{background:var(--card);border:1px solid var(--line);border-radius:var(--admin-radius);box-shadow:0 16px 48px rgba(11,31,58,.22);width:min(560px,100%);padding:18px 20px}
+body.admin-body .admin-modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+body.admin-body .admin-modal-head h2{margin:0}
+body.admin-body .admin-modal-kicker{display:none}
+body.admin-body .admin-modal-close{width:34px;height:34px;border:1px solid var(--line);border-radius:var(--admin-radius);background:var(--card);color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+body.admin-body .admin-modal-foot{display:flex;justify-content:flex-end;margin-top:14px}
+body.admin-body .admin-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--admin-radius);box-shadow:0 8px 32px rgba(11,31,58,.25);opacity:0;pointer-events:none;transition:opacity var(--admin-motion-fast) var(--admin-ease),transform var(--admin-motion-fast) var(--admin-ease);z-index:120;max-width:min(92vw,520px);text-align:center}
+body.admin-body .admin-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+body.admin-body .admin-toast.is-error{background:#991B1B}
+@media(max-width:1100px){body.admin-body .admin-filter-bar{grid-template-columns:repeat(2,1fr)}body.admin-body .admin-filter-actions{grid-column:1/-1}}
+@media(max-width:560px){body.admin-body .admin-filter-bar{grid-template-columns:1fr}body.admin-body .admin-field-row{grid-template-columns:1fr}body.admin-body .admin-drawer{width:100vw}}
+@media (prefers-reduced-motion:reduce){
+ body.admin-body .admin-drawer,body.admin-body .admin-drawer-overlay,body.admin-body .admin-toast,body.admin-body .admin-side{transition:none!important}
+}
