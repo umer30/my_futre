@@ -117,7 +117,7 @@ include __DIR__ . '/../includes/header.php';
   <td><?= e($r['pattern_name'] ?? '— default —') ?></td>
   <td><?= !empty($r['is_free']) ? '<span class="badge free">Free</span>' : '<span class="badge lock">Pro</span>' ?></td>
   <td><?= (int)$r['assigned_count'] ?> · <a href="ready-test-questions.php?id=<?= (int)$r['id'] ?>">Assign Questions</a></td>
-  <td><a href="ready-tests.php?subject_id=<?= (int)$r['subject_id'] ?>&edit=<?= (int)$r['id'] ?>">Edit</a> <form method="post" style="display:inline" onsubmit="return confirm('Delete ready test?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td>
+  <td><a href="ready-tests.php?subject_id=<?= (int)$r['subject_id'] ?>&edit=<?= (int)$r['id'] ?>">Edit</a> <form method="post" style="display:inline" onsubmit="return confirm('Delete ready test?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost btn-delete">Delete</button></form></td>
 </tr>
 <?php endforeach; ?>
 </table>

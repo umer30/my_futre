@@ -161,7 +161,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <a class="dash-tool" href="past-papers.php"><span class="dash-tool-ic t-emerald" aria-hidden="true">&#128196;</span><span><h3>Past Papers <span class="dash-tag">New</span></h3><p>Punjab Boards ke puranay papers — board, saal aur group ke hisaab se.</p></span></a>
   <a class="dash-tool" href="pairing-scheme.php"><span class="dash-tool-ic t-violet" aria-hidden="true">&#128202;</span><span><h3>Pairing Scheme <span class="dash-tag">New</span></h3><p>Har subject ki estimated chapter weightage, institute ke naam ke saath.</p></span></a>
   <a class="dash-tool" href="schedule.php"><span class="dash-tool-ic t-teal" aria-hidden="true">&#128197;</span><span><h3>Test Schedule</h3><p>Poori dated test schedule ek saath banao aur print karo.</p></span></a>
-  <a class="dash-tool" href="e-sheet.php"><span class="dash-tool-ic t-pink" aria-hidden="true">&#128203;</span><span><h3>E-Sheet <span class="dash-tag">Free</span></h3><p>Mock test answer sheet — free demo print.</p></span></a>
+  <a class="dash-tool" href="e-sheet.php"><span class="dash-tool-ic t-pink" aria-hidden="true">&#128203;</span><span><h3>E-Sheet <span class="badge free">Free</span></h3><p>Mock test answer sheet — free demo print.</p></span></a>
   <a class="dash-tool" href="support.php"><span class="dash-tool-ic t-amber" aria-hidden="true">&#128172;</span><span><h3>Support chat</h3><p>Koi masla ho to seedha humein likhein.</p></span></a>
 </div>
 <?php if (($user['role'] ?? '') === 'admin'): ?>

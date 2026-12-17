@@ -62,6 +62,6 @@ include __DIR__ . '/../includes/header.php';
 <table><tr><th>Name</th><th>Label</th><th>Subjects</th><th>Chapters</th><th>Sort</th><th></th></tr>
 <?php foreach ($rows as $r): ?><tr><td><?= e($r['name']) ?></td><td><?= e($r['label']) ?></td><td><?= (int)$r['subject_count'] ?></td><td><?= (int)$r['chapter_count'] ?></td><td><?= (int)$r['sort_order'] ?></td>
 <td><a href="classes.php?edit=<?= (int)$r['id'] ?>">Edit</a>
-<form method="post" style="display:inline" onsubmit="return confirm('Delete class?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
+<form method="post" style="display:inline" onsubmit="return confirm('Delete class?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost btn-delete">Delete</button></form></td></tr>
 <?php endforeach; ?></table>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

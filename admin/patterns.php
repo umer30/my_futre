@@ -118,7 +118,7 @@ include __DIR__ . '/../includes/header.php';
 <td><?= (int)$r['mcq_count'] ?></td><td><?= (int)$r['short_attempt'] ?>/<?= (int)$r['short_total'] ?></td><td><?= (int)$r['long_attempt'] ?>/<?= (int)$r['long_total'] ?></td>
 <td><?= (int)$r['total_marks'] ?></td><td><?= (int)$r['time_minutes'] ?> min</td><td><?= (int)$r['test_count'] ?></td>
 <td><a href="patterns.php?subject_id=<?= (int)$r['subject_id'] ?>&edit=<?= (int)$r['id'] ?>">Edit</a>
-<form method="post" style="display:inline" onsubmit="return confirm('Delete pattern?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost">Delete</button></form></td></tr>
+<form method="post" style="display:inline" onsubmit="return confirm('Delete pattern?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="subject_id" value="<?= (int)$r['subject_id'] ?>"><input type="hidden" name="id" value="<?= (int)$r['id'] ?>"><button class="btn small ghost btn-delete">Delete</button></form></td></tr>
 <?php endforeach; ?></table>
 <?php endif; ?>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

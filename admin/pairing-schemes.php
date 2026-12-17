@@ -301,7 +301,7 @@ baqi subjects par estimated/tajweez scheme chalti rahegi.</p>
     <input type="text" name="row_chapters[]" maxlength="255" placeholder="Chapters (1, 2 and 3)" value="<?= e($row['chapters_text']) ?>">
     <input type="text" name="row_attempt[]" maxlength="160" placeholder="Attempt (5 out of 8)" value="<?= e($row['attempt_rule']) ?>">
     <input type="number" name="row_marks[]" min="0" max="1000" step="0.5" placeholder="Marks" value="<?= e($row['marks'] === '' ? '' : pairing_marks_label($row['marks'])) ?>">
-    <button class="btn ghost small" type="button" data-ps-remove>Hatao</button>
+    <button class="btn ghost small btn-delete" type="button" data-ps-remove>Hatao</button>
   </div>
 <?php endforeach; ?>
 </div>
@@ -374,7 +374,7 @@ Ye box bhara ho to Save par upar wali rows ki jagah paste wali rows save hongi.<
         + '<input type="text" name="row_chapters[]" maxlength="255" placeholder="Chapters">'
         + '<input type="text" name="row_attempt[]" maxlength="160" placeholder="Attempt">'
         + '<input type="number" name="row_marks[]" min="0" max="1000" step="0.5" placeholder="Marks">'
-        + '<button class="btn ghost small" type="button" data-ps-remove>Hatao</button>';
+        + '<button class="btn ghost small btn-delete" type="button" data-ps-remove>Hatao</button>';
     }
     wrap.appendChild(clone);
     bindRemove(clone);

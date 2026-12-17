@@ -59,6 +59,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Consistency polish (Design review Phase 5) — bana diya, user-test pending (17 Dec 2026)
+- **Ek pill system:** status/label pills (Free/Pro/Locked badges, New/Wizard tags,
+  save/off/best/included pills) ab ek hi size (12px, `2px 10px`). "New/Wizard"
+  tags amber se purple (amber "Pro locked" se gadmad hota tha); dashboard E-Sheet
+  ka "Free" ab hara `badge free`. Printed paper ke badges ko nahi chheda.
+- **Delete khamosh:** admin ke saare Delete/Remove/Hatao buttons (11 pages) par
+  `btn-delete`: muted grey text, hover/focus par laal. Confirm dialog wesa hi.
+- **Make Test:** koi chapter na chuna ho to "Generate paper" disabled aur summary
+  bar mein "Pehle kam az kam ek chapter chuno"; chapter chunte hi chalu. JS na ho
+  to button pehle jaisa (server check wesa hi).
+- **Polish pass:** `admin/ready-test-questions.php` ke help box ki 4px side-stripe
+  ki jagah poora 1px border (critique detector finding). Dashboard tabs aur
+  "Sab dekho" touch par 44px.
+- `sw.js` v36. **Koi SQL nahi.**
+- Verify (headless Edge): Generate 0 chapters par disabled + hint, chapter par
+  chalu, Clear par phir disabled; Delete grey → hover laal; pills 12px/22px
+  height; 26 pages × 5 widths overflow 0; touch audit mein sirf expected
+  exceptions; design detector saaf.
+- **Umer ke steps:** `git pull` → Ctrl+F5 → Make Test: chapter chune baghair
+  Generate band, chapter chuno to chalu. Admin Questions/Subjects: Delete grey,
+  mouse le jao to laal, confirm aaye. Dashboard/subject page par pills ek jaise.
+
 ## Bheerh kam (Design review Phase 4) — bana diya, user-test pending (17 Dec 2026)
 - **Offer bar** ab login, register, forgot/reset password, make-test, mcq-bank aur
   past-paper-view par nahi (`includes/header.php`); home aur ready-test par pehle
@@ -166,7 +188,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Verify: 24 pages × 5 widths (390/768/1024/1101/1440) par horizontal overflow
   0 (pehle 25 overflow cases), print-media check mein zoom 1 aur paper layout
   saaf. `sw.js` CACHE_VERSION v32 (paper-fit.js precache). **Koi SQL nahi.**
-- **Agle phases (Umer ne "saare issues" chune):** 2 touch targets 44px +
+- **Phases (Umer ne "saare issues" chune, sab ban gaye 17 Dec 2026):** 2 touch targets 44px +
   `:focus-visible` + frontend reduced-motion; 3 dashboard tartib; 4 bheerh kam
   (offer bar/install banner/auto-open popups); 5 consistency polish.
 - **Umer ke steps:** `git pull` → Ctrl+F5 → phone (ya browser 390px) par koi

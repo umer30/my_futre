@@ -379,7 +379,7 @@ data aate hi user ko PDF ke saath Word bhi milega.</p>
     <form method="post" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="action" value="q_move"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><input type="hidden" name="dir" value="up"><button class="btn small ghost" type="submit" title="Upar">&uarr;</button></form>
     <form method="post" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="action" value="q_move"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><input type="hidden" name="dir" value="down"><button class="btn small ghost" type="submit" title="Neeche">&darr;</button></form>
     <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$edit['id'] ?>&amp;q=<?= (int)$qq['id'] ?>#questions">Edit</a>
-    <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye sawal delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="q_delete"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><button class="btn small ghost" type="submit">Delete</button></form>
+    <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye sawal delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="q_delete"><input type="hidden" name="paper_id" value="<?= (int)$edit['id'] ?>"><input type="hidden" name="question_id" value="<?= (int)$qq['id'] ?>"><button class="btn small ghost btn-delete" type="submit">Delete</button></form>
   </td>
 </tr>
 <?php endforeach; ?>
@@ -408,7 +408,7 @@ data aate hi user ko PDF ke saath Word bhi milega.</p>
     <form method="post" action="../past-paper-download.php" style="display:inline;margin:0"><?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost" type="submit">Dekho</button></form>
     <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$p['id'] ?>">Edit</a>
     <a class="btn small ghost" href="past-papers.php?edit=<?= (int)$p['id'] ?>#questions">Data (<?= (int)($paperQCounts[(int)$p['id']] ?? 0) ?>)</a>
-    <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye past paper delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="paper_id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost" type="submit">Delete</button></form>
+    <form method="post" style="display:inline;margin:0" onsubmit="return confirm('Ye past paper delete kar dein?')"><?= csrf_field() ?><input type="hidden" name="action" value="delete"><input type="hidden" name="paper_id" value="<?= (int)$p['id'] ?>"><button class="btn small ghost btn-delete" type="submit">Delete</button></form>
   </td>
 </tr>
 <?php endforeach; ?>

@@ -174,7 +174,7 @@ include __DIR__ . '/../includes/header.php';
   <?php foreach ($membersByInst[(int)$inst['id']] as $m): ?>
   <tr><td><?= e($m['name']) ?></td><td><?= e($m['email']) ?></td><td><?= e(ucfirst($m['role'])) ?></td><td><?= e($m['joined_at']) ?></td>
   <td><?php if ($m['role'] === 'teacher'): ?>
-    <form method="post" style="display:inline" onsubmit="return confirm('Teacher remove karun? Uska institute Pro band ho jayega.')"><?= csrf_field() ?><input type="hidden" name="action" value="remove_member"><input type="hidden" name="member_id" value="<?= (int)$m['id'] ?>"><button class="btn small ghost" type="submit">Remove</button></form>
+    <form method="post" style="display:inline" onsubmit="return confirm('Teacher remove karun? Uska institute Pro band ho jayega.')"><?= csrf_field() ?><input type="hidden" name="action" value="remove_member"><input type="hidden" name="member_id" value="<?= (int)$m['id'] ?>"><button class="btn small ghost btn-delete" type="submit">Remove</button></form>
   <?php else: ?>—<?php endif; ?></td></tr>
   <?php endforeach; ?></table><?php endif; ?>
 </div>

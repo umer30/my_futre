@@ -74,6 +74,14 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   Institute, Referral). Naya tool = nayi tile, alag rang ka bara banner nahi.
 - **Buttons:** semibold, 8–12px radius; primary solid blue, ghost/bordered,
   small variant. Pills sirf badges/Free demo/announcement CTA ke liye.
+- **Pill system:** status/label pills (`.badge` free/pro/lock, `.dash-tag`, save/off/
+  best/inc pills) sab 12px, 800 weight, `2px 10px`, poori golai. Rang ka matlab:
+  hara = Free/included, neela = Pro active, amber = Pro locked, purple = New/Wizard.
+  Filter/tab pills (tabs, cat-tabs, medium) controls hain, un ka size alag.
+- **Delete/Remove:** `.btn.btn-delete` — aam halat mein muted text, hover/focus par
+  laal; kabhi primary ya Edit jitna numayan nahi. Confirm dialog wesa hi.
+- **Disabled button:** `.btn:disabled` dhundla + not-allowed, aur wajah saath likhi
+  ho (maslan Make Test: "Pehle kam az kam ek chapter chuno").
 - **Forms:** inputs 10px radius, pale border, focus ring; labels small semibold navy.
 - **Tables:** saaf header, zebra/hover; admin bhi isi CSS se.
 - **Paper page:** left control sidebar ~300px (medium segmented Dual/English/Urdu,

@@ -190,7 +190,7 @@ Example coupon <b>DEMO20</b> pehle se bana hai — chaho to deactivate/delete ka
     <a class="btn small ghost" href="coupons.php?edit=<?= (int)$c['id'] ?>">Edit</a>
     <form method="post" style="display:inline"><?= csrf_field() ?><input type="hidden" name="coupon_id" value="<?= (int)$c['id'] ?>"><button class="btn small ghost" name="action" value="toggle"><?= !empty($c['is_active']) ? 'Deactivate' : 'Activate' ?></button></form>
     <?php if ((int)$c['used_count'] === 0): ?>
-    <form method="post" style="display:inline" onsubmit="return confirm('Coupon delete karun?')"><?= csrf_field() ?><input type="hidden" name="coupon_id" value="<?= (int)$c['id'] ?>"><button class="btn small ghost" name="action" value="delete">Delete</button></form>
+    <form method="post" style="display:inline" onsubmit="return confirm('Coupon delete karun?')"><?= csrf_field() ?><input type="hidden" name="coupon_id" value="<?= (int)$c['id'] ?>"><button class="btn small ghost btn-delete" name="action" value="delete">Delete</button></form>
     <?php endif; ?>
   </td>
 </tr>

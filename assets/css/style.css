@@ -1217,6 +1217,8 @@ body.admin-body .admin-row-actions a{display:inline-block;padding:4px 6px}
 @media (pointer:coarse){
  .btn,.btn.small,.nav-toggle,.theme-btn,.tabs a,.cat-tabs a,.segmented a,.foot-pills a,.nav-more-btn{min-height:44px;min-width:44px}
  .theme-btn{width:44px;height:44px}
+ .dash-tabs [role=tab]{min-height:44px}
+ .dash-recent-head a{display:inline-flex;align-items:center;min-height:44px}
  .tabs a,.cat-tabs a,.segmented a,.foot-pills a{display:inline-flex;align-items:center}
  .foot-links{gap:0}
  .foot-links a,.foot-bottom a,.breadcrumb a{display:inline-flex;align-items:center;min-height:44px}
@@ -1250,3 +1252,18 @@ body.admin-body .admin-row-actions a{display:inline-block;padding:4px 6px}
  .making-spinner{animation-duration:1.6s!important;animation-iteration-count:infinite!important}
  .class-card:hover,.resource-card:hover,.subject-card:hover,.dash-class-card:hover,.dash-primary:hover,.dash-tool:hover,.pairing-class-card:hover,.pairing-subject-card:hover{transform:none}
 }
+
+/* ===== Consistency (Design review Phase 5): ek pill system, quiet Delete, disabled Generate ===== */
+/* Status/label pills (Free, Pro, Locked, New, Save, Best...) ek hi size; rang matlab batata hai.
+   Filter/tab pills (tabs, cat-tabs, medium) control hain, un ka size alag hai. Printed paper ke badges is se bahir. */
+.badge,.dash-tag,.status-pill,.save-pill,.off-pill,.inc-pill,.pairing-admin-badge,.class-card .pill,.resource-card .pill,.modal-best-badge,.dl-last-badge{font-size:12px;font-weight:800;line-height:1.5;border-radius:99px;padding:2px 10px;letter-spacing:.01em}
+/* "New"/"Wizard" label purple: amber sirf Pro/locked ke liye, taake dono gadmad na hon */
+.dash-tag{background:#EDE9FE;color:#5B21B6}
+html[data-theme="dark"] .dash-tag{background:#2E1065;color:#DDD6FE}
+/* Delete/Remove: aam halat mein khamosh, hover/focus par laal (galti se dabne ka khatra kam) */
+.btn.btn-delete{background:transparent;border-color:transparent;color:var(--muted)!important;box-shadow:none}
+.btn.btn-delete:hover,.btn.btn-delete:focus-visible{color:#B91C1C!important;background:#FEF2F2;border-color:#FECACA}
+html[data-theme="dark"] .btn.btn-delete:hover,html[data-theme="dark"] .btn.btn-delete:focus-visible{color:#FCA5A5!important;background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.35)}
+/* Disabled button: wazeh, lekin wajah saath likhi ho (Make Test summary bar) */
+.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
+.summary-hint{font-size:13.5px;font-weight:700;color:#FDE68A}

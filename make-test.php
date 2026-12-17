@@ -149,7 +149,8 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <label style="font-weight:normal"><input type="checkbox" name="answer_key" value="1" <?= !empty($_POST['answer_key'])?'checked':'' ?>> Answer key bhi dikhao (MCQ)</label>
 <div class="summary-bar">
   <span><b id="sum-chapters">0</b> chapters · takreeban <b id="sum-marks">0</b> marks · <b id="sum-time">40</b> min</span>
-  <button class="btn amber" type="submit" name="generate" value="1">Generate paper</button>
+  <span class="summary-hint" id="sum-hint">Pehle kam az kam ek chapter chuno</span>
+  <button class="btn amber" id="gen-btn" type="submit" name="generate" value="1">Generate paper</button>
 </div>
 </div>
 </form>
@@ -164,6 +165,9 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
     document.getElementById('sum-chapters').textContent=n;
     document.getElementById('sum-marks').textContent=mcq+sh*2+lg*5;
     document.getElementById('sum-time').textContent=document.getElementById('f-time').value||0;
+    // 0 chapters par Generate band, wajah saath (server bhi check karta hai)
+    document.getElementById('gen-btn').disabled=n===0;
+    document.getElementById('sum-hint').hidden=n>0;
   }
   document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
     mode=b.getAttribute('data-mode');
