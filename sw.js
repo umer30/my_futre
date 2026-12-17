@@ -9,7 +9,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v36';
+var CACHE_VERSION = 'v37';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 
 // sw.js jis folder mein hai wahi app root hai (localhost/my_futre/ ya hosting root).
@@ -19,6 +19,9 @@ var PRECACHE = [
   'offline.html',
   'manifest.webmanifest',
   'assets/css/style.css',
+  'assets/fonts/mona-sans-latin-wdth.woff2',
+  'assets/fonts/mona-sans-latin-wdth-italic.woff2',
+  'assets/fonts/kalam-latin-400.woff2',
   'assets/js/pwa.js',
   'assets/js/print-flow.js',
   'assets/js/paper-fit.js',

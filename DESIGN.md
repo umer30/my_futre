@@ -40,8 +40,17 @@ links `#3B9CFF`, `--line:#1E3555`. Moon button toggle, `localStorage` mein save,
 page load par flash ke baghair apply. **Paper preview hamesha white** (print ke liye).
 
 ## Typography
-System sans (`"Segoe UI", system-ui, Roboto, Arial`) — koi web font/CDN nahi,
-XAMPP par offline chale. Headings extra-bold (800), tight letter-spacing.
+**Mona Sans** (variable: weight 200–900, width 75–125%) — poori site ka UI font,
+self-hosted `assets/fonts/` se (`@font-face`, koi CDN nahi, XAMPP par offline chale).
+Token: `--font-ui` (Mona Sans → Segoe UI → system). Sirf Latin subset hai, is liye
+Urdu glyphs khud Segoe UI / Nastaliq stack par girte hain.
+Headings 800, `font-stretch:106%`, letter-spacing `-.025em` (h1) / `-.015em` (h2).
+Home hero h1: `font-stretch:112%`, `clamp(34px,4.5vw,60px)`, line-height 1.03.
+**Kalam** (400) — sirf home hero ke "Pehle" haath-se-likhe note ke liye; kahin aur nahi.
+**Paper font kabhi nahi badalta:** `.paper` aur `.ppv-fake-paper` `--font-legacy`
+(Segoe UI stack) par hain, board paper apna Arial/Georgia rakhta hai, aur `@media print`
+mein body bhi `--font-legacy` par. Naya font sirf screen UI ke liye.
+Licence: SIL OFL (`assets/fonts/OFL-*.txt`). Font file badlo to `sw.js` PRECACHE + CACHE_VERSION.
 Eyebrow labels 11px uppercase, letter-spacing `.14em`, blue.
 Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 

@@ -59,6 +59,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Home page + naya font — bana diya, user-test pending (17 Dec 2026)
+- **Font:** poori site ab **Mona Sans** (self-hosted, `assets/fonts/`, offline chalta hai).
+  Paper/print font **nahi** badla (`.paper`, board paper, `@media print` purane stack par).
+- **Home (`index.php`) naya layout — "Pehle / Ab":** blue hero mein headline + lede, neeche
+  haath se likha note (Pehle) → board pattern paper (Ab) jo aap ke institute ke naam ke
+  saath print hota hai. Class picker (9/10/1st/2nd Year) ab hero ke saath hi pehli screen par
+  (`#choose-class` wahi anchor). Stats strip hata kar ek line mein facts. Neeche tools ki list
+  (Test Schedule, E-Sheet, Institute Plan) drawn SVG icons ke saath (emoji hata diye).
+- Purani hero CSS (`.hero`, `.sample-paper`, `.float-badge`, `.hero-stats`) hata di — sirf home par thi.
+- `sw.js` CACHE_VERSION **v37**, fonts precache mein.
+- Check: 26 pages × 5 widths overflow 0 (headless Edge, SW bypass), home 1440/1024/768/390/360 +
+  dark mode screenshots, detector clean. **Live test Umer ke XAMPP par.**
+- **Koi SQL nahi.**
+
 ## Consistency polish (Design review Phase 5) — bana diya, user-test pending (17 Dec 2026)
 - **Ek pill system:** status/label pills (Free/Pro/Locked badges, New/Wizard tags,
   save/off/best/included pills) ab ek hi size (12px, `2px 10px`). "New/Wizard"
