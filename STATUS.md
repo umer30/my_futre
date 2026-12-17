@@ -59,6 +59,33 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Admin UI redesign Phase 1 (layout + dashboard) — bana diya, user-test pending (17 Dec 2026)
+- Sirf layout + dashboard; baqi admin pages ko naya layout mil gaya hai lekin
+  un ka content redesign aglay phases mein hoga ("next" = Questions page).
+- Layout: full-height 232px sidebar (inline SVG icons, collapse ho sakta hai,
+  state localStorage mein), mobile par drawer + overlay, patli 52px topbar
+  (page title, Site dekho, Logout), content/topbar ek alignment (24px).
+- Look: maujooda blue brand/CSS variables, dark mode chalta hai, halka
+  background, safed panels, 1px border, radius 8px, shadow sirf drawer/modal
+  par, gradient/hover-lift/bare caps/unicode icons admin se hataye, body 14px,
+  numbers tabular. Ye style `body.admin-body` scope mein hai, frontend
+  bilkul nahi chhua.
+- Dashboard tartib: "Tawajju chahiye" (pending payments, unread support, naye
+  leads, pending payouts — har ek action button ke saath; kuch na ho to ek
+  line), 4 bare numbers (revenue 30 din verified, Pro subscriptions, users,
+  pending payments), recent 5 payments + recent 5 signups tables, content
+  counts ek patli row. Welcome banner aur Quick access grid hataye.
+- PHP logic/CSRF/queries/field names nahi badle (dashboard par sirf 3 nayi
+  read-only queries: revenue30, recent payments, recent signups, sab guarded).
+  `admin-ajax.js` ke hooks (`.admin-main`, tables, forms) barqarar hain.
+- `sw.js` CACHE_VERSION v28. **Koi SQL nahi.**
+- Note: design batch `0663641` aur Plan A Vite removal dono Umer ke kehne par
+  REVERSE ho chuke hain (reverts `de6ec0b`, `f1acef6`); neeche purani entries
+  is se superseded hain. Vite/Tailwind files PC/repo mein wapas maujood hain.
+- **Umer ke steps:** `git pull` → Ctrl+F5 → admin login → dashboard tartib,
+  sidebar collapse, mobile width par drawer, dark mode, ek doosra admin page
+  (maslan Questions) ke layout check karo. "next" kaho to Questions page.
+
 ## Content (user-verified, 14 Dec 2026)
 - **468 chapters**, 36 subjects (4 classes × 9), ~801 ready tests.
 - **4,680 MCQ** seeded (har chapter 10, English + Urdu, answers ke saath);

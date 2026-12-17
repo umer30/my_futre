@@ -38,15 +38,19 @@ if ($showAnnounce) {
 <meta name="apple-mobile-web-app-title" content="Test Series">
 <!-- /PWA -->
 </head>
-<body>
+<body<?= $isAdminArea ? ' class="admin-body"' : '' ?>>
 <?php if ($isAdminArea): ?>
-<header class="top no-print"><div class="top-inner">
-  <a class="brand" href="index.php"><span class="brand-mark">TS</span><span class="brand-text"><span class="brand-name">Admin Panel</span><span class="brand-sub">Test Series management</span></span></a>
-  <nav class="nav-links">
+<div class="admin-layout">
+<?php include __DIR__ . '/admin-nav.php'; ?>
+<div class="admin-shell">
+<header class="admin-topbar no-print">
+  <button class="admin-menu-btn" type="button" aria-label="Menu kholo/band karo" aria-expanded="false" onclick="var b=document.body;var open=b.classList.toggle('admin-nav-open');this.setAttribute('aria-expanded',open?'true':'false');"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <span class="admin-topbar-title"><?= e($adminPageTitle ?? $pageTitle) ?></span>
+  <nav class="admin-topbar-actions">
     <a href="../index.php">Site dekho</a>
     <?php if ($user): ?><form method="post" action="../logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form><?php endif; ?>
   </nav>
-</div></header>
+</header>
 <?php else: ?>
 <header class="top no-print">
   <div class="top-inner">
@@ -105,5 +109,5 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.qu
   <a class="go" href="<?= e($base) ?>plans.php">Go Pro</a>
 </div></div>
 <?php endif; ?>
-<?php if ($isAdminArea): ?><div class="admin-layout"><?php include __DIR__ . '/admin-nav.php'; ?><main class="wrap admin-main"><?php else: ?><main class="wrap"><?php endif; ?>
+<?php if ($isAdminArea): ?><main class="admin-main"><?php else: ?><main class="wrap"><?php endif; ?>
 <?php if ($f = take_flash()): ?><div class="alert ok"><?= e($f) ?></div><?php endif; ?>

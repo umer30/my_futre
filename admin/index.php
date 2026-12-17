@@ -4,7 +4,7 @@ require_once __DIR__ . '/../includes/institute.php';
 require_once __DIR__ . '/../includes/referral.php';
 require_once __DIR__ . '/../includes/coupon.php';
 require_once __DIR__ . '/../includes/pairing-schemes.php';
-$base = '../'; $pageTitle = 'Admin';
+$base = '../'; $pageTitle = 'Dashboard';
 $user = require_admin('../');
 $pdo = db();
 $counts = [];
@@ -39,79 +39,60 @@ if ($pdo) {
         $counts['support_unread'] = support_unread_count($user);
     }
 }
+
+$revenue30 = 0.0; $recentPayments = []; $recentSignups = [];
+if ($pdo) {
+    try { $revenue30 = (float)$pdo->query("SELECT COALESCE(SUM(amount),0) FROM payments WHERE status='verified' AND created_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)")->fetchColumn(); } catch (Throwable $ex) {}
+    try { $recentPayments = $pdo->query("SELECT p.amount, p.method, p.status, p.created_at, u.name FROM payments p JOIN users u ON u.id=p.user_id ORDER BY p.created_at DESC, p.id DESC LIMIT 5")->fetchAll(); } catch (Throwable $ex) {}
+    try { $recentSignups = $pdo->query("SELECT name, email, role, created_at FROM users ORDER BY created_at DESC, id DESC LIMIT 5")->fetchAll(); } catch (Throwable $ex) {}
+}
 include __DIR__ . '/../includes/header.php';
-?>
-<section class="admin-hero">
-  <div>
-    <p style="font-size:11px;font-weight:900;letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px;color:#B9D8FF">ADMIN WORKSPACE</p>
-    <h1>Welcome to your dashboard</h1>
-    <p>Manage your content, papers, users and payments from one place. Choose a section below to get started.</p>
-  </div>
-  <div class="admin-hero-mark" aria-hidden="true">TS</div>
-</section>
-<?php
 $alerts = [];
-if (!empty($counts['pending_payments'])) $alerts[] = [(int)$counts['pending_payments'] . ' payments need approval', 'payments.php'];
-if (!empty($counts['support_unread'])) $alerts[] = [(int)$counts['support_unread'] . ' unread support messages', 'support.php'];
-if (!empty($counts['new_institute_leads'])) $alerts[] = [(int)$counts['new_institute_leads'] . ' new institute leads', 'institutes.php'];
-if (!empty($counts['pending_referral_payouts'])) $alerts[] = [(int)$counts['pending_referral_payouts'] . ' referral payouts are pending', 'referrals.php'];
+if (!empty($counts['pending_payments'])) $alerts[] = [(int)$counts['pending_payments'] . ' payments approval ke liye pending hain', 'payments.php', 'Payments dekho'];
+if (!empty($counts['support_unread'])) $alerts[] = [(int)$counts['support_unread'] . ' support messages unread hain', 'support.php', 'Support dekho'];
+if (!empty($counts['new_institute_leads'])) $alerts[] = [(int)$counts['new_institute_leads'] . ' nayi institute leads aayi hain', 'institutes.php', 'Leads dekho'];
+if (!empty($counts['pending_referral_payouts'])) $alerts[] = [(int)$counts['pending_referral_payouts'] . ' referral payouts pending hain', 'referrals.php', 'Payouts dekho'];
 ?>
-<?php if ($alerts): ?><div class="admin-alerts" aria-label="Items needing attention"><?php foreach ($alerts as $a): ?><div class="alert"><a href="<?= e($a[1]) ?>"><?= e($a[0]) ?> <span aria-hidden="true">→</span></a></div><?php endforeach; ?></div><?php endif; ?>
-<section aria-labelledby="overview-heading">
-  <h2 id="overview-heading">Overview</h2>
-  <div class="grid">
-  <?php
-  $countLabels = [
-    'users'=>['Registered users','Accounts in the system'],
-    'subjects'=>['Subjects','Available subjects'],
-    'chapters'=>['Chapters','Learning chapters'],
-    'questions'=>['Questions','Question bank'],
-    'ready_tests'=>['Ready tests','Published test sets'],
-    'generated_papers'=>['Generated papers','Papers created'],
-    'schedules'=>['Schedules','Scheduled tests'],
-    'pending_payments'=>['Pending payments','Waiting for review'],
-    'active_subscriptions'=>['Active subscriptions','Currently active'],
-    'institutes'=>['Institutes','Institute accounts'],
-    'active_institutes'=>['Active institutes','Currently active'],
-    'new_institute_leads'=>['New institute leads','Need follow-up'],
-    'referrals'=>['Referrals','Referral records'],
-    'pending_referral_payouts'=>['Pending payouts','Waiting for review'],
-    'active_coupons'=>['Active coupons','Available coupons'],
-    'past_papers'=>['Past papers','Uploaded papers'],
-    'pairing_schemes'=>['Pairing schemes','Subjects with schemes'],
-    'support_open_threads'=>['Open support threads','Awaiting response'],
-    'support_unread'=>['Unread support','New messages']
-  ];
-  foreach ($counts as $k => $v):
-    $label = $countLabels[$k][0] ?? ucwords(str_replace('_',' ',$k));
-    $hint = $countLabels[$k][1] ?? 'Current total';
-  ?>
-    <article class="card">
-      <p class="admin-stat-label"><?= e($label) ?></p>
-      <p class="admin-stat-value"><?= (int)$v ?></p>
-      <p class="admin-stat-foot"><?= e($hint) ?></p>
-    </article>
-  <?php endforeach; ?>
-  </div>
+<section class="admin-panel" aria-labelledby="attention-heading">
+  <h2 id="attention-heading">Tawajju chahiye</h2>
+  <?php if ($alerts): ?>
+  <ul class="admin-attention">
+    <?php foreach ($alerts as $a): ?><li><span><?= e($a[0]) ?></span><a class="btn small" href="<?= e($a[1]) ?>"><?= e($a[2]) ?></a></li><?php endforeach; ?>
+  </ul>
+  <?php else: ?><p class="admin-empty">Sab theek hai — koi pending kaam nahi.</p><?php endif; ?>
 </section>
-<section aria-labelledby="management-heading">
-  <h2 id="management-heading">Quick access</h2>
-  <p>Open a section directly. You can always return here using Dashboard in the side menu.</p>
-  <div class="admin-shortcuts">
-    <a class="admin-shortcut" href="classes.php"><span class="admin-shortcut-icon">▦</span><span><strong>Classes & subjects</strong><small>Manage classes and subject lists</small></span></a>
-    <a class="admin-shortcut" href="chapters.php"><span class="admin-shortcut-icon">≡</span><span><strong>Chapters & questions</strong><small>Maintain learning content and MCQs</small></span></a>
-    <a class="admin-shortcut" href="ready-tests.php"><span class="admin-shortcut-icon">✓</span><span><strong>Ready tests</strong><small>Manage prepared tests</small></span></a>
-    <a class="admin-shortcut" href="patterns.php"><span class="admin-shortcut-icon">▤</span><span><strong>Paper patterns</strong><small>Configure paper structure</small></span></a>
-    <a class="admin-shortcut" href="past-papers.php"><span class="admin-shortcut-icon">▧</span><span><strong>Past papers</strong><small>Organise previous board papers</small></span></a>
-    <a class="admin-shortcut" href="pairing-schemes.php"><span class="admin-shortcut-icon">⌘</span><span><strong>Pairing schemes</strong><small>Manage subject pairing schemes</small></span></a>
-    <a class="admin-shortcut" href="payments.php"><span class="admin-shortcut-icon">₨</span><span><strong>Payments</strong><small>Review approvals and transactions</small></span></a>
-    <a class="admin-shortcut" href="institutes.php"><span class="admin-shortcut-icon">⌂</span><span><strong>Institutes</strong><small>Manage institute accounts and leads</small></span></a>
-    <a class="admin-shortcut" href="coupons.php"><span class="admin-shortcut-icon">%</span><span><strong>Coupons</strong><small>Create and manage discounts</small></span></a>
-    <a class="admin-shortcut" href="users.php"><span class="admin-shortcut-icon">♙</span><span><strong>Users</strong><small>Accounts and access management</small></span></a>
-    <a class="admin-shortcut" href="support.php"><span class="admin-shortcut-icon">?</span><span><strong>Support</strong><small>Respond to user requests</small></span></a>
-    <a class="admin-shortcut" href="reports.php"><span class="admin-shortcut-icon">↗</span><span><strong>Reports</strong><small>Review system activity</small></span></a>
-    <a class="admin-shortcut" href="referrals.php"><span class="admin-shortcut-icon">↗</span><span><strong>Referrals</strong><small>Manage referrals and payouts</small></span></a>
-    <a class="admin-shortcut" href="settings.php"><span class="admin-shortcut-icon">⚙</span><span><strong>Settings</strong><small>Configure application settings</small></span></a>
-  </div>
+
+<section class="admin-stats" aria-label="Ahem numbers">
+  <article class="admin-stat"><p>Revenue (30 din)</p><strong>Rs <?= e(number_format($revenue30)) ?></strong></article>
+  <article class="admin-stat"><p>Pro subscriptions</p><strong><?= (int)($counts['active_subscriptions'] ?? 0) ?></strong></article>
+  <article class="admin-stat"><p>Users</p><strong><?= (int)($counts['users'] ?? 0) ?></strong></article>
+  <article class="admin-stat"><p>Pending payments</p><strong><?= (int)($counts['pending_payments'] ?? 0) ?></strong></article>
 </section>
+
+<div class="admin-two-col">
+<section class="admin-panel" aria-labelledby="recent-payments-heading">
+  <h2 id="recent-payments-heading">Recent payments</h2>
+  <?php if ($recentPayments): ?>
+  <table class="admin-table"><thead><tr><th>User</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody>
+  <?php foreach ($recentPayments as $r): ?><tr><td><?= e($r['name']) ?></td><td class="num">Rs <?= e(number_format((float)$r['amount'])) ?></td><td><?= e(ucfirst((string)$r['method'])) ?></td><td><span class="admin-status admin-status-<?= e($r['status']) ?>"><?= e(ucfirst((string)$r['status'])) ?></span></td><td class="num"><?= e(date('d M Y', strtotime((string)$r['created_at']))) ?></td></tr><?php endforeach; ?>
+  </tbody></table>
+  <?php else: ?><p class="admin-empty">Abhi koi payment nahi aayi.</p><?php endif; ?>
+</section>
+
+<section class="admin-panel" aria-labelledby="recent-signups-heading">
+  <h2 id="recent-signups-heading">Recent signups</h2>
+  <?php if ($recentSignups): ?>
+  <table class="admin-table"><thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Date</th></tr></thead><tbody>
+  <?php foreach ($recentSignups as $r): ?><tr><td><?= e($r['name']) ?></td><td><?= e($r['email']) ?></td><td><?= e(ucfirst((string)$r['role'])) ?></td><td class="num"><?= e(date('d M Y', strtotime((string)$r['created_at']))) ?></td></tr><?php endforeach; ?>
+  </tbody></table>
+  <?php else: ?><p class="admin-empty">Abhi koi signup nahi.</p><?php endif; ?>
+</section>
+</div>
+
+<p class="admin-content-row">
+  <span>Subjects <strong><?= (int)($counts['subjects'] ?? 0) ?></strong></span>
+  <span>Chapters <strong><?= (int)($counts['chapters'] ?? 0) ?></strong></span>
+  <span>Questions <strong><?= (int)($counts['questions'] ?? 0) ?></strong></span>
+  <span>Ready tests <strong><?= (int)($counts['ready_tests'] ?? 0) ?></strong></span>
+</p>
 <?php include __DIR__ . '/../includes/footer.php'; ?>
