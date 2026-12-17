@@ -1,4 +1,4 @@
-# STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
+﻿# STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
 > Last updated: **17 Dec 2026**
@@ -569,28 +569,8 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 - Note: SQL dobara import karne se admin ka khud Free kiya hua half/full
   test bhi phir Pro ho jayega.
 
-## Design batch: Ready Tests declutter + offer bar + chat button + board-paper pehchan — pushed `0663641`, user-test pending (17 Dec 2026)
-- **Ready Tests page saaf:** back button, doosri heading aur pills ki qataar
-  hatayi. Ab ek breadcrumb, ek heading (subject + tests count), subject tabs
-  aur category filter — functionality/filters pehle jaisay.
-- **Offer bar khamosh:** countdown chips (announce bar) aur plans page ki
-  early-bird strip ab sirf **aakhri 7 din** mein dikhte hain
-  (`pro_valid_until` / `early_bird_ends_at` se 7 din ke andar). Us se pehle
-  saada offer line, koi "225 din" wala shor nahi. Bar solid navy hai.
-- **Mobile chat button:** 56px se 44px (mobile), scroll down par chhup jata
-  hai, scroll up/rukne par wapas; desktop par hamesha dikhta hai, focus par
-  bhi wapas aata hai (keyboard accessible).
-- **Board-paper pehchan:** hero/dashboard/banners solid board-navy (gradient
-  khatam) sunehri patti ke saath, kagaz jaisa ruled background, cards kam gol,
-  chhote caps labels saada, emoji icons ki jagah text nishan (SCH/INS/Q1/PDF),
-  class tile roll-number box jaisa + bubble row (A ○ B ○ C ○ D ○), chapter
-  number box marks-box style, hero ke sample paper par roll-number boxes aur
-  Obtained Marks box. Apna naam/branding, flow pehle jaisa; print paper style
-  nahi chhua. Dark mode maujood hai.
-- `sw.js` cache v26. **Koi SQL nahi.**
-- **Umer ke steps:** `git pull` → Ctrl+F5 → home (hero/class cards), dashboard,
-  Ready Tests page (ek heading), koi inner page (offer bar baghair countdown),
-  mobile par scroll karke chat button check karo.
+## Design batch REVERSED (17 Dec 2026)
+- Umer ke kehne par design batch commit 0663641 revert kar diya gaya hai. Us se pehle walay 3 fixes (fff1d5d: header More menu, chapter number box, Half Book Pro) barqarar hain.
 
 ## ChatGPT admin commits (PC se push) — remote par hain, visual check pending (16 Dec 2026 raat)
 - Admin cleanup `88d2fb2` ke baad ChatGPT ne Umer ke PC se **24 commits**

@@ -1,4 +1,4 @@
-/* Test Series — service worker (PWA)
+﻿/* Test Series â€” service worker (PWA)
  *
  * IMPORTANT: jab bhi assets/css/style.css ya koi static file change ho,
  * neeche CACHE_VERSION barha do (v1 -> v2 ...), warna purani cached file
@@ -9,7 +9,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v26';
+var CACHE_VERSION = 'v27';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 
 // sw.js jis folder mein hai wahi app root hai (localhost/my_futre/ ya hosting root).
@@ -60,7 +60,7 @@ function isNeverCache(url) {
 }
 
 function isStaticAsset(url) {
-  // icon.php PNG generate karta hai — page nahi, static asset samjho.
+  // icon.php PNG generate karta hai â€” page nahi, static asset samjho.
   if (/\/assets\/icons\/icon\.php$/i.test(url.pathname)) return true;
   return /\.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|webmanifest)$/i.test(url.pathname);
 }

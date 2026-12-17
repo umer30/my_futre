@@ -54,13 +54,12 @@ $preClassId = (int)($_GET['class_id'] ?? 0);
 if ($preClassId > 0 && !isset($owned[$preClassId])) $preClassId = 0; // ghalat id ignore
 $preOwned = $preClassId > 0 && !empty($owned[$preClassId]);
 $nextUrl = go_pro_url($preClassId);
-// Countdown sirf tab jab admin ne asal early-bird end date set ki ho, woh future
-// mein ho AUR aakhri 7 din baqi hon — us se pehle strip nahi dikhta.
+// Countdown sirf tab jab admin ne asal early-bird end date set ki ho aur woh future mein ho.
 $earlyEndsTs = 0;
 $earlyEndsRaw = trim(setting('early_bird_ends_at', ''));
 if ($earlyEndsRaw !== '') {
     $ts = strtotime($earlyEndsRaw);
-    if ($ts && $ts > time() && ($ts - time()) <= 7 * 86400) $earlyEndsTs = $ts;
+    if ($ts && $ts > time()) $earlyEndsTs = $ts;
 }
 $savePct = ($regular[1] > $prices[1] && $regular[1] > 0)
     ? (int)round((($regular[1] - $prices[1]) / $regular[1]) * 100) : 0;

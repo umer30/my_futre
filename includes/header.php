@@ -13,9 +13,7 @@ $announceChips = [];
 if ($showAnnounce) {
     $validUntil = function_exists('setting') ? setting('pro_valid_until', '') : '';
     $ts = $validUntil !== '' ? strtotime($validUntil) : false;
-    // Countdown sirf aakhri 7 din mein — us se pehle offer bar khamosh rehta hai,
-    // "225 din baqi" se jaldi ka ehsaas nahi hota, sirf shor hota hai.
-    if ($ts && $ts > time() && ($ts - time()) <= 7 * 86400) {
+    if ($ts && $ts > time()) {
         $diff = $ts - time();
         $announceChips = [intdiv($diff, 86400) . ' din', intdiv($diff % 86400, 3600) . ' ghantay', intdiv($diff % 3600, 60) . ' min'];
     }

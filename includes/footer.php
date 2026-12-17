@@ -1,5 +1,5 @@
 <?php $base = $base ?? ''; $isAdminArea = ($base === '../'); ?>
-</main><?php if ($isAdminArea): ?></div><footer class="foot no-print"><div class="foot-bottom"><span>Admin Panel — Test Series management</span></div></footer></body></html><?php return; endif; ?>
+</main><?php if ($isAdminArea): ?></div><footer class="foot no-print"><div class="foot-bottom"><span>Admin Panel — Test Series management</span></div></footer><script src="<?= e($base) ?>assets/js/admin-ajax.js" defer></script></body></html><?php return; endif; ?>
 <footer class="foot no-print">
   <div class="foot-inner">
     <div>
@@ -53,16 +53,6 @@ if (function_exists('current_user') && function_exists('support_unread_count')) 
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2zm3 6.5h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
   <?php if ($fsUnread > 0): ?><span class="fs-badge"><?= $fsUnread ?></span><?php endif; ?>
 </a>
-<script>
-// Mobile par chat button scroll down par chhup jata hai taake content na dhake;
-// scroll up ya rukne par wapas aa jata hai. Desktop par hamesha dikhta hai.
-(function(){var b=document.querySelector('.floating-support');if(!b)return;var last=window.scrollY,timer=null;
-function show(){b.classList.remove('fs-hidden');}
-window.addEventListener('scroll',function(){if(window.innerWidth>760){show();return;}
-var y=window.scrollY;if(y>last+6&&y>140)b.classList.add('fs-hidden');else if(y<last-6)show();last=y;
-clearTimeout(timer);timer=setTimeout(show,900);},{passive:true});
-b.addEventListener('focus',show);})();
-</script>
 <!-- PWA -->
 <div id="pwa-install" class="pwa-install no-print" hidden>
   <span class="pwa-install-mark">TS</span>
