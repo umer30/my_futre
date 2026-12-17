@@ -59,6 +59,41 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Responsive fixes (Design review Phase 1) — bana diya, user-test pending (17 Dec 2026)
+- Senior design review (24 pages × 390/768/1440, headless Edge) mein mila: tablet
+  (768) par har public page sideways scroll hota tha (header nav 760 par collapse
+  hota tha jabke nav ~828px logged-out / ~1008px logged-in chahiye), mobile par
+  paper ka MCQ table + bubble sheet bahir nikalte thay, bubble sheet desktop/print
+  par bhi border se bahir thi, admin dashboard/subjects/payments mobile par phailte thay.
+- **Header:** Menu button ab 1100px tak (`@media(max-width:1100px)` nav block,
+  760 wale block se nikala). Admin user ka header 1101+ par ek line mein fit.
+- **Paper (render_paper / `.board-paper`):** naya `assets/js/paper-fit.js`
+  (footer se load) paper ko A4 width (210mm) par rakh kar screen ki chaurai mein
+  CSS `zoom` se scale karta hai — mobile par paper bilkul print jaisa dikhta hai,
+  "Poora size (100%)" / "Screen par fit karo" button sirf jab zoom < 0.85 ho.
+  Print par `zoom:1` + width auto (`@media print`), button `.no-print`. JS/zoom na
+  ho (Firefox < 126) to purana mobile reflow fallback (`.board-paper:not(.bp-fit)`).
+- **Bubble sheet:** `repeat(6,1fr)` ki jagah `repeat(auto-fill,minmax(128px,1fr))`
+  — har row ~124px se kam nahi hoti, ab jitni fit hon (A4 print par 4-5 per row).
+- **Chapter/test cards** (`.list-grid`) 900px se neeche ek column (tablet par
+  title har lafz par toot-ta tha).
+- **Admin:** dashboard 2-column tables 1200px se neeche stack (+ panel
+  `overflow-x:auto`), Subjects ke sr-only label ke liye `.admin-table-wrap`
+  `position:relative`, Payments table `.admin-table-wrap` mein, Questions filter
+  row (`.admin-filter-bar-questions`) 1320 tak 2 columns, mobile topbar par
+  Logout ke saath naam chhupta hai (≤560).
+- Verify: 24 pages × 5 widths (390/768/1024/1101/1440) par horizontal overflow
+  0 (pehle 25 overflow cases), print-media check mein zoom 1 aur paper layout
+  saaf. `sw.js` CACHE_VERSION v32 (paper-fit.js precache). **Koi SQL nahi.**
+- **Agle phases (Umer ne "saare issues" chune):** 2 touch targets 44px +
+  `:focus-visible` + frontend reduced-motion; 3 dashboard tartib; 4 bheerh kam
+  (offer bar/install banner/auto-open popups); 5 consistency polish.
+- **Umer ke steps:** `git pull` → Ctrl+F5 → phone (ya browser 390px) par koi
+  ready test kholo: poora A4 paper screen par fit, "Poora size (100%)" se
+  side-scroll; Print/PDF pehle jaisa. Tablet/768 par header mein Menu button,
+  sideways scroll nahi; subject page par chapter cards ek column. Admin
+  dashboard, Subjects, Payments mobile par check karo.
+
 ## Admin Chapters page redesign — bana diya, user-test pending (17 Dec 2026)
 - Umer ne kaha `admin/chapters.php` bohat messy hai; Phase 1/2 (Dashboard/
   Questions/Subjects) wala saaf, compact, data-first style lagaya. Kaam se

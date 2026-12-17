@@ -143,7 +143,7 @@ include __DIR__ . '/../includes/header.php';
   </div>
 </div>
 
-<form class="admin-filter-bar" method="get" role="search" aria-label="Questions filter">
+<form class="admin-filter-bar admin-filter-bar-questions" method="get" role="search" aria-label="Questions filter">
   <div class="admin-filter-field">
     <label for="filter-class">Class</label>
     <select id="filter-class" name="class_id">

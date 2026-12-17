@@ -103,7 +103,7 @@ include __DIR__ . '/../includes/header.php';
 <h1>Payments queue</h1>
 <p><a href="index.php">Admin home</a> · <a href="payments.php">Sab</a> · <a href="payments.php?status=pending">Pending</a> · <a href="payments.php?status=verified">Verified</a> · <a href="payments.php?status=rejected">Rejected</a> · <a href="payments.php?status=refunded">Refunded</a></p>
 <p><?= count($rows) ?> payments dikh rahi hain.</p>
-<table>
+<div class="admin-table-wrap"><table>
 <tr><th>Date</th><th>User</th><th>Plan / Classes</th><th>Amount</th><th>Method / Txn</th><th>Screenshot</th><th>Status</th><th>Action</th></tr>
 <?php foreach ($rows as $p):
   $labels = array_map(fn($cid) => $classLabels[(int)$cid] ?? $cid, json_decode($p['classes_json'], true) ?: []); ?>
@@ -127,5 +127,5 @@ include __DIR__ . '/../includes/header.php';
   </td>
 </tr>
 <?php endforeach; ?>
-</table>
+</table></div>
 <?php include __DIR__ . '/../includes/footer.php'; ?>

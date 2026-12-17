@@ -365,6 +365,15 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .paper tr:hover td{background:#fff}
 .lined span{display:block;border-bottom:1px solid #999;height:34px}
 /* Responsive */
+/* Nav collapse: logged-in nav ~1010px chaurha hai, is liye Menu button 1100 tak (pehle 760 par tha, tablet par header bahir nikalta tha). */
+@media(max-width:1100px){
+ .nav-toggle{display:inline-flex}
+ .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--header-bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:16px;gap:13px;box-shadow:var(--shadow)}
+ .nav-links.open{display:flex}
+ .nav-more{flex-direction:column;align-items:flex-start;width:100%}
+ .nav-more-menu{position:static;box-shadow:none;border:0;padding:4px 0 0 14px;min-width:0}
+}
+@media(max-width:900px){.list-grid{grid-template-columns:1fr}}
 @media(max-width:1020px){
  .class-grid{grid-template-columns:1fr 1fr}
  .subject-grid{grid-template-columns:1fr 1fr}
@@ -378,11 +387,6 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 }
 @media(max-width:760px){
  h1{font-size:26px}.hero h1{font-size:34px}
- .nav-toggle{display:inline-flex}
- .nav-links{display:none;position:absolute;top:72px;left:0;right:0;background:var(--header-bg);border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start;padding:16px;gap:13px;box-shadow:var(--shadow)}
- .nav-links.open{display:flex}
- .nav-more{flex-direction:column;align-items:flex-start;width:100%}
- .nav-more-menu{position:static;box-shadow:none;border:0;padding:4px 0 0 14px;min-width:0}
  .brand-name{font-size:20px}.brand-sub{display:none}
  .resource-grid,.list-grid,.subject-cols,.subject-grid{grid-template-columns:1fr}
  .class-grid{grid-template-columns:1fr}
@@ -408,6 +412,8 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
  .paper-layout{display:block}
  .paper-panel{border:0;box-shadow:none;padding:0}
  .paper{border:0;margin:0;max-width:none;padding:10mm;box-shadow:none;border-radius:0}
+ .paper-fit{overflow:visible}
+ .paper-fit .board-paper{width:auto!important;zoom:1!important}
  .lined span{height:9mm}
  @page{size:A4;margin:10mm}
 }
@@ -903,7 +909,8 @@ html[data-theme="dark"] .ppv-pages{background:#052E22;color:#6EE7B7}
 .bp-note-line{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin:10px 0}
 .bp-answer-sheet{border:1.5px solid #0B2A4A;margin:10px 0}
 .bp-as-head{display:flex;justify-content:space-between;gap:14px;background:#F2F6FB;border-bottom:1px solid #0B2A4A;padding:6px 12px;font-family:Arial,sans-serif;font-size:13px}
-.bp-bubbles{display:grid;grid-template-columns:repeat(6,1fr);gap:7px 10px;padding:10px 12px}
+/* Har bubble row ~124px se kam nahi hoti; fixed 6 columns A4/print par bhi border se bahir jati theen, ab jitni fit hon. */
+.bp-bubbles{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:7px 10px;padding:10px 12px}
 .bp-bubble-row{display:flex;align-items:center;gap:5px;font-family:Arial,sans-serif;font-size:13px}
 .bp-bubble-row b{min-width:20px;text-align:right}
 .bp-bubble-row i{width:21px;height:21px;border:1.3px solid #333;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:11px}
@@ -941,14 +948,18 @@ html[data-theme="dark"] .ppv-pages{background:#052E22;color:#6EE7B7}
 .ppv-fit .bp-inst-name{font-size:24px}
 .ppv-fit .bp-logo{flex-basis:64px;width:64px;height:64px}
 .ppv-fit .bp-subj-row{font-size:13px;padding:2px 0}
+/* Mobile: paper-fit.js paper ko A4 width par rakh kar screen par scale karta hai (print jaisa hi dikhe).
+   Neeche wala reflow sirf fallback hai jab JS/CSS zoom na chale (.bp-fit nahi lagti). */
+.paper-fit{overflow-x:auto}
+.paper-fit .board-paper{width:210mm;max-width:none}
+.paper-fit-bar{display:flex;justify-content:flex-end;margin:10px 0 0}
 @media(max-width:760px){
- .board-paper{padding:16px 12px}
- .bp-head{gap:10px}.bp-logo{flex-basis:58px;width:58px;height:58px}
- .bp-inst-name{font-size:19px}.bp-obtained,.bp-obtained-spacer{flex-basis:86px}
- .bp-titlebar{flex-wrap:wrap}.bp-tb-mid{order:3;flex-basis:100%}
- .bp-bubbles{grid-template-columns:repeat(3,1fr)}
- .bp-subj-row{grid-template-columns:1fr;gap:2px}
- .bp-mcq-table th,.bp-mcq-table td{padding:5px 4px;font-size:12.5px}
+ .board-paper:not(.bp-fit){padding:16px 12px}
+ .board-paper:not(.bp-fit) .bp-head{gap:10px}.board-paper:not(.bp-fit) .bp-logo{flex-basis:58px;width:58px;height:58px}
+ .board-paper:not(.bp-fit) .bp-inst-name{font-size:19px}.board-paper:not(.bp-fit) .bp-obtained,.board-paper:not(.bp-fit) .bp-obtained-spacer{flex-basis:86px}
+ .board-paper:not(.bp-fit) .bp-titlebar{flex-wrap:wrap}.board-paper:not(.bp-fit) .bp-tb-mid{order:3;flex-basis:100%}
+ .board-paper:not(.bp-fit) .bp-subj-row{grid-template-columns:1fr;gap:2px}
+ .board-paper:not(.bp-fit) .bp-mcq-table th,.board-paper:not(.bp-fit) .bp-mcq-table td{padding:5px 4px;font-size:12.5px}
 }
 @media print{
  .bp-page{break-before:page}
@@ -1040,6 +1051,8 @@ body.admin-body .admin-stat{background:var(--card);border:1px solid var(--line);
 body.admin-body .admin-stat p{margin:0 0 6px;color:var(--muted);font-size:13px}
 body.admin-body .admin-stat strong{font-size:26px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 body.admin-body .admin-two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+body.admin-body .admin-two-col>*{min-width:0;overflow-x:auto}
+@media(max-width:560px){body.admin-body .admin-logout-name{display:none}}
 body.admin-body .admin-table{width:100%;border-collapse:collapse}
 body.admin-body .admin-table th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:6px 8px;border-bottom:1px solid var(--line)}
 body.admin-body .admin-table td{padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -1051,7 +1064,9 @@ body.admin-body .admin-status-rejected,body.admin-body .admin-status-refunded{ba
 html[data-theme="dark"] body.admin-body .admin-status-rejected,html[data-theme="dark"] body.admin-body .admin-status-refunded{background:#2A0E14;color:#FCA5A5}
 body.admin-body .admin-content-row{display:flex;flex-wrap:wrap;gap:8px 28px;margin:0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--muted)}
 body.admin-body .admin-content-row strong{color:var(--ink);font-variant-numeric:tabular-nums;margin-left:5px}
-@media(max-width:1000px){body.admin-body .admin-stats{grid-template-columns:repeat(2,1fr)}body.admin-body .admin-two-col{grid-template-columns:1fr}}
+@media(max-width:1000px){body.admin-body .admin-stats{grid-template-columns:repeat(2,1fr)}}
+/* Recent payments/signups tables ko ~410px chahiye; sidebar ke saath 2 columns 1200 se oopar hi fit hote hain. */
+@media(max-width:1200px){body.admin-body .admin-two-col{grid-template-columns:1fr}}
 @media(max-width:520px){body.admin-body .admin-stats{grid-template-columns:1fr 1fr;gap:10px}body.admin-body .admin-stat strong{font-size:20px}}
 
 /* ===== Admin UI redesign Phase 2: Questions page =====
@@ -1071,7 +1086,7 @@ body.admin-body .admin-filter-field select,body.admin-body .admin-filter-field i
 body.admin-body .admin-filter-actions{display:flex;gap:8px}
 body.admin-body .admin-result-count{color:var(--muted);margin:0 0 10px;font-variant-numeric:tabular-nums}
 body.admin-body .admin-table-panel{padding:0;overflow:hidden}
-body.admin-body .admin-table-wrap{overflow-x:auto}
+body.admin-body .admin-table-wrap{overflow-x:auto;position:relative}
 body.admin-body .admin-table-panel .admin-table th:first-child,body.admin-body .admin-table-panel .admin-table td:first-child{padding-left:14px}
 body.admin-body .admin-table-panel .admin-table th:last-child,body.admin-body .admin-table-panel .admin-table td:last-child{padding-right:14px}
 body.admin-body .admin-row-actions{white-space:nowrap}
@@ -1117,6 +1132,8 @@ body.admin-body .admin-toast{position:fixed;left:50%;bottom:24px;transform:trans
 body.admin-body .admin-toast.is-visible{opacity:1;transform:translate(-50%,0)}
 body.admin-body .admin-toast.is-error{background:#991B1B}
 @media(max-width:1100px){body.admin-body .admin-filter-bar{grid-template-columns:repeat(2,1fr)}body.admin-body .admin-filter-actions{grid-column:1/-1}}
+/* Questions ki 6-field filter row ko sidebar ke saath ~1000px chahiye, is liye 1320 tak 2 columns. */
+@media(max-width:1320px){body.admin-body .admin-filter-bar-questions{grid-template-columns:repeat(2,1fr)}body.admin-body .admin-filter-bar-questions .admin-filter-actions{grid-column:1/-1}}
 @media(max-width:560px){body.admin-body .admin-filter-bar{grid-template-columns:1fr}body.admin-body .admin-field-row{grid-template-columns:1fr}body.admin-body .admin-drawer{width:100vw}}
 @media (prefers-reduced-motion:reduce){
  body.admin-body .admin-drawer,body.admin-body .admin-drawer-overlay,body.admin-body .admin-toast,body.admin-body .admin-side{transition:none!important}

@@ -48,7 +48,7 @@ if ($showAnnounce) {
   <span class="admin-topbar-title"><?= e($adminPageTitle ?? $pageTitle) ?></span>
   <nav class="admin-topbar-actions">
     <a href="../index.php">Site dekho</a>
-    <?php if ($user): ?><form method="post" action="../logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form><?php endif; ?>
+    <?php if ($user): ?><form method="post" action="../logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout<span class="admin-logout-name"> (<?= e($user['name']) ?>)</span></button></form><?php endif; ?>
   </nav>
 </header>
 <?php else: ?>

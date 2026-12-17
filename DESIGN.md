@@ -86,8 +86,16 @@ banner hidden (`.no-print`), paper border/shadow khatam, A4 `@page` margin,
 lined answer area ~9mm. Paper ke andar ki tables ko screen wale style se alag rakho.
 
 ## Responsive
-Hero stack, class cards 4→2→1 column, subject cards 3→1, chapter cards 2→1,
-pricing single column, paper sidebar preview ke upar, header Menu button.
+Hero stack, class cards 4→2→1 column, subject cards 3→1, chapter cards 2→1
+(≤900px), pricing single column, paper sidebar preview ke upar (≤1020px),
+header Menu button ≤1100px (logged-in nav ~1010px chaurha hai).
+Board paper (`.board-paper`) screen par hamesha A4 (210mm) width par banta hai aur
+`assets/js/paper-fit.js` use CSS `zoom` se screen mein fit karta hai (mobile par
+"Poora size (100%)" toggle); print par zoom 1. Paper ko mobile ke liye reflow
+mat karo — print jaisa hi dikhna chahiye.
+Naya breakpoint banane se pehle maujooda values reuse karo (1100/1020/900/760/560);
+admin mein sidebar ki wajah se content-driven 1200 (dashboard tables) aur 1320
+(Questions filter row) bhi hain.
 
 ## States
 Loading/empty/error: saaf Roman-Urdu-friendly message (maslan chapters mein sawal
