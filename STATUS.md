@@ -35,11 +35,17 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   restore, `node_modules/` `.gitignore` mein add (ye change PC par abhi
   **uncommitted** hai), fast-forward merge baghair conflict, home/plans
   200 + changed PHP lint-clean. Pull ab safe hai.
-- PC par abhi uncommitted: `.gitignore` change, `assets/css/tailwind.css`,
-  `package-lock.json`, `uploads/.htaccess`, `uploads/index.html`.
-  **Vite/Tailwind faisla pending** hai (rakhna hai ya plain PHP par wapas —
-  stack rule abhi bhi plain PHP/no npm hai) aur `.gitignore`/uploads guard
-  files commit karne ka faisla bhi pending hai.
+- **Plan A (plain PHP) — Umer ka faisla 17 Dec:** Vite/Tailwind/Vue setup
+  hata diya gaya hai. Dependency check: koi PHP page `tailwind.css`,
+  `modern-ui.css/js` ya `assets/build/` load nahi karta tha (header sirf
+  `assets/css/style.css`, admin sirf plain `assets/js/admin-ajax.js`),
+  is liye removal se site par koi asar nahi. Tracked `package.json`,
+  `vite.config.js`, `assets/css/tailwind.src.css`, `assets/css/modern-ui.css`,
+  `assets/js/modern-ui.js`, `assets/build/modern-ui.js` repo se delete;
+  PC se `node_modules/`, `package-lock.json`, `assets/css/tailwind.css`
+  delete (backup zip Desktop `my_futre-backups` mein). `.gitignore` mein
+  `node_modules/` aur `uploads/.htaccess` + `uploads/index.html` guard
+  files commit ho gayi hain. **Stack rule final: plain PHP, no npm/build.**
 - **SQL pending (agar abhi import nahi hue):** pehle 4 past-paper SQL is
   order mein — `database/update-past-papers.sql` →
   `database/update-pairing-schemes.sql` →
