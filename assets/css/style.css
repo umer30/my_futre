@@ -1121,3 +1121,7 @@ body.admin-body .admin-toast.is-error{background:#991B1B}
 @media (prefers-reduced-motion:reduce){
  body.admin-body .admin-drawer,body.admin-body .admin-drawer-overlay,body.admin-body .admin-toast,body.admin-body .admin-side{transition:none!important}
 }
+
+/* Subjects page: class filter + search ek row (Phase 2 style) */
+body.admin-body .admin-filter-bar-subjects{grid-template-columns:minmax(160px,1fr) minmax(220px,2fr) auto}
+@media(max-width:560px){body.admin-body .admin-filter-bar-subjects{grid-template-columns:1fr}}

@@ -83,13 +83,6 @@
       source.remove();
     }
   }
-  if(pageName==='subjects.php'){
-    main.querySelectorAll('[data-class-filter]').forEach(card=>card.addEventListener('click',()=>{
-      selectedClass=card.dataset.classFilter;
-      applyClassFilter();
-    }));
-    applyClassFilter();
-  }
 
   // Questions page (Phase 2): server-side filters/search/pagination,
   // Add/Edit side drawer, inline validation. Form native submit hota hai
@@ -230,7 +223,92 @@
   }
   if(pageName==='questions.php') initQuestions();
 
-  const originalForm = pageName==='questions.php' ? null : main.querySelector('form[method="post"]');
+  // Subjects page: server-side class filter/search, Add/Edit side drawer,
+  // inline validation, native submit (CSRF + flash + input-preserve).
+  function initSubjects(){
+    const drawer=main.querySelector('#subject-drawer');
+    const overlay=main.querySelector('#subject-drawer-overlay');
+    const form=main.querySelector('#subject-form');
+    const addBtn=main.querySelector('#subject-add-button');
+    if(!drawer||!form) return;
+    let opener=null;
+    function clearErrors(){
+      form.querySelectorAll('.admin-field-error').forEach(el=>{el.hidden=true;el.textContent='';});
+      form.querySelectorAll('[aria-invalid="true"]').forEach(el=>el.removeAttribute('aria-invalid'));
+      form.querySelector('.admin-form-summary')?.remove();
+    }
+    function setError(fieldId,errorId,message){
+      const field=form.querySelector('#'+fieldId);
+      const err=form.querySelector('#'+errorId);
+      if(err){err.textContent=message;err.hidden=false;}
+      if(field){field.setAttribute('aria-invalid','true');
+        const d=(field.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean);
+        if(!d.includes(errorId))d.push(errorId);
+        field.setAttribute('aria-describedby',d.join(' '));}
+      return field;
+    }
+    function openDrawer(from){
+      opener=from||addBtn;
+      drawer.hidden=false; if(overlay)overlay.hidden=false;
+      document.body.classList.add('admin-drawer-open');
+      (form.querySelector('[aria-invalid="true"]')||form.querySelector('#s-class-id'))?.focus();
+    }
+    function closeDrawer(){
+      drawer.hidden=true; if(overlay)overlay.hidden=true;
+      document.body.classList.remove('admin-drawer-open');
+      opener?.focus();
+    }
+    addBtn?.addEventListener('click',()=>{
+      clearErrors();
+      form.querySelector('input[name="action"]').value='add';
+      form.querySelector('input[name="id"]')?.remove();
+      const classSel=form.querySelector('#s-class-id');
+      const filterClass=main.querySelector('#filter-class')?.value||'0';
+      if(classSel)classSel.value=filterClass;
+      const name=form.querySelector('#s-name'); if(name)name.value='';
+      const sort=form.querySelector('#s-sort-order'); if(sort)sort.value='0';
+      const hint=form.querySelector('#s-name-hint'); if(hint)hint.textContent='Slug naam se khud ban jayega.';
+      const title=drawer.querySelector('#subject-drawer-title'); if(title)title.textContent='Add subject';
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){submit.disabled=false;submit.textContent='Save subject';}
+      openDrawer(addBtn);
+    });
+    drawer.querySelectorAll('[data-drawer-close]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();closeDrawer();}));
+    overlay?.addEventListener('click',closeDrawer);
+    document.addEventListener('keydown',e=>{
+      if(drawer.hidden)return;
+      if(e.key==='Escape'){closeDrawer();return;}
+      if(e.key!=='Tab')return;
+      const f=[...drawer.querySelectorAll('a[href],button:not([disabled]),input:not([type="hidden"]),select,textarea')].filter(el=>!el.hidden&&el.offsetParent!==null);
+      if(!f.length)return;
+      const first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    });
+    if(!drawer.hidden)openDrawer(addBtn);
+    form.addEventListener('submit',e=>{
+      clearErrors();
+      let firstBad=null; const markBad=f=>{if(!firstBad)firstBad=f;};
+      const classSel=form.querySelector('#s-class-id');
+      if(!classSel||classSel.value==='0')markBad(setError('s-class-id','s-class-id-error','Class select karo.'));
+      if(!(form.querySelector('#s-name')?.value.trim()))markBad(setError('s-name','s-name-error','Subject ka naam likho.'));
+      const sort=parseInt(form.querySelector('#s-sort-order')?.value||'',10);
+      if(!(sort>=0)||sort>999)markBad(setError('s-sort-order','s-sort-order-error','Sort order 0 se 999 ke darmiyan rakho.'));
+      if(firstBad){e.preventDefault();firstBad.focus();return;}
+      const submit=form.querySelector('button[type="submit"]');
+      if(submit){submit.disabled=true;submit.textContent='Saving…';}
+    });
+    main.querySelectorAll('form[method="post"]').forEach(f=>{
+      if(f===form)return;
+      f.addEventListener('submit',()=>{
+        const submit=f.querySelector('button[type="submit"]');
+        if(submit){submit.disabled=true;submit.textContent='Deleting…';}
+      });
+    });
+  }
+  if(pageName==='subjects.php') initSubjects();
+
+  const originalForm = (pageName==='questions.php'||pageName==='subjects.php') ? null : main.querySelector('form[method="post"]');
   if(originalForm){
     const oldFormHeading = originalForm.previousElementSibling;
     if(oldFormHeading && /^H2$/.test(oldFormHeading.tagName)) oldFormHeading.remove();
@@ -289,7 +367,7 @@
   }
 
   main.addEventListener('click',async e=>{
-    if(pageName==='questions.php') return;
+    if(pageName==='questions.php'||pageName==='subjects.php') return;
     const editLink=e.target.closest('a[href*="edit="]');
     if(!editLink)return;
     e.preventDefault();
@@ -307,7 +385,7 @@
   });
 
   document.addEventListener('submit',async e=>{
-    if(pageName==='questions.php') return;
+    if(pageName==='questions.php'||pageName==='subjects.php') return;
     const form=e.target.closest('form[method="post"]');
     if(!form)return;
     e.preventDefault();

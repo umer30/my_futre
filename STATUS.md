@@ -59,6 +59,36 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Admin Subjects page redesign — bana diya, user-test pending (17 Dec 2026)
+- Umer ne `admin/subjects.php` ka design acha karne ko kaha; Phase 1/2 wala
+  saaf, compact, data-first style lagaya. Kaam se pehle workspace ki
+  subjects.php GitHub se sync ki (ChatGPT ke AJAX + class-cards wali version);
+  baqi files (style.css/admin-ajax.js/sw.js/STATUS.md) remote se barabar theen.
+- Class dropdown filter + search (`q`, name/slug LIKE, prepared) ek hi row
+  mein; purani class cards (SHOW ALL/SELECT CLASS caps labels) hata diye.
+  Table upar hai: Class, Subject, Slug, Chapters, Sawal, Sort, actions;
+  result count "X of 36 subjects", empty state saaf.
+- Add/Edit form sirf button par side drawer mein (overlay, Esc, focus trap,
+  focus wapas opener par). Edit wohi filtered list par drawer khula laata hai;
+  save/delete ke baad wohi filter par wapas (return_query whitelisted).
+  Filter wali class Add drawer mein preselect hoti hai.
+- forms-pro: labels `for`, inline errors `aria-describedby` + `aria-invalid`,
+  error summary links, pehle error par focus, server validation (class maujood
+  hai, naam khaali nahi, sort 0-999, duplicate slug) par input preserve,
+  double-submit disable, wazeh labels ("Save subject"/"Update subject"),
+  slug/sort hints. Motion tokens + reduced-motion pehle se admin scope mein.
+- PHP logic/CSRF/field names barqarar (sirf naye GET `class_id`/`q` filter aur
+  hidden `return_query` add hue); delete guard (chapters hon to delete nahi)
+  aur slug links wala behaviour wohi hai. AJAX JSON response server par
+  barqarar hai, lekin page ab native submit hai (Questions ki tarah) —
+  `admin-ajax.js` mein `initSubjects()` add, classes/chapters ke hooks
+  nahi chhue.
+- `sw.js` CACHE_VERSION v30. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` → Ctrl+F5 → Admin > Subjects: class filter +
+  search ek row, Add Subject drawer (filter class preselect), ek Edit, ek
+  ghalat submit (khaali naam) par inline error + input preserve, Chapters link
+  aur delete confirm check karo.
+
 ## Admin UI redesign Phase 2 (Questions page) — bana diya, user-test pending (17 Dec 2026)
 - Class / Subject / Chapter / Type dropdown filters + search (`q`, text_en/text_ur
   LIKE, prepared) ek hi filter row mein; purani class cards aur subject chips
