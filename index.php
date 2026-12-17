@@ -51,7 +51,7 @@ $classStyles = [
       </div>
       <div class="sample-paper front">
         <div class="sp-head"><b>Your Institute Name</b><span>Class 9 — Physics · Chapter Test</span></div>
-        <div class="sp-meta"><span>Name: __________</span><span>Roll No: ______</span><span>Marks: 30</span></div>
+        <div class="sp-meta"><span>Name: __________</span><span class="sp-roll">Roll No <i></i><i></i><i></i><i></i><i></i><i></i></span><span class="sp-marks">Obtained<br><b>/ 30</b></span></div>
         <div>Q1. Circle the correct option. <span class="urdu">درست جواب منتخب کریں</span></div>
         <div class="sp-bubbles"><i class="on">A</i><i>B</i><i>C</i><i>D</i></div>
         <div class="sp-line"></div><div class="sp-line mid"></div><div class="sp-line short"></div>
@@ -69,7 +69,7 @@ $classStyles = [
   </div>
 </section>
 
-<div class="section-title" id="choose-class"><span class="eyebrow">Start free</span><h2>Choose your class</h2><p>Subject chuno, chapter chuno, paper print karo — pehle 2 chapters har subject ke free hain.</p></div>
+<div class="section-title" id="choose-class"><h2>Choose your class</h2><p>Subject chuno, chapter chuno, paper print karo — pehle 2 chapters har subject ke free hain.</p></div>
 <div class="class-grid">
 <?php foreach ($classes as $i => $c): $st = $classStyles[$i % 4]; ?>
   <a class="class-card <?= e($st[0]) ?>" href="class.php?id=<?= (int)$c['id'] ?>">
@@ -84,17 +84,17 @@ $classStyles = [
 
 <div class="resource-grid">
   <a class="resource-card" href="schedule.php">
-    <span class="res-tile green">&#128197;</span>
+    <span class="res-tile green">SCH</span>
     <span><h3>Test Schedule</h3><p>Subjects aur start date chuno, poori dated test schedule ek saath print karo.</p><span class="pill">Free tool</span></span>
     <span class="chev">&rsaquo;</span>
   </a>
   <a class="resource-card" href="institute.php">
-    <span class="res-tile blue">&#127979;</span>
+    <span class="res-tile blue">INS</span>
     <span><h3>Institute Plan</h3><p>Academy ke saaray teachers ek package mein, join code se sab ko Pro.</p><span class="pill">Academies ke liye</span></span>
     <span class="chev">&rsaquo;</span>
   </a>
   <a class="resource-card" href="e-sheet.php">
-    <span class="res-tile pink">&#9998;</span>
+    <span class="res-tile pink">E</span>
     <span><h3>E-Sheet</h3><p>Practice ke liye printable answer sheet — bubble grid aur lined sections ke saath.</p><span class="pill">Free tool</span></span>
     <span class="chev">&rsaquo;</span>
   </a>

@@ -532,3 +532,26 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   Physics 9 Half Book par Pro badge check karo. `sw.js` cache v25.
 - Note: SQL dobara import karne se admin ka khud Free kiya hua half/full
   test bhi phir Pro ho jayega.
+
+## Design batch: Ready Tests declutter + offer bar + chat button + board-paper pehchan — user-test pending (17 Dec 2026)
+- **Ready Tests page saaf:** back button, doosri heading aur pills ki qataar
+  hatayi. Ab ek breadcrumb, ek heading (subject + tests count), subject tabs
+  aur category filter — functionality/filters pehle jaisay.
+- **Offer bar khamosh:** countdown chips (announce bar) aur plans page ki
+  early-bird strip ab sirf **aakhri 7 din** mein dikhte hain
+  (`pro_valid_until` / `early_bird_ends_at` se 7 din ke andar). Us se pehle
+  saada offer line, koi "225 din" wala shor nahi. Bar solid navy hai.
+- **Mobile chat button:** 56px se 44px (mobile), scroll down par chhup jata
+  hai, scroll up/rukne par wapas; desktop par hamesha dikhta hai, focus par
+  bhi wapas aata hai (keyboard accessible).
+- **Board-paper pehchan:** hero/dashboard/banners solid board-navy (gradient
+  khatam) sunehri patti ke saath, kagaz jaisa ruled background, cards kam gol,
+  chhote caps labels saada, emoji icons ki jagah text nishan (SCH/INS/Q1/PDF),
+  class tile roll-number box jaisa + bubble row (A ○ B ○ C ○ D ○), chapter
+  number box marks-box style, hero ke sample paper par roll-number boxes aur
+  Obtained Marks box. Apna naam/branding, flow pehle jaisa; print paper style
+  nahi chhua. Dark mode maujood hai.
+- `sw.js` cache v26. **Koi SQL nahi.**
+- **Umer ke steps:** `git pull` → Ctrl+F5 → home (hero/class cards), dashboard,
+  Ready Tests page (ek heading), koi inner page (offer bar baghair countdown),
+  mobile par scroll karke chat button check karo.

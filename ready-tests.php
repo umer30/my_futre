@@ -45,10 +45,9 @@ if ($pdo) {
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
-<?php if ($subject): ?><a class="back-pill" href="subject.php?id=<?= (int)$subject['id'] ?>"><small>&larr; Back</small><b><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></b></a><?php endif; ?>
 <nav class="breadcrumb"><a href="index.php">Home</a><?php if ($subject): ?><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><?php endif; ?><span class="sep">/</span><span class="here">Ready Tests</span></nav>
-<h1 style="font-size:30px">Ready Tests</h1>
 <?php if (!$subject): ?>
+<h1 style="font-size:30px">Ready Tests</h1>
 <p>Pehle class chuno, phir subject — har subject ke chapter-wise, two-chapter, quarter, half aur full-book ready tests milenge. Ya seedha subject select karo:</p>
 <div class="class-grid">
 <?php $seenClass = []; $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0; foreach ($subjects as $s): if (isset($seenClass[(int)$s['class_id']])) continue; $seenClass[(int)$s['class_id']] = true; ?>
@@ -65,8 +64,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
   </select>
 </form>
 <?php else: $hasPro = has_active_subscription($user, (int)$subject['class_id']); ?>
-<h2 style="font-size:30px;margin-top:6px"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
-<div class="meta-pills"><span class="meta-pill"><?= array_sum($counts) ?> ready tests</span><span class="meta-pill">Chapter-wise se full book tak</span><span class="meta-pill">Answer key ke saath</span></div>
+<h1 style="font-size:30px;margin-top:6px"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?> <span class="rt-count"><?= array_sum($counts) ?> ready tests</span></h1>
 <div class="tabs">
   <a class="active" href="subject.php?id=<?= (int)$subject['id'] ?>">Tests</a>
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>

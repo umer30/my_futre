@@ -74,11 +74,11 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
       <div>
         <p class="dash-greet"><?= e($greeting) ?>, <b><?= e($user['name']) ?></b></p>
         <h1 class="dash-inst"><?= e(trim($user['institute_name'] ?? '') ?: $user['name']) ?></h1>
-        <?php if (!empty($user['city'])): ?><p class="dash-city">&#128205; <?= e($user['city']) ?></p><?php endif; ?>
+        <?php if (!empty($user['city'])): ?><p class="dash-city"><?= e($user['city']) ?></p><?php endif; ?>
       </div>
     </div>
     <div class="dash-plan">
-      <span class="dash-plan-label">YOUR PLAN</span>
+      <span class="dash-plan-label">Plan</span>
       <span class="dash-plan-name"><?= e($planLabel) ?></span>
       <?php if (!$isPro): ?><a class="dash-gopro" href="plans.php">&#9733; Go Pro &middot; Rs <?= e(number_format($goProPrice)) ?></a>
       <?php elseif (($user['role'] ?? '') === 'admin'): ?><a class="dash-gopro" href="admin/index.php">Admin panel</a>
@@ -86,9 +86,9 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     </div>
   </div>
   <div class="dash-stats">
-    <div class="dash-stat"><span class="dash-stat-ic ic-amber">&#11015;</span><span><b><?= (int)$dlStats['total'] ?></b> Total downloads<small><?= $dlStats['today'] > 0 ? (int)$dlStats['today'] . ' aaj' : 'None today' ?></small></span></div>
-    <div class="dash-stat"><span class="dash-stat-ic ic-red">&#128196;</span><span><b><?= (int)$dlStats['pdf'] ?></b> PDF files<small>Print / PDF</small></span></div>
-    <div class="dash-stat"><span class="dash-stat-ic ic-blue">&#128196;</span><span><b><?= (int)$dlStats['docx'] ?></b> Word files<small>Pro download</small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-amber">DL</span><span><b><?= (int)$dlStats['total'] ?></b> Total downloads<small><?= $dlStats['today'] > 0 ? (int)$dlStats['today'] . ' aaj' : 'None today' ?></small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-red">PDF</span><span><b><?= (int)$dlStats['pdf'] ?></b> PDF files<small>Print / PDF</small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-blue">DOC</span><span><b><?= (int)$dlStats['docx'] ?></b> Word files<small>Pro download</small></span></div>
   </div>
 </section>
 
@@ -110,28 +110,28 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 
 <div class="dash-banners no-print">
   <a class="dash-banner banner-navy" href="make-test.php">
-    <span class="dash-banner-ic">&#9998;</span>
+    <span class="dash-banner-ic">Q1</span>
     <span class="dash-banner-body"><h3>Apna test banao <span class="dash-tag">Wizard</span></h3>
     <p>Class, subject aur chapters chuno — board-pattern paper institute ke naam ke saath tayyar.</p>
     <span class="dash-chips"><i>Class 9</i><i>Class 10</i><i>1st Year</i><i>2nd Year</i><i>MCQ + Short + Long</i></span></span>
     <span class="dash-banner-cta">Make my test &rsaquo;</span>
   </a>
   <a class="dash-banner banner-green" href="bundles.php">
-    <span class="dash-banner-ic">&#128218;</span>
+    <span class="dash-banner-ic">CF</span>
     <span class="dash-banner-body"><h3>Complete Files <span class="dash-tag">New</span></h3>
     <p>Poori subject ya poori class ki ek file — saray chapters, answer key ke saath.</p>
     <span class="dash-chips"><i>9 subjects</i><i>Print / PDF</i><i>Word</i><i>Answer key</i></span></span>
     <span class="dash-banner-cta">Open Complete Files &rarr;</span>
   </a>
   <a class="dash-banner banner-emerald" href="past-papers.php">
-    <span class="dash-banner-ic">&#128196;</span>
+    <span class="dash-banner-ic">PP</span>
     <span class="dash-banner-body"><h3>Past Papers <span class="dash-tag">New</span></h3>
     <p>Punjab Boards ke puranay papers — board, saal aur group ke hisaab se.</p>
     <span class="dash-chips"><i>9th</i><i>10th</i><i>1st Year</i><i>2nd Year</i><i>9 boards</i><i>Group I &amp; II</i></span></span>
     <span class="dash-banner-cta">Open Past Papers &rarr;</span>
   </a>
   <a class="dash-banner banner-indigo" href="pairing-scheme.php">
-    <span class="dash-banner-ic">&#128202;</span>
+    <span class="dash-banner-ic">PS</span>
     <span class="dash-banner-body"><h3>Pairing Scheme <span class="dash-tag">New</span></h3>
     <p>Har class aur subject ki estimated chapter weightage — institute ke naam ke saath print.</p>
     <span class="dash-chips"><i>9th</i><i>10th</i><i>1st Year</i><i>2nd Year</i><i>36 subjects</i><i>PDF print</i></span></span>

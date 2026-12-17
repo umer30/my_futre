@@ -972,3 +972,95 @@ html[data-theme="dark"] .ppv-pages{background:#052E22;color:#6EE7B7}
 .admin-side a.active{background:#0B5ED7;color:#fff}
 .admin-main{flex:1;min-width:0}
 @media(max-width:820px){.admin-layout{flex-direction:column}.admin-side{position:static;width:100%;flex:none}}
+
+/* ===== Board-paper identity (17 Dec 2026) =====
+   Pehchan board ke paper se: roll-number boxes, bubble sheet, marks box.
+   Generic SaaS sajawat (gradient, gol cards, chhote caps labels) kam ki gayi.
+   Print paper styles is layer se nahi chhute. */
+:root{--paper:#FBFAF6;--rule:#E4E7DE;--gold:#B8860B}
+html[data-theme="dark"]{--paper:#0D1B30;--rule:#1E3555}
+body{background:var(--paper);background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 34px}
+html[data-theme="dark"] body{background-image:none}
+/* Labels: chhote caps ki jagah saada */
+.eyebrow,.brand-sub,.foot h4,.dash-plan-label,.step-label span{text-transform:none;letter-spacing:.02em;font-size:13px}
+.brand-name,.hero-plaque,.foot-plaque{font-style:normal}
+.brand-mark{border-radius:4px;border:2px solid var(--navy);box-shadow:none;font-style:normal}
+html[data-theme="dark"] .brand-mark{border-color:var(--line)}
+.brand-name .year{border-radius:3px}
+/* Cards: kam gol, kagaz jaisay */
+.card,.class-card,.resource-card,.subject-card,.list-card,.panel,.plan-box,.dash-class-card,.thread-item,.chat-box,.chat-composer{border-radius:8px;box-shadow:none}
+.btn,.btn.small{border-radius:6px}
+.btn:hover{box-shadow:none}
+.badge{border-radius:4px}
+.tabs a,.cat-tabs a{border-radius:6px}
+.tabs a.active{background:var(--navy);border-color:var(--navy)}
+html[data-theme="dark"] .tabs a.active{background:var(--blue);border-color:var(--blue)}
+/* Hero: gradient ki jagah board navy + ruled lines */
+.hero{border-radius:10px;background:#0B1F3A;animation:none;box-shadow:none;border-top:5px solid var(--gold)}
+.hero:before{background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:100% 34px;mask-image:none;-webkit-mask-image:none}
+.hero:after{display:none}
+.hero h1 .hl{color:#F5C542}
+.hero-plaque{border-radius:4px}
+.hero-status{border-radius:4px}
+.btn-hero{border-radius:6px}.btn-hero .arr{border-radius:4px}
+.btn-glass{border-radius:6px}
+.float-badge{border-radius:4px;box-shadow:none}
+.float-badge.green{background:#14532D}.float-badge.purple{background:#0B1F3A;border:1px solid rgba(255,255,255,.4)}
+.hero-stats{background:rgba(255,255,255,.06);backdrop-filter:none;border-top:1px solid rgba(255,255,255,.18)}
+/* Sample paper: roll-number boxes + obtained marks box */
+.sample-paper{border-radius:3px;box-shadow:0 14px 34px rgba(3,32,84,.35)}
+.sp-roll{display:inline-flex;align-items:center;gap:3px}
+.sp-roll i{width:13px;height:16px;border:1.4px solid #43536A;display:inline-block;background:#fff}
+.sp-marks{border:1.6px solid #16283F;padding:2px 8px;text-align:center;line-height:1.15;font-size:10px}
+.sp-marks b{font-size:13px}
+/* Class cards: tile = roll-number box, neeche bubble row */
+.class-card:before{height:3px}
+.class-card:after{display:none}
+.class-tile{border-radius:4px;background:#fff;color:var(--navy);border:2px solid var(--cc,var(--blue));box-shadow:none;font-family:ui-monospace,Consolas,monospace}
+html[data-theme="dark"] .class-tile{background:var(--card);color:#fff}
+.class-card .pill{border-radius:4px;background:transparent;border:1px solid var(--cc,var(--blue))}
+.class-card .chev{border-radius:4px;background:transparent;border:1px solid var(--line)}
+.class-card .pill:after{content:"  A ○  B ○  C ○  D ○";letter-spacing:.12em;opacity:.75;font-weight:600}
+/* Resource / banner tiles: emoji ki jagah text nishan, chaukor */
+.res-tile{border-radius:4px;font-size:15px;font-weight:900;letter-spacing:.06em}
+.res-tile.green{background:#14532D}.res-tile.pink{background:#7F1D3A}.res-tile.blue{background:#0B1F3A}
+.resource-card .pill{border-radius:4px}
+.resource-card .chev{border-radius:4px;background:transparent;border:1px solid var(--line)}
+/* Chapter/test number box = marks box */
+.ch-num{border-radius:4px;background:var(--card);border:2px solid var(--navy);color:var(--navy);font-family:ui-monospace,Consolas,monospace}
+html[data-theme="dark"] .ch-num{border-color:var(--line);color:#fff}
+.rt-count{font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap}
+/* Dashboard hero/banners: solid, kam gradient */
+.dash-hero{border-radius:10px;background:#0B1F3A;box-shadow:none;border-top:5px solid var(--gold)}
+.dash-banner{border-radius:8px}
+.banner-navy,.banner-teal,.banner-emerald,.banner-indigo{background:#0B1F3A}
+.banner-green,.banner-pink{background:var(--card)}
+.dash-banner-ic{border-radius:4px;font-size:15px;font-weight:900;letter-spacing:.05em;color:#0B1F3A;border:2px solid #0B1F3A}
+.dash-stat-ic{border-radius:4px!important;font-size:12px!important;font-weight:900}
+.dash-plan{border:1.6px solid rgba(255,255,255,.55);border-radius:4px;padding:10px 14px}
+.dash-class-big{font-family:ui-monospace,Consolas,monospace}
+.dash-chips i{border-radius:4px!important}
+.banner{border-radius:10px;background:#0B1F3A;border-top:5px solid var(--gold)}
+.banner:after{display:none}
+.banner-tile{border-radius:4px}
+.glass-stat{border-radius:4px}
+.banner .btn-white{border-radius:6px}
+/* Offer bar: khamosh, solid navy */
+.announce{background:#0B1F3A}
+.announce-inner{min-height:34px;padding:5px 16px;font-size:13.5px;font-weight:500}
+.count-chip{border-radius:3px;background:transparent;border-color:rgba(255,255,255,.5)}
+.announce .go{border-radius:4px;padding:3px 14px}
+/* Chat button: chhota, mobile par scroll se chhupta hai */
+.floating-support{width:48px;height:48px;right:16px;bottom:16px;box-shadow:0 6px 18px rgba(11,31,58,.28);transition:transform .25s,opacity .25s}
+.floating-support svg{width:23px;height:23px}
+.floating-support.fs-hidden{transform:translateY(76px);opacity:0;pointer-events:none}
+@media(max-width:760px){
+ .floating-support{width:44px;height:44px;right:12px;bottom:12px}
+ .floating-support svg{width:21px;height:21px}
+ .hero{border-radius:8px}
+}
+@media (prefers-reduced-motion:reduce){.floating-support{transition:none}html{scroll-behavior:auto}}
+.dash-hero:before{display:none}
+.dash-stat,.dash-logo{border-radius:8px}
+.dash-gopro{background:#F5C542;border-radius:6px;box-shadow:none}
+.ic-amber{background:#92400E}.ic-red{background:#991B1B}.ic-blue{background:#1E3A5F}
