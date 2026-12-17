@@ -1,7 +1,0 @@
-@import "tailwindcss";
-
-/* Keep the existing design system in assets/css/style.css.
-   Tailwind is additive during the gradual migration. */
-@source "../../*.php";
-@source "../../admin/**/*.php";
-@source "../js/**/*.js";
