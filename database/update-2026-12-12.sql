@@ -402,7 +402,7 @@ SELECT s.id,
   'half',
   CONCAT('[',(SELECT GROUP_CONCAT(ch.id ORDER BY ch.number) FROM chapters ch
               WHERE ch.subject_id=s.id AND ch.syllabus_group IN ('quarter','half')),']'),
-  CONCAT(s.name,' Half Book Test'), 1, 901
+  CONCAT(s.name,' Half Book Test'), 0, 901
 FROM subjects s
 WHERE EXISTS (SELECT 1 FROM chapters ch WHERE ch.subject_id=s.id AND ch.syllabus_group IN ('quarter','half'))
 AND NOT EXISTS (SELECT 1 FROM ready_tests rt WHERE rt.subject_id=s.id

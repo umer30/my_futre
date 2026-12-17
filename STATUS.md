@@ -510,3 +510,25 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   (divergence) — pull se pehle audit/reconcile, phir Ctrl+F5 karke past
   paper, bundle, pairing aur Word button se Go Pro check karo, popup mein
   wohi class select honi chahiye.
+
+## Header More menu + ready test number box + Half Book Free fix — user-test pending (17 Dec 2026)
+- Desktop header 1280px par toot raha tha (Sign up doosri line par). Institute
+  Plan, Complete Files aur Pairing Scheme ab "More" dropdown mein hain
+  (guest + logged-in dono; button aria-expanded, bahir click/Esc se band,
+  mobile menu mein submenu andar khulta hai). Nav ab ek line (nowrap).
+- Ready test cards ka number box ab chapter tests mein chapter number
+  dikhata hai (pehle har box mein chapter count "1" tha), two-chapter mein
+  range (maslan 1-2), quarter/half/full mein Qtr/Half/Full label.
+- **Half Book "Free" ki wajah:** purani seed files (`seed-phase2a.sql`,
+  `update-2026-12-12.sql`) har subject ke half book test ko `is_free=1`
+  set karti theen, jabke pricing table half/full ko Pro kehta hai — badge
+  bhi Free tha aur test baghair Pro khul bhi raha tha. Dono seeds theek
+  kar di hain (half ab `is_free=0`; quarter Free rehta hai, pricing mein
+  "Free walay kuch" hai).
+- **Umer ke steps:** `git pull` → phpMyAdmin mein
+  `database/update-ready-test-free-flags.sql` import (mojooda DB ke saaray
+  half/full tests Pro ho jayenge, idempotent hai) → Ctrl+F5 → 1280px par
+  header ek line + More menu, Ready Tests par chapter number boxes, aur
+  Physics 9 Half Book par Pro badge check karo. `sw.js` cache v25.
+- Note: SQL dobara import karne se admin ka khud Free kiya hua half/full
+  test bhi phir Pro ho jayega.

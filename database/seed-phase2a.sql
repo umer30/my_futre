@@ -49,8 +49,8 @@ WHERE c.name='9' AND s.slug='physics'
 AND NOT EXISTS (SELECT 1 FROM patterns p WHERE p.subject_id=s.id AND p.name='MCQ bank 15');
 
 -- Ready tests. chapter_ids_json is built from real chapter ids (no hard-coded ids).
--- Free: chapter 1, chapter 2, two-chapter, quarter, half (first tests free).
--- Pro: chapter 3 test and full book test.
+-- Free: chapter 1, chapter 2, two-chapter, quarter (pricing table ke mutabiq).
+-- Pro: chapter 3 test, half book aur full book test.
 
 INSERT INTO ready_tests (subject_id,pattern_id,category,chapter_ids_json,title,is_free,sort_order)
 SELECT s.id,
@@ -112,7 +112,7 @@ SELECT s.id,
   (SELECT p.id FROM patterns p WHERE p.subject_id=s.id AND p.name='Half book test 60 marks' LIMIT 1),
   'half',
   CONCAT('[', (SELECT GROUP_CONCAT(ch.id ORDER BY ch.number) FROM chapters ch WHERE ch.subject_id=s.id AND ch.syllabus_group IN ('quarter','half')), ']'),
-  'Physics Half Book Test', 1, 6
+  'Physics Half Book Test', 0, 6
 FROM subjects s JOIN classes c ON c.id=s.class_id
 WHERE c.name='9' AND s.slug='physics'
 AND EXISTS (SELECT 1 FROM chapters ch WHERE ch.subject_id=s.id AND ch.syllabus_group IN ('quarter','half'))

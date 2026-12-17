@@ -9,7 +9,7 @@ $categories = ['chapter', 'two_chapter', 'quarter', 'half', 'full'];
 $catLabels = ['chapter'=>'Chapter-wise','two_chapter'=>'Two-chapter','quarter'=>'Quarter book','half'=>'Half book','full'=>'Full book'];
 if ($category !== '' && !in_array($category, $categories, true)) $category = '';
 
-$subjects = []; $subject = null; $tests = []; $counts = [];
+$subjects = []; $subject = null; $tests = []; $counts = []; $chapterNumbers = [];
 if ($pdo) {
     try {
         $subjects = $pdo->query('SELECT s.*, c.label AS class_label FROM subjects s JOIN classes c ON c.id=s.class_id ORDER BY c.sort_order, s.sort_order')->fetchAll();
@@ -17,6 +17,9 @@ if ($pdo) {
     if ($subjectId) {
         $subject = fetch_subject($pdo, $subjectId);
         if ($subject) {
+            $st = $pdo->prepare('SELECT id, number FROM chapters WHERE subject_id = ?');
+            $st->execute([$subjectId]);
+            foreach ($st->fetchAll() as $r) $chapterNumbers[(int)$r['id']] = (int)$r['number'];
             $st = $pdo->prepare('SELECT category, COUNT(*) AS n FROM ready_tests WHERE subject_id = ? GROUP BY category');
             $st->execute([$subjectId]);
             foreach ($st->fetchAll() as $r) $counts[$r['category']] = (int)$r['n'];
@@ -87,9 +90,16 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <div class="section-title"><h2><?= e($catLabels[$cat]) ?> tests</h2><p><?= count($grouped[$cat]) ?> tests</p></div>
 <div class="list-grid">
 <?php foreach ($grouped[$cat] as $t): $open = can_access_ready_test($user, $t, (int)$subject['class_id']);
-  $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chCount = is_array($chIds) ? count($chIds) : 0; ?>
+  $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chIds = is_array($chIds) ? array_map('intval', $chIds) : []; $chCount = count($chIds);
+  $chNums = array_values(array_filter(array_map(function ($id) use ($chapterNumbers) { return $chapterNumbers[$id] ?? null; }, $chIds)));
+  if ($cat === 'chapter' && $chNums) { $box = (string)$chNums[0]; $boxTitle = 'Chapter ' . $chNums[0]; }
+  elseif ($cat === 'two_chapter' && count($chNums) >= 2) { $box = $chNums[0] . '-' . $chNums[1]; $boxTitle = 'Chapters ' . $box; }
+  elseif ($cat === 'quarter') { $box = 'Qtr'; $boxTitle = 'Quarter book'; }
+  elseif ($cat === 'half') { $box = 'Half'; $boxTitle = 'Half book'; }
+  elseif ($cat === 'full') { $box = 'Full'; $boxTitle = 'Full book'; }
+  else { $box = $chCount ? (string)$chCount : '&#128196;'; $boxTitle = $catLabels[$cat]; } ?>
 <div class="list-card">
-  <span class="ch-num"><?= $chCount ?: '&#128196;' ?></span>
+  <span class="ch-num<?= strlen(strip_tags($box)) > 2 ? ' small' : '' ?>" title="<?= e($boxTitle) ?>"><?= $box ?></span>
   <div class="lc-main" style="flex:1">
     <div class="lc-title"><?= e($t['title']) ?></div>
     <div class="lc-meta"><?= e($catLabels[$cat]) ?><?= $chCount ? ' · ' . $chCount . ' chapter' . ($chCount > 1 ? 's' : '') : '' ?><?= !empty($t['total_marks']) ? ' · ' . (int)$t['total_marks'] . ' marks' : '' ?><?= !empty($t['time_minutes']) ? ' · ' . (int)$t['time_minutes'] . ' min' : '' ?><?= !empty($t['pattern_name']) ? ' · ' . e($t['pattern_name']) : '' ?></div>

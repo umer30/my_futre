@@ -28,7 +28,6 @@ if ($showAnnounce) {
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
-<?php if ($isAdminArea): ?><link rel="stylesheet" href="<?= e($base) ?>assets/css/admin.css"><?php endif; ?>
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
 <meta name="theme-color" content="#0B5ED7">
@@ -64,26 +63,40 @@ if ($showAnnounce) {
     <button class="theme-btn" type="button" aria-label="Dark mode on/off" title="Dark mode" onclick="var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('ts-theme','light');}catch(e){}}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('ts-theme','dark');}catch(e){}}">&#9790;</button>
     <?php if ($user): ?>
       <a<?= $base === '' && $currentPage === 'dashboard.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>dashboard.php">Dashboard</a>
-      <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
-      <a<?= $base === '' && $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
-      <a<?= $base === '' && $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+      <span class="nav-more">
+        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
+        <span class="nav-more-menu">
+          <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
+          <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
+          <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+        </span>
+      </span>
       <a<?= $base === '' && $currentPage === 'support.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>support.php">Support<?php if ($supportUnread > 0): ?> <span class="badge unread"><?= $supportUnread ?></span><?php endif; ?></a>
       <?php if (($user['role'] ?? '') === 'admin'): ?><a href="<?= e($base) ?>admin/index.php">Admin</a><?php endif; ?>
       <?php if (($user['role'] ?? '') !== 'admin'): ?><a class="btn small amber" href="<?= e($base) ?>plans.php">Go Pro</a><?php endif; ?>
       <form method="post" action="<?= e($base) ?>logout.php" style="display:inline;margin:0"><?= csrf_field() ?><button class="btn small ghost" type="submit">Logout (<?= e($user['name']) ?>)</button></form>
     <?php else: ?>
       <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
-      <a<?= $base === '' && $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
-      <a<?= $base === '' && $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
-      <a<?= $base === '' && $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+      <span class="nav-more">
+        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
+        <span class="nav-more-menu">
+          <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
+          <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
+          <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+        </span>
+      </span>
       <a class="btn small ghost" href="<?= e($base) ?>login.php">Log in</a>
       <a class="btn small" href="<?= e($base) ?>register.php">Sign up</a>
     <?php endif; ?>
   </nav>
   </div>
 </header>
+<script>
+document.addEventListener('click',function(e){document.querySelectorAll('.nav-more.open').forEach(function(m){if(!m.contains(e.target)){m.classList.remove('open');m.querySelector('.nav-more-btn').setAttribute('aria-expanded','false');}});});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){document.querySelectorAll('.nav-more.open').forEach(function(m){m.classList.remove('open');var b=m.querySelector('.nav-more-btn');b.setAttribute('aria-expanded','false');b.focus();});}});
+</script>
 <?php endif; ?>
 <?php if ($showAnnounce): ?>
 <div class="announce no-print"><div class="announce-inner">

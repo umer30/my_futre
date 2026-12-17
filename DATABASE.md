@@ -88,6 +88,10 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     (khali, koi seed nahi; data Admin > Past Papers > Edit se add hota hai,
     phir medium/answer-key/bubble ke saath PDF + Word banta hai).
 
+22. `database/update-ready-test-free-flags.sql` — half/full-book ready tests
+    ko Pro (`is_free=0`) karta hai; purani seed ne half ko galti se Free
+    kar diya tha (pricing table half/full ko Pro kehta hai).
+
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
 Bari files phpMyAdmin upload limit ki wajah se class-wise split hain.
