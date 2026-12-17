@@ -6,9 +6,10 @@ $pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;
 $supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
-// Announcement bar: inner pages only (not home, not paper preview, not admin).
+// Announcement bar: inner pages only. Home, login/register/password aur paper wale
+// pages (jahan user kaam kar raha hai) par nahi; admin par bhi nahi.
 $isAdminArea = ($base === '../');
-$showAnnounce = ($base === '' && !in_array($currentPage, ['index.php', 'ready-test.php'], true));
+$showAnnounce = ($base === '' && !in_array($currentPage, ['index.php', 'ready-test.php', 'make-test.php', 'mcq-bank.php', 'past-paper-view.php', 'login.php', 'register.php', 'forgot-password.php', 'reset-password.php'], true));
 $announceChips = [];
 if ($showAnnounce) {
     $validUntil = function_exists('setting') ? setting('pro_valid_until', '') : '';

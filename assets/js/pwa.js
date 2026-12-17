@@ -18,6 +18,9 @@
 
   var DISMISS_KEY = 'ts-pwa-install-dismissed';
   var IOS_HINT_KEY = 'ts-pwa-ios-hint-shown';
+  // Install banner pehli visit par nahi: jab user ek dafa paper print/PDF kar le
+  // (asal faida dekh le), tab hi poocho.
+  var PRINTED_KEY = 'ts-printed-once';
   var deferredPrompt = null;
 
   function isInstalled() {
@@ -45,8 +48,32 @@
   window.addEventListener('beforeinstallprompt', function (event) {
     event.preventDefault();
     deferredPrompt = event;
-    if (!isInstalled() && !dismissed(DISMISS_KEY)) showBanner();
+    if (!isInstalled() && !dismissed(DISMISS_KEY) && dismissed(PRINTED_KEY)) showBanner();
   });
+
+  window.addEventListener('afterprint', function () {
+    remember(PRINTED_KEY);
+    if (isInstalled()) return;
+    if (deferredPrompt && !dismissed(DISMISS_KEY)) showBanner();
+    else maybeIosHint();
+  });
+
+  // iOS Safari mein beforeinstallprompt nahi hota — pehle print ke baad ek dafa hint dikhao.
+  function maybeIosHint() {
+    var hint = document.getElementById('pwa-install-hint');
+    var installBtn = document.getElementById('pwa-install-btn');
+    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    var isSafari = /safari/i.test(navigator.userAgent) &&
+      !/crios|fxios|edgios/i.test(navigator.userAgent);
+    if (isIos && isSafari && !isInstalled() && !dismissed(IOS_HINT_KEY) && dismissed(PRINTED_KEY)) {
+      if (hint) {
+        hint.textContent = 'iPhone par: neeche Share button dabayein, phir "Add to Home Screen" chunein.';
+      }
+      if (installBtn) installBtn.hidden = true;
+      showBanner();
+      remember(IOS_HINT_KEY);
+    }
+  }
 
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
@@ -56,7 +83,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     var installBtn = document.getElementById('pwa-install-btn');
     var closeBtn = document.getElementById('pwa-install-close');
-    var hint = document.getElementById('pwa-install-hint');
 
     if (installBtn) {
       installBtn.addEventListener('click', function () {
@@ -77,17 +103,6 @@
       });
     }
 
-    // iOS Safari mein beforeinstallprompt nahi hota — ek dafa hint dikhao.
-    var isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
-    var isSafari = /safari/i.test(navigator.userAgent) &&
-      !/crios|fxios|edgios/i.test(navigator.userAgent);
-    if (isIos && isSafari && !isInstalled() && !dismissed(IOS_HINT_KEY)) {
-      if (hint) {
-        hint.textContent = 'iPhone par: neeche Share button dabayein, phir "Add to Home Screen" chunein.';
-      }
-      if (installBtn) installBtn.hidden = true;
-      showBanner();
-      remember(IOS_HINT_KEY);
-    }
+    maybeIosHint();
   });
 })();

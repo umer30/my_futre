@@ -120,7 +120,7 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <div id="mcq-multi">
 <label>Multi chapters (multi mode ke liye tick karo)</label>
 <div id="mcq-chapter-filter" data-chapter-choice-filter>
-<?php if (!$chapters): ?><p>Is subject ke chapters abhi nahi hain.</p><?php endif; ?>
+<?php if (!$chapters): ?><div class="empty-state"><h3>Is subject ke chapters abhi nahi hain</h3><p>Chapters add hote hi yahan MCQs mil jayenge. Tab tak doosra subject chuno.</p></div><?php endif; ?>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <div data-chapter-option><label style="font-weight:normal">
     <input type="checkbox" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>" <?= $open ? '' : 'disabled' ?>

@@ -86,7 +86,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 </div>
 
 <h2>Mere referrals</h2>
-<?php if (!$referrals): ?><p>Abhi koi referral nahi. Link doston ko bhejo, signup yahan dikhega.</p>
+<?php if (!$referrals): ?><div class="empty-state"><h3>Abhi koi referral nahi</h3><p>Upar wala link doston ko bhejo. Koi signup kare to yahan dikhega.</p></div>
 <?php else: ?><table><tr><th>Dost</th><th>Signup date</th><th>Status</th><th>Commission</th></tr>
 <?php foreach ($referrals as $r): ?><tr>
   <td><?= e(referral_mask_name((string)$r['referred_name'])) ?></td>
@@ -114,7 +114,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 </div>
 
 <h2>Payout history</h2>
-<?php if (!$payouts): ?><p>Abhi koi payout request nahi bheji.</p>
+<?php if (!$payouts): ?><div class="empty-state"><h3>Abhi koi payout request nahi</h3><p>Balance jama ho jaye to upar se payout request bhejo.</p></div>
 <?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Method</th><th>Account</th><th>Status</th></tr>
 <?php foreach ($payouts as $p): ?><tr>
   <td><?= e(date('d M Y', strtotime($p['created_at']))) ?></td>

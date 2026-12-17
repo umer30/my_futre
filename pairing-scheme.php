@@ -384,7 +384,28 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <h1>Pairing Scheme</h1>
 <p>Class aur subject chuno — jis subject ki scheme admin ne enter ki hai woh asal scheme milegi, baqi par estimated weightage.
 Free printable par site ka mark aayega; Pro par institute ka naam, logo aur address, baghair mark ke.</p>
-<p class="no-print"><button class="btn" type="button" id="pairing-open">Pairing Scheme kholo</button></p>
+<?php ob_start(); ?>
+        <div class="pairing-class-grid">
+          <?php foreach ($classes as $c): $meta = pairing_class_meta($c); ?>
+          <button class="pairing-class-card" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-title="<?= e($meta['title']) ?>">
+            <span class="pairing-class-badge <?= e($meta['color']) ?>"><?= e($meta['badge']) ?></span>
+            <span class="pairing-card-text"><b><?= e($meta['title']) ?></b><small><?= e($meta['sub']) ?></small>
+              <span class="pairing-count <?= e($meta['color']) ?>"><?= (int)$c['subject_count'] ?> subjects</span></span>
+            <span class="pairing-arrow <?= e($meta['color']) ?>">&rarr;</span>
+          </button>
+          <?php endforeach; ?>
+          <?php if (!$classes): ?><p>Classes abhi add nahi huin.</p><?php endif; ?>
+        </div>
+<?php $pairingClassGrid = ob_get_clean(); ?>
+<?php if ($data): ?>
+<p class="no-print"><button class="btn" type="button" id="pairing-open">Doosra subject chuno</button></p>
+<?php else: ?>
+<!-- Seedha page kholne par popup khud nahi khulta: class yahin chuno, phir subject popup mein -->
+<section class="pp-inline no-print" aria-labelledby="pairing-inline-title">
+  <h2 id="pairing-inline-title">Class chuno</h2>
+  <?= $pairingClassGrid ?>
+</section>
+<?php endif; ?>
 <form method="get" class="no-print">
   <label>Subject</label>
   <select name="subject_id" onchange="this.form.submit()">
@@ -443,17 +464,7 @@ marks ki guarantee nahi deti.</div>
 
     <div class="pairing-body">
       <section class="pairing-step" data-step="1">
-        <div class="pairing-class-grid">
-          <?php foreach ($classes as $c): $meta = pairing_class_meta($c); ?>
-          <button class="pairing-class-card" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-title="<?= e($meta['title']) ?>">
-            <span class="pairing-class-badge <?= e($meta['color']) ?>"><?= e($meta['badge']) ?></span>
-            <span class="pairing-card-text"><b><?= e($meta['title']) ?></b><small><?= e($meta['sub']) ?></small>
-              <span class="pairing-count <?= e($meta['color']) ?>"><?= (int)$c['subject_count'] ?> subjects</span></span>
-            <span class="pairing-arrow <?= e($meta['color']) ?>">&rarr;</span>
-          </button>
-          <?php endforeach; ?>
-          <?php if (!$classes): ?><p>Classes abhi add nahi huin.</p><?php endif; ?>
-        </div>
+        <?= $pairingClassGrid ?>
       </section>
 
       <section class="pairing-step" data-step="2" hidden>
@@ -546,7 +557,8 @@ marks ki guarantee nahi deti.</div>
     document.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  modal.querySelectorAll('[data-class-id]').forEach(function (btn) {
+  // Page wale aur popup wale dono class cards
+  document.querySelectorAll('button.pairing-class-card[data-class-id]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var id = btn.getAttribute('data-class-id');
       pill.textContent = btn.getAttribute('data-class-title') || '';
@@ -555,6 +567,7 @@ marks ki guarantee nahi deti.</div>
         grid.hidden = grid.getAttribute('data-class-subjects') !== id;
       });
       show(2);
+      if (modal.hidden) open();
     });
   });
   document.getElementById('pairing-back').addEventListener('click', function () {
@@ -576,7 +589,8 @@ marks ki guarantee nahi deti.</div>
   });
   var openBtn = document.getElementById('pairing-open');
   if (openBtn) openBtn.addEventListener('click', open);
-  open();
+  // Scheme page par ho to popup khud nahi khulta; sirf class wale link (subject chunna baqi) par
+  if (step === 2) open();
 })();
 </script>
 <?php include __DIR__ . '/includes/footer.php'; ?>

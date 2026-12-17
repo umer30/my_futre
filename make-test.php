@@ -109,7 +109,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
   <button type="button" class="mode-btn" data-mode="full">Full book<small>saray open chapters</small></button>
   <button type="button" class="mode-btn" id="ch-clear">Clear<small>sab untick</small></button>
 </div>
-<?php if (!$chapters): ?><p>Is subject ke chapters abhi nahi hain.</p><?php endif; ?>
+<?php if (!$chapters): ?><div class="empty-state"><h3>Is subject ke chapters abhi nahi hain</h3><p>Chapters add hote hi yahan se test ban sakega. Tab tak doosra subject chuno.</p></div><?php endif; ?>
 <div class="chapter-picker">
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <label class="chapter-pick<?= $open ? '' : ' locked' ?>">

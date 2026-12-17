@@ -123,8 +123,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <div class="dash-recent">
     <div class="dash-recent-head"><h2>Recent papers</h2><?php if ($papers): ?><a href="#acc-papers" data-acc-tab="papers">Sab dekho</a><?php endif; ?></div>
     <?php if (!$papers): ?>
-    <p class="dash-empty">Abhi koi paper nahi banaya. Pehla test banao, woh yahan nazar aayega aur Word mein dobara download ho sakega.</p>
-    <a class="btn small" href="make-test.php">Pehla test banao</a>
+    <div class="empty-state"><h3>Abhi koi paper nahi banaya</h3><p>Pehla test banao, woh yahan nazar aayega aur Word mein dobara download ho sakega.</p>
+    <a class="btn small" href="make-test.php">Pehla test banao</a></div>
     <?php else: ?>
     <ul class="dash-recent-list">
     <?php foreach (array_slice($papers, 0, 4) as $g): ?>
@@ -206,7 +206,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 
 <div class="dash-tabpanel panel" id="acc-papers" role="tabpanel" aria-labelledby="acc-tab-papers">
   <h3 class="dash-tabpanel-title">Recent generated papers</h3>
-  <?php if (!$papers): ?><p class="dash-empty">Abhi koi paper nahi banaya. <a href="make-test.php">Test banao</a></p>
+  <?php if (!$papers): ?><div class="empty-state"><h3>Abhi koi paper nahi banaya</h3><p>Jo test banao ge woh yahan aayega.</p><a class="btn small" href="make-test.php">Test banao</a></div>
   <?php else: ?><table><tr><th>Date</th><th>Subject</th><th>Code</th><th>Medium</th><th>Word (Pro)</th></tr>
   <?php foreach ($papers as $g): ?><tr><td><?= e($g['created_at']) ?></td><td><?= e($g['subject_name']) ?></td><td><?= e($g['paper_code']) ?></td><td><?= e($g['medium']) ?></td><td><form method="post" action="download-word.php"><?= csrf_field() ?><input type="hidden" name="paper_id" value="<?= (int)$g['id'] ?>"><button class="btn small ghost" type="submit">Word</button></form></td></tr><?php endforeach; ?>
   </table><?php endif; ?>
@@ -215,12 +215,12 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <div class="dash-tabpanel panel" id="acc-plan" role="tabpanel" aria-labelledby="acc-tab-plan">
   <h3 class="dash-tabpanel-title">Plan &amp; payments</h3>
   <h4>My subscriptions</h4>
-  <?php if (!$subs): ?><p class="dash-empty">Abhi koi Pro class nahi hai. <a href="plans.php">Go Pro</a></p>
+  <?php if (!$subs): ?><div class="empty-state"><h3>Abhi koi Pro class nahi</h3><p>Pro lene par saray chapters aur Word download khul jate hain.</p><a class="btn small" href="plans.php">Plans dekho</a></div>
   <?php else: ?><table><tr><th>Class</th><th>Status</th><th>Expiry</th></tr>
   <?php foreach ($subs as $s): $expired = strtotime($s['expires_at']) <= time(); ?><tr><td><?= e($s['label']) ?></td><td><?= $s['status'] === 'active' && $expired ? 'Expired' : e(ucfirst($s['status'])) ?></td><td><?= e($s['expires_at']) ?></td></tr><?php endforeach; ?>
   </table><?php endif; ?>
   <h4>My payments</h4>
-  <?php if (!$payments): ?><p class="dash-empty">Koi payment nahi.</p>
+  <?php if (!$payments): ?><div class="empty-state"><h3>Koi payment nahi</h3><p>Payment bhejoge to us ka status yahan dikhega.</p></div>
   <?php else: ?><table><tr><th>Date</th><th>Amount</th><th>Plan</th><th>Method</th><th>Transaction</th><th>Status</th><th>Admin note</th></tr>
   <?php foreach ($payments as $p): ?><tr><td><?= e($p['created_at']) ?></td><td>Rs <?= e(number_format((float)$p['amount'])) ?></td><td><?= e($p['plan_label'] ?? 'Class Pro') ?></td><td><?= e($p['method']) ?></td><td><?= e($p['transaction_id']) ?></td><td><?= e($p['status']) ?></td><td><?= e($p['admin_note'] ?? '') ?></td></tr><?php endforeach; ?>
   </table><?php endif; ?>

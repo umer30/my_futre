@@ -51,7 +51,8 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   subline + blue year pill). Right: pale-blue "Free demo" pill, moon button,
   Pricing, Log in (bordered), Sign up (solid blue). Logged-in: Dashboard,
   Support (unread badge), Admin (agar admin), Go Pro, Logout. Mobile: Menu button.
-- **Announcement bar** (inner pages, home/paper/admin par nahi): blue→indigo→
+- **Announcement bar** (inner pages; home, login/register/password, paper wale pages
+  — ready-test, make-test, mcq-bank, past-paper-view — aur admin par nahi): blue→indigo→
   orange gradient, offer text, countdown chips (validity setting ho to),
   white "Go Pro" pill. Fake discount/date kabhi nahi.
 - **Hero:** contained card, 24px radius, animated blue gradient
@@ -117,6 +118,12 @@ admin mein sidebar ki wajah se content-driven 1200 (dashboard tables) aur 1320
   band, hover lift band, smooth scroll band; loading spinner chalta rehta hai.
 
 ## States
+
+- **Empty state:** `.empty-state` (dashed card, h3 kya khali hai, ek line kyun,
+  agla qadam button). Setup/SQL hidayat sirf admin ko (`.empty-state-admin`).
+- **Popups:** seedha page kholne par khud nahi khulte; class cards page par,
+  popup user ke click par. Sirf khaas class/subject wale link (maslan paper se
+  wapas) par usi step par khulte hain. PWA install banner pehle print ke baad.
 Loading/empty/error: saaf Roman-Urdu-friendly message (maslan chapters mein sawal
 na hon to wajah + agla step). Dead button kabhi nahi — jo feature nahi, woh
 button bhi nahi (fake zoom/controls mat lagao).

@@ -506,7 +506,15 @@ html[data-theme="dark"] .dash-setup{background:var(--card);border-color:#92400E}
 .dash-recent-main small{color:var(--muted);font-size:13px}
 .dash-code{font-variant-numeric:tabular-nums;letter-spacing:.02em}
 .dash-recent form{margin:0;flex:none}
-.dash-empty{color:var(--muted)}
+/* Ek jaisa empty state (Phase 4): kya khali hai, kyun, aur agla qadam */
+.empty-state{text-align:center;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:24px 20px;margin:12px 0;color:var(--muted)}
+.empty-state h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.empty-state p{margin:0 auto 14px;max-width:52ch}
+.empty-state p:last-child{margin-bottom:0}
+.empty-state .empty-state-admin{margin-top:14px;font-size:13px}
+.dash-recent .empty-state{border:0;padding:16px 4px 4px;margin:0}
+.pp-inline{margin:18px 0 8px}
+.pp-inline h2{margin:0 0 12px;font-size:20px}
 .dash-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .dash-tool{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;text-decoration:none!important;color:var(--ink);box-shadow:var(--shadow-sm);transition:.15s}
 .dash-tool:hover{border-color:var(--bright);box-shadow:var(--shadow);transform:translateY(-2px)}

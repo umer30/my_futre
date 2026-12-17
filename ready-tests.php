@@ -82,7 +82,12 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </div>
 
 <?php if (!$tests): ?>
-<div class="alert">Is subject/category mein abhi ready tests nahi hain. phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab subjects ke ready tests ban jayenge.</div>
+<div class="empty-state">
+  <h3>Is category mein abhi ready tests nahi hain</h3>
+  <p>Upar se doosri category chuno, ya chapters chun kar apna test khud banao.</p>
+  <a class="btn" href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Apna test banao</a>
+  <?php if (($user['role'] ?? '') === 'admin'): ?><p class="empty-state-admin">Admin: phpMyAdmin mein <b>database/update-2026-12-12.sql</b> import karo — sab subjects ke ready tests ban jayenge.</p><?php endif; ?>
+</div>
 <?php else:
   $grouped = [];
   foreach ($tests as $t) $grouped[$t['category']][] = $t;

@@ -59,6 +59,34 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Bheerh kam (Design review Phase 4) — bana diya, user-test pending (17 Dec 2026)
+- **Offer bar** ab login, register, forgot/reset password, make-test, mcq-bank aur
+  past-paper-view par nahi (`includes/header.php`); home aur ready-test par pehle
+  se nahi thi. Plans, class, past papers jaise pages par wesi hi.
+- **PWA install banner** pehli visit par nahi: `assets/js/pwa.js` `afterprint` par
+  `ts-printed-once` flag rakhta hai; banner (aur iOS hint) sirf pehle print/PDF ke
+  baad. Dismiss logic wesi hi.
+- **Past Papers / Pairing Scheme popups** page kholte hi nahi khulte. Class cards
+  page par ("Class chuno"), class chunne par popup subject step se. Pairing mein
+  scheme page par ho to popup kabhi khud nahi khulta ("Doosra subject chuno"
+  button se khulta hai). Sirf khaas class/subject wale link (maslan paper se
+  wapas, ya class_id link) par popup usi step par khulta hai.
+- **Ek jaisa empty state** (`.empty-state`): dashboard (papers, plan, payments),
+  ready-tests, make-test, mcq-bank, referral, past papers. Ready-tests ki
+  "phpMyAdmin mein SQL import karo" hidayat ab sirf admin ko; user ko "Apna test
+  banao" button.
+- `sw.js` v35. **Koi SQL nahi.**
+- Verify (headless Edge): offer bar 8 pages par sahi; install banner print se
+  pehle chhupa, `afterprint` ke baad aur agli visit par dikhta; Pairing: seedha
+  page par popup band, class click par step 2, class_id link par step 2, subject
+  ke saath band, button se step 3; Past Papers: seedha page par band, deep link
+  par step 3; 26 pages × 5 widths overflow 0. Local DB mein past papers nahi, is
+  liye Past Papers ke page wale class card ka click yahan test nahi hua
+  (wohi handler Pairing par chala).
+- **Umer ke steps:** `git pull` → Ctrl+F5 → login/register/make-test par offer bar
+  nahi; Past Papers aur Pairing Scheme kholo — popup khud na khule, class card
+  dabao to khule; koi paper print karo, phir install banner aaye (Chrome/Android).
+
 ## Dashboard tartib (Design review Phase 3) — bana diya, user-test pending (17 Dec 2026)
 - Review mein mila: dashboard ~5200px lamba tha. 7 alag rang ke bare banners
   ek ke neeche ek thay, "Apna test banao" baqi sab ke barabar tha, aur

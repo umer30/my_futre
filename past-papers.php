@@ -95,7 +95,33 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <h1>Past Papers</h1>
 <p>Punjab Boards ke puranay papers — class, subject, board aur group choose karo.
 Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
-<p><button class="btn" type="button" id="pp-open">Past Papers kholo</button></p>
+<?php ob_start(); ?>
+        <div class="pairing-class-grid">
+          <?php foreach ($classes as $c): [$badge, $title, $sub, $cls] = pp_class_meta($c);
+            $readySubjects = (int)($classStats[(int)$c['id']]['subjects_ready'] ?? 0); ?>
+          <?php if ($readySubjects > 0): ?>
+          <button class="pairing-class-card pp-class" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-label="<?= e($title) ?>">
+            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
+            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
+              <span class="pairing-count <?= $cls ?>"><?= $readySubjects ?> subject<?= $readySubjects === 1 ? '' : 's' ?> ready</span></span>
+            <span class="pairing-arrow <?= $cls ?>">&rarr;</span>
+          </button>
+          <?php else: ?>
+          <div class="pairing-class-card pp-disabled" aria-disabled="true">
+            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
+            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
+              <span class="pairing-count pp-soon">Papers jald aa rahe hain</span></span>
+          </div>
+          <?php endif; endforeach; ?>
+        </div>
+<?php $ppClassGrid = ob_get_clean(); ?>
+<?php if ($ready): ?>
+<!-- Seedha page kholne par popup khud nahi khulta: class yahin chuno, phir subject/board popup mein -->
+<section class="pp-inline no-print" aria-labelledby="pp-inline-title">
+  <h2 id="pp-inline-title">Class chuno</h2>
+  <?= $ppClassGrid ?>
+</section>
+<?php endif; ?>
 
 <?php if (!$ready): ?>
 <div class="alert">Past Papers abhi setup ho rahe hain. Admin ko phpMyAdmin mein
@@ -119,24 +145,7 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
 
     <div class="pairing-body">
       <section class="pp-step" data-step="1">
-        <div class="pairing-class-grid">
-          <?php foreach ($classes as $c): [$badge, $title, $sub, $cls] = pp_class_meta($c);
-            $readySubjects = (int)($classStats[(int)$c['id']]['subjects_ready'] ?? 0); ?>
-          <?php if ($readySubjects > 0): ?>
-          <button class="pairing-class-card pp-class" type="button" data-class-id="<?= (int)$c['id'] ?>" data-class-label="<?= e($title) ?>">
-            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
-            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
-              <span class="pairing-count <?= $cls ?>"><?= $readySubjects ?> subject<?= $readySubjects === 1 ? '' : 's' ?> ready</span></span>
-            <span class="pairing-arrow <?= $cls ?>">&rarr;</span>
-          </button>
-          <?php else: ?>
-          <div class="pairing-class-card pp-disabled" aria-disabled="true">
-            <span class="pairing-class-badge <?= $cls ?>"><?= e($badge) ?></span>
-            <span class="pairing-card-text"><b><?= e($title) ?></b><small><?= e($sub) ?></small>
-              <span class="pairing-count pp-soon">Papers jald aa rahe hain</span></span>
-          </div>
-          <?php endif; endforeach; ?>
-        </div>
+        <?= $ppClassGrid ?>
         <?php if ($ready && $totalPapers === 0): ?><p class="modal-hint">Abhi koi past paper add nahi hua — papers jald aa rahe hain.</p><?php endif; ?>
       </section>
 
@@ -237,19 +246,21 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
     pillSubject.hidden = n < 3 || !pillSubject.textContent;
     if (n === 3) renderBoards();
   }
-  function open() { modal.hidden = false; show(step); document.getElementById('pp-close').focus(); }
-  function close() { modal.hidden = true; }
-  document.getElementById('pp-open').addEventListener('click', open);
+  var lastFocus = null;
+  function open() { lastFocus = document.activeElement; modal.hidden = false; show(step); document.getElementById('pp-close').focus(); }
+  function close() { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   document.getElementById('pp-close').addEventListener('click', close);
   document.getElementById('pp-back').addEventListener('click', function () { if (step > 1) show(step - 1); else close(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
-  modal.querySelectorAll('.pp-class').forEach(function (btn) {
+  // Page wale aur popup wale dono class cards
+  document.querySelectorAll('.pp-class').forEach(function (btn) {
     btn.addEventListener('click', function () {
       classId = parseInt(btn.getAttribute('data-class-id'), 10);
       pillClass.textContent = btn.getAttribute('data-class-label');
       var gp = document.getElementById('pp-gopro'); if (gp) gp.href = 'plans.php?go=pro&class_id=' + classId;
       show(2);
+      if (modal.hidden) open();
     });
   });
   modal.querySelectorAll('.pp-subject').forEach(function (btn) {
@@ -262,7 +273,8 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
   // Direct URL preselect: class/subject labels pill mein lagao.
   if (classId) { var cb = modal.querySelector('.pp-class[data-class-id="' + classId + '"]'); if (cb) pillClass.textContent = cb.getAttribute('data-class-label'); }
   if (subjectId) { var sb = modal.querySelector('.pp-subject[data-subject-id="' + subjectId + '"]'); if (sb) pillSubject.textContent = sb.getAttribute('data-subject-label'); }
-  open();
+  // Popup sirf tab khud khule jab link kisi khaas class/subject ka ho (maslan paper se wapas aana)
+  if (step > 1) open();
 })();
 </script>
 
@@ -310,13 +322,14 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
 </form>
 
 <?php if ($ready && $totalPapers === 0): ?>
-<div class="panel"><h2 style="margin-top:0">Past papers jald aa rahe hain</h2>
-<p>Abhi koi past paper add nahi hua. Papers admin add karega, phir yahan board / saal / group ke hisaab se milenge.
-Tab tak <a href="ready-tests.php">Ready Tests</a> aur <a href="bundles.php">Complete Files</a> se tayyari karo.</p></div>
+<div class="empty-state"><h3>Past papers jald aa rahe hain</h3>
+<p>Abhi koi past paper add nahi hua. Papers add hote hi yahan board / saal / group ke hisaab se milenge.
+Tab tak Ready Tests aur Complete Files se tayyari karo.</p>
+<a class="btn" href="ready-tests.php">Ready Tests</a> <a class="btn ghost" href="bundles.php">Complete Files</a></div>
 <?php elseif ($ready && !$papers): ?>
-<div class="panel"><h2 style="margin-top:0">Is filter mein koi paper nahi mila</h2>
-<p>Ye combination abhi add nahi hua — past papers jald aa rahe hain. Filter badal kar dekho ya
-<a href="past-papers.php">saaray papers</a> dekho.</p></div>
+<div class="empty-state"><h3>Is filter mein koi paper nahi mila</h3>
+<p>Ye combination abhi add nahi hua. Filter badal kar dekho ya saaray papers dekho.</p>
+<a class="btn ghost" href="past-papers.php">Saaray papers dekho</a></div>
 <?php elseif ($papers): ?>
 <p><b><?= count($papers) ?></b> paper<?= count($papers) === 1 ? '' : 's' ?> mile.</p>
 <table>
