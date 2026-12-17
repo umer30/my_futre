@@ -23,6 +23,42 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import toot jata hai). SQL idempotent rakho (dobara import safe).
 - Push confirm honay ke baad hi Umer ko `git pull` ka kaho.
 
+## Current state — 17 Dec 2026 (remote verified)
+- GitHub `main` head is design-batch commit `0663641` (before this STATUS
+  update). Us se pehle aaj: `fff1d5d` (header More menu / chapter number /
+  half-book free flag + SQL) aur `9bda982` (Go Pro preselect baqi 5 jaghen).
+  Teeno **pushed, Umer ka XAMPP visual check pending** hai — neeche har
+  section mein check steps hain.
+- **PC = GitHub reconciliation done (17 Dec subah):** backup zip Desktop par
+  (`my_futre-backups\my_futre-backup-2026-12-17_121417.zip`, DB dump +
+  `config.php` + `uploads/`), PC par deleted 23 `database/` SQL files
+  restore, `node_modules/` `.gitignore` mein add (ye change PC par abhi
+  **uncommitted** hai), fast-forward merge baghair conflict, home/plans
+  200 + changed PHP lint-clean. Pull ab safe hai.
+- PC par abhi uncommitted: `.gitignore` change, `assets/css/tailwind.css`,
+  `package-lock.json`, `uploads/.htaccess`, `uploads/index.html`.
+  **Vite/Tailwind faisla pending** hai (rakhna hai ya plain PHP par wapas —
+  stack rule abhi bhi plain PHP/no npm hai) aur `.gitignore`/uploads guard
+  files commit karne ka faisla bhi pending hai.
+- **SQL pending (agar abhi import nahi hue):** pehle 4 past-paper SQL is
+  order mein — `database/update-past-papers.sql` →
+  `database/update-pairing-schemes.sql` →
+  `database/update-past-paper-limit.sql` →
+  `database/update-past-paper-questions.sql` — phir
+  `database/update-ready-test-free-flags.sql` (half/full Pro). Sab
+  idempotent hain.
+- **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa
+  (+ SadaPay/NayaPay/UPaisa/Raast ID) numbers aur payment account title
+  set karna confirm nahi hua; sirf jis method ka number set ho wohi Go Pro
+  popup mein dikhta hai.
+- 15 Dec evening phases (institute, referral, coupons, reports, subjective
+  seeds, support, Google Sign-In) 16 Dec subah Umer ke PC par verified hain
+  (468 chapters, har chapter MCQ + 5 short + 3 long; DEMO20 Rs 1,000 →
+  Rs 800; Google login Umer ne confirm kiya). Neeche un sections ke purane
+  "user-test pending" notes is verification se superseded hain; asal pending
+  sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
+  XAMPP check hai.
+
 ## Content (user-verified, 14 Dec 2026)
 - **468 chapters**, 36 subjects (4 classes × 9), ~801 ready tests.
 - **4,680 MCQ** seeded (har chapter 10, English + Urdu, answers ke saath);
@@ -496,7 +532,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   locked chapter par Go Pro: popup khula aur 9th select hona chahiye.
   Guest account se bhi yehi flow check karo.
 
-## Go Pro preselect baqi 5 jaghen — bana diya, user-test pending (17 Dec 2026)
+## Go Pro preselect baqi 5 jaghen — pushed `9bda982`, user-test pending (17 Dec 2026)
 - Audit ki baqi 5 jaghen bhi `go_pro_url(class_id)` deep link par hain:
   past-paper view (saaray Go Pro/Word/PDF buttons), complete file bundle
   (Word button, locked preview, blocked page), pairing scheme (buttons +
@@ -506,12 +542,12 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   preselect). Past papers popup footer bhi class ke hisaab se update hota hai.
 - Header/dashboard/pricing Go Pro generic rehta hai (class context nahi).
 - `sw.js` cache v24. **Koi SQL nahi.**
-- **Umer ke steps:** pehle PC par ChatGPT walay local changes ka khayal
-  (divergence) — pull se pehle audit/reconcile, phir Ctrl+F5 karke past
-  paper, bundle, pairing aur Word button se Go Pro check karo, popup mein
-  wohi class select honi chahiye.
+- Commit `9bda982`. **Umer ke steps:** `git pull` (PC/GitHub reconciliation
+  ho chuki hai, pull safe hai) → Ctrl+F5 karke past paper, bundle, pairing
+  aur Word button se Go Pro check karo, popup mein wohi class select honi
+  chahiye.
 
-## Header More menu + ready test number box + Half Book Free fix — user-test pending (17 Dec 2026)
+## Header More menu + ready test number box + Half Book Free fix — pushed `fff1d5d`, user-test pending (17 Dec 2026)
 - Desktop header 1280px par toot raha tha (Sign up doosri line par). Institute
   Plan, Complete Files aur Pairing Scheme ab "More" dropdown mein hain
   (guest + logged-in dono; button aria-expanded, bahir click/Esc se band,
@@ -533,7 +569,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 - Note: SQL dobara import karne se admin ka khud Free kiya hua half/full
   test bhi phir Pro ho jayega.
 
-## Design batch: Ready Tests declutter + offer bar + chat button + board-paper pehchan — user-test pending (17 Dec 2026)
+## Design batch: Ready Tests declutter + offer bar + chat button + board-paper pehchan — pushed `0663641`, user-test pending (17 Dec 2026)
 - **Ready Tests page saaf:** back button, doosri heading aur pills ki qataar
   hatayi. Ab ek breadcrumb, ek heading (subject + tests count), subject tabs
   aur category filter — functionality/filters pehle jaisay.
@@ -555,3 +591,56 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 - **Umer ke steps:** `git pull` → Ctrl+F5 → home (hero/class cards), dashboard,
   Ready Tests page (ek heading), koi inner page (offer bar baghair countdown),
   mobile par scroll karke chat button check karo.
+
+## ChatGPT admin commits (PC se push) — remote par hain, visual check pending (16 Dec 2026 raat)
+- Admin cleanup `88d2fb2` ke baad ChatGPT ne Umer ke PC se **24 commits**
+  push kiye, latest `9bfe155` (Improve ready test question assignment
+  workflow). Remote `list_commits` se verified (17 Dec): admin modern
+  styles/dashboard redesign (`c4b767f`, `bc8a44d`, `bb538d6`), admin
+  AJAX/modal CRUD (`e45d322`–`502e44f`, `7e4421e`, layout fix `c14ec7d`),
+  subjects class-card filters (`3c6e0e1`–`fb0dc7f`), chapters subject
+  cards + modal/AJAX (`b9fa807`–`92636e6`), questions filters/modal/AJAX
+  CRUD (`4a3ea21`–`9e9bf9a`), ready-test question assignment workflow
+  (`9bfe155`).
+- Ye commits GitHub par hain aur reconciliation ke baad PC par bhi hain;
+  **Umer ka admin-login visual/XAMPP check pending hai** (admin dashboard,
+  classes/subjects/chapters/questions modal CRUD, ready-test assignment).
+  Koi naya SQL in commits ke saath record nahi hai.
+- Coordination rule: jo AI bhi kaam kare, STATUS.md usi commit mein update
+  kare aur kaam GitHub push kare, taake PC aur GitHub ek hi code dekhein.
+  Ek waqt mein ek feature par ek AI.
+
+## PC/GitHub reconciliation — done (17 Dec 2026)
+- Audit mein mila: ChatGPT ka kaam GitHub par push ho chuka tha (upar walay
+  24 commits), lekin PC par 23 `database/` SQL files deleted (uncommitted),
+  `node_modules/` (1,303 files) untracked, aur Vite/Tailwind setup shuru
+  (`package.json`/`vite.config.js` tracked, `assets/css/tailwind.css` +
+  `package-lock.json` untracked) — plain-PHP/no-npm rule ke khilaf.
+- Umer ki approval se reconciliation: Desktop par backup zip
+  (`my_futre-backups\my_futre-backup-2026-12-17_121417.zip` — DB dump +
+  `config.php` + `uploads/`), 23 SQL files restore, `node_modules/`
+  `.gitignore` mein, fetch + fast-forward merge baghair conflict, home/plans
+  pages 200 aur changed PHP files lint-clean. **PC aur GitHub level hain,
+  pull safe hai.**
+- Abhi pending faislay: (1) Vite/Tailwind rakhna hai ya plain PHP par wapas
+  jana hai — pehle page dependencies check karo, senior recommendation
+  plain PHP hai; (2) `.gitignore` change aur `uploads/.htaccess` +
+  `uploads/index.html` guard files commit karne hain ya nahi (`.gitignore`
+  commit har surat mein recommended hai); (3) `assets/css/tailwind.css` +
+  `package-lock.json` ka kya karna hai, ye Vite faislay se jura hai.
+
+## Pending checklist — Umer (17 Dec 2026)
+1. `git pull` → Ctrl+F5 → visual check: home/dashboard/design batch
+   (`0663641`), header More menu + ready test number boxes + Half Book Pro
+   badge (`fff1d5d`), Go Pro preselect 5 jaghen (`9bda982`), admin AJAX/modal
+   CRUD + ready-test workflow (ChatGPT commits), aur 16 Dec walay phases
+   (bundle, dashboard, past papers/pairing/paper design, plans/Go Pro popup,
+   admin cleanup).
+2. SQL import (agar baqi hain, is order mein):
+   `update-past-papers` → `update-pairing-schemes` →
+   `update-past-paper-limit` → `update-past-paper-questions` →
+   `update-ready-test-free-flags` (sab `database/` mein, idempotent).
+3. Admin > Settings: payment numbers/IDs (JazzCash/Easypaisa/SadaPay/
+   NayaPay/UPaisa/Raast) + payment account title set karo.
+4. Faislay: Vite/Tailwind vs plain PHP, `.gitignore` commit, institute
+   prices final, site ka final naam, live hosting timing.
