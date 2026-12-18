@@ -139,7 +139,7 @@
   // GET filter forms (ready-tests / syllabus) bhi bina refresh.
   document.addEventListener('submit', function (e) {
     var f = e.target;
-    if (e.defaultPrevented || !(f instanceof HTMLFormElement) || (f.method || 'get').toLowerCase() !== 'get' || f.hasAttribute('data-no-nav')) return;
+    if (e.defaultPrevented || !(f instanceof HTMLFormElement) || (f.getAttribute('method') || 'get').toLowerCase() !== 'get' || f.hasAttribute('data-no-nav')) return;
     var url = new URL(f.getAttribute('action') || location.href, location.href);
     if (!eligible(url, NAV_PAGES)) return;
     url.search = new URLSearchParams(new FormData(f)).toString();

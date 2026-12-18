@@ -39,6 +39,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Google Sign-In) 16 Dec subah Umer ke PC par verified. Baqi 16–18 Dec ke phases ka XAMPP
   check pending hai (IMPLEMENTATION-PLAN Stage 2).
 
+## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
+- Claude ne Umer ka manual checklist khud chalaya (asli XAMPP + MariaDB, temp `e2e-*@example.invalid`
+  users; baad mein saara test data, uploads aur sessions saaf; DB pehle jaisa).
+- **PASS (17/17 + extra):** secret files 403 / public 200 · login honeypot + `form_ts` + Google button ·
+  login → dashboard · logo upload → ready-test paper aur Complete File par logo · Go Pro popup
+  (class → method → DEMO20 → Rs 800 → screenshot → submit → dashboard flash) · register · forgot
+  generic message + fast-submit block · Admin Payments row + screenshot (image/png) · Admin Settings
+  Turnstile fields · bina refresh nav (1280 + 390, back/forward scroll restore, dashboard full load) ·
+  guest + student Go Pro flow · offer countdown (temp settings: tick, Pakistan time, 33% stamp,
+  mobile overflow nahi) · **0 JS errors**.
+- **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
+  `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
+- Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
 ## Vite / Tailwind / Vue removal — sirf files delete (18 Dec 2026)
 - Deleted: `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
   `assets/css/modern-ui.css`, `assets/js/modern-ui.js`, `assets/build/`,
