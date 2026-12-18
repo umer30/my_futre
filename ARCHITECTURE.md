@@ -47,7 +47,6 @@ my_futre/
 ├── assets/js/print-flow.js# Colour/B&W + "Making the PDF" popup
 ├── assets/js/dashboard.js # dashboard "Mera account" tabs + branding preview
 ├── assets/js/admin-ajax.js# admin drawers/filters
-│   (modern-ui.js, assets/build/, package.json, vite.config.js — Vite faisla pending, TRD.md)
 ├── assets/icons/icon.php  # GD se PNG icon generate (192/512/180, maskable)
 ├── database/*.sql         # schema + seeds + updates (DATABASE.md dekho)
 ├── manifest.webmanifest / sw.js / offline.html

@@ -49,21 +49,13 @@ XAMPP mein ye sab by default ON hain; live hosting par confirm karo.
 - **PWA:** `manifest.webmanifest` + `sw.js` (`CACHE_VERSION` har CSS/JS change par barhao).
 - **Word/PDF:** Word = `ZipArchive` se haath ka .docx; PDF = browser "Print → Save as PDF".
 
-### Vite / Tailwind / Vue — FAISLA PENDING
-Repo mein `package.json` (vue ^3.5.17, vite ^6.3.5, tailwindcss ^4.1.11),
-`vite.config.js`, `assets/css/tailwind.src.css`, `assets/css/modern-ui.css`,
-`assets/js/modern-ui.js` aur `assets/build/modern-ui.js` maujood hain.
-**18 Dec 2026 check (GitHub `main`):** koi bhi PHP page in build files ko load nahi karta
-(`modern-ui` / `tailwind` ka koi `<link>`/`<script>` nahi). Lekin `PHASE-2-CHECKLIST.md`
-kehta hai ke footer/header ne kabhi `assets/build/modern-ui.js` aur `modern-ui.css` load kiye
-the (Ready Tests Vue search waghera) — shayad woh revert ho gaye. **Umer ke PC par check karo:**
-`findstr /s /i "modern-ui tailwind" includes\*.php` — kuch na mile to site plain PHP par hai.
-Umer ka faisla aane tak:
-- Naya code **npm/Tailwind/Vue par depend na kare**.
-- `PHASE-2-CHECKLIST.md` (Vue/AJAX search) isi faislay se juri hai: "hata do" par woh
-  checklist bhi band/archive karo.
-- Faisla "hata do" ho to upar wali files delete karo; "rakho" ho to versions
-  exact pin karo (`^` hata kar) aur `package-lock.json` commit karo.
+### Vite / Tailwind / Vue — HATA DIYA (18 Dec 2026, Umer ka faisla)
+Koi page in build files ko load nahi karta tha, is liye `package.json`, `vite.config.js`,
+`assets/css/tailwind.src.css`, `assets/css/modern-ui.css`, `assets/js/modern-ui.js`,
+`assets/build/`, `PHASE-2-CHECKLIST.md` aur `docs/modernization-plan.md` hata diye gaye.
+**Rule: koi npm / build step / Tailwind / Vue nahi** — sirf plain PHP + vanilla CSS/JS.
+(`make-test.php`, `mcq-bank.php`, `schedule.php` ke forms par bacha hua `data-ajax-form`
+attribute be-asar hai; forms normal GET submit hote hain.)
 
 ## 4. Auth aur access (pakki shartein)
 

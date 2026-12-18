@@ -17,7 +17,7 @@
 
 | ID | Faisla | Kis cheez ko rokta hai |
 |---|---|---|
-| [ ] IP-0.1 | Vite/Tailwind/Vue rakhna hai ya hatana? (TRD.md section 3 — abhi koi page use nahi karta) | IP-1.1 |
+| [x] IP-0.1 | Vite/Tailwind/Vue — **hata do** (Umer, 18 Dec 2026) | IP-1.1 |
 | [ ] IP-0.2 | Institute prices final | IP-3.2 |
 | [ ] IP-0.3 | Referral % aur minimum withdrawal final | IP-3.2 |
 | [ ] IP-0.4 | Site ka final naam | IP-3.3 |
@@ -27,16 +27,16 @@
 
 ## Stage 1 — Repo saaf (chhote, safe kaam)
 
-- [ ] **IP-1.0 PC ka kaam GitHub par** — "Security + load hardening" (18 Dec) PC par hai lekin
+- [x] **IP-1.0 PC ka kaam GitHub par** (done 18 Dec: `6a7a574`, `176031a`) — "Security + load hardening" (18 Dec) PC par hai lekin
   GitHub `main` (`449fb2f`) par nahi. Pehle woh commit + push karo, warna PC aur GitHub phir alag.
   Done: `git status` saaf, GitHub par STATUS mein security section. SQL: nahi (import IP-2.1 mein).
 
-- [ ] **IP-1.1 Vite/Tailwind faisla lagu karo** (IP-0.1 ke baad)
+- [x] **IP-1.1 Vite/Tailwind faisla lagu karo** — hata diya (18 Dec 2026)
   - "Hatao": `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
     `assets/css/modern-ui.css`, `assets/js/modern-ui.js`, `assets/build/` delete; `.gitignore` se `node_modules/` rehne do.
   - "Rakho": versions exact pin, `package-lock.json` commit, TRD.md update.
   - Done: `grep -r "modern-ui\|tailwind"` sirf intended jaghon par; site pehle jaisi. SQL: nahi.
-- [ ] **IP-1.2 PC ki uncommitted files** — `.gitignore`, `uploads/.htaccess`, `uploads/index.html`
+- [x] **IP-1.2 PC ki uncommitted files** (done 18 Dec: `2d3bb99`, `.impeccable/` ignore `58ae0df`) — `.gitignore`, `uploads/.htaccess`, `uploads/index.html`
   commit karo (uploads guard GitHub par bhi ho). `tailwind.css`/`package-lock.json` IP-1.1 ke hisaab se.
   Done: `git status` PC par saaf. SQL: nahi.
 - [ ] **IP-1.3 TRD versions bharo** — Umer ka `php -v` + phpMyAdmin "Server version" TRD.md table mein.

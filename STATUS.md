@@ -10,7 +10,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 
 ## Stack
 - Plain **PHP 8 + PDO**, **MariaDB** (XAMPP), vanilla HTML/CSS/JS.
-- Koi framework, Composer, npm ya CDN nahi. PWA: `manifest.webmanifest` + `sw.js`.
+- Koi framework, Composer, npm ya CDN nahi (Vite/Tailwind/Vue 18 Dec ko hata diye). PWA: `manifest.webmanifest` + `sw.js`.
 
 ## Repo / workflow
 - GitHub repo: **`umer30/my_futre`**, branch `main`.
@@ -24,26 +24,31 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Push confirm honay ke baad hi Umer ko `git pull` ka kaho.
 
 ## Current state — 18 Dec 2026
-- **GitHub `main` head `449fb2f`** (Go Pro offer + guest popup). Us ke baad ka kaam —
-  **Security + load hardening** aur **planning docs** (TRD / APP-FLOW / IMPLEMENTATION-PLAN /
-  ERD / docs cleanup) — Umer ke PC par hai, **abhi push nahi hua** (IMPLEMENTATION-PLAN IP-1.0).
-  Push ke baad yahan naya head likho.
-- Aagay ka kaam ek ek task ki shakl mein: **[IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)**.
-- PC par uncommitted (17 Dec se): `.gitignore` change, `assets/css/tailwind.css`,
-  `package-lock.json`, `uploads/.htaccess`, `uploads/index.html`. **Vite/Tailwind faisla
-  pending** (IP-0.1); stack rule abhi bhi plain PHP / no npm.
+- PC aur GitHub `main` barabar hain (aakhri: Vite removal commit — `git log -1` dekho).
+  Aaj push hue: `6a7a574` security hardening, `176031a` planning docs + cleanup,
+  `2d3bb99` .gitignore + uploads guards, `58ae0df` `.impeccable/` ignore, phir Vite removal.
+- **Vite/Tailwind/Vue hata diye** (Umer ka faisla, IP-0.1/IP-1.1). Stack: plain PHP, no npm.
+- Aagay ka kaam ek ek task ki shakl mein: **[IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)**
+  — agla: Stage 2 (IP-2.1 SQL imports, IP-2.2 payment settings, phir user-tests).
 - **SQL pending (agar abhi import nahi hue), is order mein:** `update-past-papers` →
   `update-pairing-schemes` → `update-past-paper-limit` → `update-past-paper-questions` →
   `update-ready-test-free-flags` → `update-security-hardening` (sab `database/` mein, idempotent).
 - **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa (+ SadaPay/NayaPay/
-  UPaisa/Raast ID) numbers aur payment account title; sirf jis method ka number set ho wohi
-  Go Pro popup mein dikhta hai.
+  UPaisa/Raast ID) numbers aur payment account title.
 - 15 Dec evening phases (institute, referral, coupons, reports, subjective seeds, support,
-  Google Sign-In) 16 Dec subah Umer ke PC par verified (468 chapters, har chapter MCQ + 5 short
-  + 3 long; DEMO20 Rs 1,000 → Rs 800; Google login confirm). Un sections ke purane
-  "user-test pending" notes superseded hain. Baqi 16 Dec dopahar se 18 Dec tak ke phases ka
-  XAMPP check pending hai (IMPLEMENTATION-PLAN Stage 2).
-- Purani reconciliation history (17 Dec, `0663641`, ChatGPT commits) neeche ke sections mein hai.
+  Google Sign-In) 16 Dec subah Umer ke PC par verified. Baqi 16–18 Dec ke phases ka XAMPP
+  check pending hai (IMPLEMENTATION-PLAN Stage 2).
+
+## Vite / Tailwind / Vue removal — sirf files delete (18 Dec 2026)
+- Deleted: `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
+  `assets/css/modern-ui.css`, `assets/js/modern-ui.js`, `assets/build/`,
+  `PHASE-2-CHECKLIST.md`, `docs/modernization-plan.md`. Local: `node_modules/`,
+  `package-lock.json`, `assets/css/tailwind.css`.
+- Check se pehle: koi PHP/JS/sw.js file in mein se kuch load nahi karti thi. `data-ajax-form`
+  attributes (3 forms) be-asar rehte hain. `database/modernization-indexes.sql` rakha
+  (optional indexes, Vite se mutalliq nahi).
+- **Koi SQL nahi, sw.js bump nahi** (koi cached file nahi badli). Umer: `Ctrl+F5` ke baad
+  Make Test / MCQ Bank / Schedule ke class-subject dropdown chala kar dekho.
 
 ## Planning docs complete — sirf docs (18 Dec 2026)
 - Naye: **TRD.md** (min PHP 8.0 / MariaDB 10.2.7, extensions, locked stack, auth),
