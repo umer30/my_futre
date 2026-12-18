@@ -1,13 +1,19 @@
 <?php
 require_once __DIR__ . '/includes/auth.php';
 $base = ''; $pageTitle = 'Forgot password';
-$pdo = db(); $message = null;
+$pdo = db(); $message = null; $formError = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
     $email = strtolower(trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : ''));
-    $ip = substr((string)($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
+    $ip = client_ip();
     $message = 'Agar is email par account hai, reset link bhej diya jayega.';
-    if ($pdo && filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $guard = bot_guard_check('forgot');
+    $ipKeys = rate_limit_keys(null);
+    if (!$guard['ok'] && !$guard['silent']) { $message = null; $formError = $guard['error']; }
+    elseif (!$guard['silent'] && rate_limit_exceeded('forgot_post', $ipKeys)) { $message = null; $formError = rate_limit_message('forgot_post'); }
+    if (!$guard['silent'] && $message !== null) rate_limit_hit('forgot_post', $ipKeys);
+    // Honeypot (silent) par wahi generic message, lekin koi token/email nahi.
+    if ($guard['ok'] && $message !== null && $pdo && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         try {
             $st = $pdo->prepare("SELECT COUNT(*) FROM password_reset_tokens WHERE (email = ? OR request_ip = ?) AND created_at > (NOW() - INTERVAL 1 HOUR)");
             $st->execute([$email, $ip]);
@@ -40,8 +46,10 @@ include __DIR__ . '/includes/header.php';
 <h1>Forgot password</h1>
 <p>Apna account email enter karo. Agar account hai aur email service configured hai, reset link bhej diya jayega.</p>
 <?php if ($message): ?><div class="alert"><?= e($message) ?></div><?php endif; ?>
+<?php if ($formError): ?><div class="alert err"><?= e($formError) ?></div><?php endif; ?>
 <form method="post">
 <?= csrf_field() ?>
+<?= bot_guard_fields('forgot') ?>
 <label>Email</label><input type="email" name="email" required autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>">
 <p><button class="btn" type="submit">Send reset link</button></p>
 </form>

@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **17 Dec 2026**
+> Last updated: **18 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
@@ -59,6 +59,18 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
   XAMPP check hai.
 
+## Planning docs complete — sirf docs (18 Dec 2026)
+- Naye: **TRD.md** (min PHP 8.0 / MariaDB 10.2.7, extensions, locked stack, auth),
+  **APP-FLOW.md** (screen-by-screen journeys + Mermaid diagrams),
+  **IMPLEMENTATION-PLAN.md** (Stage 0 faislay → Stage 6, task IDs IP-x.y).
+- **DATABASE.md** mein ERD (Mermaid) + soft relations (JSON id lists) + `password_reset_tokens`
+  + `rate_limits` standalone list mein.
+- **PRD.md** PLANNED section STATUS ke mutabiq sync; README/STATUS doc links update.
+- Finding: Vite/Tailwind/Vue build (`assets/build/modern-ui.js`, `modern-ui.css`)
+  kisi PHP page se load **nahi** hota — IP-0.1 faisla.
+- **Koi code/SQL change nahi**, XAMPP test ki zaroorat nahi. Umer ka asal PHP/MariaDB
+  version TRD.md mein bharna baqi (IP-1.3).
+
 ## Bina refresh navigation (waqax-style Phase A) — bana diya, user-test pending (18 Dec 2026)
 - Reference (waqax.com) live dekha: SPA hai — hash routes, JSON prefetch, client-side paper. Hum ne
   SPA rewrite nahi kiya (Pro sawal browser ko bhejna AGENTS rule ke khilaf); PHP pages waise hi.
@@ -73,6 +85,40 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Back/Forward sahi page + scroll; dashboard normal reload aur wapas scroll; console errors 0.
   **Live test Umer ke XAMPP par.** **Koi SQL nahi.**
 - Agle phases (planned, abhi nahi): B modal system, C paper edit (swap/delete), D skeletons.
+
+## Security + load hardening — bana diya, user-test pending (18 Dec 2026)
+- **SQL import:** `database/update-security-hardening.sql` (idempotent; na ho to bhi site chalti hai).
+- Root `.htaccess`: `.git/`, `includes/`, `database/`, `docs/`, `node_modules/`, `config*.php`,
+  `package*.json`, `*.md`, `*.sql`, dotfiles → 403. `assets/`, `sw.js`, manifest, PHP pages normal.
+- Headers (`send_security_headers()`, header.php + JSON endpoints): X-Frame-Options SAMEORIGIN,
+  nosniff, Referrer-Policy, Permissions-Policy. CSP nahi lagaya (inline scripts / Google Sign-In).
+- Naya `includes/security.php`: DB rate limits (`rate_limits`, session fallback) + anti-bot.
+  - login: purana email+IP 5/15min + naya IP-only 20 ghalat / 15min.
+  - register: 5 accounts / IP / ghanta, 30 submits / IP / ghanta, ghalat join code bhi ginta hai.
+  - coupon-check.php + checkout "Coupon lagao": 15 / 10 min (user + IP), 429 JSON.
+  - dashboard / institute join code: 10 ghalat / 15 min (user + IP).
+  - checkout payment submit 6 / 10 min per user, referral payout 3 / 10 min; dono forms par
+    `data-once` (footer script double-submit rokta hai).
+  - login / register / forgot-password / institute lead: honeypot + signed min fill time (1.5s)
+    + optional Cloudflare Turnstile (Admin > Settings keys; khaali = band, offline XAMPP theek).
+- Load: ready-test.php bina session cookie (bot/load test) par `generated_papers` row nahi banata
+  (`RT-<id>` code), guest inserts 60 / IP / ghanta. support-poll.php `session_write_close()`.
+  `pick_questions()` ab `ORDER BY RAND()` nahi: ids index se, PHP shuffle, phir sirf chune hue rows.
+  bundles.php N+1 khatam (per subject ek query + ek entitlement check). `setting()` per-request cache.
+- **Logo fix:** `uploads/logos/.htaccess` mein `php_admin_flag` tha jo .htaccess mein allowed nahi —
+  Apache har logo par 500 deta tha (paper/PDF par logo nahi aata tha). Ab whitelist: sirf
+  `<32-hex>.png/jpg/webp/gif` public, baqi sab (php/html/listing) 403. payments/past-papers ab bhi band.
+- `uploads/logos/.htaccess` aur `uploads/payments/.htaccess` pehle kabhi GitHub par nahi gayi thin
+  (`.gitignore` ki `uploads/*` rule folder hi ignore karti hai, `!` exception kaam nahi karti) —
+  ab force-add ki gayi hain taake fresh install par payment screenshots bhi private rahein.
+- XSS audit: bundles.php, pairing-scheme.php, past-paper-view.php, admin/*.php — har dynamic echo
+  `e()` / int cast / literal; koi fix zaroori nahi nikla.
+- Check: php -l saari files; picker/bundles purane code se identical (324 + 468 cases); curl tests
+  (fast submit, honeypot, forged ts, IP spray, coupon 429, join limit, register limit); ab load test
+  (neeche); 26 pages x 5 widths audit 130/130. **CSS/JS file nahi badli → sw.js bump nahi.**
+  **Live test Umer ke XAMPP par.**
+- ab (local XAMPP, 1000 req, c=50): index ~610-660 rps, ready-tests ~420 rps, ready-test ~330 rps,
+  plans ~310 rps; failed 0. 1,200 cookie-less ready-test hits par 0 nayi paper rows.
 
 ## Go Pro offer + guest popup (waqax #plans jaisa) — bana diya, user-test pending (18 Dec 2026)
 - `plans.php?go=pro&class_id=N` ab **guest ko bhi popup** dikhata hai (pehle sirf toast + register redirect):
@@ -814,7 +860,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   early bird end date laga kar strikethrough/countdown bhi check karo.
 
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. Email verification, Cloudflare Turnstile captcha.
+1. Email verification. (Cloudflare Turnstile ka code security hardening mein ban gaya — sirf keys lagani hain, IMPLEMENTATION-PLAN IP-4.7.)
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;
@@ -830,12 +876,15 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 ## Kaise continue karein (doc read order)
 1. **STATUS.md** (ye file) — kya ho gaya, kya pending.
 2. **AGENTS.md** — kaam ke rules.
-3. **PRD.md** — product, users, features.
-4. **DESIGN.md** — design system.
-5. **ARCHITECTURE.md** — code structure, flows.
-6. **DATABASE.md** — tables, SQL files, import order.
-7. **API.md** — internal endpoints (public REST API nahi hai).
-8. **README.md** — XAMPP setup steps aur test checklists.
+3. **IMPLEMENTATION-PLAN.md** — aagay ka kaam, task IDs (IP-x.y), ek waqt mein ek.
+4. **PRD.md** — product, users, features, scope.
+5. **TRD.md** — pinned versions, extensions, stack/auth shartein.
+6. **APP-FLOW.md** — screen-by-screen journeys aur locked/error haalat.
+7. **DESIGN.md** — design system.
+8. **ARCHITECTURE.md** — code structure, flows.
+9. **DATABASE.md** — tables, ERD, SQL files, import order.
+10. **API.md** — internal endpoints (public REST API nahi hai).
+11. **README.md** — XAMPP setup steps aur test checklists.
 
 ## Communication
 Umer Roman Urdu + English technical terms mein short messages likhta hai.

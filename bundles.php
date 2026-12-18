@@ -13,11 +13,17 @@ function bundle_blocked(string $msg, int $classId = 0): void {
     include __DIR__ . '/includes/footer.php';
     exit;
 }
-function bundle_questions(PDO $pdo, int $chapterId): array {
-    $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id = ? AND is_active = 1
-        ORDER BY FIELD(type,'mcq','short','long','composition','grammar','translation'), is_exercise DESC, id ASC");
-    $st->execute([$chapterId]);
-    return $st->fetchAll();
+/** Ek query mein kai chapters ke sawal (N+1 nahi): [chapter_id => [rows...]], har chapter ka order wahi. */
+function bundle_questions_by_chapter(PDO $pdo, array $chapterIds): array {
+    $chapterIds = array_values(array_unique(array_filter(array_map('intval', $chapterIds))));
+    if (!$chapterIds) return [];
+    $in = implode(',', array_fill(0, count($chapterIds), '?'));
+    $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id IN ($in) AND is_active = 1
+        ORDER BY chapter_id, FIELD(type,'mcq','short','long','composition','grammar','translation'), is_exercise DESC, id ASC");
+    $st->execute($chapterIds);
+    $out = [];
+    foreach ($st->fetchAll() as $row) $out[(int)$row['chapter_id']][] = $row;
+    return $out;
 }
 function bundle_qtext(array $q, string $medium): string {
     $showEn = $medium !== 'urdu'; $showUr = $medium !== 'english';
@@ -76,8 +82,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
         $chaptersData = [];
-        foreach (fetch_chapters($pdo, $subjectId) as $ch) {
-            $chaptersData[] = ['chapter' => $ch, 'questions' => bundle_questions($pdo, (int)$ch['id'])];
+        $subjectChapters = fetch_chapters($pdo, $subjectId);
+        $qByChapter = bundle_questions_by_chapter($pdo, array_column($subjectChapters, 'id'));
+        foreach ($subjectChapters as $ch) {
+            $chaptersData[] = ['chapter' => $ch, 'questions' => $qByChapter[(int)$ch['id']] ?? []];
         }
         $bin = build_bundle_docx([
             'subject' => $subject, 'user' => $user, 'title' => 'Complete File',
@@ -113,10 +121,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $answerKeys = []; $lockedChapters = 0; $shownChapters = 0;
     foreach ($subjects as $subject) {
         echo '<h2 class="bundle-subject">' . e($subject['class_label']) . ' — ' . e($subject['name']) . '</h2>';
-        foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
-            if (!can_access_chapter($user, $ch, (int)$subject['class_id'])) { $lockedChapters++; continue; }
+        // Entitlement ek dafa per subject (can_access_chapter jaisa rule: free chapter ya class ki subscription),
+        // aur khule chapters ke sawal ek hi query mein.
+        $subjectPro = has_active_subscription($user, (int)$subject['class_id']);
+        $subjectChapters = fetch_chapters($pdo, (int)$subject['id']);
+        $openIds = [];
+        foreach ($subjectChapters as $ch) if (!empty($ch['is_free']) || $subjectPro) $openIds[] = (int)$ch['id'];
+        $qByChapter = bundle_questions_by_chapter($pdo, $openIds);
+        foreach ($subjectChapters as $ch) {
+            if (empty($ch['is_free']) && !$subjectPro) { $lockedChapters++; continue; }
             $shownChapters++;
-            $questions = bundle_questions($pdo, (int)$ch['id']);
+            $questions = $qByChapter[(int)$ch['id']] ?? [];
             $parts = split_questions_by_type($questions);
             echo '<div class="bundle-chapter"><h3>Chapter ' . e($ch['number']) . ': ' . e($ch['title_en']);
             if (!empty($ch['title_ur'])) echo ' <span class="urdu">' . e($ch['title_ur']) . '</span>';

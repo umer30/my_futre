@@ -17,8 +17,17 @@ $refReferrer = ($pdo && $refCode !== '') ? referral_user_by_code($pdo, $refCode)
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
+    $guard = bot_guard_check('register');
+    $ipKeys = rate_limit_keys(null);
+    $joinCodeGiven = trim(is_string($_POST['institute_code'] ?? null) ? $_POST['institute_code'] : '') !== '';
     if (!$pdo) { $error = 'Database connect nahi ho raha.'; }
+    elseif ($guard['silent']) { $error = 'Account nahi ban saka. Dobara try karo.'; } // honeypot
+    elseif (!$guard['ok']) { $error = $guard['error']; }
+    elseif (rate_limit_exceeded('register_post', $ipKeys)) { $error = rate_limit_message('register_post'); }
+    elseif (rate_limit_exceeded('register_ok', $ipKeys)) { $error = 'Is network se abhi bohat saare accounts ban chuke hain. 1 ghantay baad try karo.'; }
+    elseif ($joinCodeGiven && rate_limit_exceeded('join_code_fail', $ipKeys)) { $error = rate_limit_message('join_code_fail'); }
     else {
+        rate_limit_hit('register_post', $ipKeys);
         $role = $_POST['role'] ?? 'student';
         if (!in_array($role, ['institute','teacher','student'], true)) $role = 'student';
         $name = trim($_POST['name'] ?? '');
@@ -29,8 +38,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         elseif (strlen($pass) < 8) $error = 'Password kam se kam 8 characters ho.';
         elseif ($pass !== $pass2) $error = 'Password match nahi kar raha.';
         elseif (!empty($_POST['class_id']) && !in_array((int)$_POST['class_id'], array_map(fn($c) => (int)$c['id'], $classes), true)) $error = 'Class sahi select karo.';
-        elseif (trim(is_string($_POST['institute_code'] ?? null) ? $_POST['institute_code'] : '') !== ''
-            && !institute_code_precheck($pdo, $_POST['institute_code'], $codeErr)) $error = $codeErr;
+        elseif ($joinCodeGiven && !institute_code_precheck($pdo, $_POST['institute_code'], $codeErr)) {
+            $error = $codeErr;
+            rate_limit_hit('join_code_fail', $ipKeys); // ghalat code guessing bhi limit mein
+        }
         else {
             try {
                 $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
@@ -48,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     trim($_POST['mobile'] ?? '') ?: null,
                 ]);
                 $newUserId = (int)$pdo->lastInsertId();
+                rate_limit_hit('register_ok', $ipKeys);
                 referral_ensure_code($pdo, ['id' => $newUserId]);
                 $refNote = null;
                 if ($refCode !== '') referral_attach($pdo, $newUserId, $refCode, $refNote);
@@ -84,6 +96,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?= csrf_field() ?>
 <input type="hidden" name="ref" value="<?= e($refCode) ?>">
 <input type="hidden" name="next" value="<?= e($nextUrl) ?>">
+<?= bot_guard_fields('register') ?>
 <label>Account type</label>
 <select name="role" id="role">
   <option value="institute">Institute</option>

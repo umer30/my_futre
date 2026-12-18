@@ -44,24 +44,33 @@ function pick_questions(PDO $pdo, array $chapterIds, string $type, int $count, a
     if ($count <= 0 || !$chapterIds) return [];
     $chapterIds = array_values(array_unique(array_map('intval', $chapterIds)));
     $in = implode(',', array_fill(0, count($chapterIds), '?'));
-    $order = $deterministic ? 'is_exercise DESC, id ASC' : 'RAND()';
-    $st = $pdo->prepare("SELECT * FROM questions WHERE chapter_id IN ($in) AND type = ? AND is_active = 1 ORDER BY $order");
+    // Phase 1: sirf id + chapter_id (idx_questions_chapter_type se, poori TEXT rows nahi) —
+    // ORDER BY RAND() ka full sort/scan nahi; random order PHP shuffle se.
+    $sql = $deterministic
+        ? "SELECT id, chapter_id FROM questions WHERE chapter_id IN ($in) AND type = ? AND is_active = 1 ORDER BY is_exercise DESC, id ASC"
+        : "SELECT id, chapter_id FROM questions WHERE chapter_id IN ($in) AND type = ? AND is_active = 1";
+    $st = $pdo->prepare($sql);
     $st->execute(array_merge($chapterIds, [$type]));
-    // Round-robin across chapters so later chapters are not starved by early ones.
     $byChapter = [];
-    foreach ($st->fetchAll() as $row) $byChapter[(int)$row['chapter_id']][] = $row;
-    $rows = [];
-    while (count($rows) < $count) {
+    foreach ($st->fetchAll() as $row) $byChapter[(int)$row['chapter_id']][] = (int)$row['id'];
+    if (!$deterministic) {
+        foreach ($byChapter as $cid => $list) { shuffle($list); $byChapter[$cid] = $list; }
+    }
+    // Round-robin across chapters so later chapters are not starved by early ones.
+    $ids = [];
+    while (count($ids) < $count) {
         $progress = false;
         foreach ($chapterIds as $cid) {
             if (!empty($byChapter[$cid])) {
-                $rows[] = array_shift($byChapter[$cid]);
+                $ids[] = array_shift($byChapter[$cid]);
                 $progress = true;
-                if (count($rows) >= $count) break;
+                if (count($ids) >= $count) break;
             }
         }
         if (!$progress) break;
     }
+    // Phase 2: sirf chuni hui rows poori fetch, wahi order.
+    $rows = questions_by_ids($pdo, $ids);
     if (count($rows) < $count) {
         $warnings[] = ucfirst($type) . ': sirf ' . count($rows) . ' sawal mile, ' . $count . ' chahiye thay. Question bank mein aur sawal add karo (Admin > Questions / Import).';
     }

@@ -29,7 +29,11 @@
   (`require_login`, `require_admin`, ownership checks) — client par bharosa nahi.
 - **CSRF:** har POST form mein `csrf_field()`, handler mein `csrf_check()`.
 - **JSON:** `support-poll.php` aur `coupon-check.php` JSON dete hain; error par bhi JSON,
-  HTML error page nahi.
+  HTML error page nahi. `coupon-check.php` limit par **429** + `{"ok":false,"message":...}`
+  (15 checks / 10 min, user + IP).
+- **Rate limits / anti-bot:** `includes/security.php` (`rate_limit_*`, `bot_guard_*`).
+  Public forms (login, register, forgot-password, institute lead) mein honeypot `website`
+  + signed `form_ts` (min ~1.5s) + optional Turnstile; limits ki list `security_limit()` mein.
 - **Validation:** server-side har input; upload mime whitelist + size limit.
 - **Secrets:** koi API key client-side nahi; config sirf `config.php` mein
   jo Git se bahir hai.

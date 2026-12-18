@@ -11,6 +11,36 @@ if (session_status() === PHP_SESSION_NONE) {
     ]);
 }
 
+/**
+ * Global security headers. header.php har HTML page par chalata hai; JSON/download
+ * endpoints bhi isay call kar sakte hain. Strict CSP jaan boojh kar nahi (inline
+ * scripts, nav.js aur Google Sign-In tootte) — sirf safe headers.
+ */
+function send_security_headers(): void {
+    if (headers_sent()) return;
+    header('X-Frame-Options: SAMEORIGIN');
+    header('X-Content-Type-Options: nosniff');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: camera=(), microphone=(), geolocation=()');
+}
+
+/**
+ * Client IP. Default REMOTE_ADDR. Live par Cloudflare/proxy ke peeche ho to
+ * config.php mein 'trusted_ip_header' => 'HTTP_CF_CONNECTING_IP' lagao
+ * (sirf tab jab server sach mein proxy ke peeche ho, warna header jaali ho sakta hai).
+ */
+function client_ip(): string {
+    static $ip = null;
+    if ($ip !== null) return $ip;
+    $ip = (string)($_SERVER['REMOTE_ADDR'] ?? '');
+    $hdr = (string)(app_config()['trusted_ip_header'] ?? '');
+    if ($hdr !== '' && preg_match('/^HTTP_[A-Z0-9_]+$/', $hdr) && !empty($_SERVER[$hdr])) {
+        $cand = trim(explode(',', (string)$_SERVER[$hdr])[0]);
+        if (filter_var($cand, FILTER_VALIDATE_IP)) $ip = $cand;
+    }
+    return $ip = substr($ip, 0, 45);
+}
+
 function e($v): string {
     if (is_array($v) || is_object($v)) return '';
     return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
@@ -55,14 +85,22 @@ function take_flash(): ?string {
 }
 
 function setting(string $key, string $default = ''): string {
-    $pdo = db();
-    if (!$pdo) return $default;
-    try {
-        $st = $pdo->prepare('SELECT setting_value FROM settings WHERE setting_key = ?');
-        $st->execute([$key]);
-        $v = $st->fetchColumn();
-        return $v === false || $v === null ? $default : (string)$v;
-    } catch (Throwable $ex) { return $default; }
+    // Per-request cache: settings table chhoti hai, pehli call par ek hi query mein sab load
+    // (pehle har call alag query thi — plans/header par darjanon). Settings sirf
+    // admin/settings.php likhta hai aur save ke baad redirect karta hai, is liye stale nahi.
+    static $all = null;
+    if ($all === null) {
+        $pdo = db();
+        if (!$pdo) return $default;
+        try {
+            $all = [];
+            foreach ($pdo->query('SELECT setting_key, setting_value FROM settings')->fetchAll() as $row) {
+                $all[(string)$row['setting_key']] = $row['setting_value'];
+            }
+        } catch (Throwable $ex) { $all = null; return $default; }
+    }
+    $v = $all[$key] ?? null;
+    return $v === null ? $default : (string)$v;
 }
 
 /** Bundle price by number of classes (settings override, else requirements defaults). */
@@ -92,3 +130,5 @@ function store_image_upload(array $file, string $subdir, ?string &$error, int $m
     if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) { $error = 'File save nahi hui.'; return null; }
     return 'uploads/' . $subdir . '/' . $name;
 }
+
+require_once __DIR__ . '/security.php';

@@ -1,6 +1,7 @@
 <?php
 // Set $base = '' on root pages, '../' on admin pages, before including.
 require_once __DIR__ . '/support.php';
+send_security_headers();
 $base = $base ?? '';
 $pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;

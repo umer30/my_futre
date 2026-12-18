@@ -120,14 +120,21 @@ if (!empty($test['long_attempt']) && !empty($test['long_total']) && (int)$test['
 // without a new row on every refresh/medium toggle.
 $code = 'RT-' . (int)$test['id'];
 $sessionKey = 'ready_paper_' . (int)$test['id'] . '_' . (int)($user['id'] ?? 0) . '_' . $medium . '_' . ($answerKey ? '1' : '0') . '_' . md5(implode(',', array_map(fn($q) => (int)$q['id'], $questions)));
-if ($questions) {
+// Stateless hits (bot / crawler / load test — request ke saath session cookie nahi) par DB write nahi:
+// woh 'RT-<id>' code ke saath paper dekhte hain. Guest inserts per IP bhi limit mein.
+$canPersist = $user || isset($_COOKIE[session_name()]);
+if ($questions && $canPersist) {
     if (!empty($_SESSION[$sessionKey])) {
         $code = (string)$_SESSION[$sessionKey];
     } else {
-        $code = save_generated_paper($pdo, $user, $subject, $chapterIds,
-            ['ready_test_id' => (int)$test['id'], 'category' => $test['category'], 'time_minutes' => $time],
-            $questions, $medium, $answerKey, $watermarked);
-        $_SESSION[$sessionKey] = $code;
+        $guestKeys = $user ? [] : rate_limit_keys(null);
+        if ($user || !rate_limit_exceeded('guest_paper', $guestKeys)) {
+            $code = save_generated_paper($pdo, $user, $subject, $chapterIds,
+                ['ready_test_id' => (int)$test['id'], 'category' => $test['category'], 'time_minutes' => $time],
+                $questions, $medium, $answerKey, $watermarked);
+            if (!$user) rate_limit_hit('guest_paper', $guestKeys);
+            $_SESSION[$sessionKey] = $code;
+        }
     }
 }
 ?>

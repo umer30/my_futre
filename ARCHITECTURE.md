@@ -123,6 +123,14 @@ ownership check ke baad deta hai. Tables na hon to setup notice, site nahi toott
 - Upload validation: mime whitelist (jpg/png/webp/gif), ~2MB, random naam,
   uploads folder mein script execution band (`.htaccess`).
 - Secrets sirf `config.php` mein, jo Git se bahir hai.
+- Root `.htaccess`: `.git/`, `includes/`, `database/`, `docs/`, `node_modules/`,
+  `config*.php`, `package*.json`, `*.md`, `*.sql`, dotfiles direct HTTP par 403.
+- Headers: `send_security_headers()` (helpers.php) — X-Frame-Options SAMEORIGIN,
+  nosniff, Referrer-Policy, Permissions-Policy. Strict CSP jaan boojh kar nahi
+  (inline scripts, nav.js, Google Sign-In).
+- Rate limits + anti-bot: `includes/security.php`, `rate_limits` table
+  (na ho to session fallback). Turnstile sirf jab Admin > Settings mein keys hon.
+  Proxy/Cloudflare ke peeche asal IP ke liye `config.php` → `trusted_ip_header`.
 
 ## Deployment
 - Abhi: Umer ka XAMPP (`C:\xampp\htdocs\my_futre`), GitHub se `git pull`.

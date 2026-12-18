@@ -4,6 +4,7 @@
 require_once __DIR__ . '/includes/coupon.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+send_security_headers();
 
 function coupon_check_reply(bool $ok, string $message, array $extra = []): void {
     echo json_encode(array_merge(['ok' => $ok, 'message' => $message], $extra));
@@ -23,6 +24,13 @@ if (!is_string($_POST['csrf'] ?? null) || !hash_equals($_SESSION['csrf'] ?? '', 
     http_response_code(403);
     coupon_check_reply(false, 'CSRF check failed. Page refresh karke dobara try karo.');
 }
+// Coupon guessing rokna: user + IP dono par limit (har check ginta hai).
+$limitKeys = rate_limit_keys($user);
+if (rate_limit_exceeded('coupon_check', $limitKeys)) {
+    http_response_code(429);
+    coupon_check_reply(false, rate_limit_message('coupon_check'));
+}
+rate_limit_hit('coupon_check', $limitKeys);
 $count = (int)($_POST['class_count'] ?? 0);
 if ($count < 1 || $count > 4) {
     coupon_check_reply(false, 'Pehle kam se kam 1 class select karo, phir coupon lagao.');

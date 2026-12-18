@@ -1,0 +1,16 @@
+# Institute logos PUBLIC images hain (paper/PDF par <img src> se dikhte hain),
+# lekin is folder mein koi script kabhi nahi chalni chahiye.
+# Note: php_admin_flag .htaccess mein allowed nahi (Apache 500 deta tha) — is liye whitelist.
+Options -ExecCGI -Indexes
+
+# Default: sab band (php, html, svg, scripts ...)
+Require all denied
+
+# Sirf wahi image types khuli hain jo store_image_upload() banata hai.
+<FilesMatch "(?i)^[a-f0-9]{32}\.(png|jpe?g|webp|gif)$">
+  Require all granted
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

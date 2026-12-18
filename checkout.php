@@ -26,7 +26,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $originalAmount = $planKey ? institute_plan_price($planKey) : ($classIds ? bundle_price(count($classIds)) : 0);
     $amount = $originalAmount; $discountAmount = 0.0;
     $formAction = $_POST['form_action'] ?? 'submit_payment';
-    if ($formAction === 'remove_coupon') {
+    // Throttle: coupon guessing (user + IP) aur payment submit (per user) — double/automated submit rokta hai.
+    if ($formAction === 'apply_coupon') {
+        $couponKeys = rate_limit_keys($user);
+        if (rate_limit_exceeded('coupon_check', $couponKeys)) { $error = rate_limit_message('coupon_check'); $formAction = 'throttled'; }
+        else rate_limit_hit('coupon_check', $couponKeys);
+    } elseif ($formAction !== 'remove_coupon') {
+        $submitKeys = rate_limit_keys($user, false);
+        if (rate_limit_exceeded('checkout_submit', $submitKeys)) { $error = rate_limit_message('checkout_submit'); $formAction = 'throttled'; }
+        else rate_limit_hit('checkout_submit', $submitKeys);
+    }
+    if ($formAction === 'throttled') {
+        /* limit par: na coupon check, na payment */
+    } elseif ($formAction === 'remove_coupon') {
         $couponCode = '';
     } elseif ($formAction === 'apply_coupon') {
         if (!$couponReady) $error = 'Coupon system abhi setup nahi hua. Admin ko database/update-coupons.sql import karna hai.';
@@ -152,7 +164,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <p>Academy hai? <a href="institute.php">Institute Plan</a> mein saaray teachers ek package mein aa jate hain.</p>
   <?php endif; ?>
 </div>
-<form method="post" enctype="multipart/form-data">
+<form method="post" enctype="multipart/form-data" data-once>
 <?= csrf_field() ?>
 <?php if ($planKey): ?><input type="hidden" name="plan" value="<?= e($planKey) ?>"><?php endif; ?>
 <?php if (!$planKey): ?>

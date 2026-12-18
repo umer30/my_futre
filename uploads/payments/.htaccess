@@ -1,0 +1,5 @@
+# Payment screenshots are PRIVATE. Block direct web access;
+# admin views them only through admin/payment-file.php after login.
+Require all denied
+Deny from all
+Options -Indexes

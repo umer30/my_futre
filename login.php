@@ -6,15 +6,26 @@ $nextUrl = safe_go_pro_next($_POST['next'] ?? ($_GET['next'] ?? ''));
 if (!empty($_SESSION['google_error'])) { $error = (string)$_SESSION['google_error']; unset($_SESSION['google_error']); }
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     csrf_check();
+    $guard = bot_guard_check('login');
     if (!$pdo) $error = 'Database connect nahi ho raha.';
+    elseif ($guard['silent']) $error = 'Email ya password ghalat hai.'; // honeypot: bot ko kuch na batao
+    elseif (!$guard['ok']) $error = $guard['error'];
     else {
         $email = trim(is_string($_POST['email'] ?? null) ? $_POST['email'] : '');
-        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $ip = client_ip();
         $locked = false;
         try {
+            // 1) Account + IP: 5 ghalat koshishen / 15 min.
             $st = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE email=? AND ip=? AND attempted_at > (NOW() - INTERVAL 15 MINUTE)");
             $st->execute([$email, $ip]);
             $locked = (int)$st->fetchColumn() >= 5;
+            // 2) Sirf IP: bohat saari emails try karna (credential stuffing / spraying).
+            if (!$locked) {
+                [$ipMax, $ipWindow] = security_limit('login_ip_fail');
+                $st = $pdo->prepare("SELECT COUNT(*) FROM login_attempts WHERE ip=? AND attempted_at > (NOW() - INTERVAL ? SECOND)");
+                $st->execute([$ip, $ipWindow]);
+                $locked = (int)$st->fetchColumn() >= $ipMax;
+            }
         } catch (Throwable $ex) { $locked = false; }
         if ($locked) {
             $error = 'Bohat zyada ghalat koshishen. 15 minute baad dobara try karo.';
@@ -48,6 +59,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <form method="post">
 <?= csrf_field() ?>
 <input type="hidden" name="next" value="<?= e($nextUrl) ?>">
+<?= bot_guard_fields('login') ?>
 <label>Email</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
 <label>Password</label><input type="password" name="password" required>
 <p><button class="btn" type="submit">Log in</button></p>

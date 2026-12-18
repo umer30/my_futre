@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && $ready && ($_POST['action']
     if (!in_array($method, ['jazzcash', 'easypaisa'], true)) $error = 'Method JazzCash ya Easypaisa select karo.';
     elseif (!preg_match('/^[0-9+\-\s]{10,20}$/', $account)) $error = 'Sahi account number likho (maslan 03XX-XXXXXXX).';
     elseif ($amount < $minWithdraw) $error = 'Minimum withdrawal Rs ' . number_format($minWithdraw) . ' hai.';
+    elseif (rate_limit_exceeded('payout_request', rate_limit_keys($user, false))) $error = rate_limit_message('payout_request');
     else {
+        rate_limit_hit('payout_request', rate_limit_keys($user, false));
         // Balance check + insert ek transaction mein, user row lock ke saath,
         // taake do requests ek hi balance do dafa reserve na kar lein.
         $pdo->beginTransaction();
@@ -101,7 +103,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?php if ($stats['available'] < $minWithdraw): ?>
   <p style="margin-top:0">Abhi available balance <b>Rs <?= e(number_format($stats['available'], 2)) ?></b> hai. Withdrawal ke liye kam se kam <b>Rs <?= e(number_format($minWithdraw)) ?></b> chahiye — aur doston ko link bhejo.</p>
 <?php else: ?>
-  <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="payout">
+  <form method="post" data-once><?= csrf_field() ?><input type="hidden" name="action" value="payout">
   <label>Amount (Rs) — available Rs <?= e(number_format($stats['available'], 2)) ?> tak</label>
   <input name="amount" type="number" step="0.01" min="<?= e($minWithdraw) ?>" max="<?= e($stats['available']) ?>" value="<?= e($stats['available']) ?>" required style="max-width:260px">
   <label>Method</label>

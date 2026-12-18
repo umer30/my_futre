@@ -11,4 +11,7 @@ return [
     'base_url' => 'http://localhost/my_futre',
     // Sender address authorized by your hosting provider. Configure PHP mail()/SMTP on the server.
     'mail_from' => '',
+    // Sirf jab live server Cloudflare/reverse proxy ke peeche ho: asal visitor IP wala header,
+    // maslan 'HTTP_CF_CONNECTING_IP'. Local XAMPP par khaali rakho (warna IP jaali ho sakta hai).
+    'trusted_ip_header' => '',
 ];

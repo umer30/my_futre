@@ -60,6 +60,25 @@ if (function_exists('current_user') && function_exists('support_unread_count')) 
   <button id="pwa-install-btn" class="btn small" type="button">Install</button>
   <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
 </div>
+<script>
+/* form[data-once]: double / automated submit roko. Doosre handlers (validation) ne
+   submit roka ho to kuch nahi; Back (bfcache) par button dobara on. */
+(function () {
+  document.addEventListener('submit', function (ev) {
+    var f = ev.target;
+    if (!f || !f.matches || !f.matches('form[data-once]') || ev.defaultPrevented) return;
+    if (f.getAttribute('data-submitting')) { ev.preventDefault(); return; }
+    f.setAttribute('data-submitting', '1');
+    setTimeout(function () { f.querySelectorAll('button[type="submit"], button:not([type])').forEach(function (b) { b.disabled = true; }); }, 0);
+  });
+  window.addEventListener('pageshow', function () {
+    document.querySelectorAll('form[data-submitting]').forEach(function (f) {
+      f.removeAttribute('data-submitting');
+      f.querySelectorAll('button[disabled]').forEach(function (b) { b.disabled = false; });
+    });
+  });
+})();
+</script>
 <script src="<?= e($base) ?>assets/js/nav.js" defer></script>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <script src="<?= e($base) ?>assets/js/paper-fit.js" defer></script>

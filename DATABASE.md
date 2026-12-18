@@ -20,7 +20,8 @@
 | `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
 | `schedules` | Test schedules | `user_id`, `title`, `start_date`, `skip_sundays`, `holidays_json`/`subject_ids_json`/`schedule_json` (TEXT) |
 | `settings` | Key-value settings | `setting_key` PK, `setting_value` — prices (`price_*`), `wallet_number`, `pro_valid_until`, Word daily limit |
-| `login_attempts` | Login throttling | `email`, `ip`, `attempted_at` DATETIME |
+| `login_attempts` | Login throttling | `email`, `ip`, `attempted_at` DATETIME (email+ip lock 5/15min, ip-only 20/15min) |
+| `rate_limits` | Rate limit hits (anti-bot/brute force) | `action` (register_ok/coupon_check/join_code_fail/...), `subject_key` (`ip:...` / `user:N`), `created_at` DATETIME; 2 din purani rows khud saaf |
 | `support_threads` | Support chat | `user_id` FK, `subject`, `status` (open/closed), `last_message_at` DATETIME |
 | `support_messages` | Chat messages | `thread_id` FK, `sender_id` FK, `is_admin`, `body`, `image_path`, `is_read` |
 | `institutes` | Academy plan | `owner_user_id` FK, `plan` (institute/institute_plus), `teacher_limit` (owner count nahi), `join_code` unique, `status` (pending/active/expired), `starts_at`/`expires_at` DATETIME |
@@ -38,6 +39,148 @@
 `users` mein referral columns bhi hain: `referral_code` unique (existing users
 ko SQL backfill `R` + padded id deta hai, naye users ko PHP random code),
 `referred_by` (index hai, FK nahi — re-import safety ke liye).
+
+`password_reset_tokens` (`database/update-auth-security.sql`): `user_id` FK cascade,
+`email`, `token_hash` (sha256, raw token kabhi save nahi), `request_ip`,
+`expires_at` (1 ghanta), `used_at`. Forgot-password rate limit isi se hota hai.
+
+## ERD (relations)
+
+> 18 Dec 2026 ko `database/*.sql` ke `CREATE TABLE` / `FOREIGN KEY` se banaya.
+> GitHub par ye diagram khud render hota hai. Nayi table/FK aaye to yahan bhi lagao.
+
+```mermaid
+erDiagram
+    classes ||--o{ subjects : "has"
+    subjects ||--o{ chapters : "has"
+    chapters ||--o{ questions : "has"
+    subjects ||--o{ patterns : "has"
+    subjects ||--o{ ready_tests : "has"
+    patterns |o--o{ ready_tests : "used by (SET NULL)"
+    ready_tests ||--o{ ready_test_questions : "lists"
+    questions ||--o{ ready_test_questions : "in"
+
+    classes |o--o{ users : "default class (SET NULL)"
+    users ||--o{ payments : "makes"
+    users ||--o{ subscriptions : "owns"
+    classes ||--o{ subscriptions : "unlocks"
+    payments |o--o{ subscriptions : "creates (SET NULL)"
+
+    users |o--o{ generated_papers : "makes (SET NULL)"
+    subjects ||--o{ generated_papers : "for"
+    users |o--o{ downloads : "logs (SET NULL)"
+    generated_papers |o--o{ downloads : "of (SET NULL)"
+    users ||--o{ schedules : "saves"
+    classes ||--o{ schedules : "for"
+
+    users ||--o{ support_threads : "opens"
+    support_threads ||--o{ support_messages : "has"
+    users ||--o{ support_messages : "sends"
+
+    users ||--o{ institutes : "owns"
+    institutes ||--o{ institute_members : "has"
+    users ||--o{ institute_members : "joins"
+
+    users ||--o{ referrals : "refers (referrer_id)"
+    users ||--o| referrals : "is referred (referred_user_id)"
+    payments |o--o{ referrals : "rewards (SET NULL)"
+    users ||--o{ referral_payouts : "requests"
+
+    classes ||--o{ pairing_schemes : "has"
+    subjects ||--o{ pairing_schemes : "has"
+    pairing_schemes ||--o{ pairing_scheme_rows : "has"
+    classes ||--o{ past_papers : "has"
+    subjects ||--o{ past_papers : "has"
+    past_papers ||--o{ past_paper_questions : "has"
+    past_papers ||--o{ past_paper_downloads : "logged"
+    users ||--o{ past_paper_downloads : "downloads"
+    users ||--o{ password_reset_tokens : "requests"
+
+    classes {
+        bigint id PK
+        varchar name
+        int sort_order
+    }
+    subjects {
+        bigint id PK
+        bigint class_id FK
+        varchar slug
+    }
+    chapters {
+        bigint id PK
+        bigint subject_id FK
+        int number
+        tinyint is_free
+        enum syllabus_group
+    }
+    questions {
+        bigint id PK
+        bigint chapter_id FK
+        enum type
+        json options_json
+        tinyint is_active
+    }
+    users {
+        bigint id PK
+        enum role
+        varchar email UK
+        varchar google_id UK
+        varchar referral_code UK
+        bigint referred_by "soft ref, no FK"
+    }
+    payments {
+        bigint id PK
+        bigint user_id FK
+        enum status
+        varchar plan_type
+        varchar coupon_code "soft ref to coupons.code"
+    }
+    subscriptions {
+        bigint id PK
+        bigint user_id FK
+        bigint class_id FK
+        bigint payment_id FK
+        datetime expires_at
+        enum status
+    }
+    institutes {
+        bigint id PK
+        bigint owner_user_id FK
+        enum plan
+        varchar join_code UK
+        enum status
+    }
+    ready_tests {
+        bigint id PK
+        bigint subject_id FK
+        bigint pattern_id FK
+        json chapter_ids_json
+        tinyint is_free
+    }
+    generated_papers {
+        bigint id PK
+        bigint user_id FK
+        bigint subject_id FK
+        json question_ids_json
+        varchar paper_code
+    }
+```
+
+**Standalone tables (koi FK nahi):** `settings` (key-value), `login_attempts`
+(email/ip), `rate_limits` (action + subject_key), `coupons` (`payments.coupon_code` se code ke zariye juda, FK nahi),
+`institute_leads` (lead form, convert hone par admin haath se institute banata hai).
+
+**Soft relations (JSON mein ids, FK nahi — delete par khud saaf nahi hotay):**
+- `ready_tests.chapter_ids_json`, `generated_papers.chapter_ids_json` / `question_ids_json` → `chapters` / `questions`
+- `payments.classes_json` → `classes`
+- `schedules.subject_ids_json` → `subjects`
+- `users.referred_by` → `users.id`
+
+Is liye chapter/question delete karne se pehle in jaghon ka khayal rakho; behtar hai
+`questions.is_active = 0` karo, delete nahi.
+
+**RLS:** MariaDB mein Postgres jaisi Row Level Security nahi. Row ki ownership PHP mein
+check hoti hai (TRD.md section 4).
 
 Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 `json_encode`/`json_decode` hota hai. `CAST(... AS JSON)` kabhi use na karo.
@@ -91,6 +234,13 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 22. `database/update-ready-test-free-flags.sql` — half/full-book ready tests
     ko Pro (`is_free=0`) karta hai; purani seed ne half ko galti se Free
     kar diya tha (pricing table half/full ko Pro kehta hai).
+
+23. `database/update-security-hardening.sql` — `rate_limits` table, indexes
+    (`login_attempts(ip, attempted_at)`, `generated_papers(user_id, created_at)`,
+    `ready_test_questions(ready_test_id, sort_order)`, `payments(user_id, status)`,
+    `subscriptions(user_id, status, expires_at)`) aur khaali
+    `turnstile_site_key` / `turnstile_secret_key` settings. Import na ho to bhi
+    site chalti hai (rate limits session fallback par).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

@@ -42,6 +42,8 @@ $fields = [
     'referral_commission_percent' => 'Referral commission percent (maslan 20)',
     'referral_min_withdraw' => 'Referral minimum withdrawal (Rs)',
     'google_client_id' => 'Google Sign-In Client ID (khaali = Google button band; secret yahan kabhi nahi lagana)',
+    'turnstile_site_key' => 'Cloudflare Turnstile site key (optional bot check login/signup/forgot/institute form par; khaali = band, offline XAMPP ke liye khaali rakho)',
+    'turnstile_secret_key' => 'Cloudflare Turnstile secret key (dono keys hon tab hi on hota hai; internet zaroori)',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
@@ -69,7 +71,7 @@ include __DIR__ . '/../includes/header.php';
 <form method="post"><?= csrf_field() ?>
 <?php foreach ($fields as $key => $label): ?>
 <label><?= e($label) ?></label>
-<input name="<?= e($key) ?>" value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15','referral_commission_percent'=>'20','referral_min_withdraw'=>'500'][$key] ?? '')) ?>">
+<input name="<?= e($key) ?>"<?= $key === 'turnstile_secret_key' ? ' type="password" autocomplete="new-password"' : '' ?> value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15','referral_commission_percent'=>'20','referral_min_withdraw'=>'500'][$key] ?? '')) ?>">
 <?php endforeach; ?>
 <p><button class="btn" type="submit">Save settings</button></p>
 </form>

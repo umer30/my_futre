@@ -8,9 +8,14 @@ $pdo = db(); $error = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && ($_POST['action'] ?? '') === 'join_institute') {
     csrf_check();
     $joinErr = null;
+    $joinKeys = rate_limit_keys($user);
+    if (rate_limit_exceeded('join_code_fail', $joinKeys)) {
+        $_SESSION['flash_err'] = 'Join nahi hua: ' . rate_limit_message('join_code_fail');
+        redirect('dashboard.php');
+    }
     $inst = institute_join_by_code($pdo, $user, is_string($_POST['join_code'] ?? null) ? $_POST['join_code'] : '', $joinErr);
     if ($inst) flash('Mubarak! Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.');
-    else $_SESSION['flash_err'] = 'Join nahi hua: ' . $joinErr;
+    else { rate_limit_hit('join_code_fail', $joinKeys); $_SESSION['flash_err'] = 'Join nahi hua: ' . $joinErr; }
     redirect('dashboard.php');
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {

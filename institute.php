@@ -14,15 +14,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     if ($action === 'join') {
         if (!$user) redirect('login.php');
         $err = null;
-        $inst = institute_join_by_code($pdo, $user, is_string($_POST['join_code'] ?? null) ? $_POST['join_code'] : '', $err);
-        if ($inst) {
-            flash('Mubarak! Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.');
-            redirect('dashboard.php');
+        $joinKeys = rate_limit_keys($user);
+        if (rate_limit_exceeded('join_code_fail', $joinKeys)) {
+            $error = rate_limit_message('join_code_fail');
+        } else {
+            $inst = institute_join_by_code($pdo, $user, is_string($_POST['join_code'] ?? null) ? $_POST['join_code'] : '', $err);
+            if ($inst) {
+                flash('Mubarak! Aap ' . $inst['name'] . ' ke member ban gaye hain — saari classes Pro khul gayin.');
+                redirect('dashboard.php');
+            }
+            rate_limit_hit('join_code_fail', $joinKeys);
+            $error = $err;
         }
-        $error = $err;
     } else {
         // Lead form — login zaroori nahi.
-        if (!empty($_POST['website'])) { $leadDone = true; } // honeypot: bot ko chup chaap success
+        $guard = bot_guard_check('lead');
+        $leadKeys = rate_limit_keys(null);
+        if ($guard['silent']) { $leadDone = true; } // honeypot: bot ko chup chaap success
+        elseif (!$guard['ok']) { $error = $guard['error']; }
+        elseif (rate_limit_exceeded('lead_post', $leadKeys)) { $error = rate_limit_message('lead_post'); }
         elseif (!institute_tables_ready($pdo)) {
             $error = 'Institute Plan abhi setup nahi hua. Admin ko database/update-institute-plan.sql import karna hai.';
         } else {
@@ -56,6 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                     $st->execute([$academy, $owner, $phone, $city ?: null, $teacherCount ?: null,
                                   $classesWanted ?: null, $message ?: null]);
                     $_SESSION['lead_times'][] = $now;
+                    rate_limit_hit('lead_post', $leadKeys);
                     $leadDone = true;
                 }
             }
@@ -130,7 +141,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?php else: ?>
 <form method="post" class="panel" style="max-width:640px">
 <?= csrf_field() ?><input type="hidden" name="action" value="lead">
-<input type="text" name="website" value="" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<?= bot_guard_fields('lead') ?>
 <label>Academy ka naam *</label><input name="academy_name" required maxlength="200" value="<?= e($_POST['academy_name'] ?? '') ?>">
 <label>Owner / contact person ka naam *</label><input name="owner_name" required maxlength="160" value="<?= e($_POST['owner_name'] ?? ($user['name'] ?? '')) ?>">
 <label>Mobile / WhatsApp number *</label><input name="phone" required maxlength="20" placeholder="03XX-XXXXXXX" value="<?= e($_POST['phone'] ?? ($user['mobile'] ?? '')) ?>">

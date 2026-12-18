@@ -1,0 +1,30 @@
+# Test Series — root Apache rules (XAMPP + live hosting).
+# Sensitive files/folders direct HTTP se band. PHP pages, assets/, sw.js,
+# manifest aur offline.html waise hi chalte hain. uploads/ ke apne .htaccess hain.
+
+Options -Indexes
+
+# Folders jo kabhi browser se nahi khulne chahiye (PHP inhein require se use karta hai).
+# mod_alias har Apache par hota hai; subfolder (/my_futre/) mein bhi chalta hai.
+RedirectMatch 403 (?i)^/(.*/)?(\.git|\.impeccable|database|includes|node_modules|docs)(/|$)
+
+# Dotfiles (.git*, .env, .htaccess, .gitignore ...)
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Config, package aur build files
+<FilesMatch "(?i)^(config\.php|config\.example\.php|package\.json|package-lock\.json|vite\.config\.js|composer\.(json|lock)|create-admin\.php\.bak)$">
+  Require all denied
+</FilesMatch>
+
+# Docs / SQL / logs / backups
+<FilesMatch "(?i)\.(md|sql|log|bak|old|orig|swp|ini|sh|zip|tar|gz|7z)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_headers.c>
+  # Static files (CSS/JS/fonts/icons) ke liye bhi; PHP pages helpers.php se yahi bhejte hain.
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
