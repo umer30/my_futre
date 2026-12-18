@@ -10,3 +10,5 @@ uploads/*
 *.log
 node_modules/
 assets/css/tailwind.css
+
+.impeccable/
