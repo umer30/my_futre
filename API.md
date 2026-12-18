@@ -11,6 +11,8 @@
 | `support-poll.php` | GET | Support thread ke naye messages JSON mein (`thread_id`, `after_id`) | Login; sirf apna thread, admin koi bhi |
 | `support-image.php` | GET | Support chat ki image private serve karna | Login + thread ownership ya admin |
 | `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) | Login + Pro entitlement + CSRF |
+| `coupon-check.php` | POST | Coupon validate, JSON (15 / 10 min, phir 429) | Login + CSRF |
+| `google-auth.php` | POST | Google ID token verify karke login | CSRF + session nonce |
 | `admin/payment-file.php` | GET | Payment screenshot admin ko dikhana | Admin only |
 | `assets/icons/icon.php?size=192\|512\|180&maskable=1` | GET | PWA icon PNG (GD se generate) | Public |
 | `manifest.webmanifest` | GET | PWA manifest | Public |
@@ -47,7 +49,10 @@
 - Google Sign-In: GIS ID token `google-auth.php` (same-origin POST, CSRF +
   nonce) par aata hai, server `oauth2.googleapis.com/tokeninfo` se verify
   karta hai. Client ID settings mein hai (public), secret hai hi nahi.
-- PLANNED: Cloudflare Turnstile, email sending (verification).
+- Cloudflare Turnstile: ban gaya, **optional** (login/register/forgot/institute lead);
+  keys Admin > Settings mein, khaali = band.
+- Email: forgot-password PHP `mail()` se link bhejta hai (live par mail setup chahiye).
+  PLANNED: email verification.
 
 ## Agar kabhi API banani pare (future)
 - `/api/` folder, JSON responses, session ya token auth, har endpoint par

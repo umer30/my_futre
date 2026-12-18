@@ -3,8 +3,9 @@
 > **AI / Developer: sab se pehle [STATUS.md](STATUS.md) parho** — wahan likha hai
 > kya ho gaya hai, kya test pending hai, aur aagay kya banana hai.
 > Phir [AGENTS.md](AGENTS.md) ke rules parho. Baqi docs:
-> [PRD.md](PRD.md) · [DESIGN.md](DESIGN.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
-> [DATABASE.md](DATABASE.md) · [API.md](API.md)
+> [PRD.md](PRD.md) · [TRD.md](TRD.md) · [APP-FLOW.md](APP-FLOW.md) · [DESIGN.md](DESIGN.md) ·
+> [ARCHITECTURE.md](ARCHITECTURE.md) · [DATABASE.md](DATABASE.md) (ERD ke saath) · [API.md](API.md) ·
+> [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)
 > Har phase/fix ke saath STATUS.md usi commit mein update karo.
 
 Plain PHP 8 + MySQL/MariaDB (PDO), vanilla CSS, no Composer, no CDN.
@@ -23,9 +24,10 @@ Neutral starter based on the WAQAX-like functional requirements. No WAQAX brandi
    Phir **Import** se `database/seed-phase2b.sql` import karo (schedules table + Word daily limit setting).
    Phir **Import** se `database/update-2026-12-12.sql` import karo.
    **Ye sab se zaroori file hai:** is se sab 4 classes ke 36 subjects ke chapters (459), har subject ke patterns aur ready tests (chapter / two-chapter / quarter / half / full) aa jayenge. Bina is ke sirf Class 9 Physics ke chapters dikhenge.
-   **Import order hamesha ye hai: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql` -> `seed-phase2b.sql` -> `update-2026-12-12.sql`.** Dobara import karne se duplicate nahi banta.
-7. Is poore folder ko copy karke `C:\xampp\htdocs\test_series` bana do.
-   Matlab zip kholo, andar wala `test_series_starter` folder htdocs mein rakho aur naam `test_series` kar do (ya naam waisa hi rakho, phir URL bhi waisa hoga).
+   **Import order hamesha ye hai: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql` -> `seed-phase2b.sql` -> `update-2026-12-12.sql`,** phir baqi saari files [DATABASE.md](DATABASE.md) wale order mein (MCQ/subjective seeds aur `update-*.sql`). Dobara import karne se duplicate nahi banta.
+7. Code `C:\xampp\htdocs\my_futre` mein hona chahiye (GitHub se:
+   `git clone https://github.com/umer30/my_futre.git C:\xampp\htdocs\my_futre`).
+   Aagay updates sirf `git pull` se.
 8. Agar MySQL user/password root/empty se alag hai to `config.php` edit karo.
    Default XAMPP: host `localhost`, database `test_series`, user `root`, password empty.
 9. Browser mein kholo: `http://localhost/my_futre`
@@ -99,6 +101,8 @@ Neutral starter based on the WAQAX-like functional requirements. No WAQAX brandi
 
 ## Folder structure
 
+> Purana (Phase 2B tak ka) khaka. Poora aur taaza structure [ARCHITECTURE.md](ARCHITECTURE.md) mein hai.
+
 ```
 test_series/
   index.php  class.php  subject.php  make-test.php
@@ -123,7 +127,9 @@ test_series/
 
 **Hai (Phase 2B):** Word/DOCX download sirf Pro users ke liye (login + us class ki active subscription lazmi, roz max 5 Word downloads per user — settings mein `word_daily_limit`, admin bypass; PHP ZipArchive chahiye, Composer nahi; paper preview aur dashboard recent papers dono se), test schedule generator (class, subjects tick, start date, category/mixed sequence, rounds, Sundays skip, holidays list, printable table, log in ho to save + My Schedules), E-Sheet printable practice answer sheet (30 MCQ bubble grid + lined pages, free), admin ready-test assign-questions screen (filter/search, tick add, remove, up/down + numeric order, sirf usi subject ke sawal).
 
-**Abhi nahi hai (Phase 2C+):** email verification, forgot-password email (page stub hai, fake email nahi bhejta), Turnstile, complete-file bundles, dark mode.
+**Baad mein ban gaye (STATUS.md dekho):** forgot/reset password (token link; local XAMPP par email nahi jati, live par mail setup chahiye), Cloudflare Turnstile (optional, keys Admin > Settings), complete-file bundles, dark mode, past papers, pairing scheme, institute plan, referral, coupons, Google Sign-In, support chat, PWA.
+
+**Abhi nahi hai:** email verification (IMPLEMENTATION-PLAN.md IP-5.2).
 
 ## Security notes
 
@@ -140,7 +146,7 @@ test_series/
 
 ## Notes
 
-- Schema file wahi hai jo pehle di gayi thi: 13 tables, classes seeded. Import order: `schema.sql` -> `seed-sample.sql` -> `seed-phase2a.sql`. Dono seed files dobara import karne se sample data duplicate nahi hota.
+- `schema.sql` base tables deti hai; baad ki tables `update-*.sql` files se aati hain (poori list aur import order [DATABASE.md](DATABASE.md) mein). Seed files dobara import karne se data duplicate nahi hota.
 - CSV import mein chapter pehchan ke liye `chapter_id` do, ya `class_name` + `subject_slug` + `chapter_number` (maslan `9`, `physics`, `1`). Sirf slug kaafi nahi kyunki har class mein physics hai.
 - Urdu text `utf8mb4` mein save hota hai. Browser print mein Urdu font system ka use hoga; live PDF generation Phase 2 mein test karna hoga.
 - Prices settings table se aati hain: 1 class Rs 1,000, 2 classes Rs 1,500, 3 classes Rs 2,000, 4 classes Rs 2,500.

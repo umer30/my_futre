@@ -47,35 +47,50 @@ print ya Word mein.
 - Manual payment + screenshot (private storage), duplicate transaction check.
 - Support chat threads, image attach, unread badges, admin close/reopen.
 - PWA install + offline page; dark mode.
-- Admin CRUD: subjects, chapters, questions, ready tests, users, settings.
+- Admin CRUD: classes, subjects, chapters, questions, patterns, ready tests, users, settings.
+- Baad ke phases (institute, referral, coupons, past papers, pairing, bundles, Google
+  Sign-In, security hardening): STATUS.md mein, zyada tar user-test pending.
 
 ## PLANNED (abhi nahi hai)
-- Institute Plan + join_code (monetization Phase 1) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
-- Teacher Referral + commission/payouts (Phase 2) — ban gaya 16 Dec 2026, user-test pending (STATUS.md dekho).
-- Short/long questions ki seeding (schema mein type hai, data sirf MCQ hai).
-- Email verification (`email_verified_at` column hai, flow nahi), Turnstile,
-  complete-file bundle downloads. (Google Sign-in + coupon codes ban gaye,
-  STATUS.md dekho.)
+> 18 Dec 2026 sync: Institute Plan, Teacher Referral, short/long seeding, Complete File
+> Bundle, Google Sign-In aur coupons **ban chuke** hain (STATUS.md). Aagay ki tarteeb
+> [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) mein hai.
+- Email verification (`email_verified_at` column hai, flow nahi).
+- Cloudflare Turnstile: code ban gaya (security hardening, 18 Dec), lekin optional hai — keys
+  Admin > Settings mein lagana baqi (khaali = band).
+- Navigation phases B (modal system), C (paper edit swap/delete), D (skeletons) — faisla pending.
+- Live hosting.
 
 ## Non-functional
 - Plain PHP + MariaDB, koi dependency nahi; XAMPP par offline bhi chale.
 - Urdu text sahi render ho (utf8mb4, Nastaliq fallback, line-height).
 - Mobile responsive; paper A4 print saaf.
 - Security: CSRF, prepared statements, output escaping, login throttling,
-  private uploads, server-side entitlement.
+  rate limits + anti-bot (`includes/security.php`), private uploads, server-side entitlement.
 - Live hosting par HTTPS lazmi (PWA install ke liye).
 
 ## Pages (actual files)
-Public/user: `index.php`, `class.php`, `subject.php`, `ready-tests.php`,
-`ready-test.php`, `mcq-bank.php`, `make-test.php`, `syllabus.php`,
-`schedule.php`, `e-sheet.php`, `plans.php`, `checkout.php`, `dashboard.php`,
-`support.php`, `login.php`, `register.php`, `logout.php`,
-`forgot-password.php` (mail na honay ki wajah se honest stub), `policy.php`,
-`create-admin.php` (sirf pehla admin), `offline.html`.
-Admin: `admin/index.php`, `admin/payments.php`, `admin/users.php`,
-`admin/subjects.php`, `admin/chapters.php`, `admin/questions.php`,
-`admin/import-questions.php`, `admin/ready-tests.php`,
-`admin/ready-test-questions.php`, `admin/settings.php`, `admin/support.php`.
+> 18 Dec 2026 ko repo se mila kar update. Kaun sa page kahan le jata hai: [APP-FLOW.md](APP-FLOW.md).
+
+**Catalogue / paper:** `index.php`, `class.php`, `subject.php`, `ready-tests.php`,
+`ready-test.php`, `mcq-bank.php`, `make-test.php`, `syllabus.php`, `bundles.php`
+(Complete Files), `download-word.php`.
+**Past papers / pairing:** `past-papers.php`, `past-paper-view.php`,
+`past-paper-preview.php`, `past-paper-download.php`, `past-paper-print.php`,
+`past-paper-word.php`, `pairing-scheme.php`.
+**Tools:** `schedule.php`, `e-sheet.php`.
+**Plans / payment:** `plans.php`, `checkout.php`, `coupon-check.php` (AJAX),
+`institute.php`, `referral.php`.
+**Account:** `login.php`, `register.php`, `logout.php`, `google-auth.php`,
+`forgot-password.php` + `reset-password.php` (token link, 1 ghanta; email live
+server ke mail setup par jati hai), `dashboard.php`, `create-admin.php` (sirf pehla admin).
+**Support:** `support.php`, `support-poll.php`, `support-image.php`.
+**Baqi:** `policy.php`, `offline.html`.
+**Admin (`admin/`):** `index.php`, `payments.php`, `payment-file.php`, `users.php`,
+`classes.php`, `subjects.php`, `chapters.php`, `questions.php`, `import-questions.php`,
+`patterns.php`, `ready-tests.php`, `ready-test-questions.php`, `past-papers.php`,
+`pairing-schemes.php`, `coupons.php`, `institutes.php`, `referrals.php`,
+`reports.php`, `support.php`, `settings.php`.
 
 ## Free vs Pro
 - Free: har subject ke pehle 2 chapters, unke ready tests/MCQ, watermark wala paper.
@@ -88,7 +103,7 @@ doosray boards (sirf Punjab Board), English-only curriculum.
 
 ## Success criteria
 - Pehla test: 10 academies ko free demo → 2 paid (Institute/Pro).
-- Har chapter mein sawal maujood (MCQ done; short/long baad mein).
+- Har chapter mein sawal maujood (MCQ + short/long seed 16 Dec 2026 se).
 - Payment approve honay par user ko baghair rukawat Pro mil jaye.
 - Paper print bilkul saaf A4 aaye, Urdu sahi dikhe.
 - Complete Files (`bundles.php`): subject/class complete file (MCQ+short+long, answer key), free preview 2 chapters/subject, Pro full + subject Word.

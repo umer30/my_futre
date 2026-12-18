@@ -23,41 +23,27 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import toot jata hai). SQL idempotent rakho (dobara import safe).
 - Push confirm honay ke baad hi Umer ko `git pull` ka kaho.
 
-## Current state — 17 Dec 2026 (remote verified)
-- GitHub `main` head is design-batch commit `0663641` (before this STATUS
-  update). Us se pehle aaj: `fff1d5d` (header More menu / chapter number /
-  half-book free flag + SQL) aur `9bda982` (Go Pro preselect baqi 5 jaghen).
-  Teeno **pushed, Umer ka XAMPP visual check pending** hai — neeche har
-  section mein check steps hain.
-- **PC = GitHub reconciliation done (17 Dec subah):** backup zip Desktop par
-  (`my_futre-backups\my_futre-backup-2026-12-17_121417.zip`, DB dump +
-  `config.php` + `uploads/`), PC par deleted 23 `database/` SQL files
-  restore, `node_modules/` `.gitignore` mein add (ye change PC par abhi
-  **uncommitted** hai), fast-forward merge baghair conflict, home/plans
-  200 + changed PHP lint-clean. Pull ab safe hai.
-- PC par abhi uncommitted: `.gitignore` change, `assets/css/tailwind.css`,
-  `package-lock.json`, `uploads/.htaccess`, `uploads/index.html`.
-  **Vite/Tailwind faisla pending** hai (rakhna hai ya plain PHP par wapas —
-  stack rule abhi bhi plain PHP/no npm hai) aur `.gitignore`/uploads guard
-  files commit karne ka faisla bhi pending hai.
-- **SQL pending (agar abhi import nahi hue):** pehle 4 past-paper SQL is
-  order mein — `database/update-past-papers.sql` →
-  `database/update-pairing-schemes.sql` →
-  `database/update-past-paper-limit.sql` →
-  `database/update-past-paper-questions.sql` — phir
-  `database/update-ready-test-free-flags.sql` (half/full Pro). Sab
-  idempotent hain.
-- **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa
-  (+ SadaPay/NayaPay/UPaisa/Raast ID) numbers aur payment account title
-  set karna confirm nahi hua; sirf jis method ka number set ho wohi Go Pro
-  popup mein dikhta hai.
-- 15 Dec evening phases (institute, referral, coupons, reports, subjective
-  seeds, support, Google Sign-In) 16 Dec subah Umer ke PC par verified hain
-  (468 chapters, har chapter MCQ + 5 short + 3 long; DEMO20 Rs 1,000 →
-  Rs 800; Google login Umer ne confirm kiya). Neeche un sections ke purane
-  "user-test pending" notes is verification se superseded hain; asal pending
-  sirf admin-login visual check aur 16 Dec dopahar/baad walay phases ka
-  XAMPP check hai.
+## Current state — 18 Dec 2026
+- **GitHub `main` head `449fb2f`** (Go Pro offer + guest popup). Us ke baad ka kaam —
+  **Security + load hardening** aur **planning docs** (TRD / APP-FLOW / IMPLEMENTATION-PLAN /
+  ERD / docs cleanup) — Umer ke PC par hai, **abhi push nahi hua** (IMPLEMENTATION-PLAN IP-1.0).
+  Push ke baad yahan naya head likho.
+- Aagay ka kaam ek ek task ki shakl mein: **[IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)**.
+- PC par uncommitted (17 Dec se): `.gitignore` change, `assets/css/tailwind.css`,
+  `package-lock.json`, `uploads/.htaccess`, `uploads/index.html`. **Vite/Tailwind faisla
+  pending** (IP-0.1); stack rule abhi bhi plain PHP / no npm.
+- **SQL pending (agar abhi import nahi hue), is order mein:** `update-past-papers` →
+  `update-pairing-schemes` → `update-past-paper-limit` → `update-past-paper-questions` →
+  `update-ready-test-free-flags` → `update-security-hardening` (sab `database/` mein, idempotent).
+- **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa (+ SadaPay/NayaPay/
+  UPaisa/Raast ID) numbers aur payment account title; sirf jis method ka number set ho wohi
+  Go Pro popup mein dikhta hai.
+- 15 Dec evening phases (institute, referral, coupons, reports, subjective seeds, support,
+  Google Sign-In) 16 Dec subah Umer ke PC par verified (468 chapters, har chapter MCQ + 5 short
+  + 3 long; DEMO20 Rs 1,000 → Rs 800; Google login confirm). Un sections ke purane
+  "user-test pending" notes superseded hain. Baqi 16 Dec dopahar se 18 Dec tak ke phases ka
+  XAMPP check pending hai (IMPLEMENTATION-PLAN Stage 2).
+- Purani reconciliation history (17 Dec, `0663641`, ChatGPT commits) neeche ke sections mein hai.
 
 ## Planning docs complete — sirf docs (18 Dec 2026)
 - Naye: **TRD.md** (min PHP 8.0 / MariaDB 10.2.7, extensions, locked stack, auth),
@@ -66,8 +52,11 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **DATABASE.md** mein ERD (Mermaid) + soft relations (JSON id lists) + `password_reset_tokens`
   + `rate_limits` standalone list mein.
 - **PRD.md** PLANNED section STATUS ke mutabiq sync; README/STATUS doc links update.
-- Finding: Vite/Tailwind/Vue build (`assets/build/modern-ui.js`, `modern-ui.css`)
-  kisi PHP page se load **nahi** hota — IP-0.1 faisla.
+- Finding: GitHub `main` par Vite/Tailwind/Vue build (`assets/build/modern-ui.js`, `modern-ui.css`)
+  kisi PHP page se load **nahi** hota (PHASE-2-CHECKLIST kehta hai pehle hota tha) — PC par
+  check + IP-0.1 faisla.
+- Docs cleanup: README (Turnstile/bundles/dark mode ab "ban gaye", folder `my_futre`), PRD pages
+  list poori, API Turnstile/coupon-check/google-auth, ARCHITECTURE folder structure, STATUS current state.
 - **Koi code/SQL change nahi**, XAMPP test ki zaroorat nahi. Umer ka asal PHP/MariaDB
   version TRD.md mein bharna baqi (IP-1.3).
 

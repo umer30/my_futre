@@ -17,8 +17,10 @@ my_futre/
 ├── *.php                  # user pages (index, class, subject, ready-tests,
 │                          #  make-test, mcq-bank, plans, checkout, dashboard,
 │                          #  support, schedule, e-sheet, login, register, ...)
-├── admin/*.php            # admin panel (payments, users, subjects, chapters,
-│                          #  questions, import, ready-tests, settings, support)
+├── admin/*.php            # admin panel (payments, users, classes, subjects,
+│                          #  chapters, questions, import, patterns, ready-tests,
+│                          #  past papers, pairing schemes, coupons, institutes,
+│                          #  referrals, reports, settings, support)
 ├── includes/
 │   ├── db.php             # PDO connection, app_config(), db_setup_notice()
 │   ├── auth.php           # current_user, require_login/admin, entitlement
@@ -30,11 +32,22 @@ my_futre/
 │   ├── docx.php           # .docx builder
 │   ├── support.php        # support chat helpers
 │   ├── institute.php      # institute plan helpers
-│   └── referral.php       # referral commission/payout helpers
-├── assets/css/style.css   # poora design system
+│   ├── referral.php       # referral commission/payout helpers
+│   ├── coupon.php         # coupon validate/price helpers
+│   ├── google.php         # Google Sign-In ID token verify
+│   ├── past-papers.php    # past papers + free limit helpers
+│   ├── pairing-schemes.php# admin pairing scheme helpers
+│   ├── security.php       # rate limits + anti-bot (honeypot, form_ts, Turnstile)
+│   └── admin-nav.php      # admin sidebar
+├── assets/css/style.css   # poora design system (admin bhi; admin.css load nahi hota)
+├── assets/fonts/          # Mona Sans, Noto Nastaliq Urdu, Kalam (self-hosted)
 ├── assets/js/pwa.js       # service worker register + install prompt
+├── assets/js/nav.js       # bina-refresh navigation (allowlist pages)
 ├── assets/js/paper-fit.js # board paper ko A4 rakh kar screen mein scale (zoom)
+├── assets/js/print-flow.js# Colour/B&W + "Making the PDF" popup
 ├── assets/js/dashboard.js # dashboard "Mera account" tabs + branding preview
+├── assets/js/admin-ajax.js# admin drawers/filters
+│   (modern-ui.js, assets/build/, package.json, vite.config.js — Vite faisla pending, TRD.md)
 ├── assets/icons/icon.php  # GD se PNG icon generate (192/512/180, maskable)
 ├── database/*.sql         # schema + seeds + updates (DATABASE.md dekho)
 ├── manifest.webmanifest / sw.js / offline.html
@@ -53,7 +66,8 @@ subfolder (`/my_futre/`) mein bhi sahi chalte hain.
 - PHP session, `password_hash`/`password_verify`. Roles:
   `institute`, `teacher`, `student`, `admin` (`users.role`).
 - `require_login()` / `require_admin()` har protected page ke top par.
-- Login throttling: `login_attempts` table.
+- Login throttling: `login_attempts` table; baqi rate limits `includes/security.php`.
+- Password reset: `forgot-password.php` → token (sha256, 1 ghanta) → `reset-password.php`.
 - `create-admin.php` sirf pehla admin banata hai, phir khud band.
 - Google Sign-In: GIS button login/register par (sirf jab
   `google_client_id` setting + google columns ready hon), ID token
