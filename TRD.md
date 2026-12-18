@@ -9,15 +9,14 @@
 
 | Cheez | Minimum (code is se kam par nahi chalega) | Target (isi par test karo) | Kyun |
 |---|---|---|---|
-| PHP | **8.0** | XAMPP 8.2.x (PHP 8.2) | Code `str_contains()` use karta hai (PHP 8.0+). |
-| MariaDB | **10.2.7** | XAMPP wali MariaDB 10.4.x | `JSON` columns (10.2.7+), `ADD COLUMN/INDEX IF NOT EXISTS` (10.1.4+). |
-| Apache | 2.4 | XAMPP wala | `.htaccess` se `uploads/` mein script band. |
+| PHP | **8.0** | **8.2.12** (XAMPP 8.2.12, Umer ka PC) | Code `str_contains()` use karta hai (PHP 8.0+). |
+| MariaDB | **10.2.7** | **10.4.32** (Umer ka PC) | `JSON` columns (10.2.7+), `ADD COLUMN/INDEX IF NOT EXISTS` (10.1.4+). |
+| Apache | 2.4 | **2.4.58** (Win64, OpenSSL 3.1.3) | `.htaccess` se `uploads/` mein script band. |
 | Browser | Chrome/Edge/Firefox ke last 2 versions, Android Chrome | — | PWA + print. |
 
-> ⚠️ **Umer ka asal XAMPP version abhi docs mein likha nahi.** Check karke yahan
-> "Target" column update karo: XAMPP Control Panel ka title, ya
-> `C:\xampp\php\php.exe -v` aur phpMyAdmin home page par "Server version".
-> Live hosting lene se pehle hosting ka PHP/MariaDB version is table se milao.
+> Target versions Umer ke XAMPP se 18 Dec 2026 ko liye (phpMyAdmin home). XAMPP update ho
+> to yahan bhi badlo. Live hosting lene se pehle hosting ka PHP/MariaDB version is table
+> se milao: PHP 8.2+ aur MariaDB 10.4+ behtar, minimum column se kam bilkul nahi.
 
 **MySQL rule:** live par MySQL ho to bhi SQL MariaDB-compatible likho
 (`DATETIME`, koi `CAST(... AS JSON)` nahi) — AGENTS.md dekho.

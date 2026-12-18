@@ -39,7 +39,7 @@
 - [x] **IP-1.2 PC ki uncommitted files** (done 18 Dec: `2d3bb99`, `.impeccable/` ignore `58ae0df`) — `.gitignore`, `uploads/.htaccess`, `uploads/index.html`
   commit karo (uploads guard GitHub par bhi ho). `tailwind.css`/`package-lock.json` IP-1.1 ke hisaab se.
   Done: `git status` PC par saaf. SQL: nahi.
-- [ ] **IP-1.3 TRD versions bharo** — Umer ka `php -v` + phpMyAdmin "Server version" TRD.md table mein.
+- [x] **IP-1.3 TRD versions bharo** (done 18 Dec: PHP 8.2.12, MariaDB 10.4.32, Apache 2.4.58) — Umer ka `php -v` + phpMyAdmin "Server version" TRD.md table mein.
   Done: "Target" column mein asal number. SQL: nahi.
 
 ## Stage 2 — Pending user-tests (naya feature nahi, sirf check + fix)
