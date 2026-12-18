@@ -69,9 +69,10 @@ html[data-theme="dark"] .btn.ghost{color:#3B9CFF!important}
 .btn.red{background:var(--red);border-color:var(--red)}
 .btn.small{padding:7px 15px;font-size:14px;border-radius:9px}
 .badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;border-radius:99px;padding:3px 11px;vertical-align:middle}
-.badge.free{background:var(--free-bg);color:var(--green)}
+.badge.free{background:var(--free-bg);color:#15803D}
 .badge.pro{background:var(--pale);color:var(--blue)}
-.badge.lock{background:var(--pro-bg);color:var(--pro-ink)}
+.badge.lock{background:var(--pro-bg);color:#C2410C}
+html[data-theme="dark"] .badge.free{color:#4ADE80}html[data-theme="dark"] .badge.pro{color:#7DB8FF}html[data-theme="dark"] .badge.lock{color:#FB923C}
 .badge.unread{background:var(--pink);color:#fff;padding:1px 8px}
 .alert{background:var(--pro-bg);border:1px solid #FED7AA;color:#9A3412;border-radius:14px;padding:13px 17px;margin:14px 0}
 html[data-theme="dark"] .alert{color:#FDBA74;border-color:#7C2D12}
@@ -289,6 +290,7 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .foot{background:var(--footer);color:#C7D5E8;margin-top:20px}
 .foot-inner{max-width:1130px;margin:0 auto;padding:44px 16px 0;display:grid;grid-template-columns:1.4fr 1fr;gap:34px}
 .foot-plaque{display:inline-flex;align-items:center;gap:9px;background:#fff;border-radius:12px;padding:7px 14px 7px 8px;color:var(--blue);font-weight:900;font-style:italic;font-size:17px;text-decoration:none!important}
+html[data-theme="dark"] .foot .foot-plaque{color:var(--blue)}
 .foot-plaque .brand-mark{width:32px;height:32px;font-size:13px;border-radius:9px}
 .foot p{color:#9FB3C8;max-width:420px;font-size:14.5px}
 .foot-pills{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}
@@ -327,6 +329,9 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .bubble-grid{width:auto;margin:10px auto;box-shadow:none;border:0}
 .bubble-grid th{background:#fff;color:#111}
 .bubble-grid th,.bubble-grid td{text-align:center;padding:5px 10px;font-size:15px;border:1px solid #999}
+@media screen and (max-width:600px){.bubble-grid th,.bubble-grid td{padding:4px 2px;font-size:12px}}
+/* Dark mode: kaghaz (paper/e-sheet) hamesha light — andar ke tables/cards light variables use karein */
+html[data-theme="dark"] .paper{--bg:#EEF3F8;--card:#fff;--panel:#fff;--ink:#0B1F3A;--navy:#0B1F3A;--muted:#56677D;--line:#DCE6F2;--header-bg:#fff;--input-bg:#fff;--track:#E8EFF8;--pale:#EAF2FE;--free-bg:#DCFCE7;--pro-bg:#FFF7ED;--shadow-sm:0 1px 2px rgba(11,31,58,.05),0 4px 12px -4px rgba(11,31,58,.08);color-scheme:light}
 .paper table{margin:10px auto;box-shadow:none}
 .paper th{background:#fff;color:#111}
 .paper tr:hover td{background:#fff}
@@ -438,6 +443,7 @@ html[data-theme="dark"] .price-panel{background:linear-gradient(120deg,#12294A,#
 .dash-class-big{font-size:42px;font-weight:900;color:var(--blue);line-height:1}
 .dash-class-card h3{margin:10px 0 2px}.dash-class-card p{color:var(--muted);margin:0 0 14px;font-size:14px}
 .dash-class-link{color:var(--blue2);font-weight:700;font-size:14px}
+html[data-theme="dark"] .dash-class-link{color:#3B9CFF}
 /* Dashboard tartib (Design review Phase 3): branding setup card, "Apna test banao" + recent papers, ek jaisi tools tiles, account tabs */
 .dash-tag{font-size:11px;font-weight:900;background:#F59E0B;color:#451A03;border-radius:99px;padding:2px 9px;vertical-align:middle}
 .dash-setup{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:18px;background:#FFFBEB;border:1px solid #FDE68A;border-radius:18px;padding:18px 22px}
@@ -449,11 +455,11 @@ html[data-theme="dark"] .dash-setup{background:var(--card);border-color:#92400E}
 .dash-start{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;margin-top:22px}
 .dash-primary{display:flex;flex-direction:column;align-items:flex-start;gap:14px;border-radius:20px;padding:26px;background:linear-gradient(120deg,#0B1F3A,#1D4ED8);color:#fff;text-decoration:none!important;box-shadow:var(--shadow-sm);transition:.15s}
 .dash-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.dash-primary-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.92);color:var(--navy);display:inline-flex;align-items:center;justify-content:center;font-size:26px}
+.dash-primary-ic{width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.92);color:#0B1F3A;display:inline-flex;align-items:center;justify-content:center;font-size:26px}
 .dash-primary h2{color:#fff;margin:0 0 6px;font-size:26px}
 .dash-primary p{margin:0;color:#BFDBFE;font-size:15.5px;max-width:46ch}
 .dash-primary-meta{display:block;margin-top:10px;color:#DBEAFE;font-size:13.5px;font-weight:700}
-.dash-primary-cta{margin-top:auto;background:#fff;color:var(--navy);font-weight:800;border-radius:12px;padding:12px 20px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
+.dash-primary-cta{margin-top:auto;background:#fff;color:#0B1F3A;font-weight:800;border-radius:12px;padding:12px 20px;box-shadow:0 4px 14px rgba(0,0,0,.15)}
 .dash-recent{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 22px;box-shadow:var(--shadow-sm)}
 .dash-recent-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 .dash-recent-head h2{margin:0;font-size:19px}

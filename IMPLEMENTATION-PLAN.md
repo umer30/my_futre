@@ -47,14 +47,14 @@
 Har task = Umer XAMPP par STATUS.md ke us section ke "check" steps chalaye;
 error aaye to exact message → AI sirf wahi fix kare.
 
-- [ ] **IP-2.1 SQL imports confirm** — past-paper 4 files + `update-ready-test-free-flags.sql`
+- [x] **IP-2.1 SQL imports confirm** (verified 18 Dec raat; `update-auth-security.sql` bhi import ki) — past-paper 4 files + `update-ready-test-free-flags.sql`
   + `update-security-hardening.sql` (DATABASE.md wala order). Done: DATABASE.md ki verification queries sahi number dein.
 - [ ] **IP-2.2 Payment settings** — Admin > Settings mein asal wallet numbers + account title.
   Done: Go Pro popup mein sirf set methods dikhen.
-- [ ] **IP-2.3 Navigation (nav.js)** — index → class → subject → tests → paper, Back/Forward, mobile 390px.
-- [ ] **IP-2.4 Go Pro guest popup + offer countdown** — guest → register → wapas popup; `early_bird_ends_at` set karke timer.
-- [ ] **IP-2.5 Design review phases 1–5 + site polish + home font** — har page 1440 aur 390 par, light/dark.
-- [ ] **IP-2.6 Admin redesign** — layout, questions, subjects, chapters pages.
+- [x] **IP-2.3 Navigation (nav.js)** (verified 18 Dec raat, headless Edge 1280 + 390, 0 errors) — index → class → subject → tests → paper, Back/Forward, mobile 390px.
+- [x] **IP-2.4 Go Pro guest popup + offer countdown** (verified 18 Dec raat) — guest → register → wapas popup; `early_bird_ends_at` set karke timer.
+- [x] **IP-2.5 Design review phases 1–5 + site polish + home font** (automated audit 18 Dec raat, dark-mode fixes) — har page 1440 aur 390 par, light/dark.
+- [x] **IP-2.6 Admin redesign** (19 admin pages audit 18 Dec raat, assign page dark fix) — layout, questions, subjects, chapters pages.
 - [ ] **IP-2.7 Past papers** — popup flow, view, PDF/Word, free limit 5, pairing scheme editor.
 - [ ] **IP-2.8 Paper print** — board-style print, A4, Urdu font, answer key.
 - [ ] **IP-2.9 Plans/checkout/coupon/referral/institute end-to-end** — test account se payment →

@@ -30,9 +30,14 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Vite/Tailwind/Vue hata diye** (Umer ka faisla, IP-0.1/IP-1.1). Stack: plain PHP, no npm.
 - Aagay ka kaam ek ek task ki shakl mein: **[IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)**
   — agla: Stage 2 (IP-2.1 SQL imports, IP-2.2 payment settings, phir user-tests).
-- **SQL pending (agar abhi import nahi hue), is order mein:** `update-past-papers` →
-  `update-pairing-schemes` → `update-past-paper-limit` → `update-past-paper-questions` →
-  `update-ready-test-free-flags` → `update-security-hardening` (sab `database/` mein, idempotent).
+- **SQL imports — IP-2.1 verified (18 Dec 2026 raat, Umer ke local DB par):** `update-past-papers`,
+  `update-pairing-schemes`, `update-past-paper-limit`, `update-past-paper-questions`,
+  `update-ready-test-free-flags`, `update-security-hardening` sab maujood (tables, 5 indexes,
+  `past_paper_free_limit=5`, half/full free=0). **`update-auth-security.sql` pehle import nahi thi**
+  (forgot password chup-chaap fail hota tha) — ab import ki (2 dafa, idempotent). Test: forgot →
+  token row, reset page → naya password, token dobara invalid, naye password se login, purana fail.
+  Chapters 468, questions DATABASE.md ke mutabiq. Live server par bhi ye 7 files import karni hongi.
+  Note: reset **email** sirf live par jayegi (`config.php` mein HTTPS `base_url` + `mail_from` chahiye).
 - **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa (+ SadaPay/NayaPay/
   UPaisa/Raast ID) numbers aur payment account title.
 - 15 Dec evening phases (institute, referral, coupons, reports, subjective seeds, support,
@@ -52,6 +57,23 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Stage 2 automated checks — IP-2.4 / 2.5 / 2.6 (18 Dec 2026 raat)
+- **IP-2.4 PASS 16/16** (1280 + 390): guest popup → register → wapas `plans.php?go=pro&classes=1,2`
+  popup khula, wahi classes tick; login `next` se wapas popup; bahar ka `next` reject; 0 JS errors.
+- **IP-2.5/2.6 audit:** 19 public + 10 login + 19 admin pages × (1440, 390) × (light, dark) =
+  192 page views — overflow, JS errors, failed requests, broken images, WCAG contrast. Sab pass.
+- **Fix (dark mode):** paper preview ke MCQ table ka background dark ho jata tha → sawal parhe nahi
+  jaate the. `html[data-theme=dark] .paper` ab light variables use karta hai (kaghaz hamesha light).
+- **Fix (dark):** dashboard "Make my test" button safed-par-safed (gayab) tha + icon; footer logo
+  plaque ka "Test Series" gayab; badges (Free/Pro/Lock) aur dashboard class links ka contrast.
+- **Fix (admin dark):** `admin/ready-test-questions.php` ke safed panels mein headings/labels gayab
+  the — panels ab theme colors use karte hain (light mode same).
+- **Fix (mobile 390):** `e-sheet.php` bubble table 163px bahar nikalti thi — screen par chhote cells
+  (print par koi asar nahi).
+- `sw.js` CACHE_VERSION **v42**. **Koi SQL nahi.**
+- Chhoti baqi baatein (faisla Umer ka): orange "Go Pro" button par safed text ka contrast 2.8 hai
+  (WCAG 4.5 chahta hai) — brand rang hai, is liye nahi chheda.
 
 ## Vite / Tailwind / Vue removal — sirf files delete (18 Dec 2026)
 - Deleted: `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
