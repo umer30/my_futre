@@ -43,23 +43,31 @@ print ya Word mein.
 - MCQ Bank single (15) / multi chapter (up to 30), OMR-style grid.
 - Syllabus Division (quarter/half/full chapter groups).
 - Test Schedule generator (dates, Sunday skip), printable E-Sheet.
-- Word download Pro-only, 5/day limit (`downloads` table se count).
+- Word download Pro-only, rozana limit (default 5, Admin > Settings `word_daily_limit`; `downloads` table se count).
 - Manual payment + screenshot (private storage), duplicate transaction check.
 - Support chat threads, image attach, unread badges, admin close/reopen.
 - PWA install + offline page; dark mode.
-- Admin CRUD: classes, subjects, chapters, questions, patterns, ready tests, users, settings.
-- Baad ke phases (institute, referral, coupons, past papers, pairing, bundles, Google
-  Sign-In, security hardening): STATUS.md mein, zyada tar user-test pending.
+- Admin CRUD: classes, subjects, chapters, questions, patterns, ready tests + question
+  assignment, coupons, institutes + leads, past papers, pairing schemes, users, settings,
+  support inbox, reports + CSV.
+- Baad ke phases: Institute Plan, Teacher Referral, coupons, past papers, pairing scheme,
+  Complete File bundles, Google Sign-In, security hardening, forgot password — sab ban chuke
+  aur Stage 2 (18–19 Dec 2026) mein automated verify ho chuke (STATUS.md). Sirf insaan wale
+  tests baqi: asal phone, asal Google login, asal payment, printer, PWA install.
 
 ## PLANNED (abhi nahi hai)
-> 18 Dec 2026 sync: Institute Plan, Teacher Referral, short/long seeding, Complete File
-> Bundle, Google Sign-In aur coupons **ban chuke** hain (STATUS.md). Aagay ki tarteeb
-> [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) mein hai.
-- Email verification (`email_verified_at` column hai, flow nahi).
-- Cloudflare Turnstile: code ban gaya (security hardening, 18 Dec), lekin optional hai — keys
-  Admin > Settings mein lagana baqi (khaali = band).
-- Navigation phases B (modal system), C (paper edit swap/delete), D (skeletons) — faisla pending.
-- Live hosting.
+> 19 Dec 2026 sync (IP-3.1): STATUS.md "PLANNED" ke mutabiq. Har item kisi faislay (Stage 0) par
+> ruka hai — tarteeb [IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md) mein. Jo yahan likha hai woh
+> **bana nahi**; isay DONE mat samjho.
+- **Email verification** (IP-0.6 → IP-5.2): `users.email_verified_at` column hai, lekin sirf
+  Google Sign-In use set karta hai. Email/password register par token bhejna + verify page nahi bana.
+- **Asal email bhejna** (IP-5.1): forgot-password ka code ban chuka (local par reset link test hua),
+  lekin email sirf live server par jayegi — HTTPS `base_url` + `mail_from` setup baqi.
+- **Navigation phases B/C/D** (IP-0.7 → Stage 6): B modal system, C paper edit (sawal swap/delete),
+  D skeletons — chahiye ya nahi, faisla pending. Phase A (bina refresh navigation) ban chuka.
+- **Live hosting** (IP-0.5 → Stage 4): deploy, `create-admin.php`, Google console mein live domain,
+  weekly backup, PWA install test, Cloudflare Turnstile keys (Turnstile ka code ban chuka, keys
+  khaali = band).
 
 ## Non-functional
 - Plain PHP + MariaDB, koi dependency nahi; XAMPP par offline bhi chale.

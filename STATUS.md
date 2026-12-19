@@ -50,6 +50,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Chapters duplicate number ab error deta hai (pehle purana chapter overwrite hota tha), aur
   classes.php par Logout ab kaam karta hai (`admin-ajax.js`, sw v44). Koi SQL nahi.
 - **Go Pro preselect 5 jaghen (19 Dec) verified** — koi bug nahi, koi code change nahi.
+- **IP-3.1 (19 Dec) done:** PRD.md "PLANNED" aur "Functional requirements" STATUS ke mutabiq
+  (email verify, asal email, nav B/C/D, live hosting; Stage 2 verified phases). Sirf docs.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -971,7 +973,12 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   early bird end date laga kar strikethrough/countdown bhi check karo.
 
 ## PLANNED (abhi bana nahi — invent mat karo ke hai)
-1. Email verification. (Cloudflare Turnstile ka code security hardening mein ban gaya — sirf keys lagani hain, IMPLEMENTATION-PLAN IP-4.7.)
+1. Email verification (IP-0.6 → IP-5.2) — `email_verified_at` sirf Google Sign-In set karta hai;
+   register par verify flow nahi.
+2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
+3. Navigation phases B/C/D (IP-0.7 → Stage 6) — faisla pending.
+4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).
+(PRD.md "PLANNED" isi list ke mutabiq — 19 Dec IP-3.1.)
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;

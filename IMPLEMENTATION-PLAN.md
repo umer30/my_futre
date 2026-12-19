@@ -67,7 +67,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 
 ## Stage 3 — Docs sync (chhote)
 
-- [ ] **IP-3.1 PRD.md "PLANNED" section** STATUS ke mutabiq rakho (har naye faislay par).
+- [x] **IP-3.1 PRD.md "PLANNED" section** STATUS ke mutabiq rakho (har naye faislay par). — 19 Dec sync done; aagay har faislay par dobara.
 - [ ] **IP-3.2 Prices/referral** settings mein lagao (IP-0.2, IP-0.3 ke baad). SQL: shayad settings update file.
 - [ ] **IP-3.3 Naam badlo** (IP-0.4 ke baad) — header, footer, manifest, `<title>`, paper header, docs. `sw.js` CACHE_VERSION barhao.
 
