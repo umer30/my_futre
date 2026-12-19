@@ -23,13 +23,18 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import toot jata hai). SQL idempotent rakho (dobara import safe).
 - Push confirm honay ke baad hi Umer ko `git pull` ka kaho.
 
-## Current state — 18 Dec 2026
-- PC aur GitHub `main` barabar hain (aakhri: Vite removal commit — `git log -1` dekho).
-  Aaj push hue: `6a7a574` security hardening, `176031a` planning docs + cleanup,
-  `2d3bb99` .gitignore + uploads guards, `58ae0df` `.impeccable/` ignore, phir Vite removal.
-- **Vite/Tailwind/Vue hata diye** (Umer ka faisla, IP-0.1/IP-1.1). Stack: plain PHP, no npm.
-- Aagay ka kaam ek ek task ki shakl mein: **[IMPLEMENTATION-PLAN.md](IMPLEMENTATION-PLAN.md)**
-  — agla: Stage 2 (IP-2.1 SQL imports, IP-2.2 payment settings, phir user-tests).
+## Current state — 19 Dec 2026
+- PC aur GitHub `main` barabar hain (`git log -1` dekho). Stage 1 done; **Stage 2 done** siwaye
+  IP-2.2 (payment numbers — Umer baad mein dega).
+- Stage 2 ke checks Claude ne Umer ke PC par headless Edge se chalaye (asal XAMPP + MariaDB, temp
+  `e2e-*@example.invalid` users, baad mein data/uploads/sessions saaf, DB pehle jaisa). Tafseel neeche
+  "Automated browser test" aur "Stage 2 automated checks" mein.
+- Stage 2 ke fixes: `nav.js` TypeError (sw v41), dark mode + mobile e-sheet (v42), print (v43),
+  timezone (`includes/db.php`), `update-auth-security.sql` import (local DB).
+- **Har section ke heading par ab asal haalat hai:** "verified (date, kaise)", "page audit pass;
+  ... user-check pending" (sirf page load/overflow/contrast/JS errors check hue, form actions nahi),
+  ya "sirf insaan test kar sakta hai". Jo test nahi hua use verified nahi likha. Purane sections
+  ke "Umer ke steps" history hain; jo baqi hai woh file ke aakhir wali checklist mein hai.
 - **SQL imports — IP-2.1 verified (18 Dec 2026 raat, Umer ke local DB par):** `update-past-papers`,
   `update-pairing-schemes`, `update-past-paper-limit`, `update-past-paper-questions`,
   `update-ready-test-free-flags`, `update-security-hardening` sab maujood (tables, 5 indexes,
@@ -38,11 +43,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   token row, reset page → naya password, token dobara invalid, naye password se login, purana fail.
   Chapters 468, questions DATABASE.md ke mutabiq. Live server par bhi ye 7 files import karni hongi.
   Note: reset **email** sirf live par jayegi (`config.php` mein HTTPS `base_url` + `mail_from` chahiye).
-- **Payment settings pending:** Admin > Settings mein JazzCash/Easypaisa (+ SadaPay/NayaPay/
-  UPaisa/Raast ID) numbers aur payment account title.
-- 15 Dec evening phases (institute, referral, coupons, reports, subjective seeds, support,
-  Google Sign-In) 16 Dec subah Umer ke PC par verified. Baqi 16–18 Dec ke phases ka XAMPP
-  check pending hai (IMPLEMENTATION-PLAN Stage 2).
+- **Payment settings pending (IP-2.2):** Admin > Settings mein method-wise numbers (JazzCash/
+  Easypaisa/SadaPay/NayaPay/UPaisa/Raast ID) aur payment account title. Purana `wallet_number`
+  fallback local DB mein set hai.
+- Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
 - Claude ne Umer ka manual checklist khud chalaya (asli XAMPP + MariaDB, temp `e2e-*@example.invalid`
@@ -58,7 +62,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
 
-## Stage 2 automated checks — IP-2.4 / 2.5 / 2.6 (18 Dec 2026 raat)
+## Stage 2 automated checks — IP-2.4 se IP-2.9b (18–19 Dec 2026)
 - **IP-2.4 PASS 16/16** (1280 + 390): guest popup → register → wapas `plans.php?go=pro&classes=1,2`
   popup khula, wahi classes tick; login `next` se wapas popup; bahar ka `next` reject; 0 JS errors.
 - **IP-2.5/2.6 audit:** 19 public + 10 login + 19 admin pages × (1440, 390) × (light, dark) =
@@ -145,7 +149,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Koi code/SQL change nahi**, XAMPP test ki zaroorat nahi. Umer ka asal PHP/MariaDB
   version TRD.md mein bharna baqi (IP-1.3).
 
-## Bina refresh navigation (waqax-style Phase A) — bana diya, user-test pending (18 Dec 2026)
+## Bina refresh navigation (waqax-style Phase A) — verified 18 Dec (automated nav test, 1280 + 390)
 - Reference (waqax.com) live dekha: SPA hai — hash routes, JSON prefetch, client-side paper. Hum ne
   SPA rewrite nahi kiya (Pro sawal browser ko bhejna AGENTS rule ke khilaf); PHP pages waise hi.
 - Naya `assets/js/nav.js` (footer mein, non-admin): in pages par link click se poora reload nahi,
@@ -160,7 +164,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   **Live test Umer ke XAMPP par.** **Koi SQL nahi.**
 - Agle phases (planned, abhi nahi): B modal system, C paper edit (swap/delete), D skeletons.
 
-## Security + load hardening — bana diya, user-test pending (18 Dec 2026)
+## Security + load hardening — verified 18–19 Dec (E2E 17/17 + IP-2.9b 29/29)
 - **SQL import:** `database/update-security-hardening.sql` (idempotent; na ho to bhi site chalti hai).
 - Root `.htaccess`: `.git/`, `includes/`, `database/`, `docs/`, `node_modules/`, `config*.php`,
   `package*.json`, `*.md`, `*.sql`, dotfiles → 403. `assets/`, `sw.js`, manifest, PHP pages normal.
@@ -194,7 +198,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - ab (local XAMPP, 1000 req, c=50): index ~610-660 rps, ready-tests ~420 rps, ready-test ~330 rps,
   plans ~310 rps; failed 0. 1,200 cookie-less ready-test hits par 0 nayi paper rows.
 
-## Go Pro offer + guest popup (waqax #plans jaisa) — bana diya, user-test pending (18 Dec 2026)
+## Go Pro offer + guest popup (waqax #plans jaisa) — verified 18 Dec (E2E + IP-2.4 + offer countdown)
 - `plans.php?go=pro&class_id=N` ab **guest ko bhi popup** dikhata hai (pehle sirf toast + register redirect):
   classes, bundles, offer, countdown. Guest ko payment steps / wallet number / csrf form nahi milta.
   Guest CTA "Free account banao aur Go Pro" → `register.php?next=plans.php?go=pro&classes=1,2`;
@@ -213,7 +217,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   student wapas → 9th+10th select (Rs 1,500) → step 2; last-day aur expired states; evil next reject;
   overflow audit 130/130; console errors 0. **Live test Umer ke XAMPP par.**
 
-## Site-wide polish + paper font fix — bana diya, user-test pending (18 Dec 2026)
+## Site-wide polish + paper font fix — verified 18–19 Dec (IP-2.5/2.6 audit + IP-2.8 print)
 - **Bug fix (kal ke push ka):** `.paper{font-family}` guard ne board paper ka Georgia font override
   kar diya tha (paper Segoe UI mein dikh raha tha). Ab guard `:where()` mein hai — paper ke computed
   fonts/sizes 47475bd (pehle) wale CSS se match karte hain (sirf random Paper Code ki chaurai ka farq).
@@ -229,7 +233,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   home/dashboard/pricing/ready-test/admin light+dark screenshots. **Live test Umer ke XAMPP par.**
 - **Koi SQL nahi.**
 
-## Home page + naya font — bana diya, user-test pending (17 Dec 2026)
+## Home page + naya font — verified 18 Dec (IP-2.5/2.6 audit)
 - **Font:** poori site ab **Mona Sans** (self-hosted, `assets/fonts/`, offline chalta hai).
   Paper/print font **nahi** badla (`.paper`, board paper, `@media print` purane stack par).
 - **Home (`index.php`) naya layout — "Pehle / Ab":** blue hero mein headline + lede, neeche
@@ -243,7 +247,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   dark mode screenshots, detector clean. **Live test Umer ke XAMPP par.**
 - **Koi SQL nahi.**
 
-## Consistency polish (Design review Phase 5) — bana diya, user-test pending (17 Dec 2026)
+## Consistency polish (Design review Phase 5) — verified (build-time headless checks + IP-2.5/2.6 audit 18 Dec)
 - **Ek pill system:** status/label pills (Free/Pro/Locked badges, New/Wizard tags,
   save/off/best/included pills) ab ek hi size (12px, `2px 10px`). "New/Wizard"
   tags amber se purple (amber "Pro locked" se gadmad hota tha); dashboard E-Sheet
@@ -265,7 +269,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Generate band, chapter chuno to chalu. Admin Questions/Subjects: Delete grey,
   mouse le jao to laal, confirm aaye. Dashboard/subject page par pills ek jaise.
 
-## Bheerh kam (Design review Phase 4) — bana diya, user-test pending (17 Dec 2026)
+## Bheerh kam (Design review Phase 4) — verified (build-time headless checks + IP-2.5/2.6 audit 18 Dec)
 - **Offer bar** ab login, register, forgot/reset password, make-test, mcq-bank aur
   past-paper-view par nahi (`includes/header.php`); home aur ready-test par pehle
   se nahi thi. Plans, class, past papers jaise pages par wesi hi.
@@ -293,7 +297,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   nahi; Past Papers aur Pairing Scheme kholo — popup khud na khule, class card
   dabao to khule; koi paper print karo, phir install banner aaye (Chrome/Android).
 
-## Dashboard tartib (Design review Phase 3) — bana diya, user-test pending (17 Dec 2026)
+## Dashboard tartib (Design review Phase 3) — verified (build-time headless checks + IP-2.5/2.6 audit 18 Dec)
 - Review mein mila: dashboard ~5200px lamba tha. 7 alag rang ke bare banners
   ek ke neeche ek thay, "Apna test banao" baqi sab ke barabar tha, aur
   paper ka naam/logo set karne wala form sab se neeche tha.
@@ -322,7 +326,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Plan & payments, Institute (join code), Referral check karo. Recent papers ka
   Word button chalao.
 
-## Accessibility (Design review Phase 2) — bana diya, user-test pending (17 Dec 2026)
+## Accessibility (Design review Phase 2) — verified (build-time headless checks + IP-2.5/2.6 audit 18 Dec)
 - Mobile audit (25 pages, 390px, touch emulation) mein ~55 qisam ke tap targets
   44px se chhote thay: Menu button, footer links/pills, breadcrumb, `.btn.small`,
   tabs, PWA install ka ×, FAQ, checkboxes (13px), admin sidebar/Edit/pagination.
@@ -346,7 +350,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   buttons aasani se tap hon; desktop par Tab dabate jao, har link/button par blue
   ring dikhe; admin Questions table mein Edit aur Delete ek height ke.
 
-## Responsive fixes (Design review Phase 1) — bana diya, user-test pending (17 Dec 2026)
+## Responsive fixes (Design review Phase 1) — verified (build-time headless checks + IP-2.5/2.6 audit 18 Dec)
 - Senior design review (24 pages × 390/768/1440, headless Edge) mein mila: tablet
   (768) par har public page sideways scroll hota tha (header nav 760 par collapse
   hota tha jabke nav ~828px logged-out / ~1008px logged-in chahiye), mobile par
@@ -381,7 +385,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sideways scroll nahi; subject page par chapter cards ek column. Admin
   dashboard, Subjects, Payments mobile par check karo.
 
-## Admin Chapters page redesign — bana diya, user-test pending (17 Dec 2026)
+## Admin Chapters page redesign — page audit pass 18 Dec; drawer CRUD user-check pending
 - Umer ne kaha `admin/chapters.php` bohat messy hai; Phase 1/2 (Dashboard/
   Questions/Subjects) wala saaf, compact, data-first style lagaya. Kaam se
   pehle workspace ki chapters.php GitHub se sync ki (ChatGPT ke AJAX +
@@ -416,7 +420,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   preselect), ek Edit, ek ghalat submit (khaali title) par inline error +
   input preserve, Up/Down reorder, Sawal link aur delete confirm check karo.
 
-## Admin Subjects page redesign — bana diya, user-test pending (17 Dec 2026)
+## Admin Subjects page redesign — page audit pass 18 Dec; drawer CRUD user-check pending
 - Umer ne `admin/subjects.php` ka design acha karne ko kaha; Phase 1/2 wala
   saaf, compact, data-first style lagaya. Kaam se pehle workspace ki
   subjects.php GitHub se sync ki (ChatGPT ke AJAX + class-cards wali version);
@@ -446,7 +450,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   ghalat submit (khaali naam) par inline error + input preserve, Chapters link
   aur delete confirm check karo.
 
-## Admin UI redesign Phase 2 (Questions page) — bana diya, user-test pending (17 Dec 2026)
+## Admin UI redesign Phase 2 (Questions page) — page audit pass 18 Dec; drawer CRUD user-check pending
 - Class / Subject / Chapter / Type dropdown filters + search (`q`, text_en/text_ur
   LIKE, prepared) ek hi filter row mein; purani class cards aur subject chips
   hata diye. Class -> Subject -> Chapter options cascade hote hain.
@@ -478,7 +482,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sawal) par inline error + input preserve check karo. "next" kaho to baqi
   admin pages par wohi style.
 
-## Admin UI redesign Phase 1 (layout + dashboard) — bana diya, user-test pending (17 Dec 2026)
+## Admin UI redesign Phase 1 (layout + dashboard) — verified 18 Dec (IP-2.5/2.6 audit, light + dark, 390 + 1440)
 - Sirf layout + dashboard; baqi admin pages ko naya layout mil gaya hai lekin
   un ka content redesign aglay phases mein hoga ("next" = Questions page).
 - Layout: full-height 232px sidebar (inline SVG icons, collapse ho sakta hai,
@@ -529,7 +533,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Dashboard: profile, institute naam/logo (paper par aata hai), subscriptions,
   payments, generated papers.
 
-## Admin panel cleanup + CRUD — bana diya, user-test pending (16 Dec 2026 raat)
+## Admin panel cleanup + CRUD — page audit pass 18 Dec; Classes/Patterns CRUD user-check pending
 - Admin area ab sirf management hai: frontend header/footer (Free demo, Go Pro,
   Institute Plan, Complete Files, Past Papers/Pairing frontend links, Referral
   commission footer, floating support, PWA banner) admin pages par nahi aata.
@@ -548,7 +552,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Koi SQL nahi** — `git pull` + Ctrl+F5, admin login karke sidebar, Classes,
   Patterns aur ek edit/delete-guard check karo.
 
-## Institute Plan Phase 1 — bana diya, user-test pending (16 Dec 2026)
+## Institute Plan Phase 1 — verified 19 Dec (IP-2.9 payment → join → refund); lead convert user-check pending
 - `institute.php` landing + lead form (login zaroori nahi), plans/home/header/footer
   se links. Prices Admin > Settings se: Institute 5 teachers Rs 7,500 early / 12,000,
   Institute Plus 15 teachers Rs 15,000 / 25,000 (tajweez prices, Umer final kare).
@@ -564,7 +568,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import → lead form test → admin lead convert/activate → teacher join code → Pro check.
   SQL import se pehle bhi site chalti hai (setup notice dikhta hai).
 
-## Dashboard redesign — bana diya, user-test pending (16 Dec 2026)
+## Dashboard redesign — verified 18 Dec (IP-2.5/2.6 audit + E2E)
 - Login ke baad dashboard reference-style layout mein: blue gradient hero
   (greeting time ke hisaab se Asia/Karachi, institute naam/logo/city profile se,
   YOUR PLAN + Go Pro price settings se), downloads stats (total/PDF/Word,
@@ -578,16 +582,15 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   papers, profile/branding. Apna naam/branding, reference ki copy nahi.
 - **Koi SQL nahi** — `git pull` + Ctrl+F5, phir login karke dashboard dekho.
 
-## PUSHED, lekin user-test abhi pending
-- **Royal-blue restyle + dark mode + PWA** (14 Dec push): Umer ko `git pull` +
-  Ctrl+F5 karke check karna hai ke design reference se kitna match karta hai;
-  PWA install localhost par chalega, LAN IP par nahi, live par HTTPS lazmi.
-- **Support Chat** (14 Dec push): `database/update-support-chat.sql` import karke
-  test thread banana pending hai (user thread + screenshot, admin inbox, unread
-  badge, 5-second polling).
-- Phase 2B ke Schedule / E-Sheet / Word download alag se explicitly confirm nahi hue.
+## Purane pushes (14 Dec) — haalat 19 Dec
+- **Royal-blue restyle + dark mode + PWA:** dark mode verified (IP-2.6, 192 page views); PWA
+  install sirf asal phone + HTTPS (live) par check ho sakta hai — pending.
+- **Support Chat:** tables maujood; Umer ke 16 Dec note ke mutabiq check hua tha. Stage 2 mein
+  dobara automated test nahi hua (local DB mein abhi 0 threads).
+- **Schedule / E-Sheet / Word:** Schedule + E-Sheet print verified (IP-2.8 leak scan), E-Sheet
+  mobile fix (IP-2.6); past paper Word .docx verified (IP-2.7). Ready-test Word alag se nahi.
 
-## Teacher Referral Phase 2 — bana diya, user-test pending (16 Dec 2026)
+## Teacher Referral Phase 2 — verified 19 Dec (IP-2.9)
 - Har user ka referral link `register.php?ref=CODE` (dashboard card +
   `referral.php` page: copy button, WhatsApp share, stats, masked list).
 - **Rules:** reward sirf referred user ki PEHLI approved payment par
@@ -606,7 +609,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   A ke referral page par balance dekho → payout request → Admin > Referrals
   se paid mark karo. SQL import se pehle bhi site/payments chalte hain.
 
-## Admin Reports — bana diya, user-test pending (16 Dec 2026)
+## Admin Reports — Umer ne 16 Dec check kiya; Stage 2 mein sirf page audit (filters/CSV dobara nahi)
 - `admin/reports.php` (Admin dashboard se **Reports** button): date range
   filter (Today / Last 7 / Last 30 / This month / All time / custom),
   KPI cards (users, signups, Pro active, revenue, pending payments,
@@ -619,7 +622,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   baqi report chalti hai. **Koi SQL nahi — sirf `git pull`, phir
   Admin > Reports check karo (date filters + CSV).**
 
-## Coupon Codes — bana diya, user-test pending (16 Dec 2026)
+## Coupon Codes — verified 19 Dec (IP-2.9 + IP-2.9b); Admin > Coupons create/edit user-check pending
 - Checkout (class bundle + institute plans) par coupon field: Apply par
   asal price / discount / payable amount dikhta hai, submit par server
   dobara validate karta hai. Example coupon **DEMO20** (20% off, sab plans,
@@ -637,7 +640,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Admin > Coupons mein used count 1 hona chahiye. SQL import se pehle
   checkout normal chalta hai, coupon field nahi dikhta.
 
-## Short/Long Subjective Seed — saari 4 classes, bana diya, user-import pending (16 Dec 2026)
+## Short/Long Subjective Seed — local DB mein import ho chuka (19 Dec: short 2,348 / long 1,408); human spot-review pending
 - `database/seed-subjective-class9.sql` — 113 chapters x 8 = **904** sawal
   (5 short 2 marks + 3 long 5 marks har chapter, English + Urdu).
 - `database/seed-subjective-class10.sql` — 108 chapters x 8 = **864** sawal.
@@ -655,7 +658,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import karo (class9, class10, class11, class12) -> Make Test se har
   class ka ek paper banao (short/long ke saath) aur Section B/C check karo.
 
-## Google Sign-In — bana diya, user-setup + test pending (16 Dec 2026)
+## Google Sign-In — client ID set; asal Google login sirf insaan test kar sakta hai (pending)
 - Login/register par Google button (Google Identity Services), sirf tab
   dikhta hai jab Admin > Settings mein `google_client_id` set ho AUR
   `database/update-google-signin.sql` import ho chuka ho. Warna pages
@@ -674,7 +677,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   login test karo. Localhost origin `http://localhost` hai; LAN IP par
   nahi chalega, live par HTTPS domain origin lazmi hai.
 
-## Complete File Bundle — bana diya, user-test pending (16 Dec 2026)
+## Complete File Bundle — verified 18–19 Dec (logo E2E + IP-2.8 print)
 - `bundles.php`: har class ke subjects ki list (chapters + sawal counts).
   Subject complete file = saray chapters ke MCQ + short + long, institute
   naam/logo ke saath, chapter-wise page break, answer key aakhir mein.
@@ -690,7 +693,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   account se subject Print (2 chapters + locked notice) -> Pro account se
   poori subject Print + Word -> ek class complete file Print check karo.
 
-## Past Papers + Pairing Scheme — bana diya, user-test pending (16 Dec 2026)
+## Past Papers + Pairing Scheme — verified 18 Dec (IP-2.7)
 - **Past Papers** (`past-papers.php`): class / subject / board (9 Punjab
   boards: Lahore, Gujranwala, Rawalpindi, Faisalabad, Multan, Bahawalpur,
   Sargodha, Sahiwal, DG Khan) / saal / group (I, II) filter + title search.
@@ -739,7 +742,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   download check (free guest, Pro baghair subscription lock) ->
   `pairing-scheme.php` har class ka ek subject summary + Pro printable check.
 
-## Past Papers popup flow — bana diya, user-test pending (16 Dec 2026)
+## Past Papers popup flow — verified 18 Dec (IP-2.7)
 - `past-papers.php` khulte hi green-header modal: Step 1 class cards
   (chaaron classes; jis class mein papers hain wahan asal "N subjects
   ready" pill, jis mein nahi wahan disabled "Papers jald aa rahe hain" —
@@ -762,7 +765,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `past-papers.php` popup class -> subject -> board/group download ->
   free account se 5 ke baad limit message check karo. `sw.js` cache v17.
 
-## Past Paper view page — bana diya, user-test pending (16 Dec 2026)
+## Past Paper view page — verified 18 Dec (IP-2.7)
 - Board/group button (popup + table) ab seedha download nahi karta,
   `past-paper-view.php?id=` kholta hai: breadcrumb (Back to Boards popup
   step par wapas), title + info pills, left sidebar (paper ki maloomat,
@@ -785,7 +788,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   zoom, sidebar limit aur Download PDF check karo -> guest aur Pro paper
   par lock wali shakl bhi dekho.
 
-## Past Paper structured data + PDF/Word — bana diya, user-test pending (16 Dec 2026)
+## Past Paper structured data + PDF/Word — verified 18 Dec (IP-2.7)
 - Umer ki hidayat: PDF aur Word dono, paper ka data add karna hai, backend
   bhi banana hai. SQL: `database/update-past-paper-questions.sql`
   (`past_paper_questions`: type mcq/short/long, question_en/ur,
@@ -826,7 +829,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Uploaded asal PDF par ye popup nahi lagta (us ka rang badal nahi sakta).
   Shared `assets/js/print-flow.js`, `sw.js` cache v20.
 
-## Paper print design board-style — bana diya, user-test pending (16 Dec 2026)
+## Paper print design board-style — verified 19 Dec (IP-2.8 PDF + 4 print fixes)
 - Umer ne download ki hui past-paper PDF bheji, paper waisa hi chahiye:
   login user ke school/college ka naam, logo, shehar paper par aaye.
 - Shared `render_paper()` (`includes/paper.php`) board-style ho gaya, is liye
@@ -852,7 +855,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Colour aur B&W dono check karo -> ready test aur make-test paper bhi ek
   ek check karo ke design theek hai aur kuch toota nahi.
 
-## Admin Pairing Scheme Editor — bana diya, user-test pending (16 Dec 2026)
+## Admin Pairing Scheme Editor — verified 18 Dec (IP-2.7)
 - `database/update-pairing-schemes.sql`: `pairing_schemes` (unique
   class+subject+session_year) + `pairing_scheme_rows` (FK cascade),
   MariaDB idempotent, **koi seed/copied data nahi** — data admin khud
@@ -882,7 +885,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   public Pairing Scheme par woh subject kholo, sheet + print check karo.
   `sw.js` cache v16.
 
-## Plans page + Go Pro popup — bana diya, user-test pending (16 Dec 2026)
+## Plans page + Go Pro popup — verified 18–19 Dec (E2E + IP-2.4 + IP-2.9)
 - `plans.php` naya layout: left heading, narrow Free demo card (Rs 0,
   tick/dash checklist, outline CTA), wide Pro card (blue border, big price,
   bundle tiles 1/2/3/4 classes per-class price ke saath, Best value 4-class,
@@ -943,7 +946,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   withdrawal Admin > Settings se badal sakte ho, final confirm karna baqi hai.
 - Site ka final naam (abhi neutral "Test Series" hai).
 - Live hosting kab (HTTPS ke baghair PWA install asal users ke liye nahi chalega).
-- JazzCash/Easypaisa number Admin > Settings mein set karna (confirm nahi hua).
+- Method-wise payment numbers + account title Admin > Settings mein (IP-2.2, Umer baad mein dega).
 - Database + config + uploads ka backup chalana / weekly reminder (confirm nahi).
 - 10 academies ko free demo bhejna (monetization pehla test).
 
@@ -965,7 +968,7 @@ Umer Roman Urdu + English technical terms mein short messages likhta hai.
 Jawab usi register mein, short, practical, copy-paste commands ke saath.
 Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 
-## Go Pro class-context preselection — bana diya, user-test pending (16 Dec 2026)
+## Go Pro class-context preselection — verified 18 Dec (guest/student Go Pro flow + IP-2.4)
 - Class/subject (locked chapter samait)/ready-tests/ready-test/syllabus pages
   ke Go Pro links ab `plans.php?go=pro&class_id=N` deep link hain
   (`go_pro_url()` helper): logged-in user ke liye plans par popup seedha
@@ -981,7 +984,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   locked chapter par Go Pro: popup khula aur 9th select hona chahiye.
   Guest account se bhi yehi flow check karo.
 
-## Go Pro preselect baqi 5 jaghen — pushed `9bda982`, user-test pending (17 Dec 2026)
+## Go Pro preselect baqi 5 jaghen — pushed `9bda982`; in 5 jaghon ka alag click-test nahi hua
 - Audit ki baqi 5 jaghen bhi `go_pro_url(class_id)` deep link par hain:
   past-paper view (saaray Go Pro/Word/PDF buttons), complete file bundle
   (Word button, locked preview, blocked page), pairing scheme (buttons +
@@ -996,7 +999,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   aur Word button se Go Pro check karo, popup mein wohi class select honi
   chahiye.
 
-## Header More menu + ready test number box + Half Book Free fix — pushed `fff1d5d`, user-test pending (17 Dec 2026)
+## Header More menu + ready test number box + Half Book Free fix — verified 18 Dec (IP-2.1 half/full Pro + IP-2.5 header audit)
 - Desktop header 1280px par toot raha tha (Sign up doosri line par). Institute
   Plan, Complete Files aur Pairing Scheme ab "More" dropdown mein hain
   (guest + logged-in dono; button aria-expanded, bahir click/Esc se band,
@@ -1021,7 +1024,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 ## Design batch REVERSED (17 Dec 2026)
 - Umer ke kehne par design batch commit 0663641 revert kar diya gaya hai. Us se pehle walay 3 fixes (fff1d5d: header More menu, chapter number box, Half Book Pro) barqarar hain.
 
-## ChatGPT admin commits (PC se push) — remote par hain, visual check pending (16 Dec 2026 raat)
+## ChatGPT admin commits (PC se push) — page audit pass 18 Dec; modal CRUD + ready-test assignment user-check pending
 - Admin cleanup `88d2fb2` ke baad ChatGPT ne Umer ke PC se **24 commits**
   push kiye, latest `9bfe155` (Improve ready test question assignment
   workflow). Remote `list_commits` se verified (17 Dec): admin modern
@@ -1051,25 +1054,19 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   `.gitignore` mein, fetch + fast-forward merge baghair conflict, home/plans
   pages 200 aur changed PHP files lint-clean. **PC aur GitHub level hain,
   pull safe hai.**
-- Abhi pending faislay: (1) Vite/Tailwind rakhna hai ya plain PHP par wapas
-  jana hai — pehle page dependencies check karo, senior recommendation
-  plain PHP hai; (2) `.gitignore` change aur `uploads/.htaccess` +
-  `uploads/index.html` guard files commit karne hain ya nahi (`.gitignore`
-  commit har surat mein recommended hai); (3) `assets/css/tailwind.css` +
-  `package-lock.json` ka kya karna hai, ye Vite faislay se jura hai.
+- Ye faislay ho gaye (18 Dec): Vite/Tailwind/Vue hata diya (IP-1.1), `.gitignore` + uploads
+  guards commit (IP-1.2), `tailwind.css`/`package-lock.json` local-only.
 
-## Pending checklist — Umer (17 Dec 2026)
-1. `git pull` → Ctrl+F5 → visual check: home/dashboard/design batch
-   (`0663641`), header More menu + ready test number boxes + Half Book Pro
-   badge (`fff1d5d`), Go Pro preselect 5 jaghen (`9bda982`), admin AJAX/modal
-   CRUD + ready-test workflow (ChatGPT commits), aur 16 Dec walay phases
-   (bundle, dashboard, past papers/pairing/paper design, plans/Go Pro popup,
-   admin cleanup).
-2. SQL import (agar baqi hain, is order mein):
-   `update-past-papers` → `update-pairing-schemes` →
-   `update-past-paper-limit` → `update-past-paper-questions` →
-   `update-ready-test-free-flags` (sab `database/` mein, idempotent).
-3. Admin > Settings: payment numbers/IDs (JazzCash/Easypaisa/SadaPay/
-   NayaPay/UPaisa/Raast) + payment account title set karo.
-4. Faislay: Vite/Tailwind vs plain PHP, `.gitignore` commit, institute
-   prices final, site ka final naam, live hosting timing.
+## Pending checklist — Umer (19 Dec 2026)
+1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
+2. **Sirf insaan wale tests:** asal phone (Android Chrome + iPhone Safari), asal Google login,
+   asal JazzCash/Easypaisa payment → admin approve, asal printer par print, PWA install (live HTTPS).
+3. **Admin form actions** (abhi sirf page audit hua; Claude bhi automated chala sakta hai):
+   Chapters/Subjects/Questions drawer add/edit/delete + reorder, Classes/Patterns CRUD,
+   ready-test question assignment, Reports date filter + CSV, Coupons create/edit, institute
+   lead → convert, Support chat thread + reply.
+4. Go Pro preselect wali 5 jaghen (past paper view, bundle, pairing, Word button, blocked pages)
+   — click karke popup mein wohi class (Claude bhi chala sakta hai).
+5. Urdu/Tarjuma/Islamiyat sawal ka human spot-review (MCQ + subjective).
+6. Faislay: institute prices, referral % final, site ka naam, live hosting kab, backups,
+   `X-Powered-By` header chhupana, orange "Go Pro" button contrast (2.8).

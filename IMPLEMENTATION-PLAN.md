@@ -61,7 +61,7 @@ error aaye to exact message → AI sirf wahi fix kare.
   admin approve → Pro khula → referral reward → refund → wapas lock.
 - [x] **IP-2.9b Security hardening** (verified 19 Dec, 29/29, koi code change nahi) — STATUS ke curl/limit checks: 6 ghalat login, coupon 429,
   ghalat join code limit, honeypot; `http://localhost/my_futre/STATUS.md` aur `/database/` par 403.
-- [ ] **IP-2.10 STATUS.md saaf karo** — jo pass ho gaye un ke "user-test pending" hata kar "verified (date)".
+- [x] **IP-2.10 STATUS.md saaf karo** (done 19 Dec) — jo pass ho gaye un ke "user-test pending" hata kar "verified (date)".
 
 > Stage 2 khatam honay tak **naya feature shuru mat karo** — 20+ features test ke intezar mein hain.
 
