@@ -154,12 +154,13 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
 <?php endif; ?>
 
 <?php if ($paper && $subject): ?>
-<div class="toolbar no-print"><b>MCQ paper tayyar hai</b>
-  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+<?= paper_opts_start() ?><div class="toolbar no-print"><?= paper_opts_head() ?><b>MCQ paper tayyar hai</b>
+  <button class="btn" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
   <?= paper_code_switch() ?>
   <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('MCQ practice paper — ' . $subject['class_label'] . ' ' . $subject['name'])) ?>">WhatsApp share</a>
-</div>
+</div></div>
+<?= paper_action_bar() ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $paper['title'],
     'mcqs' => $paper['mcqs'], 'shorts' => [], 'longs' => [], 'others' => [],

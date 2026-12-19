@@ -202,13 +202,14 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <?php endif; ?>
 
 <?php if ($paper && $subject): ?>
-<div class="toolbar no-print"><b>Paper tayyar hai</b>
-  <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+<?= paper_opts_start() ?><div class="toolbar no-print"><?= paper_opts_head() ?><b>Paper tayyar hai</b>
+  <button class="btn" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
   <?= paper_code_switch() ?>
   <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('Mera test paper tayyar hai — ' . $subject['class_label'] . ' ' . $subject['name'] . ' (' . $paper['code'] . ')')) ?>">WhatsApp share</a>
   <span class="chat-hint">Naya paper chahiye to upar Generate dobara dabao, sawal badal jayenge.</span>
-</div>
+</div></div>
+<?= paper_action_bar() ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => 'Create Your Own Test',
     'mcqs' => $paper['mcqs'], 'shorts' => $paper['shorts'], 'longs' => $paper['longs'], 'others' => [],

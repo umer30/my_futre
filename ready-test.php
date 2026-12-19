@@ -146,7 +146,7 @@ if ($questions && $canPersist) {
 <?php foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'; ?>
 
 <div class="paper-layout">
-<aside class="paper-side no-print">
+<?= paper_opts_start() ?><aside class="paper-side no-print"><?= paper_opts_head() ?>
   <div class="lbl">Medium</div>
   <span class="segmented" role="group" aria-label="Medium">
     <a class="<?= $medium === 'dual' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=dual<?= $answerKey ? '&answer_key=1' : '' ?>">Dual</a>
@@ -155,15 +155,15 @@ if ($questions && $canPersist) {
   </span>
   <div class="lbl">Answer key</div>
   <div class="switch-row"><span>Answer key dikhao</span>
-    <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="location.href='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?>'+(this.checked?'&answer_key=1':'')"><i></i></label>
+    <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?>'+(this.checked?'&answer_key=1':'');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
   </div>
   <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
-  <button class="btn red" type="button" onclick="window.print()">Print / Save as PDF</button>
+  <button class="btn red" type="button" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
   <?php if ($questions): ?><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?><?php endif; ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode($test['title'] . ' — ' . $subject['class_label'] . ' ' . $subject['name'] . ' test paper')) ?>">WhatsApp share</a>
   <p class="hint">Word download Pro feature hai (rozana limit ke saath). PDF ke liye Print mein &ldquo;Save as PDF&rdquo; chuno.</p>
-</aside>
+</aside></div>
 <div class="paper-panel">
   <div class="paper-toolbar no-print">
     <span class="status-pill">&#10003; Paper tayyar hai</span>
@@ -189,6 +189,7 @@ if ($questions && $canPersist) {
     'long_attempt' => (int)($test['long_attempt'] ?? 0),
     'long_total' => (int)($test['long_total'] ?? 0),
 ]); ?>
+<?= paper_action_bar() ?>
 <?php endif; ?>
 </div>
 </div>

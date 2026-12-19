@@ -4,8 +4,7 @@
 // waisa hi chalta hai. Document par ek listener, is liye bina refresh aaye pages par bhi kaam karta hai.
 (function () {
   'use strict';
-  var CARDS = '.modal-backdrop > .modal-card, .pairing-backdrop > .pairing-modal, .pairing-dl-backdrop > .pairing-dl-modal';
-  var mq = window.matchMedia ? window.matchMedia('(max-width:640px)') : { matches: false };
+  var CARDS = '.modal-backdrop > .modal-card, .pairing-backdrop > .pairing-modal, .pairing-dl-backdrop > .pairing-dl-modal, .paper-opts > *';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HANDLE_ZONE = 56; // card ke upar itne px se kheencho to andar scroll ho tab bhi sheet chale
   var st = null;
@@ -34,11 +33,13 @@
 
   document.addEventListener('touchstart', function (e) {
     st = null;
-    if (!mq.matches || e.touches.length !== 1) return;
+    if (e.touches.length !== 1) return;
     var card = e.target.closest && e.target.closest(CARDS);
     if (!card || card.parentElement.hidden) return;
+    var rect = card.getBoundingClientRect();
+    if (Math.abs(rect.bottom - window.innerHeight) > 2) return; // sirf jab neeche chipki sheet ho (phone), center popup nahi
     var t = e.touches[0];
-    var inHandle = t.clientY - card.getBoundingClientRect().top < HANDLE_ZONE;
+    var inHandle = t.clientY - rect.top < HANDLE_ZONE;
     if (!inHandle && scrolledInside(e.target, card)) return;
     st = { card: card, back: card.parentElement, y0: t.clientY, x0: t.clientX, dy: 0, drag: false, bg: '', pts: [[t.clientY, Date.now()]] };
   }, { passive: true });
@@ -109,7 +110,7 @@
   // Popup khulte hi usi URL ki ek history entry ({tsSheet:1}). Back = pehle pichla step (jahan
   // "wapas" button ho), warna band. X / swipe / Escape se band ho to woh entry chupke se hatao.
   // nav.js apne popstate se pehle TSSheet.onPop() poochta hai.
-  var LAYERS = '.modal-backdrop, .pairing-backdrop, .pairing-dl-backdrop';
+  var LAYERS = '.modal-backdrop, .pairing-backdrop, .pairing-dl-backdrop, .paper-opts';
   var STEP_BACK = '#pp-back, #pairing-back, .modal-back-link[data-back]';
   var layer = null, skipPop = 0;
   var reuse = !!(history.state && history.state.tsSheet); // reload ke baad pichli sheet entry dobara istemal
@@ -188,4 +189,48 @@
     e.preventDefault();
     location.replace(url.href);
   });
+  // ---- Paper bar (IP-6.7): phone par neeche PDF · Word · Options ----
+  // PDF/Word = page ka asal button ([data-pb-pdf] / [data-pb-word]) dabao. Options = #paper-opts sheet.
+  function pbSync() {
+    var bar = document.getElementById('paperbar');
+    if (!bar) return;
+    ['pdf', 'word'].forEach(function (k) {
+      var b = bar.querySelector('[data-pb="' + k + '"]');
+      if (b) b.hidden = !document.querySelector('[data-pb-' + k + ']');
+    });
+  }
+  pbSync();
+  document.addEventListener('ts:page', pbSync);
+  var optsFrom = null;
+  function optsOpen(btn) {
+    var o = document.getElementById('paper-opts');
+    if (!o) return;
+    optsFrom = btn;
+    o.hidden = false;
+    document.body.style.overflow = 'hidden';
+    btn.setAttribute('aria-expanded', 'true');
+    var d = o.querySelector('[data-pb-close]');
+    if (d) d.focus({ preventScroll: true });
+  }
+  function optsClose() {
+    var o = document.getElementById('paper-opts');
+    if (!o || o.hidden) return;
+    o.hidden = true;
+    document.body.style.overflow = '';
+    if (optsFrom && optsFrom.isConnected) { optsFrom.setAttribute('aria-expanded', 'false'); optsFrom.focus({ preventScroll: true }); }
+    optsFrom = null;
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('#paperbar [data-pb]');
+    if (b) {
+      var k = b.getAttribute('data-pb');
+      if (k === 'options') { optsOpen(b); return; }
+      var t = document.querySelector('[data-pb-' + k + ']');
+      if (t) t.click();
+      return;
+    }
+    var o = document.getElementById('paper-opts');
+    if (o && !o.hidden && (e.target === o || (e.target.closest && e.target.closest('[data-pb-close]')))) optsClose();
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') optsClose(); });
 })();

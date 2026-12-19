@@ -63,6 +63,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.4 popups bottom sheet + swipe (19 Dec) done** — tafseel neeche "Popups bottom sheet" section. sw v49. Koi SQL nahi.
 - **IP-6.5 Back button pehle popup band (19 Dec) done** — tafseel neeche "Back button" section. sw v50. Koi SQL nahi.
 - **IP-6.6 aage/peeche slide (19 Dec) done** — tafseel neeche "Aage/peeche slide" section. sw v51. Koi SQL nahi.
+- **IP-6.7 phone paper bar (19 Dec) done** — tafseel neeche "Phone paper bar" section. sw v52. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -78,6 +79,26 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Phone paper bar (IP-6.7) — verified 19 Dec (automated 26/26 + footer check, 390 + 1280 + print, free + Pro)
+- Phone (≤760px) par paper pages (ready test, Apna test paper, MCQ bank paper, past paper view) par
+  neeche **PDF · Word · Options** bar; wahan app tab bar chhup jata hai. Desktop bilkul waisa.
+- PDF/Word bar ke button page ke asal button dabate hain (`data-pb-pdf` / `data-pb-word`): ready/apna/
+  MCQ = print dialog; past paper = colour/B&W popup; Word free = Go Pro popup, Pro = download form —
+  Pro check, CSRF, limits sab wahi server-side. Jo button page par na ho woh bar se bhi chhup jata hai.
+- Options = sidebar/toolbar hi phone par bottom sheet (medium, answer key, paper code, WhatsApp);
+  Done / backdrop / swipe down / Back / Escape se band. Sheet se medium badlo to Back ek hi dafa;
+  ready test ka Answer key switch sheet entry ko replace karta hai.
+- Files: `includes/paper.php` (`paper_action_bar()`, `paper_opts_start/head()`, Word par `data-pb-word`),
+  `ready-test.php`, `make-test.php`, `mcq-bank.php`, `past-paper-view.php`, `assets/js/sheet.js`
+  (bar + Options; swipe ab sheet ki shakal dekh kar), `assets/css/style.css`, `sw.js` v52, `DESIGN.md`.
+  **Koi SQL nahi.** Print paper style nahi chheda (bar/options print mein hidden).
+- Test: 4 pages par bar + tab bar chhupa; PDF; Word free/Pro (dono ready test + past paper); Options
+  sheet Done/Back/swipe; sheet mein medium + answer key; paper code switch sheet se; make-test bina
+  paper par bar nahi; footer bar ke upar; 1280 sidebar 300px waisa; print hidden; 0 JS errors.
+  IP-6.4/6.5 tests dobara pass.
+- **Umer ke steps:** phone par koi ready test kholo → neeche PDF/Word/Options; Options mein medium
+  badlo; Apna test bana kar bhi dekho.
 
 ## Aage/peeche slide (IP-6.6) — verified 19 Dec (automated 16/16, 390 + 1280 + reduced motion)
 - Bina refresh navigation mein rukh ke hisaab se slide: link dabao = naya page daayen se aata hai,
@@ -1097,7 +1118,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
-   IP-6.2 se IP-6.6 ban gaye, IP-6.7 se 6.12 abhi bane nahi.
+   IP-6.2 se IP-6.7 ban gaye, IP-6.8 se 6.12 abhi bane nahi.
    Paper edit (sawal swap/delete) is list mein nahi.
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).

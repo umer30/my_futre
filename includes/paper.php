@@ -129,7 +129,7 @@ function paper_medium_from_request(): string {
 /** Word (Pro) download button for a generated paper preview. Free/guest see Go Pro. */
 function word_download_form(?array $user, int $classId, string $code, string $medium, bool $answerKey): string {
     if (!$user || !has_active_subscription($user, $classId)) {
-        return '<a class="btn ghost" href="' . e(go_pro_url($classId)) . '">Download Word (Pro)</a>';
+        return '<a class="btn ghost" data-pb-word href="' . e(go_pro_url($classId)) . '">Download Word (Pro)</a>';
     }
     return '<form method="post" action="download-word.php" style="display:inline">'
         . csrf_field()
@@ -137,7 +137,29 @@ function word_download_form(?array $user, int $classId, string $code, string $me
         . '<input type="hidden" name="medium" value="' . e($medium) . '">'
         . '<input type="hidden" name="answer_key" value="' . ($answerKey ? '1' : '0') . '">'
         . paper_code_field()
-        . '<button class="btn ghost" type="submit">Download Word (Pro)</button></form>';
+        . '<button class="btn ghost" type="submit" data-pb-word>Download Word (Pro)</button></form>';
+}
+
+/** Phone par neeche paper bar (IP-6.7): PDF · Word · Options. Bar ke button page ke asal buttons
+ *  ([data-pb-pdf], [data-pb-word]) dabate hain — Pro check, CSRF, limits wahi rehte hain.
+ *  Options = #paper-opts (sidebar/toolbar) phone par bottom sheet. JS: assets/js/sheet.js. */
+function paper_action_bar(): string {
+    $i = static function (string $d): string {
+        return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
+    };
+    return '<nav class="paperbar no-print" id="paperbar" aria-label="Paper actions">'
+        . '<button type="button" data-pb="pdf">' . $i('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/>') . '<span>PDF</span></button>'
+        . '<button type="button" data-pb="word">' . $i('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.5 12 1.2 5 2.3-4 2.3 4 1.2-5"/>') . '<span>Word</span></button>'
+        . '<button type="button" data-pb="options" aria-controls="paper-opts" aria-expanded="false">' . $i('<path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/>') . '<span>Options</span></button>'
+        . '</nav>';
+}
+
+/** Options sheet ka wrapper (desktop par display:contents — sidebar waisa hi). */
+function paper_opts_start(): string {
+    return '<div class="paper-opts no-print" id="paper-opts" hidden>';
+}
+function paper_opts_head(): string {
+    return '<div class="paper-opts-head"><b>Paper options</b><button type="button" class="paper-opts-done" data-pb-close>Done</button></div>';
 }
 
 /** Paper code on/off switch (screen + print + Word). JS: paper-fit.js, pasand browser mein yaad rehti hai.

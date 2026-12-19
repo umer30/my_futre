@@ -78,7 +78,7 @@ include __DIR__ . '/includes/header.php';
 </div>
 
 <div class="ppv-layout">
-  <aside class="ppv-side no-print">
+  <?= paper_opts_start() ?><aside class="ppv-side no-print"><?= paper_opts_head() ?>
     <?php if ($hasData): ?>
     <form method="get" class="ppv-card" id="ppv-controls">
       <input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
@@ -261,7 +261,8 @@ include __DIR__ . '/includes/header.php';
       <b>nahi</b> lagta — ye board ki asal PDF hai. Data wala paper bane to naam lag jata hai.</p>
       <?php endif; ?>
     </section>
-  </aside>
+  </aside></div>
+  <?= paper_action_bar() ?>
 
   <section class="ppv-preview">
     <div class="ppv-toolbar no-print">
@@ -278,17 +279,17 @@ include __DIR__ . '/includes/header.php';
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
           <input type="hidden" name="bubble" value="<?= $bubble ? 1 : 0 ?>">
           <input type="hidden" name="layout" value="<?= e($layout) ?>">
-          <button class="btn red small" type="submit">Download PDF</button>
+          <button class="btn red small" type="submit" data-pb-pdf>Download PDF</button>
         </form>
         <?php elseif (!$hasData && $downloadState === 'open' && $hasPdf): ?>
         <form method="post" action="past-paper-download.php" target="_blank" style="margin:0">
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
-          <button class="btn red small" type="submit">Download PDF</button>
+          <button class="btn red small" type="submit" data-pb-pdf>Download PDF</button>
         </form>
         <?php elseif ($downloadState === 'login'): ?>
-        <a class="btn red small" href="login.php">Download PDF</a>
+        <a class="btn red small" href="login.php" data-pb-pdf>Download PDF</a>
         <?php else: ?>
-        <a class="btn amber small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">Download PDF — Go Pro</a>
+        <a class="btn amber small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" data-pb-pdf>Download PDF — Go Pro</a>
         <?php endif; ?>
         <?php if ($hasData && $isProClass): ?>
         <form method="post" action="past-paper-word.php" style="margin:0">
@@ -296,10 +297,10 @@ include __DIR__ . '/includes/header.php';
           <input type="hidden" name="medium" value="<?= e($medium) ?>">
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
           <?= paper_code_field() ?>
-          <button class="btn ghost small" type="submit">Download Word</button>
+          <button class="btn ghost small" type="submit" data-pb-word>Download Word</button>
         </form>
         <?php elseif ($hasData): ?>
-        <a class="btn ghost small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>">Download Word — Pro</a>
+        <a class="btn ghost small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" data-pb-word>Download Word — Pro</a>
         <?php endif; ?>
       </span>
     </div>
