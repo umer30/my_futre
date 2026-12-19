@@ -32,11 +32,12 @@ if ($showAnnounce) {
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">
-<meta name="theme-color" content="#0B5ED7">
+<meta name="theme-color" content="#FFFFFF" id="theme-color-meta">
+<script>try{if(document.documentElement.getAttribute('data-theme')==='dark')document.getElementById('theme-color-meta').content='#0E1E38';}catch(e){}</script>
 <link rel="apple-touch-icon" href="<?= e($base) ?>assets/icons/icon.php?size=180">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Test Series">
 <!-- /PWA -->
 </head>
@@ -66,7 +67,7 @@ if ($showAnnounce) {
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" onclick="var n=document.getElementById('site-nav');var open=n.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">Menu</button>
   <nav class="nav-links" id="site-nav">
     <a class="free-demo" href="<?= e($base) ?>index.php#choose-class">Free demo</a>
-    <button class="theme-btn" type="button" aria-label="Dark mode on/off" title="Dark mode" onclick="var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('ts-theme','light');}catch(e){}}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('ts-theme','dark');}catch(e){}}">&#9790;</button>
+    <button class="theme-btn" type="button" aria-label="Dark mode on/off" title="Dark mode" onclick="var d=document.documentElement.getAttribute('data-theme')==='dark';if(d){document.documentElement.removeAttribute('data-theme');try{localStorage.setItem('ts-theme','light');}catch(e){}}else{document.documentElement.setAttribute('data-theme','dark');try{localStorage.setItem('ts-theme','dark');}catch(e){}}var m=document.getElementById('theme-color-meta');if(m)m.content=d?'#FFFFFF':'#0E1E38';">&#9790;</button>
     <?php if ($user): ?>
       <a<?= $base === '' && $currentPage === 'dashboard.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>dashboard.php">Dashboard</a>
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>

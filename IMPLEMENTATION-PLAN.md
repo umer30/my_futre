@@ -120,7 +120,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 | [x] IP-6.6 | Aage/peeche jaane par slide animation | **done 19 Dec** — link = daayen se, Back = baayen se, tab bar = fade (automated 16/16, sw v51) — Umer confirm pending |
 | [x] IP-6.7 | Paper page par phone mein neeche PDF · Word · Options bar | **done 19 Dec** — 4 paper pages, Options = sidebar bottom sheet (automated 26/26, sw v52) — Umer confirm pending |
 | [x] IP-6.8 | Har tap par foran press effect, koi delay nahi | **done 19 Dec** — sab links/buttons/cards, touch ~35–50ms, scroll par nahi (automated 17/17, sw v53) — Umer confirm pending |
-| [ ] IP-6.9 | Install karne par app jaisa: icon ke shortcuts, browser bar nahi | `display: standalone` hai; shortcuts nahi |
+| [x] IP-6.9 | Install karne par app jaisa: icon ke shortcuts, browser bar nahi | **done 19 Dec** — 4 shortcuts + apne icons, `id`, `launch_handler`, status bar header ke rang ki, iPhone status bar `default` (automated 27/27, sw v54) — asli phone par Umer confirm pending |
 | [ ] IP-6.10 | Offline mein bhi pichle khule pages dikhen (sirf public pages) | sirf `offline.html`; dhyan: logged-in naam/Pro content wala HTML cache na ho, logout par saaf |
 | [ ] IP-6.11 | Speed: Lighthouse mobile 90+ | naapa nahi |
 | [ ] IP-6.12 | Umer asli phone (Android + iPhone) par test kare | sirf insaan |

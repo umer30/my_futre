@@ -65,7 +65,8 @@ print ya Word mein.
   lekin email sirf live server par jayegi — HTTPS `base_url` + `mail_from` setup baqi.
 - **Mobile app jaisa experience** (Stage 6, IP-6.1–6.12, Umer 19 Dec: haan): phone tab bar, baqi pages
   bina refresh, skeleton, bottom-sheet popups + Back button, slide animation, paper page bottom bar,
-  press effect, manifest shortcuts, offline pichle public pages, Lighthouse 90+. Phase A ban chuka.
+  press effect, manifest shortcuts, offline pichle public pages, Lighthouse 90+. IP-6.1–6.9 ban chuke,
+  6.10–6.12 baqi.
   Paper edit (sawal swap/delete) abhi list mein nahi.
 - **Live hosting** (IP-0.5 → Stage 4): deploy, `create-admin.php`, Google console mein live domain,
   weekly backup, PWA install test, Cloudflare Turnstile keys (Turnstile ka code ban chuka, keys

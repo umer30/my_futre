@@ -1,7 +1,27 @@
 {
-  "background_color": "#0B5ED7",
+  "id": ".",
+  "name": "Test Series",
+  "short_name": "Test Series",
   "description": "Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.",
+  "lang": "en",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "orientation": "portrait",
+  "background_color": "#0B5ED7",
+  "theme_color": "#FFFFFF",
+  "categories": [
+    "education"
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  },
   "icons": [
     {
       "src": "assets/icons/icon.php?size=192",
@@ -22,11 +42,58 @@
       "purpose": "maskable"
     }
   ],
-  "lang": "en",
-  "name": "Test Series",
-  "orientation": "portrait",
-  "scope": ".",
-  "short_name": "Test Series",
-  "start_url": ".",
-  "theme_color": "#0B5ED7"
+  "shortcuts": [
+    {
+      "name": "Apna test banao",
+      "short_name": "Apna test",
+      "description": "Chapters aur sawal chun kar paper banao",
+      "url": "make-test.php",
+      "icons": [
+        {
+          "src": "assets/icons/icon.php?size=96&g=make",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Class chuno",
+      "short_name": "Classes",
+      "description": "Class 9 se 2nd Year tak ready tests",
+      "url": "index.php#choose-class",
+      "icons": [
+        {
+          "src": "assets/icons/icon.php?size=96&g=classes",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Past papers",
+      "short_name": "Past papers",
+      "description": "Purane board papers",
+      "url": "past-papers.php",
+      "icons": [
+        {
+          "src": "assets/icons/icon.php?size=96&g=past",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "Apne papers aur plan",
+      "url": "dashboard.php",
+      "icons": [
+        {
+          "src": "assets/icons/icon.php?size=96&g=dash",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

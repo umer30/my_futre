@@ -1651,3 +1651,6 @@ a,button,label,summary,[role="button"],input,select,textarea{touch-action:manipu
 .btn[data-pressed],.paperbar button[data-pressed],.mode-btn[data-pressed]{filter:brightness(.93)}
 .tabbar a[data-pressed]{background:var(--pale)}
 @media (prefers-reduced-motion:reduce){[data-pressed="sm"],[data-pressed="lg"]{scale:none;filter:brightness(.92)}}
+
+/* IP-6.9 — installed app jaisa: bars par lamba dabane se text select / callout menu nahi */
+.tabbar,.paperbar,.top .brand,.nav-toggle,.mode-btn{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
