@@ -52,6 +52,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Go Pro preselect 5 jaghen (19 Dec) verified** — koi bug nahi, koi code change nahi.
 - **IP-3.1 (19 Dec) done:** PRD.md "PLANNED" aur "Functional requirements" STATUS ke mutabiq
   (email verify, asal email, nav B/C/D, live hosting; Stage 2 verified phases). Sirf docs.
+- **[WAQAX-GAP.md](WAQAX-GAP.md) (19 Dec):** waqax.com se features ka farq (sirf feature/flow, copy nahi).
+  "Hum" column code + DB se verify. Sab se bara farq: data (Physics 9th 186 vs 809 sawal), subjects
+  (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format, paper edit mode.
+  Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
