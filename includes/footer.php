@@ -49,6 +49,29 @@ if (function_exists('current_user') && function_exists('support_unread_count')) 
     if ($fsUser) $fsUnread = support_unread_count($fsUser);
 }
 ?>
+<?php
+// Phone bottom tab bar (IP-6.1). Active tab server tay karta hai; nav.js bina refresh par ise naye page se badalta hai.
+$tbPage = basename((string)($_SERVER['SCRIPT_NAME'] ?? ''));
+$tbUser = function_exists('current_user') ? current_user() : null;
+$tbActive = $tbPage === 'index.php' ? 'home'
+    : (in_array($tbPage, ['class.php', 'subject.php', 'ready-tests.php', 'ready-test.php', 'syllabus.php', 'mcq-bank.php', 'bundles.php'], true) ? 'classes'
+    : ($tbPage === 'make-test.php' ? 'make'
+    : (in_array($tbPage, ['dashboard.php', 'login.php', 'register.php'], true) ? 'account' : '')));
+$tbItems = [
+    'home' => ['index.php', 'Home', '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>'],
+    'classes' => ['index.php#choose-class', 'Classes', '<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>'],
+    'make' => ['make-test.php', 'Apna test', '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'],
+    'account' => $tbUser
+        ? ['dashboard.php', 'Dashboard', '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>']
+        : ['login.php', 'Log in', '<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/>'],
+];
+?>
+<div class="tabbar-spacer no-print" aria-hidden="true"></div>
+<nav class="tabbar no-print" id="tabbar" aria-label="App navigation">
+<?php foreach ($tbItems as $tbKey => $tb): ?>
+  <a href="<?= e($base . $tb[0]) ?>"<?= $tbActive === $tbKey ? ' aria-current="page"' : '' ?>><svg viewBox="0 0 24 24" aria-hidden="true"><?= $tb[2] ?></svg><span><?= e($tb[1]) ?></span></a>
+<?php endforeach; ?>
+</nav>
 <a class="floating-support no-print" href="<?= e($base) ?>support.php" aria-label="Support chat">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2zm3 6.5h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
   <?php if ($fsUnread > 0): ?><span class="fs-badge"><?= $fsUnread ?></span><?php endif; ?>

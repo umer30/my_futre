@@ -112,7 +112,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 - Note: schedule ke groups (WAQAX-GAP 6.2/6.3) IP-7.1 ke baad.
 
 ---|---|---|
-| [ ] IP-6.1 | Phone par neeche tab bar: Home · Classes · Apna test · Dashboard | nahi hai |
+| [x] IP-6.1 | Phone par neeche tab bar: Home · Classes · Apna test · Dashboard | **done 19 Dec** (automated 21/21, sw v46) — Umer confirm pending |
 | [ ] IP-6.2 | Bina refresh navigation baqi saare pages par bhi (Make Test, MCQ Bank, Past Papers, Dashboard…) | 7 pages par hai (`nav.js` NAV_PAGES); jin pages ke `<main>` mein script hai woh abhi bahar |
 | [ ] IP-6.3 | Skeleton loading: tap par khaali safed screen kabhi nahi | nahi hai |
 | [ ] IP-6.4 | Saare popups neeche se slide hon, swipe down se band | popups center modal hain (plans, past papers, pairing, past paper view) |

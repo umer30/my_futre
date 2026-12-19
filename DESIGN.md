@@ -133,6 +133,10 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   right vertical links, bottom bar copyright + Privacy/Terms.
 - **Floating support:** bottom-right 56px solid blue circle, white chat icon,
   unread badge. Auto popup nahi.
+- **Phone tab bar (IP-6.1):** sirf ≤760px, neeche fixed: Home · Classes · Apna test · Dashboard
+  (guest par "Log in"). Header-bg, upar halki border/shadow, 24px line icons, label 11.5px bold;
+  active = blue + pale pill icon ke peeche (dark: `#3B9CFF`). Safe-area padding; floating support,
+  install banner aur toast iske upar; print mein hidden. Markup `includes/footer.php`, nav.js swap karta hai.
 - **PWA install banner:** neeche, mobile par floating support ke upar,
   print mein hidden.
 

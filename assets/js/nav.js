@@ -75,6 +75,8 @@
       main.replaceWith(nextMain);
       main = nextMain;
       if (nextNav && curNav) { curNav.innerHTML = nextNav.innerHTML; curNav.classList.remove('open'); }
+      var nextTab = doc.getElementById('tabbar'), curTab = document.getElementById('tabbar');
+      if (nextTab && curTab) curTab.innerHTML = nextTab.innerHTML; // phone tab bar ka active tab
       var toggle = document.querySelector('.nav-toggle');
       if (toggle) toggle.setAttribute('aria-expanded', 'false');
       if (curAnn && !nextAnn) curAnn.remove();

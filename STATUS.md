@@ -57,6 +57,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format, paper edit mode.
   Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
 - **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
+- **IP-6.1 phone tab bar (19 Dec) done** — tafseel neeche "Phone tab bar" section. sw v46. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -72,6 +73,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Phone tab bar (IP-6.1) — verified 19 Dec (automated 21/21 + screenshots, 390/760/761/1280, light + dark)
+- Sirf ≤760px par neeche fixed: **Home · Classes · Apna test · Dashboard** (guest par "Log in").
+  Classes → `index.php#choose-class`. Active tab server tay karta hai (class/subject/ready tests/paper/
+  syllabus/MCQ bank/bundles = Classes; make-test = Apna test; dashboard/login/register = Dashboard);
+  `nav.js` bina refresh par tab bar bhi naye page se badalta hai.
+- Floating support, install banner aur toast tab bar ke upar; footer ke neeche spacer (kuch nahi
+  chhupta); safe-area padding; print mein hidden; admin mein nahi. Files: `includes/footer.php`,
+  `assets/js/nav.js`, `assets/css/style.css`, `DESIGN.md`. `sw.js` v46. **Koi SQL nahi.**
+- Test: guest/student items, active har page par, Classes tab scroll aur class card/Home tab bina
+  reload, 5 pages par footer/support overlap nahi + overflow nahi, print hidden, 761 par nahi / 760
+  par haan, dark mein active `#3B9CFF` baqi muted, 0 JS errors. Asal phone par check (IP-6.12) baqi.
+- **Umer ke steps:** phone (ya Chrome DevTools 390px) par Ctrl+F5 → neeche 4 tabs, har tab dabao.
 
 ## Gap chhote kaam (WAQAX-GAP 1.7, 2.11, 4.4, 5.3) — verified 19 Dec (automated 22/22 + print + screenshots)
 - **1.7 Subject card test types** (`class.php`): har card par sirf maujood ready test categories +
