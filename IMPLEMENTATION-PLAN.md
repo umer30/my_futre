@@ -55,8 +55,8 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [x] **IP-2.4 Go Pro guest popup + offer countdown** (verified 18 Dec raat) — guest → register → wapas popup; `early_bird_ends_at` set karke timer.
 - [x] **IP-2.5 Design review phases 1–5 + site polish + home font** (automated audit 18 Dec raat, dark-mode fixes) — har page 1440 aur 390 par, light/dark.
 - [x] **IP-2.6 Admin redesign** (19 admin pages audit 18 Dec raat, assign page dark fix) — layout, questions, subjects, chapters pages.
-- [ ] **IP-2.7 Past papers** — popup flow, view, PDF/Word, free limit 5, pairing scheme editor.
-- [ ] **IP-2.8 Paper print** — board-style print, A4, Urdu font, answer key.
+- [x] **IP-2.7 Past papers** (verified 18 Dec raat, admin + free + Pro + pairing editor) — popup flow, view, PDF/Word, free limit 5, pairing scheme editor.
+- [x] **IP-2.8 Paper print** (verified 18-19 Dec, PDF fixes) — board-style print, A4, Urdu font, answer key.
 - [ ] **IP-2.9 Plans/checkout/coupon/referral/institute end-to-end** — test account se payment →
   admin approve → Pro khula → referral reward → refund → wapas lock.
 - [ ] **IP-2.9b Security hardening** — STATUS ke curl/limit checks: 6 ghalat login, coupon 429,

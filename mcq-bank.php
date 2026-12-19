@@ -94,7 +94,7 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 </form>
 
 <?php if ($subject): ?>
-<p><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></a> ·
+<p class="no-print"><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></a> ·
 <a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>">Ready Tests</a> ·
 <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a></p>
 

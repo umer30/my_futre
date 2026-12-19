@@ -72,6 +72,24 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix (mobile 390):** `e-sheet.php` bubble table 163px bahar nikalti thi — screen par chhote cells
   (print par koi asar nahi).
 - `sw.js` CACHE_VERSION **v42**. **Koi SQL nahi.**
+- **IP-2.7 Past papers + pairing PASS (code change nahi):** Admin se free PDF paper + Pro data-only
+  paper + bulk paste (4 sawal) add; free user: popup class → subject → board/group → view, tap
+  preview (PDF inline), Download PDF, Pro paper par lock + **seedha POST/preview bhi 403**; free limit
+  (temp 1): doosra paper block, pehla dobara milta hai; Pro user: MCQ/short/long + Urdu, English
+  medium, answer key, fit layout, print page, Word .docx. Pairing editor: save (calculated total 60),
+  mismatch warning, public par "Admin scheme" + rows + note, free sheet watermark / Pro sheet
+  institute naam, delete → estimated wapas. Saara test data hata diya, limit wapas 5.
+- **IP-2.8 Paper print PASS** (asal A4 PDF, Edge print): guest free (watermark, chrome chhupa),
+  answer key page, Pro (institute naam + logo, watermark nahi), Urdu/English medium, B&W grayscale,
+  dark mode se print (paper safed), make-test, MCQ bank, Complete File, pairing printable; Urdu font
+  "Urdu Typesetting" (Windows). **Print fixes (sirf `@media print`):**
+  (1) `.paper-fit{overflow-x:auto}` print mein paper clip karta tha — PDF mein daayein kinare ke
+  "Marks: 10", Urdu (i)(ii) numbers kat jaate the; ab `overflow:visible`.
+  (2) Admin Reports ka global `table{break-inside:avoid}` MCQ table ko poora page 2 par dhakel deta
+  tha (page 1 aadha khaali) — ab table page 1 se shuru, rows ke beech tootti hai.
+  (3) Khatmi "— ☆☆☆ —" nishan kabhi akela naya page bana deta tha (12 mein se 2 papers) — ab zero
+  height, sirf aakhri hisse ke baad. (4) `mcq-bank.php` links wali line print mein chhapti thi → `no-print`.
+  `sw.js` **v43**. Koi SQL nahi.
 - Chhoti baqi baatein (faisla Umer ka): orange "Go Pro" button par safed text ka contrast 2.8 hai
   (WCAG 4.5 chahta hai) — brand rang hai, is liye nahi chheda.
 
