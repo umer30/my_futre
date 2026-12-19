@@ -21,4 +21,7 @@ if (ini_get('session.use_cookies')) {
     ]);
 }
 session_destroy();
+// IP-6.10: phone mein rakhe offline pages bhi saaf (pwa.js ye cookie dekh kar cache mitata hai;
+// sw.js bhi logout POST dekh kar mitata hai — dono mein se ek kaafi).
+setcookie('ts_clear_pages', '1', ['expires' => time() + 300, 'path' => '/', 'samesite' => 'Lax']);
 redirect('index.php');

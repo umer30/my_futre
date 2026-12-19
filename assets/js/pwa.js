@@ -16,6 +16,33 @@
     });
   }
 
+  // IP-6.10: logout ke baad phone mein rakhe offline pages mita do (logout.php ye cookie lagata hai).
+  try {
+    if (/(^|;\s*)ts_clear_pages=1/.test(document.cookie)) {
+      if (window.caches) caches.delete('test-series-pages');
+      document.cookie = 'ts_clear_pages=; Max-Age=0; path=/; SameSite=Lax';
+    }
+  } catch (e) { /* ignore */ }
+
+  // IP-6.10: internet band ho to neeche chhoti patti (wapas aate hi hat jati hai).
+  function netPill() {
+    var el = document.getElementById('ts-offline');
+    if (navigator.onLine === false) {
+      if (el || !document.body) return;
+      el = document.createElement('div');
+      el.id = 'ts-offline';
+      el.className = 'ts-offline no-print';
+      el.setAttribute('role', 'status');
+      el.textContent = 'Offline — sirf pehle khule pages';
+      document.body.appendChild(el);
+    } else if (el) {
+      el.parentNode.removeChild(el);
+    }
+  }
+  window.addEventListener('online', netPill);
+  window.addEventListener('offline', netPill);
+  netPill();
+
   var DISMISS_KEY = 'ts-pwa-install-dismissed';
   var IOS_HINT_KEY = 'ts-pwa-ios-hint-shown';
   // Install banner pehli visit par nahi: jab user ek dafa paper print/PDF kar le

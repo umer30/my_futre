@@ -66,6 +66,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.7 phone paper bar (19 Dec) done** — tafseel neeche "Phone paper bar" section. sw v52. Koi SQL nahi.
 - **IP-6.8 har tap par press effect (19 Dec) done** — tafseel neeche "Press effect" section. sw v53. Koi SQL nahi.
 - **IP-6.9 install par app jaisa (19 Dec) done** — tafseel neeche "Install shortcuts" section. sw v54. Koi SQL nahi.
+- **IP-6.10 offline pichle public pages (19 Dec) done** — tafseel neeche "Offline pages" section. sw v57. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -81,6 +82,31 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Offline pages (IP-6.10) — verified 19 Dec (automated 27/27: guest, offline, login, logout, 390 + 1280)
+- Internet band ho to pehle khule **public** pages phone mein se khulte hain (poora reload aur bina-reload
+  navigation dono). Na khula page → `offline.html`, jis par ab "Ye pages offline khul sakte hain" ki
+  list (naye pehle, max 12) aur site ke rang (dark mode bhi). Neeche patti: "Offline — sirf pehle khule
+  pages" (phone par baayen, support button aur tab bar se door), internet aate hi hat jati hai.
+- **Faisla server karta hai, browser nahi:** `includes/header.php` sirf tab `X-TS-Offline: public` header
+  bhejta hai jab koi login NA ho, GET ho, flash message na ho, aur page in 15 mein ho: index, class,
+  subject, ready-tests, syllabus, policy, schedule, e-sheet, bundles, institute, make-test, mcq-bank,
+  past-papers, pairing-scheme, plans. `sw.js` sirf isi header wale jawab ko `test-series-pages` cache
+  mein rakhta hai (max 40, purane pehle hatte; SW version badalne par nahi mitta).
+- **Kabhi save nahi:** login ke baad koi page (dashboard, naam/Pro wala HTML), admin, paper pages
+  (ready-test, past-paper-view, download/print), login/register/checkout, redirect.
+- **Logout par saaf:** SW `logout.php` ki POST dekh kar cache mitata hai, aur `logout.php` ek 5 min ki
+  `ts_clear_pages` cookie lagata hai jise `pwa.js` dekh kar mitata hai (dono mein se ek kaafi).
+- Fix (purana masla): SW install ab `cache:'reload'` se files laata hai. Pehle version barhane ke baad
+  bhi browser ke HTTP cache ki purani CSS/JS precache ho sakti thi.
+- `offline.html` ab sirf sach mein internet aane par reload karta hai (jhoota `online` event saved
+  page ki navigation kaat deta tha — test mein pakda).
+- Files: `includes/header.php`, `logout.php`, `sw.js` v57, `offline.html`, `assets/js/pwa.js`,
+  `assets/css/style.css`. **Koi SQL nahi.** IP-6.2 (30/30), 6.5 (31/31), 6.7 (26/26), 6.9 (27/27) dobara pass.
+- **Umer ke steps:** logout ho kar 3–4 pages kholo (Home, koi subject, Syllabus, Pricing) → phone par
+  airplane mode → wahi pages khulein, neeche "Offline" patti; koi naya page → "Internet nahi hai" +
+  saved pages list. Login ho kar Dashboard kholo → airplane mode → Dashboard **na** khule (offline page).
+  Internet on → patti hat jaye.
 
 ## Install shortcuts (IP-6.9) — verified 19 Dec (automated 27/27, Edge manifest + installability)
 - Install ki hui app ke icon ko dabaye rakho to 4 shortcuts: **Apna test** (make-test.php),
@@ -1157,7 +1183,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
-   IP-6.2 se IP-6.9 ban gaye, IP-6.10 se 6.12 abhi bane nahi.
+   IP-6.2 se IP-6.10 ban gaye, IP-6.11 aur 6.12 abhi bane nahi.
    Paper edit (sawal swap/delete) is list mein nahi.
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).

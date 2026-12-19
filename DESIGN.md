@@ -103,6 +103,10 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Swipe down (`assets/js/sheet.js`): 30% height (max 140px) ya flick (>0.55px/ms aakhri 120ms, >40px)
   par band (.2s), warna .28s wapas. Band = backdrop click, is liye naya popup bhi yahi pattern rakhe:
   backdrop par click se band, aur card selector `sheet.js` ki `CARDS` list mein.
+- Offline (IP-6.10): patti `.ts-offline` = `--ink` par `--card` text, pill, halka safed ring (gehre
+  footer par bhi dikhe); desktop neeche beech, phone par baayen (support button ki jagah chhod kar).
+  `offline.html` apne inline tokens rakhta hai (style.css ke baghair bhi chale). Naya public page bane
+  to `includes/header.php` ki offline list mein daalo; login/Pro/paper wala kabhi nahi.
 - Install (IP-6.9): browser/app ki status bar = header ka rang (`theme-color` light `#FFFFFF`, dark
   `#0E1E38`; theme badalne wala naya button bane to `#theme-color-meta` bhi badle). Shortcut icons
   `icon.php?size=96&g=…`: blue gradient + safed tile + neela glyph (tile ke andar, maskable safe zone).

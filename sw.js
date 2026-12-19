@@ -6,11 +6,17 @@
  *
  * Strategy:
  *  - PHP pages / navigation: network-first, offline ho to offline.html
+ *  - IP-6.10: jis page par server "X-TS-Offline: public" bheje (sirf guest + public page),
+ *    us ki copy PAGE_CACHE mein; offline par wahi copy. Logged-in / Pro HTML kabhi nahi.
+ *    Logout (POST logout.php) par PAGE_CACHE saaf.
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v54';
+var CACHE_VERSION = 'v57';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
+// Offline pages ka alag cache: SW update par nahi mitta (sirf logout par, ya PAGE_MAX se purane).
+var PAGE_CACHE = 'test-series-pages';
+var PAGE_MAX = 40;
 
 // sw.js jis folder mein hai wahi app root hai (localhost/my_futre/ ya hosting root).
 var BASE = self.registration.scope;
@@ -39,7 +45,9 @@ self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then(function (cache) {
-        return cache.addAll(PRECACHE.map(function (p) { return BASE + p; }));
+        // cache:'reload' — browser ke HTTP cache ki purani copy nahi, server se taza file
+        // (warna version barhane ke baad bhi purani CSS/JS precache ho sakti thi).
+        return cache.addAll(PRECACHE.map(function (p) { return new Request(BASE + p, { cache: 'reload' }); }));
       })
       .then(function () { return self.skipWaiting(); })
   );
@@ -50,7 +58,7 @@ self.addEventListener('activate', function (event) {
     caches.keys()
       .then(function (keys) {
         return Promise.all(keys.map(function (key) {
-          if (key !== CACHE_NAME) return caches.delete(key);
+          if (key !== CACHE_NAME && key !== PAGE_CACHE) return caches.delete(key);
         }));
       })
       .then(function () { return self.clients.claim(); })
@@ -73,20 +81,47 @@ function isStaticAsset(url) {
   return /\.(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff2?|ttf|webmanifest)$/i.test(url.pathname);
 }
 
+// #hash ke baghair, query ke saath (subject.php?id=1 aur ?id=2 alag pages).
+function pageKey(url) { return url.origin + url.pathname + url.search; }
+function savePage(url, response) {
+  return caches.open(PAGE_CACHE).then(function (cache) {
+    var key = pageKey(url);
+    // delete + put: dobara khula page list mein sab se naya ban jata hai.
+    return cache.delete(key).then(function () { return cache.put(key, response); }).then(function () {
+      return cache.keys().then(function (keys) {
+        return Promise.all(keys.slice(0, Math.max(0, keys.length - PAGE_MAX)).map(function (k) { return cache.delete(k); }));
+      });
+    });
+  }).catch(function () {});
+}
+
 self.addEventListener('fetch', function (event) {
   var request = event.request;
 
+  var url = new URL(request.url);
+  // Logout: offline pages mita do (request khud seedha network ko jaye).
+  if (request.method === 'POST' && url.origin === self.location.origin && /(^|\/)logout\.php$/.test(url.pathname)) {
+    event.waitUntil(caches.delete(PAGE_CACHE));
+    return;
+  }
   // Sirf GET, sirf apni origin. POST (forms, payment, upload) seedha network.
   if (request.method !== 'GET') return;
-  var url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (isNeverCache(url)) return;
 
   // Page navigation / PHP: network-first, offline par offline.html.
   if (request.mode === 'navigate' || (/\.php$/i.test(url.pathname) && !isStaticAsset(url))) {
     event.respondWith(
-      fetch(request).catch(function () {
-        return caches.match(BASE + 'offline.html');
+      fetch(request).then(function (response) {
+        if (response && response.ok && !response.redirected && response.type === 'basic' &&
+            response.headers.get('X-TS-Offline') === 'public') {
+          event.waitUntil(savePage(url, response.clone()));
+        }
+        return response;
+      }).catch(function () {
+        return caches.open(PAGE_CACHE)
+          .then(function (cache) { return cache.match(pageKey(url), { ignoreVary: true }); })
+          .then(function (saved) { return saved || caches.match(BASE + 'offline.html'); });
       })
     );
     return;

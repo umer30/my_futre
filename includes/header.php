@@ -7,6 +7,16 @@ $pageTitle = $pageTitle ?? 'Test Series';
 $user = function_exists('current_user') ? current_user() : null;
 $supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
+// IP-6.10 offline: sirf ye public pages, sirf jab koi login NA ho (aur flash message na ho), sw.js
+// ko "X-TS-Offline: public" batate hain; wahi pages phone mein offline ke liye rakhe jate hain.
+// Login / Pro / admin / paper pages ka HTML kabhi nahi (header hi nahi jata).
+if (!$user && $base === '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_SESSION['flash'])
+    && in_array($currentPage, ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
+        'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
+        'pairing-scheme.php', 'plans.php'], true)
+    && !headers_sent()) {
+    header('X-TS-Offline: public');
+}
 // Announcement bar: inner pages only. Home, login/register/password aur paper wale
 // pages (jahan user kaam kar raha hai) par nahi; admin par bhi nahi.
 $isAdminArea = ($base === '../');
