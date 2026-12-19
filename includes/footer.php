@@ -103,6 +103,7 @@ $tbItems = [
 })();
 </script>
 <script src="<?= e($base) ?>assets/js/nav.js" defer></script>
+<script src="<?= e($base) ?>assets/js/sheet.js" defer></script>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <script src="<?= e($base) ?>assets/js/paper-fit.js" defer></script>
 <!-- /PWA -->

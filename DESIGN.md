@@ -93,6 +93,14 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Honesty rule: offer/countdown sirf admin settings se; khaali ho to kuch nahi dikhta. Fake reset timer kabhi nahi.
 - Reduced motion: stamp/pulse/slide sab band; print mein offer blocks hidden.
 
+## Popups = bottom sheet phone par (IP-6.4)
+- ≤640px: har popup (`.modal-card`, `.pairing-modal`, `.pairing-dl-modal`) neeche chipka, poori chaurai,
+  upar radius 22, max-height `100dvh - 14px`, andar scroll, `tsSheetUp` .32s; 42×5px grab handle
+  (green head par safed 50%). Desktop: `tsFadeIn` backdrop + `tsCardUp` card.
+- Swipe down (`assets/js/sheet.js`): 30% height (max 140px) ya flick (>0.55px/ms aakhri 120ms, >40px)
+  par band (.2s), warna .28s wapas. Band = backdrop click, is liye naya popup bhi yahi pattern rakhe:
+  backdrop par click se band, aur card selector `sheet.js` ki `CARDS` list mein.
+
 ## Components
 - **Header:** sticky white, 72px, halki bottom border. Left logo lockup
   (44px white rounded-square mark + bold italic blue wordmark + letter-spaced

@@ -1593,3 +1593,16 @@ html[data-theme="dark"] .ts-skel{--sk-base:#132740;--sk-hi:#1D3758}
 @media(max-width:640px){.ts-skel .sk-title{width:86%;height:28px}.sk-grid{grid-template-columns:1fr;gap:12px}.sk-card{min-height:88px;padding:16px}.sk-paper{padding:22px 18px}}
 @media (prefers-reduced-motion:reduce){.ts-skel,.ts-skel .sk{animation:none}}
 @media print{.ts-skel{display:none!important}}
+/* Popups (IP-6.4): desktop par fade + card up; phone par neeche se bottom sheet + grab handle, swipe down = band (sheet.js) */
+.pairing-backdrop,.pairing-dl-backdrop{animation:tsFadeIn .18s ease-out both}
+.pairing-backdrop .pairing-modal,.pairing-dl-backdrop .pairing-dl-modal{animation:tsCardUp .28s cubic-bezier(.16,1,.3,1) both}
+@media(max-width:640px){
+ .pairing-backdrop,.pairing-dl-backdrop{align-items:flex-end;padding:14px 0 0;overflow:hidden}
+ .pairing-backdrop .pairing-modal,.pairing-dl-backdrop .pairing-dl-modal{position:relative;width:100%;max-height:calc(100vh - 14px);max-height:calc(100dvh - 14px);overflow-y:auto;overscroll-behavior:contain;border-radius:22px 22px 0 0;animation:tsSheetUp .32s cubic-bezier(.16,1,.3,1) both}
+ .pairing-backdrop .pairing-modal{padding-bottom:env(safe-area-inset-bottom)}
+ .pairing-dl-backdrop .pairing-dl-modal{padding:30px 18px calc(20px + env(safe-area-inset-bottom))}
+ .pairing-backdrop .pairing-modal::before,.pairing-dl-backdrop .pairing-dl-modal::before{content:"";position:absolute;z-index:2;top:8px;left:50%;width:42px;height:5px;margin-left:-21px;border-radius:99px;background:var(--line)}
+ .pairing-backdrop .pairing-modal::before{background:rgba(255,255,255,.5)}
+ .pairing-backdrop .pairing-head{padding-top:26px}
+}
+@media (prefers-reduced-motion:reduce){.pairing-backdrop,.pairing-dl-backdrop,.pairing-backdrop .pairing-modal,.pairing-dl-backdrop .pairing-dl-modal{animation:none}}
