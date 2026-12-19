@@ -105,6 +105,17 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   par; naya activate hua institute PHP ko 4 ghante "future" mein lagta tha → teacher join code
   "plan active nahi" deta tha. `includes/db.php` ab `Asia/Karachi` set karta hai (config.php mein
   `'timezone'` optional) aur DB session ka `time_zone` bhi usi offset par. Koi SQL nahi, CSS nahi.
+- **IP-2.9b Security re-checks PASS** (29/29, koi code change nahi): 5 ghalat login ke baad 6th
+  koshish **sahi password** se bhi lock (15 min); na-maloom email par wohi generic message; ek IP
+  se 20 ghalat (alag emails) ke baad nayi email bhi lock. Bot guard: foran submit, `form_ts`
+  tamper / gayab → roka; honeypot: login (sahi password par bhi nahi), register (account nahi),
+  institute lead (bot ko success, row nahi). CSRF ke baghair POST 403. `coupon-check.php`: GET 405,
+  guest 401, CSRF 403, 15 guesses ke baad 429; checkout "Coupon lagao" bhi usi limit mein. Join
+  code: 10 ghalat ke baad limit — institute page, dashboard aur signup teeno ek hi bucket. Logout
+  GET 405. STATUS/AGENTS/PLAN/DATABASE.md, `database/`, `config*.php`, `includes/`, `.git/`,
+  `.env`, `uploads/*` sab 403, `assets/` listing band. Headers: X-Frame-Options SAMEORIGIN,
+  nosniff, Referrer-Policy; session cookie HttpOnly + SameSite=Lax. Note: response mein
+  `X-Powered-By: PHP/8.2.12` aata hai (PHP version dikhta hai) — chhoti baat, faisla Umer ka.
 - Chhoti baqi baatein (faisla Umer ka): orange "Go Pro" button par safed text ka contrast 2.8 hai
   (WCAG 4.5 chahta hai) — brand rang hai, is liye nahi chheda.
 

@@ -59,7 +59,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [x] **IP-2.8 Paper print** (verified 18-19 Dec, PDF fixes) — board-style print, A4, Urdu font, answer key.
 - [x] **IP-2.9 Plans/checkout/coupon/referral/institute end-to-end** (verified 19 Dec, timezone fix) — test account se payment →
   admin approve → Pro khula → referral reward → refund → wapas lock.
-- [ ] **IP-2.9b Security hardening** — STATUS ke curl/limit checks: 6 ghalat login, coupon 429,
+- [x] **IP-2.9b Security hardening** (verified 19 Dec, 29/29, koi code change nahi) — STATUS ke curl/limit checks: 6 ghalat login, coupon 429,
   ghalat join code limit, honeypot; `http://localhost/my_futre/STATUS.md` aur `/database/` par 403.
 - [ ] **IP-2.10 STATUS.md saaf karo** — jo pass ho gaye un ke "user-test pending" hata kar "verified (date)".
 
