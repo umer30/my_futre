@@ -63,8 +63,10 @@ print ya Word mein.
   Google Sign-In use set karta hai. Email/password register par token bhejna + verify page nahi bana.
 - **Asal email bhejna** (IP-5.1): forgot-password ka code ban chuka (local par reset link test hua),
   lekin email sirf live server par jayegi — HTTPS `base_url` + `mail_from` setup baqi.
-- **Navigation phases B/C/D** (IP-0.7 → Stage 6): B modal system, C paper edit (sawal swap/delete),
-  D skeletons — chahiye ya nahi, faisla pending. Phase A (bina refresh navigation) ban chuka.
+- **Mobile app jaisa experience** (Stage 6, IP-6.1–6.12, Umer 19 Dec: haan): phone tab bar, baqi pages
+  bina refresh, skeleton, bottom-sheet popups + Back button, slide animation, paper page bottom bar,
+  press effect, manifest shortcuts, offline pichle public pages, Lighthouse 90+. Phase A ban chuka.
+  Paper edit (sawal swap/delete) abhi list mein nahi.
 - **Live hosting** (IP-0.5 → Stage 4): deploy, `create-admin.php`, Google console mein live domain,
   weekly backup, PWA install test, Cloudflare Turnstile keys (Turnstile ka code ban chuka, keys
   khaali = band).

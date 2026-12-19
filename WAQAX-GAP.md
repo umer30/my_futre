@@ -17,11 +17,11 @@
 |---|---|---|
 | 1.1 | 4 classes: 9th, 10th, 1st Year, 2nd Year | ✅ |
 | 1.2 | **73 subjects**: 9th = 28, 10th = 27, 1st Year = 9, 2nd Year = 9 | ⚠️ hamare 36 (har class 9: Physics, Chemistry, Biology, Computer Science, Mathematics, English, Urdu, Tarjuma-tul-Quran, Islamiyat / Pakistan Studies) |
-| 1.3 | 9th/10th subjects **groups** mein: Compulsory, Science, Tech, Arts | ❌ |
+| 1.3 | 9th/10th subjects **groups** mein: Compulsory, Science, Tech, Arts | ❌ — **IP-0.9 haan: Stage 7** |
 | 1.4 | 9th/10th **Tech** subjects: Physics (Tech), Chemistry (Tech), Biology (Tech), Computer Science (Tech), General Science (Tech), ICT, Agriculture, Health Sciences, Fashion Designing, Communication Skills | ❌ |
 | 1.5 | 9th/10th **Arts** subjects: General Science, Education, Civics, Home Economics, Health & Physical Education, Ethics, Food & Nutrition, Economics, Masihi Taleem (9th), Islamiat Elective ("coming soon") | ❌ |
 | 1.6 | 10th aur 2nd Year mein Islamiat ki jagah **Pakistan Studies** | ✅ dono mein (verified) |
-| 1.7 | Har subject card par us ke test types likhe hon (maslan "Chapter, 2 chapters, quarter, half, full book · MCQ tests") | ⚠️ hamare card par "N chapters · N ready tests · N sawal" — test types nahi |
+| 1.7 | Har subject card par us ke test types likhe hon (maslan "Chapter, 2 chapters, quarter, half, full book · MCQ tests") | ✅ 19 Dec: card par maujood test types ("Chapter · 2 chapters · Quarter · Half · Full book · MCQ bank") |
 | 1.8 | 9 Punjab boards (Lahore, Faisalabad, Multan, Rawalpindi, Gujranwala, Sargodha, Sahiwal, Bahawalpur, D.G. Khan) | ✅ (sirf past papers mein) |
 | 1.9 | "Session 26-27 · Smart Syllabus 2027" har jagah label | ⚠️ |
 
@@ -34,14 +34,14 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 | 2.1 | Chapter-wise | 9 tests · 30 marks · 40 min · **2 Free** | ✅ 9 tests · 30 marks · 40 min · 2 Free |
 | 2.2 | 2 chapters | 4 tests · 40 marks · 60 min · **1 Free** | ✅ 4 tests · 40 marks · 60 min · 1 Free |
 | 2.3 | Quarter book | 4 tests · 60 marks · board pattern · **1 Free** | ⚠️ **1 test** · 60 marks · 120 min · Free |
-| 2.4 | Half book | 2 tests (pehla half 5 ch, doosra 4 ch) · 60 marks · **pehla half Free** | ⚠️ **1 test** · 60 marks · 150 min · Pro — faisla karo |
+| 2.4 | Half book | 2 tests (pehla half 5 ch, doosra 4 ch) · 60 marks · **pehla half Free** | ⚠️ **1 test** · 60 marks · 150 min · Pro — **faisla (IP-0.8): Pro hi rahega** |
 | 2.5 | Full book | **3 alag papers**, pairing scheme 2027 · Pro | ⚠️ 1 full book test · Pro |
 | 2.6 | English/Urdu/Islamiat: chapter, quarter, half, full (2-chapter nahi) | ⚠️ hamare in mein **2-chapter bhi hai** (English: 45/60/75 marks) |
 | 2.7 | Tarjuma-tul-Quran / Pak Studies: chapter-wise **do sets**, half, full | ❌ hamara ek set (sab categories) |
 | 2.8 | Har category ki **"Complete file"** — saare tests ek file, har test naye page se (Pro) | ⚠️ hamare paas subject/class-level bundle hai, category-level nahi |
 | 2.9 | Category page par "Syllabus of all tests · view or PDF" | ⚠️ |
 | 2.10 | Subject page par do tabs: **Tests** aur **Syllabus division** | ⚠️ tabs hain, lekin Syllabus Division alag page (`syllabus.php`) par le jata hai |
-| 2.11 | Subject page par us subject ki **Pairing Scheme** ka link | ❌ subject/ready-tests page par link nahi |
+| 2.11 | Subject page par us subject ki **Pairing Scheme** ka link | ✅ 19 Dec: subject page par "Pairing Scheme" tab + "Pairing scheme dekho" button |
 
 ## 3. MCQ tests
 
@@ -57,7 +57,7 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 | 4.1 | Paper kholne se pehle **"Select your board"** popup (9 boards); paper usi board ke format mein, baad mein badal sakte hain | ❌ |
 | 4.2 | Options panel: Medium **Dual / English / Urdu** | ✅ |
 | 4.3 | Options panel: **Board format** dropdown (header mein "Lahore Board · Chapter test") | ❌ |
-| 4.4 | Paper extras toggles: Answer key, Bubble sheet, **Paper code** | ⚠️ paper code header mein hamesha chhapta hai — on/off toggle nahi |
+| 4.4 | Paper extras toggles: Answer key, Bubble sheet, **Paper code** | ✅ 19 Dec: "Paper code" switch (ready test, make test, MCQ bank, past paper view) — screen, print aur Word teeno; pasand yaad rehti hai |
 | 4.5 | Layout (normal / fit) | ✅ |
 | 4.6 | Zoom − / + %, **page count** ("1 / 2", "1 page" badge) | ⚠️ screen par auto-fit zoom hai (`paper-fit.js`); −/+ aur page count nahi |
 | 4.7 | **Edit mode**: kisi bhi sawal par click → doosre chapter se sawal chuno, text edit, **Swap**, **Delete** | ❌ (hamara planned Nav Phase C, IP-0.7) |
@@ -73,7 +73,7 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 |---|---|---|
 | 5.1 | Types: Single chapter (30–50 marks ya sirf MCQ), Multiple chapters (test ya board paper), Half book (Pro), Full book (Pro, pairing scheme), **Complete series** (Pro, saare chapter tests + answer key) | ⚠️ hamara make-test chapters + counts |
 | 5.2 | **"Board paper · your own scheme"**: poora 60-marks pairing scheme ek paper mein khule, MCQ/short/long aur choice badlo, koi hissa delete | ❌ |
-| 5.3 | Page par subject ke kul sawal dikhen ("9 chapters · 809 questions") | ⚠️ class page ke subject card par sawal count hai, make-test page par nahi |
+| 5.3 | Page par subject ke kul sawal dikhen ("9 chapters · 809 questions") | ✅ 19 Dec: make-test Step 1 mein "9 chapters · 186 sawal (102 MCQ · 53 short · 31 long)" |
 | 5.4 | Free: chapter 1 aur 2 (akele ya saath) | ✅ |
 
 ## 6. Test schedule
@@ -95,7 +95,7 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 | 7.2 | **Pairing Scheme 2027**: har class/subject, PDF institute naam/logo ke saath | ✅ code hai (IP-2.7 verified) — **data 0** (estimated fallback) |
 | 7.3 | **PECTAA Test Papers 2027**: 9th + 10th, chapter-wise, half, full — view/download PDF | ❌ |
 | 7.4 | **E-Sheet**: Maths (34 pages) + Science (Physics/Chemistry/Biology/Computer), board pattern, MCQ bubble + answer pages + rough work; signup zaroori, Pro par apna naam | ⚠️ hamara ek generic 30-MCQ sheet, login zaroori nahi |
-| 7.5 | **Paper Desk**: chat se test banao ("chapters aur marks batao, paper tayyar") — AI | ❌ |
+| 7.5 | **Paper Desk**: chat se test banao ("chapters aur marks batao, paper tayyar") — AI | ❌ — **IP-0.10: nahi chahiye** |
 
 ## 8. Plans / payment
 

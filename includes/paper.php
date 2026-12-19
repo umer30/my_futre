@@ -136,7 +136,29 @@ function word_download_form(?array $user, int $classId, string $code, string $me
         . '<input type="hidden" name="paper_code" value="' . e($code) . '">'
         . '<input type="hidden" name="medium" value="' . e($medium) . '">'
         . '<input type="hidden" name="answer_key" value="' . ($answerKey ? '1' : '0') . '">'
+        . paper_code_field()
         . '<button class="btn ghost" type="submit">Download Word (Pro)</button></form>';
+}
+
+/** Paper code on/off switch (screen + print + Word). JS: paper-fit.js, pasand browser mein yaad rehti hai.
+ *  $style: 'switch' (sidebar/toolbar) ya 'ppv' (past paper view ka toggle). Naam nahi — form submit nahi hota. */
+function paper_code_switch(string $style = 'switch'): string {
+    if ($style === 'ppv') {
+        return '<label class="ppv-toggle"><span><b>Paper code</b><small>Header mein paper ka code</small></span>'
+            . '<input type="checkbox" data-paper-code-toggle checked><i></i></label>';
+    }
+    return '<div class="switch-row paper-code-row"><span>Paper code</span>'
+        . '<label class="switch"><input type="checkbox" data-paper-code-toggle checked aria-label="Paper code dikhao"><i></i></label></div>';
+}
+
+/** Word form ke liye: paper code dikhana hai ya nahi (JS switch ke saath value badalti hai). */
+function paper_code_field(): string {
+    return '<input type="hidden" name="show_code" value="1" data-paper-code-field>';
+}
+
+/** Word download request mein paper code band to khaali code (docx mein Paper Code chhup jata hai). */
+function paper_code_from_request(string $code): string {
+    return (($_POST['show_code'] ?? '1') === '0') ? '' : $code;
 }
 
 /**
@@ -271,7 +293,7 @@ function render_paper(array $opts): void {
   <div class="bp-meta">
     <span>Name: <i class="bp-line bp-line-wide"></i></span>
     <span>Roll No: <i class="bp-line"></i></span>
-    <span>Paper Code: <b><?= e($code) ?></b></span>
+    <span class="bp-code">Paper Code: <b><?= e($code) ?></b></span>
     <span>Marks: <b><?= e($fmt($marks)) ?></b></span>
     <?php if ($minutes > 0): ?><span>Time: <b><?= e($fmtTime($minutes)) ?></b></span><?php endif; ?>
   </div>

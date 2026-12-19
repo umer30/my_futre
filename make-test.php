@@ -16,13 +16,17 @@ if (!$selectedSubjectId && $subjects) {
     foreach ($subjects as $s) if ($s['slug'] === 'physics' && (int)$s['class_id'] === 1) { $selectedSubjectId = (int)$s['id']; break; }
     if (!$selectedSubjectId) $selectedSubjectId = (int)$subjects[0]['id'];
 }
-$subject = null; $chapters = [];
+$subject = null; $chapters = []; $qStats = ['mcq' => 0, 'short' => 0, 'long' => 0, 'total' => 0];
 if ($pdo && $selectedSubjectId) {
     $st = $pdo->prepare('SELECT s.*, c.label AS class_label FROM subjects s JOIN classes c ON c.id=s.class_id WHERE s.id=?');
     $st->execute([$selectedSubjectId]); $subject = $st->fetch() ?: null;
     if ($subject) {
         $st = $pdo->prepare('SELECT * FROM chapters WHERE subject_id=? ORDER BY sort_order, number');
         $st->execute([$selectedSubjectId]); $chapters = $st->fetchAll();
+        // Subject ke kul (active) sawal, type-wise — Step 1 mein dikhte hain.
+        $st = $pdo->prepare('SELECT q.type, COUNT(*) AS n FROM questions q JOIN chapters ch ON ch.id = q.chapter_id WHERE ch.subject_id = ? AND q.is_active = 1 GROUP BY q.type');
+        $st->execute([$selectedSubjectId]);
+        foreach ($st->fetchAll() as $r) { $qStats[$r['type']] = (int)$r['n']; $qStats['total'] += (int)$r['n']; }
     }
 }
 
@@ -94,6 +98,8 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <?php endforeach; ?>
 </select>
 </form>
+<?php if ($subject): ?><p class="hint subject-qcount"><b><?= count($chapters) ?> chapters · <?= number_format($qStats['total']) ?> sawal</b>
+  (<?= number_format($qStats['mcq']) ?> MCQ · <?= number_format($qStats['short']) ?> short · <?= number_format($qStats['long']) ?> long)</p><?php endif; ?>
 </div>
 <?php if ($subject): ?>
 <form method="post" class="no-print" id="make-form">
@@ -198,6 +204,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <?php if ($paper && $subject): ?>
 <div class="toolbar no-print"><b>Paper tayyar hai</b>
   <button class="btn" onclick="window.print()">Print / Save as PDF</button>
+  <?= paper_code_switch() ?>
   <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('Mera test paper tayyar hai — ' . $subject['class_label'] . ' ' . $subject['name'] . ' (' . $paper['code'] . ')')) ?>">WhatsApp share</a>
   <span class="chat-hint">Naya paper chahiye to upar Generate dobara dabao, sawal badal jayenge.</span>

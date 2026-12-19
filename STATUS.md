@@ -56,6 +56,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   "Hum" column code + DB se verify. Sab se bara farq: data (Physics 9th 186 vs 809 sawal), subjects
   (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format, paper edit mode.
   Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
+- **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -71,6 +72,23 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Gap chhote kaam (WAQAX-GAP 1.7, 2.11, 4.4, 5.3) — verified 19 Dec (automated 22/22 + print + screenshots)
+- **1.7 Subject card test types** (`class.php`): har card par sirf maujood ready test categories +
+  MCQ bank ("Chapter · 2 chapters · Quarter · Half · Full book · MCQ bank"). CSS `.subject-types`.
+- **2.11 Pairing link** (`subject.php`): tabs mein "Pairing Scheme" aur side panel mein "Pairing
+  scheme dekho" → `pairing-scheme.php?class_id=&subject_id=` (scheme na ho to estimated fallback).
+- **4.4 Paper code switch:** `paper_code_switch()` / `paper_code_field()` / `paper_code_from_request()`
+  (`includes/paper.php`); ready test sidebar, make-test + MCQ bank toolbar, past paper view (MCQ extras).
+  JS `paper-fit.js`: `.bp-hide-code` class, localStorage `ts_paper_code`, Word form `show_code`.
+  Screen + print + Word (`download-word.php`, `past-paper-word.php`, docx mein Paper Code chhupta)
+  teeno. Past paper view par switch page reload nahi karta (baqi controls pehle jaise reload).
+- **5.3 Make-test count** (`make-test.php`): Step 1 mein "N chapters · N sawal (MCQ · short · long)".
+- Test: class 9 ke 9 cards, 390px overflow nahi, pairing click → page, count DB se match, switch
+  off/on + reload yaad + print media chhupa + Word docx bina/saath code, make-test aur past paper
+  view, 0 JS errors, koi 500 nahi. Temp data saaf. `sw.js` v45 (CSS + JS). **Koi SQL nahi.**
+- **Umer ke steps:** Ctrl+F5 → Class 9 cards par test types; Physics → "Pairing Scheme" tab; koi
+  ready test → sidebar "Paper code" off → header se code gayab, print mein bhi.
 
 ## Stage 2 automated checks — IP-2.4 se IP-2.9b (18–19 Dec 2026)
 - **IP-2.4 PASS 16/16** (1280 + 390): guest popup → register → wapas `plans.php?go=pro&classes=1,2`
@@ -980,11 +998,15 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 1. Email verification (IP-0.6 → IP-5.2) — `email_verified_at` sirf Google Sign-In set karta hai;
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
-3. Navigation phases B/C/D (IP-0.7 → Stage 6) — faisla pending.
+3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha, abhi bana nahi.
+   Paper edit (sawal swap/delete) is list mein nahi.
+5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).
 (PRD.md "PLANNED" isi list ke mutabiq — 19 Dec IP-3.1.)
 
 ## Pending faislay (Umer ne karne hain — AI ruk kar pooche)
+- **19 Dec ko ho gaye:** half book Pro hi rahega (IP-0.8); Tech + Arts subjects add honge (IP-0.9, Stage 7);
+  Paper Desk (AI chat se paper) nahi (IP-0.10); mobile app jaisa experience haan (IP-0.7, Stage 6).
 - Institute prices final (tajweez: 5 teachers Rs 7,500 early / 12,000 regular;
   15 teachers Rs 15,000 / 25,000, poora session).
 - Referral reward 20% cash commission bana diya hai (Phase 2); percent/min

@@ -102,6 +102,7 @@ include __DIR__ . '/includes/header.php';
         <input type="checkbox" name="bubble" value="1" <?= $bubble ? 'checked' : '' ?>>
         <i></i>
       </label>
+      <?= paper_code_switch('ppv') ?>
       <input type="hidden" name="answer_key" value="0" disabled>
       <input type="hidden" name="bubble" value="0" disabled>
 
@@ -169,6 +170,7 @@ include __DIR__ . '/includes/header.php';
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
           <input type="hidden" name="medium" value="<?= e($medium) ?>">
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <?= paper_code_field() ?>
           <button class="btn ghost ppv-download" type="submit">
             <span class="ppv-pdf-badge ppv-word-badge">DOC</span>
             <span><b>Download Word</b><small>Editable .docx — rozana <?= max(1, (int)setting('word_daily_limit', '5')) ?> files</small></span>
@@ -293,6 +295,7 @@ include __DIR__ . '/includes/header.php';
           <?= csrf_field() ?><input type="hidden" name="id" value="<?= (int)$paper['id'] ?>">
           <input type="hidden" name="medium" value="<?= e($medium) ?>">
           <input type="hidden" name="answer_key" value="<?= $answerKey ? 1 : 0 ?>">
+          <?= paper_code_field() ?>
           <button class="btn ghost small" type="submit">Download Word</button>
         </form>
         <?php elseif ($hasData): ?>

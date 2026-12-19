@@ -77,7 +77,7 @@ $bin = build_paper_docx([
     'longs' => $parts['longs'], 'others' => $parts['others'],
     'total_marks' => $counts['marks'], 'time' => 0, 'medium' => $medium,
     'answer_key' => !empty($_POST['answer_key']),
-    'code' => 'PP-' . (int)$paper['id'],
+    'code' => paper_code_from_request('PP-' . (int)$paper['id']),
 ]);
 if ($bin === null) {
     pp_word_blocked('Word file ban nahi saki. PHP ZipArchive extension check karo (php.ini mein extension=zip), Apache restart karo, phir try karo.');

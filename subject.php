@@ -61,6 +61,7 @@ $testTypes = [
 <div class="tabs">
   <a class="active" href="subject.php?id=<?= (int)$subject['id'] ?>">Tests</a>
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus Division</a>
+  <a href="pairing-scheme.php?class_id=<?= (int)$subject['class_id'] ?>&amp;subject_id=<?= (int)$subject['id'] ?>">Pairing Scheme</a>
   <a href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">MCQ Bank</a>
   <a href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Create your own</a>
   <a href="schedule.php?class_id=<?= (int)$subject['class_id'] ?>">Schedule</a>
@@ -96,7 +97,8 @@ $testTypes = [
     <div class="check-row"><span class="tick">&#10003;</span><span>Institute ke naam/logo ke saath A4 print</span></div>
     <div class="check-row"><span class="tick">&#10003;</span><span>Syllabus division — quarter / half / full</span></div>
     <p style="margin-top:14px"><span class="badge free">2 chapters free</span> <?php if ($hasPro): ?><span class="badge pro">Pro active</span><?php else: ?><span class="badge lock">Baaki Pro</span><?php endif; ?></p>
-    <p><a class="btn ghost small" href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus dekho</a></p>
+    <p><a class="btn ghost small" href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>">Syllabus dekho</a>
+      <a class="btn ghost small" href="pairing-scheme.php?class_id=<?= (int)$subject['class_id'] ?>&amp;subject_id=<?= (int)$subject['id'] ?>">Pairing scheme dekho</a></p>
   </div>
 </div>
 

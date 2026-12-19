@@ -23,7 +23,10 @@
 | [ ] IP-0.4 | Site ka final naam | IP-3.3 |
 | [ ] IP-0.5 | Live hosting kab aur kahan (PHP/MariaDB versions TRD.md se milane hain) | Stage 4 |
 | [ ] IP-0.6 | Email verification abhi chahiye ya live ke baad? (Turnstile code ban chuka, sirf keys) | Stage 5 |
-| [ ] IP-0.7 | Nav phases B/C/D (modal system, paper edit, skeletons) chahiye ya nahi | Stage 6 |
+| [x] IP-0.7 | Mobile app-jaisa experience — **haan** (Umer, 19 Dec 2026): naya Stage 6 list. Paper edit (purana Phase C) is list mein nahi — abhi PLANNED nahi | Stage 6 |
+| [x] IP-0.8 | Half book ka pehla half Free? — **nahi**, half book poora Pro rahega (Umer, 19 Dec 2026) | koi kaam nahi |
+| [x] IP-0.9 | 9th/10th ke Tech + Arts subjects (~37) add karne hain? — **haan** (Umer, 19 Dec 2026) | Stage 7 |
+| [x] IP-0.10 | "Paper Desk" (chat se paper, AI kharcha) chahiye? — **nahi** (Umer, 19 Dec 2026) | koi kaam nahi |
 
 ## Stage 1 — Repo saaf (chhote, safe kaam)
 
@@ -87,9 +90,40 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [ ] **IP-5.1 Email bhejna** — live server ka mail setup (`mail_from`), forgot-password ka asal email test.
 - [ ] **IP-5.2 Email verification** — register par token, `email_verified_at` set; nayi table `update-email-verify.sql` (idempotent).
 
-## Stage 6 — Nav phases (IP-0.7 ke baad, sirf agar haan)
+## Stage 6 — Mobile app jaisa experience (Umer ki list, 19 Dec 2026)
 
-- [ ] **IP-6.1 B: modal system** · [ ] **IP-6.2 C: paper edit (swap/delete)** — Pro sawal browser ko pehle se mat bhejo (AGENTS rule) · [ ] **IP-6.3 D: skeletons**
+> Har task alag phase: build → automated test (headless Edge 390 + 1280, light/dark) → STATUS →
+> Umer confirm → agla. Server-side entitlement wahi rahega; Pro sawal browser ko pehle se nahi jayenge.
+> Har CSS/JS change par `sw.js` CACHE_VERSION barhao. Print paper style kabhi na toote.
+
+| Task | Kya hoga | Abhi (19 Dec) |
+|## Stage 7 — 9th/10th Tech + Arts subjects (IP-0.9 haan, 19 Dec 2026)
+
+> Naam/list board ke official syllabus se, kisi site se copy nahi. Data (sawal) wala kaam Umer ne
+> baad mein rakha hai — is liye pehle structure, phir chapters, sawal sab se aakhir mein.
+
+- [ ] **IP-7.1 Subject groups** — 9th/10th par Compulsory / Science / Tech / Arts groups (DB column ya
+  mapping, idempotent `database/update-subject-groups.sql`), class page par group-wise subjects.
+- [ ] **IP-7.2 Subjects add** — Tech aur Arts subjects (9th ~19, 10th ~18) official naamon ke saath;
+  jin subjects ke chapters/sawal nahi unpar "sawal pending" (abhi bhi ye label hai), koi fake data nahi.
+- [ ] **IP-7.3 Chapters** — har naye subject ke chapters board syllabus se (Umer/teacher list de ya
+  verify kare).
+- [ ] **IP-7.4 Sawal + ready tests** — data wala kaam (Umer ne baad mein rakha).
+- Note: schedule ke groups (WAQAX-GAP 6.2/6.3) IP-7.1 ke baad.
+
+---|---|---|
+| [ ] IP-6.1 | Phone par neeche tab bar: Home · Classes · Apna test · Dashboard | nahi hai |
+| [ ] IP-6.2 | Bina refresh navigation baqi saare pages par bhi (Make Test, MCQ Bank, Past Papers, Dashboard…) | 7 pages par hai (`nav.js` NAV_PAGES); jin pages ke `<main>` mein script hai woh abhi bahar |
+| [ ] IP-6.3 | Skeleton loading: tap par khaali safed screen kabhi nahi | nahi hai |
+| [ ] IP-6.4 | Saare popups neeche se slide hon, swipe down se band | popups center modal hain (plans, past papers, pairing, past paper view) |
+| [ ] IP-6.5 | Android Back button pehle popup band kare, page na chhode | nahi (sirf nav.js ka popstate) |
+| [ ] IP-6.6 | Aage/peeche jaane par slide animation | fade (View Transitions) hai, direction-wise slide nahi |
+| [ ] IP-6.7 | Paper page par phone mein neeche PDF · Word · Options bar | nahi (sidebar/toolbar upar) |
+| [ ] IP-6.8 | Har tap par foran press effect, koi delay nahi | kuch buttons par `:active` hai, sab par nahi |
+| [ ] IP-6.9 | Install karne par app jaisa: icon ke shortcuts, browser bar nahi | `display: standalone` hai; shortcuts nahi |
+| [ ] IP-6.10 | Offline mein bhi pichle khule pages dikhen (sirf public pages) | sirf `offline.html`; dhyan: logged-in naam/Pro content wala HTML cache na ho, logout par saaf |
+| [ ] IP-6.11 | Speed: Lighthouse mobile 90+ | naapa nahi |
+| [ ] IP-6.12 | Umer asli phone (Android + iPhone) par test kare | sirf insaan |
 
 ---
 

@@ -157,6 +157,7 @@ if ($questions && $canPersist) {
   <div class="switch-row"><span>Answer key dikhao</span>
     <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="location.href='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?>'+(this.checked?'&answer_key=1':'')"><i></i></label>
   </div>
+  <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
   <button class="btn red" type="button" onclick="window.print()">Print / Save as PDF</button>
   <?php if ($questions): ?><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?><?php endif; ?>
