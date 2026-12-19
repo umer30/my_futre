@@ -100,6 +100,9 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Swipe down (`assets/js/sheet.js`): 30% height (max 140px) ya flick (>0.55px/ms aakhri 120ms, >40px)
   par band (.2s), warna .28s wapas. Band = backdrop click, is liye naya popup bhi yahi pattern rakhe:
   backdrop par click se band, aur card selector `sheet.js` ki `CARDS` list mein.
+- Back button (IP-6.5): khula popup/menu = ek history entry. Back pehle "wapas" step button (`STEP_BACK`
+  list: `#pp-back`, `#pairing-back`, `.modal-back-link[data-back]`), warna band. Naya popup: backdrop
+  selector `LAYERS` mein, aur steps hon to unka wapas button `STEP_BACK` mein.
 
 ## Components
 - **Header:** sticky white, 72px, halki bottom border. Left logo lockup

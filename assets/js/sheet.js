@@ -104,4 +104,88 @@
   }
   document.addEventListener('touchend', end, { passive: true });
   document.addEventListener('touchcancel', end, { passive: true });
+
+  // ---- Back button (IP-6.5): popup / phone menu khula ho to Back pehle use band kare ----
+  // Popup khulte hi usi URL ki ek history entry ({tsSheet:1}). Back = pehle pichla step (jahan
+  // "wapas" button ho), warna band. X / swipe / Escape se band ho to woh entry chupke se hatao.
+  // nav.js apne popstate se pehle TSSheet.onPop() poochta hai.
+  var LAYERS = '.modal-backdrop, .pairing-backdrop, .pairing-dl-backdrop';
+  var STEP_BACK = '#pp-back, #pairing-back, .modal-back-link[data-back]';
+  var layer = null, skipPop = 0;
+  var reuse = !!(history.state && history.state.tsSheet); // reload ke baad pichli sheet entry dobara istemal
+  function isLayer(el) { return el.id === 'site-nav' || (el.matches && el.matches(LAYERS)); }
+  function isOpen(el) {
+    if (!el || !el.isConnected) return false;
+    if (el.id === 'site-nav') return el.classList.contains('open');
+    return !el.hidden && !el.classList.contains('is-closing');
+  }
+  function sheetEntry() { return !!(history.state && history.state.tsSheet); }
+  function arm(el) {
+    layer = el;
+    if (reuse && sheetEntry()) { reuse = false; return; }
+    reuse = false;
+    history.pushState({ tsSheet: 1, y: window.scrollY }, '');
+  }
+  function closeLayer(el) {
+    if (el.id === 'site-nav') {
+      var t = document.querySelector('.nav-toggle');
+      if (t) t.click(); else el.classList.remove('open');
+    } else {
+      el.click(); // page ka apna backdrop-click close
+    }
+  }
+  new MutationObserver(function (muts) {
+    muts.forEach(function (m) {
+      var el = m.target;
+      if (!isLayer(el)) return;
+      if (isOpen(el)) { if (!layer) arm(el); }
+      else if (layer === el) {
+        layer = null;
+        if (sheetEntry()) { skipPop++; history.back(); }
+      }
+    });
+  }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
+  // Jo popup is script se pehle khul chuka (plans ?go=pro)
+  Array.prototype.forEach.call(document.querySelectorAll(LAYERS), function (el) { if (!layer && isOpen(el)) arm(el); });
+
+  function handlePop(e) {
+    if (skipPop > 0) { skipPop--; return true; } // hamara apna history.back()
+    if (layer && isOpen(layer)) {
+      var el = layer;
+      layer = null;
+      var step = el.id === 'site-nav' ? null : Array.prototype.filter.call(el.querySelectorAll(STEP_BACK), function (b) { return b.offsetParent !== null; })[0];
+      if (step) {
+        step.click();
+        if (isOpen(el)) { layer = el; history.pushState({ tsSheet: 1, y: window.scrollY }, ''); } // abhi khula: agla Back phir
+      } else {
+        closeLayer(el);
+      }
+      return true;
+    }
+    layer = null;
+    // Forward se kisi band popup ki purani entry par aa gaye: chupke se wapas
+    if (e.state && e.state.tsSheet) { skipPop++; history.back(); return true; }
+    return false;
+  }
+  function onPop(e) {
+    if (!('__tsSheet' in e)) e.__tsSheet = handlePop(e);
+    return e.__tsSheet;
+  }
+  window.TSSheet = { onPop: onPop };
+  window.addEventListener('popstate', function (e) { onPop(e); }); // nav.js na ho tab bhi
+
+  // Bina refresh naya page: purana popup DOM se nikal gaya
+  document.addEventListener('ts:page', function () { layer = null; });
+
+  // Popup/menu ke andar ka link jo poora reload karega: sheet entry ko replace karo, taake
+  // naye page se Back seedha pichle page par aaye (do dafa Back nahi). nav.js wale links woh khud karta hai.
+  document.addEventListener('click', function (e) {
+    if (!layer || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !layer.contains(a) || (a.target && a.target !== '_self') || a.hasAttribute('download') || !sheetEntry()) return;
+    var url = new URL(a.href, location.href);
+    if (url.origin !== location.origin) return;
+    e.preventDefault();
+    location.replace(url.href);
+  });
 })();
