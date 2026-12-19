@@ -75,6 +75,10 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   `view-transition-name` sirf transition ke dauran (warna `<main>` stacking context ban kar modals dabata).
 - Load 120ms se lamba ho to upar 3px blue progress line. Reduced motion par koi animation nahi.
 - Kisi link ko normal reload chahiye to `data-no-nav` lagao.
+- Naye `<main>` ki `<script>` swap ke baad chalti hain; page script ke document/window listeners agle swap par
+  hat jate hain. Page script mein timer loop ho to `el.isConnected` check karke rukna. Top-level `const`/`let`
+  page scripts mein mat likho (dobara visit par redeclare error) — `var`/IIFE use karo.
+- Bahar (normal reload): login/register/forgot/reset, checkout, support, Word download, admin.
 
 ## Offer + popup motion (plans.php)
 - Popup: backdrop `rgba(7,17,36,.58)` + 4px blur, 0.18s fade; card 0.28s slide-up (22px, ease-out-expo);

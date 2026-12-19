@@ -1,5 +1,5 @@
 // Bina refresh navigation (Phase A, Dec 2026).
-// Andar ke links (allowlist pages) par poora page reload karne ki bajaye server se wahi PHP page
+// Andar ke links (allowlist pages, IP-6.2 se zyada tar public pages) par poora reload karne ki bajaye server se wahi PHP page
 // fetch karta hai aur sirf <main> + header nav badalta hai. History/back button, scroll,
 // prefetch aur animated transition ke saath. Kuch bhi ghalat ho to normal navigation (fallback).
 // Server/PHP logic, entitlement checks waghaira bilkul waise hi rehte hain.
@@ -9,10 +9,14 @@
   var main = document.querySelector('main.wrap');
   if (!main) return;
 
-  // Sirf yeh pages bina refresh khulte hain (inke <main> mein koi script nahi).
-  var NAV_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'ready-test.php', 'syllabus.php', 'policy.php'];
-  // Prefetch sirf side-effect free pages ka (ready-test.php paper record banata hai, is liye nahi).
-  var PREFETCH_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php'];
+  // Yeh pages bina refresh khulte hain. Jin ke <main> mein script hai, woh swap ke baad tarteeb se
+  // chalte hain (IP-6.2). Login/register/checkout/support/downloads hamesha normal reload.
+  var NAV_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'ready-test.php', 'syllabus.php', 'policy.php',
+    'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
+    'past-paper-view.php', 'pairing-scheme.php', 'plans.php', 'referral.php', 'dashboard.php'];
+  // Prefetch sirf side-effect free GET pages ka (ready-test.php paper record banata hai, is liye nahi).
+  var PREFETCH_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
+    'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php', 'pairing-scheme.php'];
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cache = new Map(); // url -> {t, p}
   var CACHE_MS = 20000;
@@ -63,15 +67,54 @@
 
   function clearName() { if (main) main.style.viewTransitionName = ''; }
 
+  // Page scripts (IP-6.2): DOMParser wale <script> chalte nahi, is liye naye bana kar tarteeb se
+  // chalao (bahar wali file load hone ke baad agla). Unke document/window listeners record hote
+  // hain aur agle page par hata diye jate hain, taake dobara aane par double na lagen.
+  var pageListeners = [], tracking = 0, protoAdd = EventTarget.prototype.addEventListener;
+  function trackedAdd(target) {
+    return function (type, fn, opts) { pageListeners.push([target, type, fn, opts]); return protoAdd.call(target, type, fn, opts); };
+  }
+  function startTrack() { if (tracking++) return; document.addEventListener = trackedAdd(document); window.addEventListener = trackedAdd(window); }
+  function stopTrack() { if (--tracking) return; delete document.addEventListener; delete window.addEventListener; }
+  function cleanupPage() {
+    pageListeners.forEach(function (l) { l[0].removeEventListener(l[1], l[2], l[3]); });
+    pageListeners = [];
+  }
+  function runScripts(root) {
+    var list = Array.prototype.slice.call(root.querySelectorAll('script'));
+    (function next() {
+      var old = list.shift();
+      if (!old) return;
+      var s = document.createElement('script');
+      for (var i = 0; i < old.attributes.length; i++) {
+        var at = old.attributes[i];
+        if (at.name !== 'defer' && at.name !== 'async') s.setAttribute(at.name, at.value);
+      }
+      if (old.src) {
+        s.async = false;
+        var done = function () { stopTrack(); next(); };
+        s.onload = done; s.onerror = done;
+        startTrack(); old.replaceWith(s);
+      } else {
+        s.textContent = old.textContent;
+        startTrack();
+        try { old.replaceWith(s); } finally { stopTrack(); }
+        next();
+      }
+    })();
+  }
+
   function swap(doc, url, push, scrollY) {
     var nextMain = doc.querySelector('main.wrap');
-    if (!nextMain || nextMain.querySelector('script')) return false;
+    if (!nextMain) return false;
     var nextNav = doc.getElementById('site-nav');
     var curNav = document.getElementById('site-nav');
     var nextAnn = doc.querySelector('.announce');
     var curAnn = document.querySelector('.announce');
 
     var apply = function () {
+      cleanupPage();
+      document.body.style.overflow = ''; // pichle page ka khula popup body scroll band chhor sakta hai
       main.replaceWith(nextMain);
       main = nextMain;
       if (nextNav && curNav) { curNav.innerHTML = nextNav.innerHTML; curNav.classList.remove('open'); }
@@ -90,6 +133,7 @@
       else window.scrollTo(0, 0);
       var h = main.querySelector('h1');
       if (h && !target && typeof scrollY !== 'number') { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+      runScripts(main);
       document.dispatchEvent(new CustomEvent('ts:page', { detail: { url: url.href } }));
     };
 

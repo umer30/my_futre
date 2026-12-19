@@ -113,7 +113,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 
 ---|---|---|
 | [x] IP-6.1 | Phone par neeche tab bar: Home · Classes · Apna test · Dashboard | **done 19 Dec** (automated 21/21, sw v46) — Umer confirm pending |
-| [ ] IP-6.2 | Bina refresh navigation baqi saare pages par bhi (Make Test, MCQ Bank, Past Papers, Dashboard…) | 7 pages par hai (`nav.js` NAV_PAGES); jin pages ke `<main>` mein script hai woh abhi bahar |
+| [x] IP-6.2 | Bina refresh navigation baqi saare pages par bhi (Make Test, MCQ Bank, Past Papers, Dashboard…) | **done 19 Dec** — 19 pages; `<main>` scripts swap ke baad chalti, listeners saaf (automated 28/29, sw v47) — Umer confirm pending |
 | [ ] IP-6.3 | Skeleton loading: tap par khaali safed screen kabhi nahi | nahi hai |
 | [ ] IP-6.4 | Saare popups neeche se slide hon, swipe down se band | popups center modal hain (plans, past papers, pairing, past paper view) |
 | [ ] IP-6.5 | Android Back button pehle popup band kare, page na chhode | nahi (sirf nav.js ka popstate) |

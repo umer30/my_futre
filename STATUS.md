@@ -58,6 +58,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
 - **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
 - **IP-6.1 phone tab bar (19 Dec) done** — tafseel neeche "Phone tab bar" section. sw v46. Koi SQL nahi.
+- **IP-6.2 bina refresh baqi pages (19 Dec) done** — tafseel neeche "Bina refresh baqi pages" section. sw v47. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -73,6 +74,25 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Bina refresh baqi pages (IP-6.2) — verified 19 Dec (automated 28/29, 1280 + 390, student + guest)
+- `nav.js` ab in pages par bhi bina reload: schedule, e-sheet, bundles, institute, make-test, mcq-bank,
+  past-papers, past-paper-view, pairing-scheme, plans, referral, dashboard (pehle 7 pages thay).
+- Naye page ke `<main>` ki scripts swap ke baad tarteeb se chalti hain (external `src` pehle load, phir
+  inline). Page script ke `document`/`window` listeners yaad rakhe jate hain aur agle swap par hata
+  diye jate hain (Escape/keydown double nahi hota). Swap par `body` ka scroll-lock bhi khul jata hai.
+  `plans.php` countdown page chhorne par ruk jata hai (`isConnected` check).
+- Normal reload hi rehte hain: login, register, forgot, reset, checkout, support (chat polling),
+  Word download pages, admin. Har POST form (paper generate, payment) normal submit hota hai.
+- Test: 12 pages bina reload; make-test mode buttons + subject badalna (count 162 sawal); MCQ bank mode;
+  past papers popup + Escape, 3 visits ke baad bhi keydown listeners 2 hi; past paper view par
+  `print-flow.js` load; pairing class card; plans `go=pro` popup khud khula + class tick, Back par scroll
+  lock khula; dashboard tabs; Back/Forward; support/checkout/login normal reload; guest dashboard →
+  login; 390 tab bar; 0 JS errors, koi 500 nahi. Ek fail test ki apni ghalti (institute heading ka
+  lafz), page theek khula. Countdown tick is test mein nahi dekha (abhi offer set nahi).
+- Files: `assets/js/nav.js`, `plans.php`, `sw.js` v47, `DESIGN.md`. **Koi SQL nahi.**
+- **Umer ke steps:** Ctrl+F5 → footer/tab bar se Make Test, MCQ Bank, Past Papers, Pairing, Plans,
+  Dashboard kholo — page safed flash ke baghair badle, aur har page ke buttons/popup kaam karein.
 
 ## Phone tab bar (IP-6.1) — verified 19 Dec (automated 21/21 + screenshots, 390/760/761/1280, light + dark)
 - Sirf ≤760px par neeche fixed: **Home · Classes · Apna test · Dashboard** (guest par "Log in").
@@ -1012,7 +1032,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 1. Email verification (IP-0.6 → IP-5.2) — `email_verified_at` sirf Google Sign-In set karta hai;
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
-3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha, abhi bana nahi.
+3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
+   IP-6.2 ban gaye, IP-6.3 se 6.12 abhi bane nahi.
    Paper edit (sawal swap/delete) is list mein nahi.
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).

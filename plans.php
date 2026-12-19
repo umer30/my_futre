@@ -395,6 +395,7 @@ include __DIR__ . '/includes/header.php';
     var WEEK = 7 * 86400 * 1000;
     var pad = function (n) { return (n < 10 ? '0' : '') + n; };
     var tick = function () {
+      if (!cds[0].isConnected) return; // bina refresh doosre page par chale gaye: loop band
       var now = Date.now(), live = false;
       cds.forEach(function (cd) {
         var diff = parseInt(cd.getAttribute('data-ends'), 10) * 1000 - now;
