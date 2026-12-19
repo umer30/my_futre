@@ -49,6 +49,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Admin CRUD (19 Dec) verified** — tafseel "Stage 2 automated checks" ke aakhir mein. 2 asal bug theek:
   Chapters duplicate number ab error deta hai (pehle purana chapter overwrite hota tha), aur
   classes.php par Logout ab kaam karta hai (`admin-ajax.js`, sw v44). Koi SQL nahi.
+- **Go Pro preselect 5 jaghen (19 Dec) verified** — koi bug nahi, koi code change nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -147,6 +148,14 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `action` doosre page ka ho woh normal submit hota hai; class AJAX add/delete waise hi. sw v44.
 - Note: is test ne local `DEMO20` coupon (unused) delete kar diya tha (test ki ghalti) —
   `update-coupons.sql` wali same values se wapas daal diya (id nayi).
+- **Go Pro preselect 5 jaghen (19 Dec 2026) — 22/22 PASS, koi fix nahi:** temp past papers (1st Year
+  Pro + Class 10 free), 2nd Year pairing scheme aur free student, baad mein saaf. Past-paper view:
+  Pro paper ke 7 aur free paper ke 4 Go Pro/Word links apni class par; past papers popup footer
+  class chunne par badalta hai. Bundles: 36 subject cards ka "Word (Pro)" apni class par, locked
+  preview aur Word blocked page bhi. Pairing: 3 links class 4, popup mein class badlo to footer
+  link badle. Ready test "Download Word (Pro)" class 4. Blocked pages: `past-paper-word.php` aur
+  `download-word.php` (free user) us paper ki class par; class maloom na ho to generic Go Pro.
+  Har jagah click → plans popup khula aur **sirf wohi class tick** (student + guest). 0 JS errors.
 
 ## Vite / Tailwind / Vue removal — sirf files delete (18 Dec 2026)
 - Deleted: `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
@@ -1009,7 +1018,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
   locked chapter par Go Pro: popup khula aur 9th select hona chahiye.
   Guest account se bhi yehi flow check karo.
 
-## Go Pro preselect baqi 5 jaghen — pushed `9bda982`; in 5 jaghon ka alag click-test nahi hua
+## Go Pro preselect baqi 5 jaghen — verified 19 Dec (Go Pro preselect E2E, free student + guest)
 - Audit ki baqi 5 jaghen bhi `go_pro_url(class_id)` deep link par hain:
   past-paper view (saaray Go Pro/Word/PDF buttons), complete file bundle
   (Word button, locked preview, blocked page), pairing scheme (buttons +
@@ -1088,8 +1097,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
    asal JazzCash/Easypaisa payment → admin approve, asal printer par print, PWA install (live HTTPS).
 3. ~~Admin form actions~~ — **done 19 Dec** (automated, upar "Admin CRUD automated"). Umer chahe to
    ek dafa Chapters mein maujood number de kar error dekh le aur classes.php se Logout kar ke dekh le.
-4. Go Pro preselect wali 5 jaghen (past paper view, bundle, pairing, Word button, blocked pages)
-   — click karke popup mein wohi class (Claude bhi chala sakta hai).
+4. ~~Go Pro preselect 5 jaghen~~ — **done 19 Dec** (automated, upar "Go Pro preselect 5 jaghen").
 5. Urdu/Tarjuma/Islamiyat sawal ka human spot-review (MCQ + subjective).
 6. Faislay: institute prices, referral % final, site ka naam, live hosting kab, backups,
    `X-Powered-By` header chhupana, orange "Go Pro" button contrast (2.8).
