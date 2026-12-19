@@ -59,6 +59,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
 - **IP-6.1 phone tab bar (19 Dec) done** — tafseel neeche "Phone tab bar" section. sw v46. Koi SQL nahi.
 - **IP-6.2 bina refresh baqi pages (19 Dec) done** — tafseel neeche "Bina refresh baqi pages" section. sw v47. Koi SQL nahi.
+- **IP-6.3 skeleton loading (19 Dec) done** — tafseel neeche "Skeleton loading" section. sw v48. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -74,6 +75,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Skeleton loading (IP-6.3) — verified 19 Dec (automated 17/17, dheema network 1.2–1.5s, 1280 + 390, light + dark)
+- Bina refresh page aane mein 200ms se zyada lagay to purana page hat kar agle page ki shakal ka
+  khaaka (shimmer) aata hai: **cards** (home, class, subject, tests, dashboard waghaira), **paper**
+  (ready test, past paper view, MCQ bank), **text** (syllabus, policy, schedule, e-sheet). Tez load
+  par kuch nahi dikhta (jhapak nahi); dikh jaye to kam az kam 250ms. `main` par `aria-busy`.
+- Back par bhi skeleton, phir purani scroll jagah; do links jaldi dabao to aakhri page; redirect
+  (guest → login) par skeleton phir normal reload; Back-forward cache se wapas page par skeleton
+  atka nahi rehta. Reduced motion par shimmer band, print mein hidden.
+- Normal reload wale pages (login, checkout, support) aur POST forms (paper generate, Word) par
+  skeleton nahi — wahan browser purana page dikhata rehta hai jab tak naya na aaye.
+- Files: `assets/js/nav.js`, `assets/css/style.css`, `sw.js` v48, `DESIGN.md`. **Koi SQL nahi.**
+- **Umer ke steps:** Ctrl+F5 → Chrome DevTools > Network > "Slow 4G" → Home se class card,
+  MCQ Bank, Syllabus dabao — khaali screen ki jagah khaaka dikhe, phir page.
 
 ## Bina refresh baqi pages (IP-6.2) — verified 19 Dec (automated 28/29, 1280 + 390, student + guest)
 - `nav.js` ab in pages par bhi bina reload: schedule, e-sheet, bundles, institute, make-test, mcq-bank,
@@ -1033,7 +1048,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
-   IP-6.2 ban gaye, IP-6.3 se 6.12 abhi bane nahi.
+   IP-6.2, IP-6.3 ban gaye, IP-6.4 se 6.12 abhi bane nahi.
    Paper edit (sawal swap/delete) is list mein nahi.
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).

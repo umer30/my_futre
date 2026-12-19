@@ -1571,3 +1571,25 @@ html[data-theme="dark"] .offer-tag.last-day{color:#FCA5A5}
  html[data-theme="dark"] .tabbar a[aria-current="page"]{color:#3B9CFF}
 }
 @media print{.tabbar,.tabbar-spacer{display:none!important}}
+/* Skeleton loading (IP-6.3): bina refresh load 200ms se lamba ho to agle page ka khaaka */
+main.ts-loading>:not(.ts-skel){display:none!important}
+.ts-skel{--sk-base:#DAE4F0;--sk-hi:#F0F5FA;padding:6px 0 48px;animation:tsIn .2s cubic-bezier(.16,1,.3,1) both}
+html[data-theme="dark"] .ts-skel{--sk-base:#132740;--sk-hi:#1D3758}
+.ts-skel .sk{display:block;border-radius:8px;background:linear-gradient(100deg,var(--sk-base) 30%,var(--sk-hi) 50%,var(--sk-base) 70%);background-size:300% 100%;animation:skShine 1.4s linear infinite}
+@keyframes skShine{from{background-position:100% 0}to{background-position:0 0}}
+.sk-head{max-width:660px;margin:10px 0 28px}
+.ts-skel .sk-eyebrow{width:112px;height:12px;margin-bottom:16px;border-radius:99px}
+.ts-skel .sk-title{width:62%;height:36px;margin-bottom:18px;border-radius:10px}
+.ts-skel .sk-line{width:100%;height:13px;margin-bottom:11px}
+.ts-skel .sk-short{width:58%}
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.sk-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow-sm);min-height:104px}
+.ts-skel .sk-icon{width:44px;height:44px;border-radius:12px;margin-bottom:16px}
+.sk-paper{max-width:794px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px 38px;box-shadow:var(--shadow-sm)}
+.ts-skel .sk-center{width:46%;margin-left:auto;margin-right:auto}
+.ts-skel .sk-center.sk-short{width:30%}
+.sk-rule{height:1px;background:var(--line);margin:20px 0 24px}
+.sk-text{max-width:720px}
+@media(max-width:640px){.ts-skel .sk-title{width:86%;height:28px}.sk-grid{grid-template-columns:1fr;gap:12px}.sk-card{min-height:88px;padding:16px}.sk-paper{padding:22px 18px}}
+@media (prefers-reduced-motion:reduce){.ts-skel,.ts-skel .sk{animation:none}}
+@media print{.ts-skel{display:none!important}}

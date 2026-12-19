@@ -79,6 +79,9 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
   hat jate hain. Page script mein timer loop ho to `el.isConnected` check karke rukna. Top-level `const`/`let`
   page scripts mein mat likho (dobara visit par redeclare error) — `var`/IIFE use karo.
 - Bahar (normal reload): login/register/forgot/reset, checkout, support, Word download, admin.
+- Skeleton: load 200ms se lamba ho to `main` ke bachche chhup kar `.ts-skel` (cards / paper / text) aata hai —
+  `--card` + `--line` cards, shimmer `#DAE4F0→#F0F5FA` (dark `#132740→#1D3758`) 1.4s linear; min 250ms dikhe.
+  Naya page type ho to `nav.js` ki `SKEL_PAPER` / `SKEL_TEXT` list mein daalo (baqi sab cards).
 
 ## Offer + popup motion (plans.php)
 - Popup: backdrop `rgba(7,17,36,.58)` + 4px blur, 0.18s fade; card 0.28s slide-up (22px, ease-out-expo);

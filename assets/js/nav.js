@@ -65,6 +65,60 @@
   function barStart() { clearTimeout(barTimer); barTimer = setTimeout(function () { bar.classList.add('on'); }, 120); }
   function barDone() { clearTimeout(barTimer); bar.classList.remove('on'); }
 
+  // Skeleton (IP-6.3): load 200ms se lamba ho to purana page hata kar agle page ki shakal ka
+  // khaaka (cards / paper / text) dikhao — tap ke baad kabhi khaali ya jama hua screen nahi.
+  var SKEL_PAPER = ['ready-test.php', 'past-paper-view.php', 'mcq-bank.php'];
+  var SKEL_TEXT = ['policy.php', 'syllabus.php', 'schedule.php', 'e-sheet.php'];
+  var skelTimer = 0, skelShownAt = 0;
+  function skelKind(url) {
+    var p = pageOf(url);
+    return SKEL_PAPER.indexOf(p) !== -1 ? 'paper' : SKEL_TEXT.indexOf(p) !== -1 ? 'text' : 'cards';
+  }
+  function skelHTML(kind) {
+    var i, h = '<div class="sk-head"><i class="sk sk-eyebrow"></i><i class="sk sk-title"></i><i class="sk sk-line"></i><i class="sk sk-line sk-short"></i></div>';
+    if (kind === 'cards') {
+      h += '<div class="sk-grid">';
+      for (i = 0; i < 6; i++) h += '<div class="sk-card"><i class="sk sk-icon"></i><i class="sk sk-line"></i><i class="sk sk-line sk-short"></i></div>';
+      h += '</div>';
+    } else if (kind === 'paper') {
+      h += '<div class="sk-paper"><i class="sk sk-line sk-center"></i><i class="sk sk-line sk-center sk-short"></i><div class="sk-rule"></div>';
+      for (i = 0; i < 7; i++) h += '<i class="sk sk-line' + (i % 3 === 2 ? ' sk-short' : '') + '"></i>';
+      h += '</div>';
+    } else {
+      h += '<div class="sk-text">';
+      for (i = 0; i < 8; i++) h += '<i class="sk sk-line' + (i % 4 === 3 ? ' sk-short' : '') + '"></i>';
+      h += '</div>';
+    }
+    return h;
+  }
+  function skelStart(url, keepScroll) {
+    clearTimeout(skelTimer);
+    skelTimer = setTimeout(function () {
+      if (main.classList.contains('ts-loading')) return;
+      var s = document.createElement('div');
+      s.className = 'ts-skel ts-skel-' + skelKind(url);
+      s.setAttribute('aria-hidden', 'true');
+      s.innerHTML = skelHTML(skelKind(url));
+      main.appendChild(s);
+      main.classList.add('ts-loading');
+      main.setAttribute('aria-busy', 'true');
+      skelShownAt = Date.now();
+      if (!keepScroll) window.scrollTo(0, 0);
+    }, 200);
+  }
+  function skelStop() {
+    clearTimeout(skelTimer);
+    var s = main.querySelector(':scope > .ts-skel');
+    if (s) s.remove();
+    main.classList.remove('ts-loading');
+    main.removeAttribute('aria-busy');
+  }
+  // Skeleton dikh gaya ho to kam az kam 250ms rehne do (warna jhapak).
+  function skelHold() {
+    var wait = main.classList.contains('ts-loading') ? 250 - (Date.now() - skelShownAt) : 0;
+    return wait > 0 ? new Promise(function (r) { setTimeout(r, wait); }) : Promise.resolve();
+  }
+
   function clearName() { if (main) main.style.viewTransitionName = ''; }
 
   // Page scripts (IP-6.2): DOMParser wale <script> chalte nahi, is liye naye bana kar tarteeb se
@@ -157,8 +211,12 @@
     active = ticket;
     if (push) history.replaceState({ tsNav: 1, y: window.scrollY }, '');
     barStart();
+    skelStart(url, typeof scrollY === 'number');
     getPage(url.href).then(function (r) {
       if (ticket.cancelled) return;
+      return skelHold().then(function () { return r; });
+    }).then(function (r) {
+      if (!r || ticket.cancelled) return;
       var finalUrl = new URL(r.url || url.href);
       // Redirect (login, ijazat nahi, waghaira) ya allowlist se bahar: normal navigation.
       if (r.redirected && !eligible(finalUrl, NAV_PAGES)) { hard(finalUrl.href); return; }
@@ -168,7 +226,7 @@
     }).catch(function () {
       if (!ticket.cancelled) hard(url.href);
     }).then(function () {
-      if (active === ticket) { active = null; barDone(); }
+      if (active === ticket) { active = null; barDone(); clearTimeout(skelTimer); }
     });
   }
 
@@ -219,6 +277,8 @@
     if (!eligible(url, NAV_PAGES)) { location.reload(); return; }
     go(url, false, e.state.y || 0);
   });
+  // Back-forward cache se wapas aaya page skeleton/progress line ke saath na reh jaye.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { skelStop(); barDone(); } });
   window.addEventListener('pagehide', function () {
     try { history.replaceState({ tsNav: 1, y: window.scrollY }, ''); } catch (err) {}
   });
