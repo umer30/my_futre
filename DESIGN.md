@@ -103,6 +103,10 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Swipe down (`assets/js/sheet.js`): 30% height (max 140px) ya flick (>0.55px/ms aakhri 120ms, >40px)
   par band (.2s), warna .28s wapas. Band = backdrop click, is liye naya popup bhi yahi pattern rakhe:
   backdrop par click se band, aur card selector `sheet.js` ki `CARDS` list mein.
+- Press (IP-6.8): `sheet.js` `[data-pressed]` = `sm` (`scale:.96`), `lg` (>320px chaura, `.985`), `text`
+  (inline link, opacity .6); `.btn`/paper bar/mode button par `brightness(.93)`. `scale` property hai,
+  `transform` nahi (maujooda transform na toote). Touch par ~35ms rAF intezar; release ≥90ms baad.
+  Kisi cheez par press na chahiye to woh link/button/label na ho, ya disabled ho.
 - Paper bar (IP-6.7, ≤760px): fixed neeche, `--header-bg`, 3 barabar buttons (52px, radius 14, pale/blue;
   PDF solid blue), safe-area padding; is page par tab bar chhupta (`body:has(#paperbar)`). Options =
   `#paper-opts` wrapper (desktop `display:contents`) phone par bottom sheet + "Paper options / Done" head.

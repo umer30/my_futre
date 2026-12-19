@@ -1641,3 +1641,13 @@ html[data-theme="dark"] .ts-skel{--sk-base:#132740;--sk-hi:#1D3758}
  .paper-opts:not([hidden]) .btn{justify-content:center;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.paper-opts:not([hidden]),.paper-opts:not([hidden])>*{animation:none}}
+/* Press effect (IP-6.8): sheet.js data-pressed lagata hai; `scale` property, taake maujooda transform na toote */
+html{-webkit-tap-highlight-color:transparent}
+a,button,label,summary,[role="button"],input,select,textarea{touch-action:manipulation}
+[data-pressed]{transition-duration:.05s}
+[data-pressed="sm"]{scale:.96}
+[data-pressed="lg"]{scale:.985}
+[data-pressed="text"]{opacity:.6}
+.btn[data-pressed],.paperbar button[data-pressed],.mode-btn[data-pressed]{filter:brightness(.93)}
+.tabbar a[data-pressed]{background:var(--pale)}
+@media (prefers-reduced-motion:reduce){[data-pressed="sm"],[data-pressed="lg"]{scale:none;filter:brightness(.92)}}

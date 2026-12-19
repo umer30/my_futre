@@ -53,6 +53,7 @@
       if (Math.abs(dy) < 8 && Math.abs(dx) < 8) return;
       if (dy <= 0 || Math.abs(dx) > Math.abs(dy)) { st = null; return; } // upar ya side: normal scroll
       st.drag = true;
+      pressOff(false); // sheet kheench rahe hain: andar ka button daba hua na dikhe (IP-6.8)
       st.bg = getComputedStyle(st.back).backgroundColor;
       st.card.style.animation = 'none';
       st.card.style.transition = 'none';
@@ -233,4 +234,53 @@
     if (o && !o.hidden && (e.target === o || (e.target.closest && e.target.closest('[data-pb-close]')))) optsClose();
   });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') optsClose(); });
+  // ---- Press effect (IP-6.8): har tap par foran dabne ka asar ----
+  // pointerdown par element par data-pressed (text / sm / lg). Touch par ~35ms ruk kar (scroll shuru ho
+  // to pointercancel aata hai aur kuch nahi dabta); tap pehle khatam ho to foran, kam az kam 90ms dikhe.
+  // Intezar requestAnimationFrame se, setTimeout se nahi: touchstart ke baad Chrome ~100ms tak timers
+  // rok deta hai (scroll ko tarjeeh), frames chalte rehte hain.
+  var PRESS = 'a[href], button, [role="button"], label, summary, .pp-board-card';
+  var TYPING = 'input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]), textarea, select';
+  var pressed = null, pending = null, pressAt = 0;
+  function pressKind(el) {
+    if (getComputedStyle(el).display === 'inline') return 'text';
+    return el.offsetWidth > 320 ? 'lg' : 'sm';
+  }
+  function pressOn(el) {
+    pending = null;
+    if (!el.isConnected) return;
+    pressed = el;
+    pressAt = Date.now();
+    el.setAttribute('data-pressed', pressKind(el));
+  }
+  function pressOff(hold) {
+    if (pending && hold) pressOn(pending); // tez tap: timer se pehle chhoda, phir bhi asar dikhao
+    pending = null;
+    if (!pressed) return;
+    var el = pressed;
+    pressed = null;
+    var wait = hold ? Math.max(0, 90 - (Date.now() - pressAt)) : 0;
+    if (wait) setTimeout(function () { el.removeAttribute('data-pressed'); }, wait);
+    else el.removeAttribute('data-pressed');
+  }
+  document.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    pressOff(false);
+    var el = e.target.closest && e.target.closest(PRESS);
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return;
+    if (el.matches('label') && el.querySelector(TYPING)) return; // form field ka label: dabna nahi
+    if (e.pointerType === 'touch') {
+      pending = el;
+      var t0 = performance.now();
+      (function wait() {
+        if (pending !== el) return; // chhod diya / scroll / naya tap
+        if (performance.now() - t0 >= 35) pressOn(el); else requestAnimationFrame(wait);
+      })();
+    }
+    else pressOn(el);
+  }, { passive: true });
+  document.addEventListener('pointerup', function () { pressOff(true); }, { passive: true });
+  document.addEventListener('pointercancel', function () { pressOff(false); }, { passive: true }); // scroll shuru
+  document.addEventListener('contextmenu', function () { pressOff(false); });
+  window.addEventListener('blur', function () { pressOff(false); });
 })();
