@@ -460,6 +460,9 @@
     if(pageName==='questions.php'||pageName==='subjects.php'||pageName==='chapters.php') return;
     const form=e.target.closest('form[method="post"]');
     if(!form)return;
+    // Sirf isi page ke forms AJAX karo; jo form kisi aur page par jaye (header ka Logout) woh normal submit ho.
+    const act=form.getAttribute('action');
+    if(act&&new URL(act,location.href).pathname!==location.pathname)return;
     e.preventDefault();
     const action=form.querySelector('input[name="action"]')?.value||'';
     const isDelete=action==='delete';

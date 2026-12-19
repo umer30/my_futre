@@ -46,6 +46,9 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Payment settings pending (IP-2.2):** Admin > Settings mein method-wise numbers (JazzCash/
   Easypaisa/SadaPay/NayaPay/UPaisa/Raast ID) aur payment account title. Purana `wallet_number`
   fallback local DB mein set hai.
+- **Admin CRUD (19 Dec) verified** — tafseel "Stage 2 automated checks" ke aakhir mein. 2 asal bug theek:
+  Chapters duplicate number ab error deta hai (pehle purana chapter overwrite hota tha), aur
+  classes.php par Logout ab kaam karta hai (`admin-ajax.js`, sw v44). Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -122,6 +125,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `X-Powered-By: PHP/8.2.12` aata hai (PHP version dikhta hai) — chhoti baat, faisla Umer ka.
 - Chhoti baqi baatein (faisla Umer ka): orange "Go Pro" button par safed text ka contrast 2.8 hai
   (WCAG 4.5 chahta hai) — brand rang hai, is liye nahi chheda.
+- **Admin CRUD automated (19 Dec 2026):** E2E-naam wala temp data, baad mein saaf (content counts
+  4/36/468/8448/217/801, users 3, payments 2 — pehle jaise). PASS: Classes AJAX modal add/edit/
+  delete; Subjects drawer (preselect, khaali naam inline error + aria-invalid, add, edit slug wohi,
+  delete); Chapters drawer (khaali title error number preserve, add, Up/Down, search, delete);
+  Questions drawer (MCQ correct B + short, filter par wapas, edit, delete); delete guards (sawal
+  wala chapter, chapter wala subject, subject wali class); Patterns add/edit/copy, attempt>total
+  roka; Ready test add + 2 sawal assign + delete; Coupons create (uppercase), duplicate code roka,
+  update, toggle, delete — used coupon ka Delete button chhupa aur direct POST bhi server ne roka,
+  payment wala coupon roka; Institute lead → contacted → convert (bina account wala email fail) →
+  active + join code → teacher join → limit 9 → regen code → member remove → teacher Pro lock;
+  Support chat thread → admin reply → user ko dikha → poll 200 → close; Reports today/7d/month/
+  all + custom label, CSV payments/users (text/csv, attachment, password/hash nahi); 0 JS errors,
+  koi 500 nahi.
+- **Fix (Chapters duplicate number):** add par `INSERT … ON DUPLICATE KEY UPDATE` tha — maujood
+  number dene se purana chapter chup-chaap overwrite (title/free/group). Ab error number field ke
+  neeche ("Chapter N pehle se maujood hai ('title')"), drawer khula, input preserve; AJAX par
+  `ok:false`. Test 9/9 (add, edit, AJAX). File: `admin/chapters.php`.
+- **Fix (classes.php Logout):** `admin-ajax.js` ka document submit handler header ka Logout form
+  bhi pakar kar `classes.php` par fetch kar deta tha — user logged-in rehta. Ab jis form ka
+  `action` doosre page ka ho woh normal submit hota hai; class AJAX add/delete waise hi. sw v44.
+- Note: is test ne local `DEMO20` coupon (unused) delete kar diya tha (test ki ghalti) —
+  `update-coupons.sql` wali same values se wapas daal diya (id nayi).
 
 ## Vite / Tailwind / Vue removal — sirf files delete (18 Dec 2026)
 - Deleted: `package.json`, `vite.config.js`, `assets/css/tailwind.src.css`,
@@ -385,7 +410,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sideways scroll nahi; subject page par chapter cards ek column. Admin
   dashboard, Subjects, Payments mobile par check karo.
 
-## Admin Chapters page redesign — page audit pass 18 Dec; drawer CRUD user-check pending
+## Admin Chapters page redesign — verified 19 Dec (admin CRUD E2E); duplicate number fix 19 Dec
 - Umer ne kaha `admin/chapters.php` bohat messy hai; Phase 1/2 (Dashboard/
   Questions/Subjects) wala saaf, compact, data-first style lagaya. Kaam se
   pehle workspace ki chapters.php GitHub se sync ki (ChatGPT ke AJAX +
@@ -420,7 +445,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   preselect), ek Edit, ek ghalat submit (khaali title) par inline error +
   input preserve, Up/Down reorder, Sawal link aur delete confirm check karo.
 
-## Admin Subjects page redesign — page audit pass 18 Dec; drawer CRUD user-check pending
+## Admin Subjects page redesign — verified 19 Dec (admin CRUD E2E)
 - Umer ne `admin/subjects.php` ka design acha karne ko kaha; Phase 1/2 wala
   saaf, compact, data-first style lagaya. Kaam se pehle workspace ki
   subjects.php GitHub se sync ki (ChatGPT ke AJAX + class-cards wali version);
@@ -450,7 +475,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   ghalat submit (khaali naam) par inline error + input preserve, Chapters link
   aur delete confirm check karo.
 
-## Admin UI redesign Phase 2 (Questions page) — page audit pass 18 Dec; drawer CRUD user-check pending
+## Admin UI redesign Phase 2 (Questions page) — verified 19 Dec (admin CRUD E2E)
 - Class / Subject / Chapter / Type dropdown filters + search (`q`, text_en/text_ur
   LIKE, prepared) ek hi filter row mein; purani class cards aur subject chips
   hata diye. Class -> Subject -> Chapter options cascade hote hain.
@@ -533,7 +558,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Dashboard: profile, institute naam/logo (paper par aata hai), subscriptions,
   payments, generated papers.
 
-## Admin panel cleanup + CRUD — page audit pass 18 Dec; Classes/Patterns CRUD user-check pending
+## Admin panel cleanup + CRUD — verified 19 Dec (admin CRUD E2E); classes.php Logout fix 19 Dec
 - Admin area ab sirf management hai: frontend header/footer (Free demo, Go Pro,
   Institute Plan, Complete Files, Past Papers/Pairing frontend links, Referral
   commission footer, floating support, PWA banner) admin pages par nahi aata.
@@ -552,7 +577,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Koi SQL nahi** — `git pull` + Ctrl+F5, admin login karke sidebar, Classes,
   Patterns aur ek edit/delete-guard check karo.
 
-## Institute Plan Phase 1 — verified 19 Dec (IP-2.9 payment → join → refund); lead convert user-check pending
+## Institute Plan Phase 1 — verified 19 Dec (IP-2.9 payment → join → refund); lead → convert → manage bhi verified 19 Dec (admin CRUD E2E)
 - `institute.php` landing + lead form (login zaroori nahi), plans/home/header/footer
   se links. Prices Admin > Settings se: Institute 5 teachers Rs 7,500 early / 12,000,
   Institute Plus 15 teachers Rs 15,000 / 25,000 (tajweez prices, Umer final kare).
@@ -609,7 +634,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   A ke referral page par balance dekho → payout request → Admin > Referrals
   se paid mark karo. SQL import se pehle bhi site/payments chalte hain.
 
-## Admin Reports — Umer ne 16 Dec check kiya; Stage 2 mein sirf page audit (filters/CSV dobara nahi)
+## Admin Reports — verified 19 Dec (admin CRUD E2E): ranges, custom label, CSV
 - `admin/reports.php` (Admin dashboard se **Reports** button): date range
   filter (Today / Last 7 / Last 30 / This month / All time / custom),
   KPI cards (users, signups, Pro active, revenue, pending payments,
@@ -622,7 +647,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   baqi report chalti hai. **Koi SQL nahi — sirf `git pull`, phir
   Admin > Reports check karo (date filters + CSV).**
 
-## Coupon Codes — verified 19 Dec (IP-2.9 + IP-2.9b); Admin > Coupons create/edit user-check pending
+## Coupon Codes — verified 19 Dec (IP-2.9 + IP-2.9b); Admin > Coupons create/edit/toggle/delete guards bhi verified 19 Dec (admin CRUD E2E)
 - Checkout (class bundle + institute plans) par coupon field: Apply par
   asal price / discount / payable amount dikhta hai, submit par server
   dobara validate karta hai. Example coupon **DEMO20** (20% off, sab plans,
@@ -1024,7 +1049,7 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 ## Design batch REVERSED (17 Dec 2026)
 - Umer ke kehne par design batch commit 0663641 revert kar diya gaya hai. Us se pehle walay 3 fixes (fff1d5d: header More menu, chapter number box, Half Book Pro) barqarar hain.
 
-## ChatGPT admin commits (PC se push) — page audit pass 18 Dec; modal CRUD + ready-test assignment user-check pending
+## ChatGPT admin commits (PC se push) — verified 19 Dec (admin CRUD E2E): modal CRUD + ready-test assignment
 - Admin cleanup `88d2fb2` ke baad ChatGPT ne Umer ke PC se **24 commits**
   push kiye, latest `9bfe155` (Improve ready test question assignment
   workflow). Remote `list_commits` se verified (17 Dec): admin modern
@@ -1061,10 +1086,8 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
 2. **Sirf insaan wale tests:** asal phone (Android Chrome + iPhone Safari), asal Google login,
    asal JazzCash/Easypaisa payment → admin approve, asal printer par print, PWA install (live HTTPS).
-3. **Admin form actions** (abhi sirf page audit hua; Claude bhi automated chala sakta hai):
-   Chapters/Subjects/Questions drawer add/edit/delete + reorder, Classes/Patterns CRUD,
-   ready-test question assignment, Reports date filter + CSV, Coupons create/edit, institute
-   lead → convert, Support chat thread + reply.
+3. ~~Admin form actions~~ — **done 19 Dec** (automated, upar "Admin CRUD automated"). Umer chahe to
+   ek dafa Chapters mein maujood number de kar error dekh le aur classes.php se Logout kar ke dekh le.
 4. Go Pro preselect wali 5 jaghen (past paper view, bundle, pairing, Word button, blocked pages)
    — click karke popup mein wohi class (Claude bhi chala sakta hai).
 5. Urdu/Tarjuma/Islamiyat sawal ka human spot-review (MCQ + subjective).

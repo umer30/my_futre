@@ -47,17 +47,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
                 $message = 'Chapter update ho gaya.';
             } catch (Throwable $ex) { $formErrors['number'] = 'Update nahi hua — ye chapter number is subject mein pehle se maujood hai.'; }
         } elseif (!$formErrors) {
-            try {
-                // Add, or update in place if that subject+number already exists (no silent ignore).
-                $st = $pdo->prepare(
-                    'INSERT INTO chapters (subject_id,number,title_en,title_ur,is_free,syllabus_group,sort_order)
-                     VALUES (?,?,?,?,?,?,?)
-                     ON DUPLICATE KEY UPDATE title_en=VALUES(title_en), title_ur=VALUES(title_ur),
-                       is_free=VALUES(is_free), syllabus_group=VALUES(syllabus_group), sort_order=VALUES(sort_order)'
-                );
-                $st->execute([$subjectId, $number, $titleEn, $titleUr, $isFree, $group, $number]);
-                $message = 'Chapter save ho gaya (agar pehle se tha to update ho gaya).';
-            } catch (Throwable $ex) { $formErrors['title_en'] = 'Chapter save nahi hua. Details check karein.'; }
+            // Duplicate number par error (pehle chup-chaap purana chapter overwrite ho jata tha).
+            $st = $pdo->prepare('SELECT title_en FROM chapters WHERE subject_id=? AND number=?');
+            $st->execute([$subjectId, $number]);
+            $existing = $st->fetchColumn();
+            if ($existing !== false) {
+                $formErrors['number'] = 'Chapter ' . $number . ' is subject mein pehle se maujood hai ("' . $existing . '"). Koi aur number do, ya us chapter ko Edit karo.';
+            } else {
+                try {
+                    $st = $pdo->prepare('INSERT INTO chapters (subject_id,number,title_en,title_ur,is_free,syllabus_group,sort_order) VALUES (?,?,?,?,?,?,?)');
+                    $st->execute([$subjectId, $number, $titleEn, $titleUr, $isFree, $group, $number]);
+                    $message = 'Chapter add ho gaya.';
+                } catch (Throwable $ex) { $formErrors['number'] = 'Chapter save nahi hua — ye chapter number is subject mein pehle se maujood ho sakta hai.'; }
+            }
         }
         if ($formErrors) {
             // Input preserve karo: drawer khula rahe, ghalti field ke neeche dikhe.
