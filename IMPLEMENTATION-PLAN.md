@@ -117,7 +117,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 | [x] IP-6.3 | Skeleton loading: tap par khaali safed screen kabhi nahi | **done 19 Dec** — 200ms ke baad cards/paper/text khaaka (automated 17/17, sw v48) — Umer confirm pending |
 | [x] IP-6.4 | Saare popups neeche se slide hon, swipe down se band | **done 19 Dec** — 5 popups phone par bottom sheet, `sheet.js` swipe (automated 37/37, sw v49) — Umer confirm pending |
 | [x] IP-6.5 | Android Back button pehle popup band kare, page na chhode | **done 19 Dec** — 5 popups + phone menu, steps par pehle step wapas (automated 31/31, sw v50) — Umer confirm pending |
-| [ ] IP-6.6 | Aage/peeche jaane par slide animation | fade (View Transitions) hai, direction-wise slide nahi |
+| [x] IP-6.6 | Aage/peeche jaane par slide animation | **done 19 Dec** — link = daayen se, Back = baayen se, tab bar = fade (automated 16/16, sw v51) — Umer confirm pending |
 | [ ] IP-6.7 | Paper page par phone mein neeche PDF · Word · Options bar | nahi (sidebar/toolbar upar) |
 | [ ] IP-6.8 | Har tap par foran press effect, koi delay nahi | kuch buttons par `:active` hai, sab par nahi |
 | [ ] IP-6.9 | Install karne par app jaisa: icon ke shortcuts, browser bar nahi | `display: standalone` hai; shortcuts nahi |

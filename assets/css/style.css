@@ -1474,6 +1474,18 @@ html[data-theme="dark"] tbody tr:not(.paper tr):hover{background:rgba(18,41,74,.
 .ts-enter{animation:tsIn .24s cubic-bezier(.16,1,.3,1)}
 @media (prefers-reduced-motion:reduce){.ts-progress.on{animation:none;transform:scaleX(.85)}::view-transition-group(ts-page),::view-transition-old(ts-page),::view-transition-new(ts-page){animation:none}.ts-enter{animation:none}}
 @media print{.ts-progress{display:none!important}}
+/* Aage/peeche slide (IP-6.6): link = daayen se aaye, Back = baayen se; tab bar/filter = upar wala fade */
+html[data-nav-dir="forward"]::view-transition-old(ts-page){animation:tsOutL .16s cubic-bezier(.4,0,1,1) both}
+html[data-nav-dir="forward"]::view-transition-new(ts-page){animation:tsInR .3s cubic-bezier(.16,1,.3,1) both}
+html[data-nav-dir="back"]::view-transition-old(ts-page){animation:tsOutR .16s cubic-bezier(.4,0,1,1) both}
+html[data-nav-dir="back"]::view-transition-new(ts-page){animation:tsInL .3s cubic-bezier(.16,1,.3,1) both}
+:root{--nav-in:20px;--nav-out:12px}
+@media(max-width:760px){:root{--nav-in:48px;--nav-out:28px}}
+@keyframes tsInR{from{opacity:0;transform:translateX(var(--nav-in))}}
+@keyframes tsInL{from{opacity:0;transform:translateX(calc(var(--nav-in) * -1))}}
+@keyframes tsOutL{to{opacity:0;transform:translateX(calc(var(--nav-out) * -1))}}
+@keyframes tsOutR{to{opacity:0;transform:translateX(var(--nav-out))}}
+@media (prefers-reduced-motion:reduce){html[data-nav-dir]::view-transition-old(ts-page),html[data-nav-dir]::view-transition-new(ts-page){animation:none}}
 
 /* ===== Go Pro offer: price stamp + live countdown + modal motion (plans.php) ===== */
 .modal-backdrop{background:rgba(7,17,36,.58);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);animation:tsFadeIn .18s ease-out both}

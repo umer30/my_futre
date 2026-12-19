@@ -21,6 +21,9 @@
   var cache = new Map(); // url -> {t, p}
   var CACHE_MS = 20000;
   var active = null;
+  // Slide ka rukh (IP-6.6): har entry par waqt ka nishan `i` — Back/Forward par chhota = peeche.
+  var curI = (history.state && history.state.i) || Date.now();
+  var navDir = 'fade'; // forward | back | fade
 
   function pageOf(url) {
     var seg = url.pathname.split('/').pop();
@@ -180,8 +183,9 @@
       else if (!curAnn && nextAnn) { var top = document.querySelector('header.top'); if (top) top.after(document.importNode(nextAnn, true)); }
       else if (curAnn && nextAnn) curAnn.replaceWith(document.importNode(nextAnn, true));
       document.title = doc.title || document.title;
-      if (push === 'replace') history.replaceState({ tsNav: 1, y: 0 }, '', url); // popup ki entry ki jagah (IP-6.5)
-      else if (push) history.pushState({ tsNav: 1, y: 0 }, '', url);
+      if (push) curI = Date.now();
+      if (push === 'replace') history.replaceState({ tsNav: 1, i: curI, y: 0 }, '', url); // popup ki entry ki jagah (IP-6.5)
+      else if (push) history.pushState({ tsNav: 1, i: curI, y: 0 }, '', url);
       var target = url.hash && document.getElementById(decodeURIComponent(url.hash.slice(1)));
       if (typeof scrollY === 'number') window.scrollTo(0, scrollY);
       else if (target) target.scrollIntoView();
@@ -193,6 +197,7 @@
     };
 
     if (!reduceMotion && document.startViewTransition) {
+      document.documentElement.setAttribute('data-nav-dir', navDir);
       // Naam sirf transition ke dauran: hamesha laga rahe to <main> stacking context ban kar
       // andar ke modals ko header ke neeche daba sakta hai.
       main.style.viewTransitionName = 'ts-page';
@@ -212,7 +217,7 @@
     active = ticket;
     // Popup/menu khula tha (sheet entry): naya page usi entry ki jagah, taake Back do dafa na dabana pade.
     if (push && history.state && history.state.tsSheet) push = 'replace';
-    else if (push) history.replaceState({ tsNav: 1, y: window.scrollY }, '');
+    else if (push) history.replaceState({ tsNav: 1, i: curI, y: window.scrollY }, '');
     barStart();
     skelStart(url, typeof scrollY === 'number');
     getPage(url.href).then(function (r) {
@@ -240,6 +245,7 @@
     var url = new URL(a.href, location.href);
     if (sameDocHash(url) || !eligible(url, NAV_PAGES)) return;
     e.preventDefault();
+    navDir = a.closest('#tabbar') ? 'fade' : 'forward'; // tab badalna = fade, andar jana = slide
     go(url, true);
   });
 
@@ -251,6 +257,7 @@
     if (!eligible(url, NAV_PAGES)) return;
     url.search = new URLSearchParams(new FormData(f)).toString();
     e.preventDefault();
+    navDir = 'fade'; // filter/subject badalna: wahi page
     go(url, true);
   });
 
@@ -274,17 +281,19 @@
   var savedY = history.state && history.state.tsNav ? history.state.y : 0;
   if (savedY) window.addEventListener('load', function () { window.scrollTo(0, savedY); }, { once: true });
   var sheetFlag = history.state && history.state.tsSheet ? 1 : undefined; // sheet.js (IP-6.5) ke liye rakho
-  history.replaceState({ tsNav: 1, tsSheet: sheetFlag, y: savedY || window.scrollY }, '');
+  history.replaceState({ tsNav: 1, i: curI, tsSheet: sheetFlag, y: savedY || window.scrollY }, '');
   window.addEventListener('popstate', function (e) {
     if (window.TSSheet && window.TSSheet.onPop(e)) return; // pehle khula popup/menu band (IP-6.5)
     if (!e.state || !e.state.tsNav) return;
     var url = new URL(location.href);
     if (!eligible(url, NAV_PAGES)) { location.reload(); return; }
+    navDir = e.state.i && e.state.i > curI ? 'forward' : 'back';
+    if (e.state.i) curI = e.state.i;
     go(url, false, e.state.y || 0);
   });
   // Back-forward cache se wapas aaya page skeleton/progress line ke saath na reh jaye.
   window.addEventListener('pageshow', function (e) { if (e.persisted) { skelStop(); barDone(); } });
   window.addEventListener('pagehide', function () {
-    try { history.replaceState({ tsNav: 1, tsSheet: history.state && history.state.tsSheet ? 1 : undefined, y: window.scrollY }, ''); } catch (err) {}
+    try { history.replaceState({ tsNav: 1, i: (history.state && history.state.i) || curI, tsSheet: history.state && history.state.tsSheet ? 1 : undefined, y: window.scrollY }, ''); } catch (err) {}
   });
 })();
