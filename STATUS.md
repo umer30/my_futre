@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **18 Dec 2026**
+> Last updated: **19 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
@@ -90,6 +90,21 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (3) Khatmi "— ☆☆☆ —" nishan kabhi akela naya page bana deta tha (12 mein se 2 papers) — ab zero
   height, sirf aakhri hisse ke baad. (4) `mcq-bank.php` links wali line print mein chhapti thi → `no-print`.
   `sw.js` **v43**. Koi SQL nahi.
+- **IP-2.9 Plans/checkout/coupon/referral/institute PASS** (headless Edge, temp `e2e-*` users, 57/57
+  + server-side checks): referrer ka code → `register.php?ref=CODE` (alert + `referrals` pending) →
+  checkout class 9+10 + DEMO20 (Rs 1,500 → 1,200, `used_count` approval tak 0) → screenshot private,
+  admin ko khulta hai → pending class / same Transaction ID (doosra user) / doosri institute payment
+  blocked → admin approve: 2 subscriptions, Pro test khula, DEMO20 used 1, commission Rs 240 →
+  balance < Rs 500 par payout form nahi + server bhi rokta hai → Institute Plan (Rs 7,500) approve:
+  join code, commission Rs 1,500 → teacher join code se signup karke Institute Pro (class 9 + 11) →
+  payout > balance server error, payout 600 request → admin Paid → refund B: subscriptions cancel,
+  lock wapas, DEMO20 0, commission cancel → refund institute: expired, teacher/owner lock, commission
+  payout ho chuka tha is liye WARNING (balance negative nahi) → reject + note, dashboard par dikhta,
+  rejected Transaction ID dobara submit ho sakti hai. 0 JS errors. Saara test data hata diya.
+  **Bug fix — timezone:** PHP XAMPP default `Europe/Berlin` par tha aur MariaDB `NOW()` Pakistan time
+  par; naya activate hua institute PHP ko 4 ghante "future" mein lagta tha → teacher join code
+  "plan active nahi" deta tha. `includes/db.php` ab `Asia/Karachi` set karta hai (config.php mein
+  `'timezone'` optional) aur DB session ka `time_zone` bhi usi offset par. Koi SQL nahi, CSS nahi.
 - Chhoti baqi baatein (faisla Umer ka): orange "Go Pro" button par safed text ka contrast 2.8 hai
   (WCAG 4.5 chahta hai) — brand rang hai, is liye nahi chheda.
 

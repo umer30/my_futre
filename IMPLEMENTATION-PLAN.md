@@ -57,7 +57,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [x] **IP-2.6 Admin redesign** (19 admin pages audit 18 Dec raat, assign page dark fix) — layout, questions, subjects, chapters pages.
 - [x] **IP-2.7 Past papers** (verified 18 Dec raat, admin + free + Pro + pairing editor) — popup flow, view, PDF/Word, free limit 5, pairing scheme editor.
 - [x] **IP-2.8 Paper print** (verified 18-19 Dec, PDF fixes) — board-style print, A4, Urdu font, answer key.
-- [ ] **IP-2.9 Plans/checkout/coupon/referral/institute end-to-end** — test account se payment →
+- [x] **IP-2.9 Plans/checkout/coupon/referral/institute end-to-end** (verified 19 Dec, timezone fix) — test account se payment →
   admin approve → Pro khula → referral reward → refund → wapas lock.
 - [ ] **IP-2.9b Security hardening** — STATUS ke curl/limit checks: 6 ghalat login, coupon 429,
   ghalat join code limit, honeypot; `http://localhost/my_futre/STATUS.md` aur `/database/` par 403.

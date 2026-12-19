@@ -10,6 +10,10 @@ function app_config(): array {
     return $cfg;
 }
 
+// Ek hi timezone: PHP (XAMPP default Europe/Berlin) aur MariaDB NOW() (server time)
+// mein farq se naya institute/offer 'future' lagta tha. Pakistan time (DST nahi).
+date_default_timezone_set((string)(app_config()['timezone'] ?? 'Asia/Karachi'));
+
 function db(): ?PDO {
     static $pdo = null;
     static $tried = false;
@@ -23,6 +27,8 @@ function db(): ?PDO {
             PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
             PDO::ATTR_EMULATE_PREPARES => false,
         ]);
+        // DB session ka NOW() bhi PHP wale offset par (live server UTC ho tab bhi).
+        $pdo->exec("SET time_zone = '" . date('P') . "'");
     } catch (Throwable $ex) {
         error_log('DB connect failed: ' . $ex->getMessage());
         $pdo = null;
