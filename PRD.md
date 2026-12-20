@@ -9,7 +9,7 @@ waqt lagta hai. Tayyar chapter-wise tests, MCQ bank aur print-ready paper
 (Dual/English/Urdu medium, answer key, bubble sheet) ek jagah chahiye.
 
 ## Value proposition
-Class 9, 10, 1st Year, 2nd Year — 38 subjects, 476 chapters, har chapter ke
+Class 9, 10, 1st Year, 2nd Year — 39 subjects, 481 chapters, har chapter ke
 ready tests + 10 MCQ. Paper 2 minute mein, institute ke naam/logo ke saath,
 print ya Word mein.
 
@@ -42,7 +42,7 @@ print ya Word mein.
   Dual/English/Urdu, answer key toggle, free par watermark.
 - MCQ Bank single (15) / multi chapter (up to 30), OMR-style grid.
 - Syllabus Division (quarter/half/full chapter groups).
-- Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 9 (General Science samet), Class 10 ke 10 (General Science samet), 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch; poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.
+- Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 10 (General Science samet; Ethics mein sirf "kuch nahi nikala" note), Class 10 ke 10 (General Science samet), 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch; poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.
 - Test Schedule generator (dates, Sunday skip), printable E-Sheet.
 - Word download Pro-only, rozana limit (default 5, Admin > Settings `word_daily_limit`; `downloads` table se count).
 - Manual payment + screenshot (private storage), duplicate transaction check.

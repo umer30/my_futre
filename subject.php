@@ -30,6 +30,7 @@ $subjStyle = [
     'mathematics' => ['Ma', '#C2410C'], 'computer' => ['CS', '#0F766E'], 'english' => ['En', '#E11D63'],
     'urdu' => ['Ur', '#9F1239'], 'islamiyat' => ['Is', '#0F766E'], 'tarjuma' => ['TQ', '#7C3AED'],
     'general-science' => ['GS', '#B45309'],
+    'ethics' => ['Et', '#0E7490'],
 ];
 $skey = strtolower((string)($subject['slug'] ?? $subject['name']));
 $abbr = strtoupper(substr((string)$subject['name'], 0, 2)); $color = '#1266E3';

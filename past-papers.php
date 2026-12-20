@@ -77,6 +77,7 @@ function pp_subject_meta(array $s): array {
         'urdu' => ['Ur','s-grey'], 'islamiyat' => ['Is','s-grey'], 'islamiat' => ['Is','s-grey'],
         'tarjuma-tul-quran' => ['TQ','s-green'], 'pakistan-studies' => ['PS','s-teal'],
         'general-science' => ['GS','s-orange'],
+        'ethics' => ['Et','s-grey'],
     ];
     $slug = (string)($s['slug'] ?? '');
     if (isset($map[$slug])) return $map[$slug];

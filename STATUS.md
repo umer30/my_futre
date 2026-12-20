@@ -86,6 +86,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   **SQL: `database/update-general-science-9.sql`** (local import ho chuki). Code: sirf GS icon + counts (37 / 471).
 - **Naya subject General Science 10 (20 Dec) done** — tafseel neeche "General Science 10" section.
   **SQL: `database/update-general-science-10.sql`** (local import ho chuki). Code: sirf counts (38 / 476).
+- **Naya subject Ethics 9 (20 Dec) done** — tafseel neeche "Ethics 9" section.
+  **SQL: `database/update-ethics-9.sql`** (local import ho chuki). Code: Et icon + counts (39 / 481).
+- **Masihi Taleem 9 — Umer ne abhi chhoda (20 Dec):** kitab ki fehrist / text nahi mila; mazhabi mazmoon andaze se
+  nahi likhna. Kitab (PDF ya fehrist) mile to banega; Smart Syllabus + pairing PECTAA 1255 page 13-15 se tayyar.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -101,6 +105,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Ethics 9 (naya subject) — verified 20 Dec (automated 19/19: Pro + free, 1280 + 390 dark, Urdu paper; GS9 regression 19/19)
+- **Kyun:** non-Muslim talaba Islamiyat ki jagah Ethics (Akhlaqiat) parhte hain; site par subject nahi tha (Stage 7 TO DO).
+- **Source:** PCTB "Akhlaqiat 9" kitab (2011 manzoor; ilmkidunya par chapter-wise scan PDF) — fehrist aur har baab
+  ki mashq khud dekhi. **5 abwab** (Class 9 mein sort 11): 1 Mazahib ka Taaruf (Introduction to Religions),
+  2 Jain Mat (Jainism), 3 Akhlaq o Iqdar (Morals and Values — mukhtalif mazahib mein ibadat), 4 Aadab (Manners —
+  ibadat gahen + daftar, bank, hospital, park), 5 Mashaheer (Famous Personalities — Imam Ghazali, Florence
+  Nightingale). Chapter 1-2 free; quarter = 1-2, half = 1-3, full = 1-5.
+- **90 sawal, PaperSetter.pk ke apne likhe** (har baab 10 MCQ + 5 short + 3 long, English + Urdu), kitab ke
+  mazameen par; kitab ki mashq se copy nahi.
+- 6 patterns + 10 ready tests (5 chapter, 2 two-chapter 1-2 free + 3-4, quarter free, half, full Pro).
+- **Smart Syllabus:** sirf 2 note rows — PECTAA ne Ethics (Grades 9-12) ka Smart Syllabus notify nahi kiya
+  (notification 20.11.2026, Important Note) → "kuch nahi nikala". **Pairing:** PECTAA ne official scheme nahi di →
+  pairing page estimated weightage (saaf label) dikhata hai. Board paper 50 marks bataya jata hai (ilmkidunya) —
+  official milay to Admin > Pairing Schemes se dal sakte hain.
+- Code: Et icon (`class.php`, `subject.php`, `pairing-scheme.php`, `past-papers.php`); footer / institute / pairing
+  intro counts 39 subjects · 481 chapters · 4,850+ MCQs. CSS nahi badla.
+- **Had:** sawal kam hain (90); Urdu spot-review pending. Kitab 2011 wali hai — naya SNC edition aaye to milana.
+- Generator: `scratchpad/tools/gen_eth9.py` + `scratchpad/eth9/data.py` (session scratchpad; SQL file asal source).
+- **Umer ke steps:** phpMyAdmin mein `database/update-ethics-9.sql` import (local ho chuki; live par
+  `update-smart-syllabus-2027.sql` ke baad) → Ctrl+F5 → Class 9 > Ethics > Chapter 1 test (Urdu medium);
+  Make Test > Class 9 Ethics; Pairing Scheme > Class 9 Ethics (estimated).
 
 ## General Science 10 (naya subject) — verified 20 Dec (automated 19/19: Pro + free, 1280 + 390 dark, Urdu paper; GS9 regression 19/19)
 - **Kyun:** PECTAA notification 20.11.2026 (Annex-A, Grade-10) mein General Science 10 ka Smart Syllabus + pairing +
@@ -1573,13 +1599,12 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
    `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` →
    `update-smart-syllabus-2027-class9.sql` → `update-pairing-islamiyat11-2027.sql` →
-   `update-general-science-9.sql` → `update-general-science-10.sql` (sab local ho chuki, 20 Dec).
+   `update-general-science-9.sql` → `update-general-science-10.sql` → `update-ethics-9.sql` (sab local ho chuki, 20 Dec).
    Ab chaaron classes ka Smart Syllabus 2027 aur official pairing hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya).
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
-   Syllabus + pairing + model paper hai, magar site par subject hi nahi (General Science 9 aur 10 ab done, 20 Dec):
+   Syllabus + pairing + model paper hai, magar site par subject hi nahi (General Science 9, 10 aur Ethics 9 ab done, 20 Dec):
    - **Masihi Taleem 9** (lazmi, 100 marks, 3 ghante; har baab ka ek sabaq nikla: baab 1-3 sabaq 3, baab 4-6
-     sabaq 4).
-   - **Ethics 9** (kuch nahi nikala).
+     sabaq 4). **Umer ne abhi chhoda (20 Dec)** — kitab ki fehrist/text chahiye.
    Subject + chapters + sawal aayein to smart syllabus/pairing PDF se dal jayega (PDF:
    pectaa.edu.pk ALP-Notification-14.11.2026-1255).
 2. **Sirf insaan wale tests:** asal phone (Android Chrome + iPhone Safari), asal Google login,
