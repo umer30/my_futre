@@ -78,6 +78,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class11.sql`** (local import ho chuki). Koi code nahi.
 - **2nd Year Smart Syllabus 2027 + official pairing schemes (20 Dec) done** — tafseel neeche "2nd Year Smart
   Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class12.sql`** (local import ho chuki). Koi code nahi.
+- **Class 9 baqi 7 subjects Smart Syllabus 2027 + official pairing schemes (20 Dec) done** — tafseel neeche "Class 9
+  Smart Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class9.sql`** (local import ho chuki). Koi code nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -93,6 +95,22 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Class 9 Smart Syllabus 2027 + pairing schemes (7 subjects) — verified 20 Dec (automated 35/35: Pro, 1280 + 390 dark; regression cs9 25/25, sm12 29/29)
+- **Source:** PECTAA notification 06.11.2026 (No. 1238, Annex-A), Grade-9, session 2026-27, Exam 2027.
+  Computer 9 pehle se (`update-cs9-new-book-2027.sql`) — is file ne use nahi chheda.
+- **Smart Syllabus (72 rows):** English units 5, 8, 10 poore; Urdu asbaq 9, 11, 15, 17 poore; Maths unit 8 (Logic)
+  poora + 12 units ke topics; Chemistry ch 12, 13 poore + 11 ke topics; Biology ch 11 (Biostatistics) poora + 10 ke
+  topics; Physics 9 chapters ke topics; Islamiyat baab 7 poora + baab 1 (ahadith 3, 6, 7, 12, 14), 4, 5, 6 ke asbaq /
+  shakhsiyat. Tarjuma-tul-Quran ka smart syllabus PECTAA ne nahi diya (koi box nahi).
+- **Official pairing 2027 (7 subjects, 51 rows, har scheme ka jor = total):** English 75, Urdu 75, Maths 75,
+  Physics 60, Chemistry 60, Biology 60, Islamiyat 100 (site ke 7 abwab = PDF ke 7 abwab, isliye Islamiyat bhi dali).
+- Islamiyat mein ahadith tarjuma (10) + shakhsiyat (10) short/long fields mein nahi aate — admin editor mein dobara
+  save par "calculated total" warning aa sakti hai, data theek hai (Urdu/English insha wale sawal bhi aise hi).
+- Generator: `scratchpad/tools/gen_smart9.py` + `scratchpad/g9/d_*.py` (session scratchpad; SQL file hi asal source).
+- **Umer ke steps:** phpMyAdmin mein `database/update-smart-syllabus-2027-class9.sql` import (local ho chuki;
+  live par `update-smart-syllabus-2027.sql` ke baad) → Ctrl+F5 → Syllabus > Class 9 Physics/English/Islamiyat;
+  Make Test > Class 9 Urdu > "Smart Syllabus 2027"; Pairing Scheme > Class 9 Islamiyat/Urdu.
 
 ## 2nd Year Smart Syllabus 2027 + pairing schemes — verified 20 Dec (automated 29/29: Pro, 1280 + 390 dark)
 - **Source:** PECTAA notification 14.11.2026 (No. 1258, Annex-A), Grade-12, session 2026-27, Exam 2027.
@@ -1491,9 +1509,10 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 ## Pending checklist — Umer (19 Dec 2026)
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
 1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
-   `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` (local ho chuki, 20 Dec).
-   9th ke baqi subjects ka smart syllabus notification mile to usi tarah dalega. 1st Year Islamiyat ki pairing
-   scheme (abwab → site ke asbaq) baad mein.
+   `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` →
+   `update-smart-syllabus-2027-class9.sql` (sab local ho chuki, 20 Dec). Ab chaaron classes ka Smart Syllabus 2027
+   hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya). 1st Year Islamiyat ki pairing scheme (abwab → site ke asbaq)
+   baad mein.
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
    Syllabus + pairing + model paper hai, magar site par subject hi nahi:
    - **General Science 9** (50 marks, 2 ghante; chapters 1-6; nikle topics: 1.5, 3.2 Enzyme, 4.2 Balanced
