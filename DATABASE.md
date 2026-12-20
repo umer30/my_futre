@@ -254,6 +254,9 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     delete; baqi ready tests naye units par) + Class 9 Computer ka Smart Syllabus 2027 (8 rows) aur
     official pairing scheme 2027 (5 rows), source PECTAA notification 14.11.2026. Step 24 ke baad.
     Seed/`update-2026-12-12.sql` dobara chale to ye file bhi dobara chalao.
+26. `database/update-smart-syllabus-2027-class11.sql` — 1st Year ka Smart Syllabus 2027 (8 subjects,
+    86 rows) + 7 subjects ki official pairing schemes 2027 (48 rows; Islamiyat nahi), source PECTAA
+    notification 06.11.2026; English-11 unit 9 aur 12 ke naye titles. Step 24 ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
