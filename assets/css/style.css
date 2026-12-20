@@ -1744,3 +1744,11 @@ html[data-theme="dark"] .badge.smart-part{background:#0B2A3D;color:#7DD3FC}
 /* Waqax flow (20 Dec 2026): mobile par neeche tab bar NAHI (waqax mein nahi hai). Wapas chahiye to
    ye block hata do — tab bar ka markup/CSS footer.php aur upar maujood hai. */
 .tabbar,.tabbar-spacer{display:none!important}
+/* Tab bar nahi to floating cheezein wapas neeche (paper page par paperbar hai, wahan purana offset rehta hai) */
+@media(max-width:760px){
+ body:not(:has(#paperbar)) .floating-support{bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+ body:not(:has(#paperbar)) .pwa-install{bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+ body:not(:has(#paperbar)) .plans-toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+ body:not(:has(#paperbar)) .ts-offline{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+ body:not(:has(#paperbar)) .pe-toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+}

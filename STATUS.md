@@ -107,6 +107,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   test list → paper → create test → schedule → popups → signup/login → plans → support → policies).
 - **Live test Umer ke XAMPP par** (Ctrl+F5): desktop + phone par page badlo — content foran, halka fade,
   header bilkul na hile; phone par neeche tab bar na ho.
+- **Follow-up fix (20 Dec):** tab bar hatne ke baad phone par support button, install banner aur toasts
+  (`plans-toast`, `ts-offline`, `pe-toast`) ~80px upar latke the; ab `body:not(:has(#paperbar))` par
+  wapas neeche (18-22px + safe area). Paper pages (paperbar wale) ka offset waisa hi. Sirf `style.css`,
+  `sw.js` **v65**, koi SQL nahi.
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
 - Claude ne Umer ka manual checklist khud chalaya (asli XAMPP + MariaDB, temp `e2e-*@example.invalid`
