@@ -94,7 +94,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   nahi likhna. Kitab (PDF ya fehrist) mile to banega; Smart Syllabus + pairing PECTAA 1255 page 13-15 se tayyar.
 - **Support chat panel (20 Dec) done** — tafseel neeche "Support chat panel" section. **Koi SQL nahi**
   (purani `support_threads` / `support_messages`). `sw.js` **v67**.
+- **Logged-in header + dashboard stats (20 Dec) done** — tafseel neeche "Logged-in header" section. **Koi SQL nahi**.
+  `sw.js` **v68**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Logged-in header (waqax #16 jaisi tarteeb) — verified 20 Dec (automated 27/27 `hd.mjs`: free, Pro dark, admin, guest, 1101–1366 + 390; regression ip64 37/37, ip65 31/31, sc 28/28)
+- `includes/header.php` (sirf logged-in, guest header waisa hi): **Dashboard · Test series · Schedule · Past Papers ·
+  Pairing Scheme**; "Free demo" pill aur bahar wala "Logout (naam)" / "Support" / "More" hata diye.
+- **Test series / Schedule** = "Apni class chuno" popup (4 classes, "N subjects ready") → `class.php?id=` /
+  `schedule.php?class_id=`. Popup header ke bahar (bina refresh nav sirf `#site-nav` badalta hai); `.modal-backdrop`
+  hai is liye sheet.js: Back / phone par kheencho = band; class chunne par nav.js popup wali history entry replace
+  karta hai, popup `ts:page` par band (ek hi Back = pichla page). Escape / backdrop / X bhi.
+- **Plan pill:** "● Free plan · Upgrade" → plans; Pro "Pro · N classes" / "Pro · sab classes"; admin "Admin" →
+  admin panel (has_active_subscription server par, har class).
+- **Account menu** (logo ya pehla harf): naam + email · Dashboard · Institute profile (`dashboard.php#acc-branding`) ·
+  Mere papers (`#acc-papers`) · Past Papers · Pairing Scheme · E-Sheet · Complete Files · Institute Plan · Support
+  (unread badge + avatar par laal nukta) · Plans & upgrade / Admin panel · **Log out** (POST + CSRF).
+  Computer (>1100px) par sirf logo + teer (jagah 836px, nav 1016px tha); <=1180 par free pill sirf "Upgrade";
+  phone menu mein poora naam.
+- Purana "More" / Escape script ab `button` dhoondta hai (account button `.nav-more-btn` nahi — pehle null error).
+- `dashboard.php`: PDF / Word stats ke neeche bhi aaj ki ginti ("None today" / "N aaj").
+- **Live test Umer ke XAMPP par** (Ctrl+F5): login karke header dekho, Test series / Schedule popup se class kholo,
+  account menu se Institute profile aur Log out; phone par Menu kholo.
 
 ## Support chat panel (waqax #14 jaisa) — verified 20 Dec (automated 28/28 `sc.mjs`: guest, user 1280 light + dark, phone 390, admin; regression ip64 37/37, ip65 31/31, back-top 6/6)
 - Har page par neeche daayein gol button ab **panel** kholta hai (alag page nahi). JS na ho / Ctrl+click = purana

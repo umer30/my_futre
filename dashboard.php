@@ -61,9 +61,9 @@ foreach ($dashClasses as $c) { if (has_active_subscription($user, (int)$c['id'])
 $isPro = $proClasses > 0;
 $planLabel = ($user['role'] ?? '') === 'admin' ? 'Admin' : ($instMembership && institute_is_active($instMembership) ? 'Institute Pro' : ($isPro ? 'Pro (' . $proClasses . ' class' . ($proClasses > 1 ? 'es' : '') . ')' : 'Free demo'));
 $goProPrice = bundle_price(1);
-$dlStats = ['total'=>0,'pdf'=>0,'docx'=>0,'today'=>0];
+$dlStats = ['total'=>0,'pdf'=>0,'docx'=>0,'today'=>0,'pdf_today'=>0,'docx_today'=>0];
 if ($pdo) { try {
-    $st = $pdo->prepare("SELECT COUNT(*) total, SUM(format='pdf') pdf, SUM(format='docx') docx, SUM(DATE(created_at)=CURDATE()) today FROM downloads WHERE user_id=?");
+    $st = $pdo->prepare("SELECT COUNT(*) total, SUM(format='pdf') pdf, SUM(format='docx') docx, SUM(DATE(created_at)=CURDATE()) today, SUM(format='pdf' AND DATE(created_at)=CURDATE()) pdf_today, SUM(format='docx' AND DATE(created_at)=CURDATE()) docx_today FROM downloads WHERE user_id=?");
     $st->execute([(int)$user['id']]); $r = $st->fetch();
     if ($r) foreach ($dlStats as $k=>$v) $dlStats[$k] = (int)($r[$k] ?? 0);
 } catch (Throwable $ex) { /* downloads table na ho to zeros */ } }
@@ -99,8 +99,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   </div>
   <div class="dash-stats">
     <div class="dash-stat"><span class="dash-stat-ic ic-amber">&#11015;</span><span><b><?= (int)$dlStats['total'] ?></b> Total downloads<small><?= $dlStats['today'] > 0 ? (int)$dlStats['today'] . ' aaj' : 'None today' ?></small></span></div>
-    <div class="dash-stat"><span class="dash-stat-ic ic-red">&#128196;</span><span><b><?= (int)$dlStats['pdf'] ?></b> PDF files<small>Print / PDF</small></span></div>
-    <div class="dash-stat"><span class="dash-stat-ic ic-blue">&#128196;</span><span><b><?= (int)$dlStats['docx'] ?></b> Word files<small>Pro download</small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-red">&#128196;</span><span><b><?= (int)$dlStats['pdf'] ?></b> PDF files<small><?= $dlStats['pdf_today'] > 0 ? (int)$dlStats['pdf_today'] . ' aaj' : 'None today' ?></small></span></div>
+    <div class="dash-stat"><span class="dash-stat-ic ic-blue">&#128196;</span><span><b><?= (int)$dlStats['docx'] ?></b> Word files<small><?= $dlStats['docx_today'] > 0 ? (int)$dlStats['docx_today'] . ' aaj' : 'None today' ?></small></span></div>
   </div>
 </section>
 

@@ -150,7 +150,13 @@ Alag saaf layout: "Back to website" · breadcrumb Home › Help · title · "Las
 - Dashboard banner: "Good evening, {naam}", logo + institute + shehar, YOUR PLAN + Go Pro button,
   3 stats (Total downloads · PDF files · Word files, har ek par "None today").
 
-**Hum:** logged-in header aur dashboard banner ko isi tarteeb par lao.
+**Hum (20 Dec):** header ban gaya — Dashboard · Test series · Schedule · Past Papers · Pairing Scheme;
+"Test series" / "Schedule" = class popup; daayein "● Free plan · Upgrade" (Pro: "Pro · N classes", admin: "Admin")
+pill aur logo/naam wala account menu (naam + email · Dashboard · Institute profile · Mere papers · Past Papers ·
+Pairing Scheme · E-Sheet · Complete Files · Institute Plan · Support · Plans & upgrade · Log out). Farq: computer
+par jagah kam, is liye account button par sirf logo + teer (naam menu ke andar; phone menu mein poora naam);
+alag "Plans" link nahi (pill + menu). My Teachers / History abhi nahi (alag kaam). Dashboard banner pehle hi
+isi tarteeb par tha; ab teeno stats ke neeche aaj ki ginti ("None today").
 
 ## 17. Institute profile `#profile`
 

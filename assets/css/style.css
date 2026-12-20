@@ -1818,3 +1818,57 @@ html[data-theme="dark"] .sc-err{color:#FF8A80}
 }
 @media (prefers-reduced-motion:reduce){.sc-backdrop,.sc-panel{animation:none}}
 @media print{.sc-backdrop{display:none!important}}
+
+/* Logged-in header (20 Dec 2026, waqax #16 jaisi tarteeb): links · plan pill · account menu; Test series / Schedule = class popup */
+.nav-pick{border:0;background:none;padding:0;color:var(--navy);font:inherit;font-weight:600;font-size:15px;cursor:pointer;position:relative;transition:color .15s}
+.nav-pick:hover{color:var(--blue2)}
+.nav-pick.active{color:var(--blue2)}
+.nav-pick.active:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--blue2)}
+.nav-links a.plan-pill{display:inline-flex;align-items:center;gap:7px;padding:5px 6px 5px 12px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--navy);font-size:13.5px;font-weight:700;text-decoration:none!important}
+.nav-links a.plan-pill:not(.is-free){padding-right:12px}
+.nav-links a.plan-pill:hover{border-color:#B9CDE6;color:var(--navy)}
+.nav-links a.plan-pill:after{display:none}
+.plan-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px rgba(22,163,74,.16)}
+.plan-pill.is-free .plan-dot{background:#94A3B8;box-shadow:0 0 0 3px rgba(148,163,184,.2)}
+.plan-up{background:#C2410C;color:#fff;border-radius:99px;padding:4px 10px;font-size:12.5px}
+.plan-pill:hover .plan-up{background:#9A3412}
+.nav-acct-btn{display:inline-flex;align-items:center;gap:8px;max-width:220px;padding:4px 8px 4px 4px;border:1px solid var(--line);border-radius:99px;background:var(--card);color:var(--navy);font:inherit;font-size:14px;font-weight:700;cursor:pointer;position:relative;transition:border-color .15s,background-color .15s}
+.nav-acct-btn:hover,.nav-acct.open .nav-acct-btn{border-color:#B9CDE6;background:var(--pale)}
+.acct-av{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.acct-av img{width:100%;height:100%;object-fit:contain;background:#fff}
+.acct-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct-dot{position:absolute;top:3px;left:27px;width:10px;height:10px;border-radius:50%;background:var(--pink);border:2px solid var(--card)}
+.acct-chev{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.nav-acct.open .acct-chev{transform:rotate(180deg)}
+.acct-menu{min-width:240px}
+.acct-head{display:flex;flex-direction:column;padding:8px 12px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);white-space:normal}
+.acct-head b{color:var(--navy);font-size:15px}
+.acct-head small{color:var(--muted);font-size:12.5px;overflow-wrap:anywhere}
+.acct-logout{margin:4px 0 0;padding-top:4px;border-top:1px solid var(--line)}
+.acct-logout button{width:100%;text-align:left;border:0;background:none;padding:9px 12px;border-radius:8px;color:var(--red);font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.acct-logout button:hover{background:#FDECEC}
+.nav-pick:focus-visible,.nav-acct-btn:focus-visible,.acct-logout button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
+.nav-acct-btn:focus-visible{border-radius:99px}
+.class-pick .modal-card{width:min(640px,100%)}
+.class-pick-eyebrow{margin:0 40px 4px 0;color:var(--blue);font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.class-pick .modal-card h2{text-align:left;margin:0 40px 16px 0;font-size:24px}
+.class-pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html[data-theme="dark"] .nav-pick{color:#E3ECF7}
+html[data-theme="dark"] .nav-pick.active,html[data-theme="dark"] .nav-pick:hover{color:#7DB8FF}
+html[data-theme="dark"] .nav-pick.active:after{background:#7DB8FF}
+html[data-theme="dark"] .nav-links a.plan-pill,html[data-theme="dark"] .nav-acct-btn{color:#E3ECF7}
+html[data-theme="dark"] .nav-links a.plan-pill:hover,html[data-theme="dark"] .nav-acct-btn:hover,html[data-theme="dark"] .nav-acct.open .nav-acct-btn{border-color:#2E4D78}
+html[data-theme="dark"] .acct-logout button{color:#FF8A80}
+html[data-theme="dark"] .acct-logout button:hover{background:#3A1A1A}
+html[data-theme="dark"] .class-pick-eyebrow{color:#7DB8FF}
+@media(min-width:1101px){.acct-name{display:none}.nav-acct-btn{padding-right:7px}} /* computer par jagah kam: logo + teer, naam menu ke andar */
+@media(max-width:1180px) and (min-width:1101px){.plan-pill.is-free .plan-text{display:none}}
+@media(max-width:1100px){
+ .nav-pick{text-align:left}
+ .nav-acct{width:100%}
+ .nav-acct-btn{max-width:100%}
+ .acct-menu{min-width:0}
+ .acct-head{padding-left:0}
+}
+@media (pointer:coarse) and (max-width:1100px){.nav-pick{display:flex;align-items:center;min-height:44px}.nav-links a.plan-pill{margin:6px 0}.nav-acct-btn{min-height:44px;margin:6px 0}}
+@media(max-width:560px){.class-pick-grid{grid-template-columns:1fr}}
