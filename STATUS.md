@@ -70,6 +70,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.11 Lighthouse mobile 90+ (20 Dec) done** — tafseel neeche "Lighthouse" section. sw v59. Koi SQL nahi.
 - **IP-3.3 naam PaperSetter.pk (20 Dec) done** — tafseel neeche "Naam PaperSetter.pk" section. sw v60. Koi SQL nahi.
 - **Paper edit mode (WAQAX-GAP 4.7, 20 Dec) done** — tafseel neeche "Paper edit mode" section. sw v61. Koi SQL nahi.
+- **Smart Syllabus 2027 + 10th official pairing schemes (20 Dec) done** — tafseel neeche "Smart Syllabus 2027" section.
+  sw v62. **SQL: `database/update-smart-syllabus-2027.sql`** (local DB mein import ho chuki, 2 dafa, idempotent).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -85,6 +87,41 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Smart Syllabus 2027 + 10th pairing schemes — verified 20 Dec (automated 48/48: Pro, 1280 + 390 dark; regression pe 50/50, 6.10 27/27 v62, rn 22/22, 6.11 13/13, 6.7 26/26; paper look `bp.mjs` bilkul wahi)
+- **Source:** PECTAA notification 20.11.2026 (Annex-A) — Revised Smart Syllabus (ALP), pairing schemes aur model
+  papers, Grade-10, session 2026-27, BISE Annual Exam 2027 (Umer ne link diya; PDF 79 pages, Urdu aur Pak Studies
+  ke pages scan thay, dekh kar likhe). Model papers ke sawal copy **nahi** kiye — sirf syllabus aur pattern.
+- **Nayi table `smart_syllabus`** (subject + session_year; `chapter_id` + `whole_chapter` + `detail`, ya
+  `chapter_id` NULL = note). 10th ke 9 subjects, 78 rows: English units 4, 7, 10 poore; Urdu asbaq 5, 10, 11, 12, 16, 20
+  poore; Pak Studies bab 4, 7 poore; Computer unit 2 poora + units 1, 5, 6, 8 ke topics; Maths, Physics, Chemistry,
+  Biology ke har chapter ke topics/exercise sawal (page numbers ke saath); Tarjuma-tul-Quran "kuch nahi nikala" note.
+  Session year pairing wala hi (`pro_valid_until` → 2027); agle saal naya data, purana khud lagna band.
+- **Kahan dikhta hai** (`includes/smart-syllabus.php`, `includes/paper.php` se load):
+  - **Syllabus page:** "Smart Syllabus 2027 (ALP)" box (`#smart`): note, poore nikale chapter, topic table
+    (phone par block layout), "Smart syllabus se test banao" + "Pairing scheme 2027"; chapter tables mein badges.
+  - **Make Test:** naya button "Smart Syllabus 2027" — saare khule chapter tick, poore nikale untick; nikala hua chapter
+    khud tick karo to smart band (teacher ki marzi). Server bhi smart=1 par nikale chapter hatata hai (warning ke saath).
+  - **MCQ Bank (multi):** "Smart Syllabus 2027 ke chapters tick karo" button, wahi server check; single list mein label.
+  - **Ready Test:** jis test mein nikala hua chapter ho, sidebar mein "Sirf smart syllabus" switch (`&smart=1`, medium/
+    answer key links mein rehta hai); test ke saare chapter nikle hon to alert, switch nahi. Ready Tests list par
+    aise tests par "Smart 2027 mein nahi" badge.
+  - Smart se bane paper par line **"Smart Syllabus 2027"** (ready test: "Full book test · Smart Syllabus 2027"),
+    `pattern_json.smart = 2027`; paper edit page par bhi.
+  - **Had:** topic-level exclusion sirf dikhti hai — question bank ke sawal topic se tagged nahi, is liye Physics/Chem/
+    Bio/Maths/CS ke nikale topics ke sawal paper mein aa sakte hain (Syllabus page par saaf likha; Paper edit se badlo).
+    Asal question bank aane par sawalon ko topic se jorna agla kaam ho sakta hai.
+- **10th ki official pairing schemes** (`pairing_schemes` + rows, session 2027): English, Urdu, Maths (75), Physics,
+  Chemistry, Biology (60), Computer (50), Pak Studies (100) — 8 subjects, 50 rows, har scheme ke rows ka jor = total.
+  Pairing page par ab "Admin scheme 2027" (estimated nahi). Physics/Chemistry ke chapter numbers site ke (book 10-21 /
+  14-26), note mein likha. Tarjuma-tul-Quran ki scheme notification mein nahi (estimated hi). English/Urdu mein
+  composition wale sawal rows mein hain; admin editor mein dobara save karo to "calculated total" warning aa sakti hai
+  (short/long fields mein fit nahi hote) — data theek hai.
+- INSERT IGNORE: admin ne kisi subject ki 2027 scheme pehle se dali ho to SQL use nahi chhedti.
+- Saath mein: pairing printable sheet ka free logo "TS" → "PS" (rename mein reh gaya tha).
+- **Umer ke steps:** phpMyAdmin mein `database/update-smart-syllabus-2027.sql` import (local ho chuki; live par
+  karni hai) → Ctrl+F5 → Syllabus > Class 10 English/Physics; Make Test > Class 10 English > "Smart Syllabus 2027" >
+  Generate; Ready Tests > English full book > switch; Pairing Scheme > Class 10 Physics.
 
 ## Paper edit mode (WAQAX-GAP 4.7) — verified 20 Dec (automated 50/50: free, Pro, 2 guests, 1280 + 390 touch, dark, print, Word)
 - Naya page **`paper-edit.php?code=`** + `assets/js/paper-edit.js`. Ready test, apna test (make-test), MCQ bank ke
@@ -1024,6 +1061,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   sirf us class ki active subscription / institute Pro / admin. Download
   `downloads` table mein log hota hai (table ho to). Table khali ho ya SQL
   import pending ho to page par saaf "jald aa rahe hain" / setup notice.
+- **20 Dec:** Class 10 ke 8 subjects ki official PECTAA scheme 2027 ab DB mein (upar "Smart Syllabus 2027").
 - **Pairing Scheme** (`pairing-scheme.php`): saari 4 classes ke 36 subjects,
   koi SQL nahi — chapters + question bank counts (MCQ/short/long) + full-book
   pattern se **estimated / tajweez** chapter weightage aur estimated marks.
@@ -1387,6 +1425,8 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 
 ## Pending checklist — Umer (19 Dec 2026)
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
+1a. **Live par** `database/update-smart-syllabus-2027.sql` import (local ho chuki, 20 Dec). 9th / 11th / 12th
+   ka smart syllabus notification mile to usi tarah dalega.
 2. **Sirf insaan wale tests:** asal phone (Android Chrome + iPhone Safari), asal Google login,
    asal JazzCash/Easypaisa payment → admin approve, asal printer par print, PWA install (live HTTPS).
 3. ~~Admin form actions~~ — **done 19 Dec** (automated, upar "Admin CRUD automated"). Umer chahe to

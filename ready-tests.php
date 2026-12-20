@@ -42,6 +42,7 @@ if ($pdo) {
         }
     }
 }
+$smart = $subject ? smart_syllabus($pdo, (int)$subject['id']) : null;
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 ?>
@@ -97,6 +98,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <?php foreach ($grouped[$cat] as $t): $open = can_access_ready_test($user, $t, (int)$subject['class_id']);
   $chIds = json_decode($t['chapter_ids_json'] ?? '[]', true); $chIds = is_array($chIds) ? array_map('intval', $chIds) : []; $chCount = count($chIds);
   $chNums = array_values(array_filter(array_map(function ($id) use ($chapterNumbers) { return $chapterNumbers[$id] ?? null; }, $chIds)));
+  $smartOut = $smart && $chIds && !smart_filter_chapter_ids($smart, $chIds);
   if ($cat === 'chapter' && $chNums) { $box = (string)$chNums[0]; $boxTitle = 'Chapter ' . $chNums[0]; }
   elseif ($cat === 'two_chapter' && count($chNums) >= 2) { $box = $chNums[0] . '-' . $chNums[1]; $boxTitle = 'Chapters ' . $box; }
   elseif ($cat === 'quarter') { $box = 'Qtr'; $boxTitle = 'Quarter book'; }
@@ -110,6 +112,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
     <div class="lc-meta"><?= e($catLabels[$cat]) ?><?= $chCount ? ' · ' . $chCount . ' chapter' . ($chCount > 1 ? 's' : '') : '' ?><?= !empty($t['total_marks']) ? ' · ' . (int)$t['total_marks'] . ' marks' : '' ?><?= !empty($t['time_minutes']) ? ' · ' . (int)$t['time_minutes'] . ' min' : '' ?><?= !empty($t['pattern_name']) ? ' · ' . e($t['pattern_name']) : '' ?></div>
   </div>
   <div class="lc-side">
+    <?php if ($smartOut): ?><span class="badge smart-out" title="<?= e(smart_label($smart)) ?>: ye chapter board exam mein nahi">Smart <?= (int)$smart['year'] ?> mein nahi</span><?php endif; ?>
     <?php if (!empty($t['is_free'])): ?><span class="badge free">Free</span>
     <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>
     <?php else: ?><span class="badge lock">Pro</span><?php endif; ?>

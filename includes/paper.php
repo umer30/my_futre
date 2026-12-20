@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/smart-syllabus.php';
 
 /** Shared paper helpers for ready tests, MCQ bank and (future) paper pages. */
 
@@ -586,6 +587,11 @@ function saved_paper_view(PDO $pdo, array $paper, ?array $user, string $medium, 
         $kind = 'mcq';
         $back = 'mcq-bank.php?subject_id=' . (int)$subject['id'];
         $title = 'MCQ Bank — ' . (($pattern['mode'] ?? '') === 'single' ? 'Single Chapter' : 'Multi Chapter') . ' (' . count($parts['mcqs']) . ' MCQs)';
+    }
+    if (!empty($pattern['smart'])) {
+        // Smart Syllabus se bana paper: line paper par bhi wapas aaye.
+        $smartLine = 'Smart Syllabus ' . (int)$pattern['smart'];
+        $opts['syllabus_line'] = !empty($opts['syllabus_line']) ? $opts['syllabus_line'] . ' · ' . $smartLine : $smartLine;
     }
     if (!isset($opts['total_marks'])) $opts['total_marks'] = $sum($questions);
     $opts['title'] = $title;

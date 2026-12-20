@@ -51,6 +51,16 @@ if ($chapterIds) {
     $chapterIds = array_values(array_intersect($chapterIds, $valid));
 }
 
+// Smart Syllabus: test ke chapters mein koi poora nikala gaya chapter ho to switch dikhta hai.
+$smart = smart_syllabus($pdo, (int)$subject['id']);
+$smartKept = smart_filter_chapter_ids($smart, $chapterIds);
+$smartHit = $smart !== null && $chapterIds && count($smartKept) < count($chapterIds);
+$smartAll = $smartHit && !$smartKept;
+$smartDrop = count($chapterIds) - count($smartKept);
+$smartOn = $smartHit && !$smartAll && !empty($_GET['smart']);
+if ($smartOn) $chapterIds = $smartKept;
+$smartQs = $smartOn ? '&smart=1' : '';
+
 // Chapters of this test must also pass chapter entitlement unless the test itself is free.
 // (A free two-chapter/quarter test covering free chapters is fine; a free test pointing at
 //  Pro chapters is an admin choice, so the test-level flag above is the gate. Pro tests
@@ -73,8 +83,11 @@ if ($assignedIds) {
         $before = count($questions);
         $questions = array_values(array_filter($questions, fn($q) => in_array((int)$q['chapter_id'], $validChapters, true)));
         if (count($questions) < $before) $warnings[] = 'Kuch assigned sawal is subject ke nahi thay, woh shamil nahi hue.';
+        if ($smartOn) {
+            $questions = array_values(array_filter($questions, fn($q) => !smart_is_excluded($smart, (int)$q['chapter_id'])));
+        }
     }
-    if (count($questions) < count($assignedIds)) {
+    if (count($questions) < count($assignedIds) && !$smartOn) {
         $warnings[] = 'Kuch assigned sawal ab active nahi hain, woh paper mein shamil nahi hue.';
     }
 } else {
@@ -130,7 +143,8 @@ if ($questions && $canPersist) {
         $guestKeys = $user ? [] : rate_limit_keys(null);
         if ($user || !rate_limit_exceeded('guest_paper', $guestKeys)) {
             $code = save_generated_paper($pdo, $user, $subject, $chapterIds,
-                ['ready_test_id' => (int)$test['id'], 'category' => $test['category'], 'time_minutes' => $time],
+                ['ready_test_id' => (int)$test['id'], 'category' => $test['category'], 'time_minutes' => $time]
+                    + ($smartOn ? ['smart' => (int)$smart['year']] : []),
                 $questions, $medium, $answerKey, $watermarked);
             if (!$user) rate_limit_hit('guest_paper', $guestKeys);
             $_SESSION[$sessionKey] = $code;
@@ -144,19 +158,27 @@ if ($questions && $canPersist) {
   <?php if (!empty($test['is_free'])): ?><span class="badge free">Free</span><?php else: ?><span class="badge pro">Pro</span><?php endif; ?>
 </h1>
 <?php foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'; ?>
+<?php if ($smartAll): ?><div class="alert no-print smart-alert"><b><?= e(smart_label($smart)) ?>:</b> is test ke chapters board exam mein nahi aayenge. <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel dekho</a></div><?php endif; ?>
 
 <div class="paper-layout">
 <?= paper_opts_start() ?><aside class="paper-side no-print"><?= paper_opts_head() ?>
   <div class="lbl">Medium</div>
   <span class="segmented" role="group" aria-label="Medium">
-    <a class="<?= $medium === 'dual' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=dual<?= $answerKey ? '&answer_key=1' : '' ?>">Dual</a>
-    <a class="<?= $medium === 'english' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=english<?= $answerKey ? '&answer_key=1' : '' ?>">English</a>
-    <a class="<?= $medium === 'urdu' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=urdu<?= $answerKey ? '&answer_key=1' : '' ?>">Urdu</a>
+    <a class="<?= $medium === 'dual' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=dual<?= $answerKey ? '&answer_key=1' : '' ?><?= $smartQs ?>">Dual</a>
+    <a class="<?= $medium === 'english' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=english<?= $answerKey ? '&answer_key=1' : '' ?><?= $smartQs ?>">English</a>
+    <a class="<?= $medium === 'urdu' ? 'active' : '' ?>" href="ready-test.php?id=<?= (int)$test['id'] ?>&medium=urdu<?= $answerKey ? '&answer_key=1' : '' ?><?= $smartQs ?>">Urdu</a>
   </span>
   <div class="lbl">Answer key</div>
   <div class="switch-row"><span>Answer key dikhao</span>
-    <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?>'+(this.checked?'&answer_key=1':'');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
+    <label class="switch"><input type="checkbox" <?= $answerKey ? 'checked' : '' ?> onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $smartQs ?>'+(this.checked?'&answer_key=1':'');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
   </div>
+  <?php if ($smartHit && !$smartAll): ?>
+  <div class="lbl"><?= e(smart_label($smart)) ?></div>
+  <div class="switch-row"><span>Sirf smart syllabus</span>
+    <label class="switch"><input type="checkbox" <?= $smartOn ? 'checked' : '' ?> aria-label="<?= e(smart_label($smart)) ?>: sirf exam wale chapters" onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $answerKey ? '&answer_key=1' : '' ?>'+(this.checked?'&smart=1':'');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
+  </div>
+  <p class="hint"><?= (int)$smartDrop ?> chapter board exam mein nahi; switch on karo to paper sirf exam wale chapters se banta hai. <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel</a></p>
+  <?php endif; ?>
   <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
   <button class="btn red" type="button" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
@@ -169,6 +191,7 @@ if ($questions && $canPersist) {
     <span class="status-pill">&#10003; Paper tayyar hai</span>
     <span class="meta-pill"><?= e(number_format($totalMarks)) ?> marks</span>
     <span class="meta-pill"><?= (int)$time ?> min</span>
+    <?php if ($smartOn): ?><span class="meta-pill smart-pill"><?= e(smart_label($smart)) ?></span><?php endif; ?>
     <span class="spacer"></span>
     <button class="btn small red" type="button" onclick="window.print()">Print</button>
     <button class="btn small" type="button" onclick="window.print()">PDF</button>
@@ -184,7 +207,7 @@ if ($questions && $canPersist) {
     'total_marks' => $totalMarks, 'time' => $time, 'medium' => $medium,
     'answer_key' => $answerKey, 'code' => $code, 'watermarked' => $watermarked,
     'attempt_note' => trim($attemptNote), 'bubble_sheet' => true,
-    'syllabus_line' => category_label((string)($test['category'] ?? '')) . ' test',
+    'syllabus_line' => category_label((string)($test['category'] ?? '')) . ' test' . ($smartOn ? ' · ' . smart_label($smart) : ''),
     'short_attempt' => (int)($test['short_attempt'] ?? 0),
     'short_total' => (int)($test['short_total'] ?? 0),
     'long_attempt' => (int)($test['long_attempt'] ?? 0),

@@ -63,6 +63,47 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 </div>
 <?php if (!$chapters): ?><div class="alert">Is subject ke chapters abhi seed nahi hue.</div><?php endif; ?>
 
+<?php $smart = smart_syllabus($pdo, (int)$subject['id']);
+if ($smart):
+    $chById = [];
+    foreach ($chapters as $ch) $chById[(int)$ch['id']] = $ch;
+    $smartRows = function (array $ids) use ($smart, $chById): array {
+        $rows = [];
+        foreach ($ids as $cid) if (isset($chById[$cid])) $rows[] = [$chById[$cid], $smart['details'][$cid] ?? []];
+        usort($rows, fn($a, $b) => (int)$a[0]['number'] <=> (int)$b[0]['number']);
+        return $rows;
+    }; ?>
+<section class="smart-box" id="smart" aria-labelledby="smart-title">
+  <div class="smart-head">
+    <h2 id="smart-title"><?= e(smart_label($smart)) ?> <small>(ALP)</small></h2>
+    <span class="badge smart-part">Board exam <?= (int)$smart['year'] ?></span>
+  </div>
+  <?php foreach ($smart['notes'] as $note): ?><p class="smart-note"><?= e($note) ?></p><?php endforeach; ?>
+  <?php if ($smart['excluded']): ?>
+  <h3>Ye chapters poore exam mein nahi</h3>
+  <ul class="smart-list">
+    <?php foreach ($smartRows(array_keys($smart['excluded'])) as [$ch, $details]): ?>
+    <li><b>Chapter <?= (int)$ch['number'] ?>:</b> <?= e($ch['title_en']) ?><?php if ($details): ?> <span class="smart-detail"><?= e(implode(' ', $details)) ?></span><?php endif; ?></li>
+    <?php endforeach; ?>
+  </ul>
+  <?php endif; ?>
+  <?php if ($smart['partial']): ?>
+  <h3>In chapters ke ye topics aur exercise sawal exam mein nahi</h3>
+  <div class="table-wrap"><table class="smart-table">
+  <tr><th>Chapter</th><th>Excluded hissa</th></tr>
+  <?php foreach ($smartRows(array_keys($smart['partial'])) as [$ch, $details]): ?>
+  <tr><td><b><?= (int)$ch['number'] ?>.</b> <?= e($ch['title_en']) ?></td><td><?= e(implode(' ', $details)) ?></td></tr>
+  <?php endforeach; ?>
+  </table></div>
+  <p class="hint">Question bank ke sawal topic ke hisaab se tagged nahi, is liye ye topics paper se khud nahi nikalte. Paper banane ke baad <b>Paper edit karo</b> se aise sawal badal sakte ho.</p>
+  <?php endif; ?>
+  <p class="smart-actions">
+    <a class="btn small" href="make-test.php?subject_id=<?= (int)$subject['id'] ?>">Smart syllabus se test banao</a>
+    <a class="btn small ghost" href="pairing-scheme.php?class_id=<?= (int)$subject['class_id'] ?>&subject_id=<?= (int)$subject['id'] ?>">Pairing scheme <?= (int)$smart['year'] ?></a>
+  </p>
+</section>
+<?php endif; ?>
+
 <?php foreach ($sets as [$label, $cat, $list]): if (!$list) continue; ?>
 <h2><?= e($label) ?> — Chapters <?= $list ? e($list[0]['number']) . '–' . e($list[count($list) - 1]['number']) : '—' ?></h2>
 <p><a class="btn small" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($cat) ?>"><?= e($label) ?> ready tests dekho</a></p>
@@ -71,7 +112,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <?php foreach ($list as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
 <tr>
   <td><?= (int)$ch['number'] ?></td>
-  <td><?= e($ch['title_en']) ?><?php if (!empty($ch['title_ur'])): ?><div class="urdu"><?= e($ch['title_ur']) ?></div><?php endif; ?></td>
+  <td><?= e($ch['title_en']) ?> <?= smart_chapter_badge($smart ?? null, (int)$ch['id']) ?><?php if (!empty($ch['title_ur'])): ?><div class="urdu"><?= e($ch['title_ur']) ?></div><?php endif; ?></td>
   <td><?= e($ch['syllabus_group'] ?? '—') ?></td>
   <td><?php if (!empty($ch['is_free'])): ?><span class="badge free">Free</span>
       <?php elseif ($open): ?><span class="badge pro">Pro — unlocked</span>

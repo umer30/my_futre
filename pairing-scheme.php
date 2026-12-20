@@ -177,7 +177,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($isPro && $user && !empty($user['logo_path'])) {
         echo '<span class="pairing-sheet-logo"><img src="' . e($user['logo_path']) . '" alt="logo"></span>';
     } else {
-        echo '<span class="pairing-sheet-logo pairing-sheet-logo-text">' . ($isPro ? 'Logo' : 'TS') . '</span>';
+        echo '<span class="pairing-sheet-logo pairing-sheet-logo-text">' . ($isPro ? 'Logo' : 'PS') . '</span>';
     }
     echo '<span class="pairing-sheet-inst">';
     if ($isPro) {

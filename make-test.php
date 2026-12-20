@@ -29,6 +29,8 @@ if ($pdo && $selectedSubjectId) {
         foreach ($st->fetchAll() as $r) { $qStats[$r['type']] = (int)$r['n']; $qStats['total'] += (int)$r['n']; }
     }
 }
+$smart = $subject ? smart_syllabus($pdo, (int)$subject['id']) : null;
+$smartOn = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo && $subject) {
     csrf_check();
@@ -39,6 +41,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
     $medium = in_array($_POST['medium'] ?? 'dual', ['dual','english','urdu'], true) ? $_POST['medium'] : 'dual';
     $answerKey = !empty($_POST['answer_key']);
     $timeMinutes = max(10, min(300, (int)($_POST['time_minutes'] ?? 40)));
+    // Smart Syllabus: poore nikale gaye chapters server-side bhi hatao.
+    $smartOn = $smart !== null && !empty($_POST['smart']);
+    if ($smartOn) {
+        $kept = smart_filter_chapter_ids($smart, $chapterIds);
+        $dropped = array_values(array_diff($chapterIds, $kept));
+        if ($dropped) {
+            $nums = [];
+            foreach ($chapters as $ch) if (in_array((int)$ch['id'], $dropped, true)) $nums[] = (int)$ch['number'];
+            $warnings[] = smart_label($smart) . ': chapter ' . implode(', ', $nums) . ' exam mein nahi, is liye paper mein shamil nahi kiya.';
+        }
+        $chapterIds = $kept;
+    }
 
     // Entitlement: drop locked chapters server-side.
     $chapterById = [];
@@ -63,12 +77,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
             foreach ($all as $q) $totalMarks += (float)$q['marks'];
             $watermarked = !has_active_subscription($user, (int)$subject['class_id']);
             $paperCode = save_generated_paper($pdo, $user, $subject, $allowed,
-                ['mcq' => $mcqCount, 'short' => $shortCount, 'long' => $longCount, 'time_minutes' => $timeMinutes],
+                ['mcq' => $mcqCount, 'short' => $shortCount, 'long' => $longCount, 'time_minutes' => $timeMinutes]
+                    + ($smartOn ? ['smart' => (int)$smart['year']] : []),
                 $all, $medium, $answerKey, $watermarked);
             $paper = [
                 'mcqs'=>$mcqs,'shorts'=>$shorts,'longs'=>$longs,'total_marks'=>$totalMarks,
                 'time'=>$timeMinutes,'medium'=>$medium,'answer_key'=>$answerKey,
                 'code'=>$paperCode,'watermarked'=>$watermarked,
+                'syllabus_line'=>$smartOn ? smart_label($smart) : '',
             ];
         }
     }
@@ -105,6 +121,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <form method="post" class="no-print" id="make-form">
 <?= csrf_field() ?>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
+<input type="hidden" name="smart" id="f-smart" value="<?= $smartOn ? '1' : '0' ?>">
 
 <div class="wizard">
 <h2>Step 2 — Chapters chuno</h2>
@@ -113,19 +130,24 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
   <button type="button" class="mode-btn" data-mode="single">Single chapter<small>sirf ek chapter tick hoga</small></button>
   <button type="button" class="mode-btn on" data-mode="multi">Multiple chapters<small>jitne chaho tick karo</small></button>
   <button type="button" class="mode-btn" data-mode="full">Full book<small>saray open chapters</small></button>
+  <?php if ($smart): ?><button type="button" class="mode-btn smart-mode" data-mode="smart"><?= e(smart_label($smart)) ?><small>board ka smart syllabus</small></button><?php endif; ?>
   <button type="button" class="mode-btn" id="ch-clear">Clear<small>sab untick</small></button>
 </div>
+<?php if ($smart): ?><p class="hint smart-hint"><b><?= e(smart_label($smart)) ?>:</b>
+  <?= $smart['excluded'] ? count($smart['excluded']) . ' chapter poore exam mein nahi, button dabane par woh untick ho jate hain.' : 'Koi poora chapter nahi nikla.' ?>
+  <?= $smart['partial'] ? 'Kuch chapters ke topics aur exercise sawal bhi nahi.' : '' ?>
+  <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel dekho</a></p><?php endif; ?>
 <?php if (!$chapters): ?><div class="empty-state"><h3>Is subject ke chapters abhi nahi hain</h3><p>Chapters add hote hi yahan se test ban sakega. Tab tak doosra subject chuno.</p></div><?php endif; ?>
 <div class="chapter-picker">
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <label class="chapter-pick<?= $open ? '' : ' locked' ?>">
-    <input type="checkbox" class="ch-check" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>"
+    <input type="checkbox" class="ch-check" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>"<?= smart_is_excluded($smart, (int)$ch['id']) ? ' data-smart-out="1"' : '' ?>
       <?= (!$open) ? 'disabled' : '' ?>
       <?= ((int)($_GET['chapter_id'] ?? 0) === (int)$ch['id'] || in_array((int)$ch['id'], array_map('intval', is_array($_POST['chapter_ids'] ?? null) ? $_POST['chapter_ids'] : []), true)) ? 'checked' : '' ?>>
     <span>Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?>
     <span class="cp-meta"><?php if (!empty($ch['is_free'])): ?><span class="badge free">Free</span>
     <?php elseif ($open): ?><span class="badge pro">Pro unlocked</span>
-    <?php else: ?><span class="badge lock">Pro locked — Go Pro</span><?php endif; ?></span></span>
+    <?php else: ?><span class="badge lock">Pro locked — Go Pro</span><?php endif; ?><?= smart_chapter_badge($smart, (int)$ch['id']) ?></span></span>
   </label>
 <?php endforeach; ?>
 </div>
@@ -163,7 +185,13 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <script>
 (function(){
   var checks=[].slice.call(document.querySelectorAll('.ch-check'));
+  var smartIn=document.getElementById('f-smart');
   var mode='multi';
+  function setMode(m){
+    mode=m;
+    document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-mode')===m);});
+    if(smartIn)smartIn.value=m==='smart'?'1':'0';
+  }
   function openChecks(){return checks.filter(function(c){return !c.disabled;});}
   function sync(){
     var n=checks.filter(function(c){return c.checked;}).length;
@@ -176,15 +204,18 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
     document.getElementById('sum-hint').hidden=n>0;
   }
   document.querySelectorAll('[data-mode]').forEach(function(b){b.addEventListener('click',function(){
-    mode=b.getAttribute('data-mode');
-    document.querySelectorAll('[data-mode]').forEach(function(x){x.classList.toggle('on',x===b);});
+    setMode(b.getAttribute('data-mode'));
     if(mode==='full'){openChecks().forEach(function(c){c.checked=true;});}
+    // Smart: saray open chapters, siwaye un ke jo smart syllabus mein nahi
+    if(mode==='smart'){openChecks().forEach(function(c){c.checked=!c.hasAttribute('data-smart-out');});}
     if(mode==='single'){var first=true;checks.forEach(function(c){if(c.checked&&first){first=false;}else{c.checked=false;}});}
     sync();
   });});
   document.getElementById('ch-clear').addEventListener('click',function(){checks.forEach(function(c){c.checked=false;});sync();});
   checks.forEach(function(c){c.addEventListener('change',function(){
     if(mode==='single'&&c.checked){checks.forEach(function(x){if(x!==c)x.checked=false;});}
+    // Smart mode mein nikala hua chapter khud tick kiya: smart band, teacher ki marzi
+    if(mode==='smart'&&c.checked&&c.hasAttribute('data-smart-out')){setMode('multi');}
     sync();
   });});
   document.querySelectorAll('.preset').forEach(function(b){b.addEventListener('click',function(){
@@ -196,6 +227,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
     sync();
   });});
   ['f-mcq','f-short','f-long','f-time'].forEach(function(id){document.getElementById(id).addEventListener('input',sync);});
+  if(smartIn&&smartIn.value==='1')setMode('smart');
   sync();
 })();
 </script>
@@ -216,7 +248,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
     'mcqs' => $paper['mcqs'], 'shorts' => $paper['shorts'], 'longs' => $paper['longs'], 'others' => [],
     'total_marks' => $paper['total_marks'], 'time' => $paper['time'], 'medium' => $paper['medium'],
     'answer_key' => $paper['answer_key'], 'code' => $paper['code'], 'watermarked' => $paper['watermarked'],
-    'bubble_sheet' => true,
+    'bubble_sheet' => true, 'syllabus_line' => $paper['syllabus_line'],
 ]); ?>
 <?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

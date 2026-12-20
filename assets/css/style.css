@@ -1715,3 +1715,26 @@ html[data-theme="dark"] .pe-msg.err{color:#F87171}
 @media(max-width:760px){.pe-toast{bottom:calc(84px + env(safe-area-inset-bottom))}}
 @media(max-width:520px){.pe-view[data-view="menu"]{grid-template-columns:1fr}.pe-act{min-height:0}.pe-cta{font-size:13.5px}}
 @media print{.pe-backdrop,.pe-toast,.pe-cta{display:none!important}}
+/* Smart Syllabus (PECTAA ALP) */
+.badge.smart-out{background:#F3E8FF;color:#6B21A8}
+.badge.smart-part{background:#E0F2FE;color:#075985}
+html[data-theme="dark"] .badge.smart-out{background:#2A1640;color:#D8B4FE}
+html[data-theme="dark"] .badge.smart-part{background:#0B2A3D;color:#7DD3FC}
+.smart-box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:18px 0;box-shadow:var(--shadow-sm)}
+.smart-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.smart-head h2{margin:0}
+.smart-head h2 small{color:var(--muted);font-size:.62em;font-weight:700}
+.smart-note{color:var(--muted);font-size:14px;margin:6px 0}
+.smart-box h3{font-size:16px;margin:16px 0 8px}
+.smart-list{margin:0;padding-left:20px}
+.smart-list li{margin:5px 0}
+.smart-detail{color:var(--muted);font-size:14px}
+.smart-box .table-wrap{overflow-x:auto}
+.smart-table td{vertical-align:top;font-size:14px;line-height:1.5}
+.smart-table td:first-child{min-width:150px}
+.smart-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.smart-hint{margin:10px 0 0}
+.smart-pick.on{background:var(--pale);border-color:var(--blue)}
+.meta-pill.smart-pill{background:var(--pale);color:var(--blue)}
+.lc-side .badge.smart-out{white-space:nowrap}
+@media(max-width:600px){.smart-box{padding:14px}.smart-table,.smart-table tbody,.smart-table tr,.smart-table td{display:block;width:auto}.smart-table tr:first-child{display:none}.smart-table tr{border-top:1px solid var(--line);padding:10px 0}.smart-table td{border:0;padding:2px 0}.smart-table td:first-child{min-width:0;font-weight:700}}

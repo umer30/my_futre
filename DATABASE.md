@@ -31,6 +31,7 @@
 | `coupons` | Discount codes | `code` unique UPPERCASE, `discount_type` (percent/fixed), `discount_value`, `applies_to` (all/class/institute), `max_uses` NULL=unlimited, `used_count` (sirf approval par barhta hai, refund par kam), `per_user_limit`, `starts_at`/`expires_at` DATETIME, `is_active` |
 | `pairing_schemes` | Admin-entered pairing scheme per class/subject/year | `class_id`, `subject_id`, `session_year` (unique teeno), `total_marks`, `duration`, structured `mcq_count`/`mcq_marks`, `short_total`/`short_attempt`/`short_marks_each`, `long_total`/`long_attempt`/`long_marks_each`, `note`, `is_active` |
 | `pairing_scheme_rows` | Scheme ki chapter-wise rows | `scheme_id` FK cascade, `section`, `question_label`, `chapters_text`, `attempt_rule`, `marks`, `sort_order` |
+| `smart_syllabus` | Board ka Smart Syllabus (PECTAA ALP) per subject/year | `subject_id` FK cascade, `session_year`, `chapter_id` (FK cascade; NULL = subject note), `whole_chapter` (1 = poora chapter exam mein nahi, smart paper se nikalta hai; 0 = sirf kuch topics, dikhaya jata hai), `detail` TEXT, `sort_order`. Year = `pro_valid_until` ka saal |
 | `past_papers` | Board past papers (admin-added) | `class_id`, `subject_id`, `board`, `year`, `group_name`, `title`, `file_path` (private uploads/past-papers) ya `external_url`, `is_pro` (1 = us class ki subscription lazmi) |
 | `past_paper_questions` | Past paper ka structured data (admin-added) | `past_paper_id` FK cascade, `type` mcq/short/long, `question_en/ur`, `options_json`, `correct_option`, `marks`, `sort_order` |
 | `past_paper_downloads` | Free-limit ginne ke liye download log | `user_id` FK, `past_paper_id` FK (dono cascade); free limit alag papers ki ginti par hai |
@@ -89,6 +90,8 @@ erDiagram
     classes ||--o{ pairing_schemes : "has"
     subjects ||--o{ pairing_schemes : "has"
     pairing_schemes ||--o{ pairing_scheme_rows : "has"
+    subjects ||--o{ smart_syllabus : "has"
+    chapters |o--o{ smart_syllabus : "excluded in"
     classes ||--o{ past_papers : "has"
     subjects ||--o{ past_papers : "has"
     past_papers ||--o{ past_paper_questions : "has"
@@ -241,6 +244,11 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     `subscriptions(user_id, status, expires_at)`) aur khaali
     `turnstile_site_key` / `turnstile_secret_key` settings. Import na ho to bhi
     site chalti hai (rate limits session fallback par).
+
+24. `database/update-smart-syllabus-2027.sql` — `smart_syllabus` table + Class 10 ka Smart Syllabus 2027
+    (78 rows) aur 8 subjects ki official pairing schemes 2027 (50 rows), source PECTAA notification
+    20.11.2026. Chapters (step 5) aur step 19 ke baad. Subject ka data pehle se ho to skip; scheme
+    `INSERT IGNORE` (admin ki dali scheme nahi chhedti).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

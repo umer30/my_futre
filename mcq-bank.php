@@ -20,6 +20,8 @@ if ($pdo && $selectedSubjectId) {
     $subject = fetch_subject($pdo, $selectedSubjectId);
     if ($subject) $chapters = fetch_chapters($pdo, $selectedSubjectId);
 }
+$smart = $subject ? smart_syllabus($pdo, (int)$subject['id']) : null;
+$smartOn = false;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo && $subject) {
     csrf_check();
@@ -35,6 +37,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
     } else {
         $requested = array_map('intval', is_array($_POST['chapter_ids'] ?? null) ? $_POST['chapter_ids'] : []);
         $count = max(1, min(30, (int)($_POST['mcq_count'] ?? 30)));
+        // Smart Syllabus (sirf multi mode): poore nikale gaye chapters server-side bhi hatao.
+        $smartOn = $smart !== null && !empty($_POST['smart']);
+        if ($smartOn) {
+            $kept = smart_filter_chapter_ids($smart, $requested);
+            $dropped = array_values(array_diff($requested, $kept));
+            if ($dropped) {
+                $nums = [];
+                foreach ($chapters as $ch) if (in_array((int)$ch['id'], $dropped, true)) $nums[] = (int)$ch['number'];
+                $warnings[] = smart_label($smart) . ': chapter ' . implode(', ', $nums) . ' exam mein nahi, is liye MCQ paper mein shamil nahi kiya.';
+            }
+            $requested = $kept;
+        }
     }
 
     // Server-side entitlement: free chapters open to all, Pro chapters need subscription.
@@ -61,12 +75,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
             $watermarked = !has_active_subscription($user, (int)$subject['class_id']);
             $time = $mode === 'single' ? 20 : 40;
             $code = save_generated_paper($pdo, $user, $subject, $allowed,
-                ['mcq_bank' => true, 'mode' => $mode, 'mcq_count' => $count, 'time_minutes' => $time],
+                ['mcq_bank' => true, 'mode' => $mode, 'mcq_count' => $count, 'time_minutes' => $time]
+                    + ($smartOn ? ['smart' => (int)$smart['year']] : []),
                 $mcqs, $medium, $answerKey, $watermarked);
             $paper = [
                 'mcqs' => $mcqs, 'total_marks' => $totalMarks, 'time' => $time,
                 'medium' => $medium, 'answer_key' => $answerKey, 'code' => $code,
                 'watermarked' => $watermarked,
+                'syllabus_line' => $smartOn ? smart_label($smart) : '',
                 'title' => 'MCQ Bank — ' . ($mode === 'single' ? 'Single Chapter (15 MCQs)' : 'Multi Chapter (' . $count . ' MCQs)'),
             ];
         }
@@ -112,23 +128,28 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <select id="f-chapter-id" name="chapter_id">
   <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <option value="<?= (int)$ch['id'] ?>" <?= $preChapter === (int)$ch['id'] ? 'selected' : '' ?> <?= $open ? '' : 'disabled' ?>>
-    Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?> <?= !empty($ch['is_free']) ? '(Free)' : ($open ? '(Pro unlocked)' : '(Pro locked)') ?>
+    Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?> <?= !empty($ch['is_free']) ? '(Free)' : ($open ? '(Pro unlocked)' : '(Pro locked)') ?><?= smart_is_excluded($smart, (int)$ch['id']) ? ' · ' . e(smart_label($smart)) . ' mein nahi' : '' ?>
   </option>
   <?php endforeach; ?>
 </select>
 </div>
 <div id="mcq-multi">
 <label>Multi chapters (multi mode ke liye tick karo)</label>
+<input type="hidden" name="smart" id="f-smart" value="<?= $smartOn ? '1' : '0' ?>">
+<?php if ($smart): ?><p class="hint smart-hint"><button type="button" class="btn small ghost smart-pick" id="mcq-smart"><?= e(smart_label($smart)) ?> ke chapters tick karo</button>
+  <?= $smart['excluded'] ? count($smart['excluded']) . ' chapter poore exam mein nahi.' : 'Koi poora chapter nahi nikla.' ?>
+  <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel dekho</a></p><?php endif; ?>
 <div id="mcq-chapter-filter" data-chapter-choice-filter>
 <?php if (!$chapters): ?><div class="empty-state"><h3>Is subject ke chapters abhi nahi hain</h3><p>Chapters add hote hi yahan MCQs mil jayenge. Tab tak doosra subject chuno.</p></div><?php endif; ?>
 <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <div data-chapter-option><label style="font-weight:normal">
-    <input type="checkbox" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>" <?= $open ? '' : 'disabled' ?>
+    <input type="checkbox" name="chapter_ids[]" value="<?= (int)$ch['id'] ?>" <?= $open ? '' : 'disabled' ?><?= smart_is_excluded($smart, (int)$ch['id']) ? ' data-smart-out="1"' : '' ?>
       <?= ($preChapter === (int)$ch['id'] || in_array((int)$ch['id'], array_map('intval', $_POST['chapter_ids'] ?? []), true)) ? 'checked' : '' ?>>
     Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?>
     <?php if (!empty($ch['is_free'])): ?><span class="badge free">Free</span>
     <?php elseif ($open): ?><span class="badge pro">Pro unlocked</span>
     <?php else: ?><span class="badge lock">Pro locked</span><?php endif; ?>
+    <?= smart_chapter_badge($smart, (int)$ch['id']) ?>
   </label></div>
 <?php endforeach; ?>
 </div>
@@ -141,6 +162,21 @@ function syncMcqMode(){var m=document.getElementById('mcq-mode').value;
 document.getElementById('mcq-single').style.display=m==='single'?'block':'none';
 document.getElementById('mcq-multi').style.display=m==='multi'?'block':'none';}
 document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncMcqMode();
+(function(){
+  var btn=document.getElementById('mcq-smart'), smartIn=document.getElementById('f-smart');
+  if(!btn||!smartIn)return;
+  var boxes=[].slice.call(document.querySelectorAll('#mcq-chapter-filter input[type=checkbox]'));
+  function mark(on){smartIn.value=on?'1':'0';btn.classList.toggle('on',on);}
+  btn.addEventListener('click',function(){
+    // Smart: saray open chapters, siwaye un ke jo smart syllabus mein nahi
+    boxes.forEach(function(c){if(!c.disabled)c.checked=!c.hasAttribute('data-smart-out');});
+    mark(true);
+  });
+  boxes.forEach(function(c){c.addEventListener('change',function(){
+    if(c.checked&&c.hasAttribute('data-smart-out'))mark(false);
+  });});
+  mark(smartIn.value==='1');
+})();
 </script>
 <label for="f-medium">Medium</label>
 <select id="f-medium" name="medium">
@@ -167,7 +203,7 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
     'mcqs' => $paper['mcqs'], 'shorts' => [], 'longs' => [], 'others' => [],
     'total_marks' => $paper['total_marks'], 'time' => $paper['time'], 'medium' => $paper['medium'],
     'answer_key' => $paper['answer_key'], 'code' => $paper['code'], 'watermarked' => $paper['watermarked'],
-    'bubble_sheet' => true,
+    'bubble_sheet' => true, 'syllabus_line' => $paper['syllabus_line'],
 ]); ?>
 <?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>
