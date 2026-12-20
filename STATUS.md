@@ -72,6 +72,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Paper edit mode (WAQAX-GAP 4.7, 20 Dec) done** — tafseel neeche "Paper edit mode" section. sw v61. Koi SQL nahi.
 - **Smart Syllabus 2027 + 10th official pairing schemes (20 Dec) done** — tafseel neeche "Smart Syllabus 2027" section.
   sw v62. **SQL: `database/update-smart-syllabus-2027.sql`** (local DB mein import ho chuki, 2 dafa, idempotent).
+- **Class 9 Computer naye book ke 9 units + Smart Syllabus/pairing 2027 (20 Dec) done** — tafseel neeche
+  "Class 9 Computer naya book" section. **SQL: `database/update-cs9-new-book-2027.sql`** (local import ho chuki).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -87,6 +89,31 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Class 9 Computer naya book (9 units) + Smart Syllabus 2027 — verified 20 Dec (automated 25/25: Pro, 1280 + 390 dark; regression smart 48/48, pe 50/50)
+- **Source:** PECTAA notification 14.11.2026 (No. 1255, Annex-A) — Class 9 ke 3 subjects ka Smart Syllabus,
+  pairing aur model paper: Computer Science & Entrepreneurship, General Science, Masihi Taleem.
+  Tarjuma-tul-Quran aur Ethics (9th) mein kuch nahi nikala.
+- **Masla tha:** site par 9th Computer ke 12 chapters (purani list) thay; naya book (2026-27) 9 units ka hai aur
+  PECTAA ki pairing unhi units par hai. Unit titles PECTAA PDF (units 1, 2, 4, 5, 8) aur model paper se,
+  baqi (3, 6, 7, 9) ek notes site se mila kar (titles purane chapters jaise hi).
+- **Ab (SQL `update-cs9-new-book-2027.sql`):** 9 units — 1 Introduction to Computational Systems,
+  2 System Design and Troubleshooting, 3 Computer Networks, 4 Computational Thinking, 5 Web Development,
+  6 Data Science, 7 Emerging Technologies, 8 Ethical/Social/Legal, 9 Entrepreneurship.
+  - Purane ch1 + ch2 (Number Systems) + ch5 (Software System) ke sawal → Unit 1; ch3 (Logic Design) + ch4
+    → Unit 2; ch6-12 → Units 3-9. **Koi sawal delete nahi** (216 ke 216), chapter ids wahi (purane papers theek).
+    Software System ko Unit 1 mein rakhna andaza hai (book ki table of contents se confirm karna).
+  - Free: Unit 1-2; quarter = Unit 1-2, half = 1-5, full = 1-9 (Physics 9 jaisa).
+  - Ready tests: Chapter 1-9 tests naye units par; Chapter 10-12 aur two-chapter (9-10, 11-12) tests delete.
+    Jo saved paper delete hue test ka ho woh bhi khulta hai (title "Ready Test").
+  - Smart Syllabus 2027: Unit 2 poora nahi; Units 1, 4, 5, 8 ke topics (page numbers ke saath).
+    Note: Unit 1 mein purane Number Systems ke sample sawal hain (ye topic exam mein nahi) — Paper edit se badlo.
+  - Official pairing 2027: 50 marks (MCQ 10 + short 3×(6 mein se 4) + long 3 mein se 2 × 8).
+  - Dobara import safe; purani seed file (`update-2026-12-12.sql`) dobara chal jaye to ye file phir chalao.
+- Footer + Institute page: "468 chapters" → "465 chapters".
+- **Umer ke steps:** phpMyAdmin mein `database/update-cs9-new-book-2027.sql` import (local ho chuki; live par
+  `update-smart-syllabus-2027.sql` ke baad) → Ctrl+F5 → Syllabus > Class 9 Computer (9 units + smart box);
+  Make Test > Class 9 Computer > "Smart Syllabus 2027"; Pairing Scheme > Class 9 Computer.
 
 ## Smart Syllabus 2027 + 10th pairing schemes — verified 20 Dec (automated 48/48: Pro, 1280 + 390 dark; regression pe 50/50, 6.10 27/27 v62, rn 22/22, 6.11 13/13, 6.7 26/26; paper look `bp.mjs` bilkul wahi)
 - **Source:** PECTAA notification 20.11.2026 (Annex-A) — Revised Smart Syllabus (ALP), pairing schemes aur model
@@ -1425,8 +1452,18 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 
 ## Pending checklist — Umer (19 Dec 2026)
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
-1a. **Live par** `database/update-smart-syllabus-2027.sql` import (local ho chuki, 20 Dec). 9th / 11th / 12th
-   ka smart syllabus notification mile to usi tarah dalega.
+1a. **Live par** `database/update-smart-syllabus-2027.sql`, phir `database/update-cs9-new-book-2027.sql`
+   import (local ho chuki, 20 Dec). 9th ke baqi subjects / 11th / 12th ka smart syllabus notification mile
+   to usi tarah dalega.
+1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
+   Syllabus + pairing + model paper hai, magar site par subject hi nahi:
+   - **General Science 9** (50 marks, 2 ghante; chapters 1-6; nikle topics: 1.5, 3.2 Enzyme, 4.2 Balanced
+     Diet, Whooping Cough/Diphtheria, 5.4 Mental Diseases, 6.3, 6.7) — General Science 10 bhi (20.11.2026 PDF).
+   - **Masihi Taleem 9** (lazmi, 100 marks, 3 ghante; har baab ka ek sabaq nikla: baab 1-3 sabaq 3, baab 4-6
+     sabaq 4).
+   - **Ethics 9** (kuch nahi nikala).
+   Subject + chapters + sawal aayein to smart syllabus/pairing PDF se dal jayega (PDF:
+   pectaa.edu.pk ALP-Notification-14.11.2026-1255).
 2. **Sirf insaan wale tests:** asal phone (Android Chrome + iPhone Safari), asal Google login,
    asal JazzCash/Easypaisa payment → admin approve, asal printer par print, PWA install (live HTTPS).
 3. ~~Admin form actions~~ — **done 19 Dec** (automated, upar "Admin CRUD automated"). Umer chahe to

@@ -93,7 +93,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     <p style="color:var(--muted)"><s>Rs <?= e(number_format($p['price'])) ?></s> early bird offer · poora session</p>
     <?php else: ?><p style="color:var(--muted)">Poora session, ek dafa payment</p><?php endif; ?>
     <div class="feat-row"><span class="feat-tile" style="background:#1266E3">&#128101;</span><span><b><?= (int)$p['teacher_limit'] ?> teachers tak</b><small>Owner alag, limit sirf teachers ki hai</small></span><span class="tick">&#10003;</span></div>
-    <div class="feat-row"><span class="feat-tile" style="background:#7C3AED">&#9733;</span><span><b>Saari 4 classes Pro</b><small>468 chapters, saray ready tests + MCQ bank</small></span><span class="tick">&#10003;</span></div>
+    <div class="feat-row"><span class="feat-tile" style="background:#7C3AED">&#9733;</span><span><b>Saari 4 classes Pro</b><small>465 chapters, saray ready tests + MCQ bank</small></span><span class="tick">&#10003;</span></div>
     <div class="feat-row"><span class="feat-tile" style="background:#E11D63">&#128196;</span><span><b>Naam/logo wala paper + Word</b><small>Baghair watermark, edit karne ke liye Word bhi</small></span><span class="tick">&#10003;</span></div>
     <div class="feat-row"><span class="feat-tile" style="background:#0F766E">&#128197;</span><span><b>Test Schedule + E-Sheet</b><small>Poori academy ki schedule ek saath</small></span><span class="tick">&#10003;</span></div>
     <p style="margin-top:18px">

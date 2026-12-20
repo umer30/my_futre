@@ -17,7 +17,7 @@ web
 ## Product Purpose
 Har chapter ka test haath se banane mein waqt lagta hai. PaperSetter.pk tayyar
 board-pattern papers deta hai: Class 9, 10, 1st Year, 2nd Year — 36 subjects,
-468 chapters — ready tests, MCQ bank aur apna paper (Make Test), institute ke
+465 chapters — ready tests, MCQ bank aur apna paper (Make Test), institute ke
 naam/logo ke saath A4 print, PDF ya Word mein. Kamyabi: teacher do minute mein
 print-ready paper le kar class mein de sake.
 
