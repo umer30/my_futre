@@ -27,4 +27,17 @@ RedirectMatch 403 (?i)^/(.*/)?(\.git|\.impeccable|database|includes|node_modules
   # Static files (CSS/JS/fonts/icons) ke liye bhi; PHP pages helpers.php se yahi bhejte hain.
   Header set X-Content-Type-Options "nosniff"
   Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # IP-6.11: fonts kabhi nahi badalte -> 1 saal cache (font badle to file ka NAAM badlo).
+  # CSS/JS par lamba cache nahi (naam mein version nahi; ETag se check hota hai, SW CACHE_VERSION).
+  <FilesMatch "(?i)\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>
+
+# IP-6.11: gzip — HTML/CSS/JS/JSON/SVG chhote ho kar jate hain (live hosting par; XAMPP mein
+# mod_deflate band hai to ye block khud chhoot jata hai, koi error nahi).
+<IfModule mod_deflate.c>
+  <IfModule mod_filter.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain text/javascript application/javascript application/json application/manifest+json image/svg+xml
+  </IfModule>
 </IfModule>

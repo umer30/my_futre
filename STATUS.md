@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **19 Dec 2026**
+> Last updated: **20 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
@@ -67,6 +67,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.8 har tap par press effect (19 Dec) done** — tafseel neeche "Press effect" section. sw v53. Koi SQL nahi.
 - **IP-6.9 install par app jaisa (19 Dec) done** — tafseel neeche "Install shortcuts" section. sw v54. Koi SQL nahi.
 - **IP-6.10 offline pichle public pages (19 Dec) done** — tafseel neeche "Offline pages" section. sw v57. Koi SQL nahi.
+- **IP-6.11 Lighthouse mobile 90+ (20 Dec) done** — tafseel neeche "Lighthouse" section. sw v59. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -82,6 +83,39 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Lighthouse mobile (IP-6.11) — verified 20 Dec (Lighthouse 13.9.1, mobile, 21 pages, localhost XAMPP)
+- **Pehle:** Performance 95–100, Best Practices 100, SEO 100, lekin **Accessibility 85–100**
+  (make-test, schedule 85; register, pairing 86), bundles CLS 0.117.
+- **Ab:** 21 pages (public + login, register, ready-test, past-paper-view, dashboard login ke saath):
+  **Accessibility 100, Best Practices 100, SEO 100 har page**; Performance 98–100 (bundles 93–99 —
+  kabhi kabhi font der se aaye to CLS 0.117; 3 mein se 3 dobara runs 0).
+- Kya theek hua:
+  - 67 form labels ab apne field se jude (`for`/`id`, label dabao to field active) — login, register,
+    forgot/reset password, institute, schedule, make-test, mcq-bank, past-papers, ready-tests, syllabus,
+    pairing, checkout, referral, support. Naye id `f-<name>`.
+  - Headings ka darja: footer "Quick links" h4→h2 (`.foot-h`), subject/class cards aur subject panels
+    h3→h2 (`.h3` class, look wahi), paper "Part I/II" h3→h2 (`.paper h2.bp-part`; screen + print ki
+    computed style aur paper height bilkul wahi — naapa).
+  - Rang contrast: Go Pro amber button `#C2410C` (hover `#9A3412`), Maths/half-book/UPaisa/Word tiles
+    `#C2410C`, Biology/Easypaisa tiles `#15803D`, class card orange `#C2410C`, pairing 11/12 rang, plans
+    table "haan" aur status pill `--green-ink` (#15803D, dark #4ADE80), bundles `.fine` text, plans par
+    "shamil nahi" row ab dhundli nahi (sirf icon grey). Paragraph ke andar text link underline.
+  - Plans bundle buttons ka `aria-label` hataya (dikhne wala text hi naam).
+  - Speed: Mona Sans font `preload` (layout shift kam); `nav.js` load par `scrollY` nahi padhta (forced
+    reflow ~100ms bacha, performance 98 → 100); fonts par 1 saal cache (`.htaccess`, `immutable`);
+    `.htaccess` mein gzip (mod_deflate) — **XAMPP mein mod_deflate band hai, live hosting par chalega,
+    wahan test nahi hua**.
+- Live server ke numbers alag honge (asli network/server). Live par dobara Lighthouse chalana (IP-4.x).
+- Baqi tajaweez (abhi nahi ki): ek hi bari CSS (151KB, ~135KB har page par unused) aur render-blocking —
+  critical CSS alag karna bara kaam hai; HTML `no-store` ki wajah se back-forward cache nahi (login
+  safety ke liye theek).
+- Files: 15 form pages (labels), `class.php`, `subject.php`, `plans.php`, `ready-tests.php`,
+  `includes/footer.php`, `includes/header.php`, `includes/paper.php`, `assets/css/style.css`,
+  `assets/js/nav.js`, `.htaccess`, `sw.js` v59. **Koi SQL nahi.** Back par scroll (bina reload + reload),
+  labels, headings test 13/13; IP-6.2 (30/30), 6.5 (31/31) dobara pass.
+- **Umer ke steps:** login page par "Email" likhe hue lafz par tap → cursor email box mein; Go Pro button
+  ab thora gehra orange; class page par Maths/Biology tiles gehre; paper print/PDF pehle jaisa.
 
 ## Offline pages (IP-6.10) — verified 19 Dec (automated 27/27: guest, offline, login, logout, 390 + 1280)
 - Internet band ho to pehle khule **public** pages phone mein se khulte hain (poora reload aur bina-reload
@@ -1183,7 +1217,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
    register par verify flow nahi.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
-   IP-6.2 se IP-6.10 ban gaye, IP-6.11 aur 6.12 abhi bane nahi.
+   IP-6.2 se IP-6.11 ban gaye, IP-6.12 (asli phone test, Umer) baqi.
    Paper edit (sawal swap/delete) is list mein nahi.
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).

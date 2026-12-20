@@ -15,7 +15,7 @@
       <p class="fine">4 classes · 36 subjects · 468 chapters · 4,680+ MCQs · English / Urdu / Dual medium · A4 print-ready</p>
     </div>
     <div>
-      <h4>Quick links</h4>
+      <h2 class="foot-h">Quick links</h2>
       <nav class="foot-links" aria-label="Footer">
         <a href="<?= e($base) ?>schedule.php">Test Schedule</a>
         <a href="<?= e($base) ?>e-sheet.php">E-Sheet</a>

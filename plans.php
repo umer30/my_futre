@@ -11,11 +11,11 @@ $validUntilRaw = trim(setting('pro_valid_until', ''));
 // JazzCash/Easypaisa ke liye purana combined wallet_number fallback hai.
 $payMethods = [];
 $methodDefs = [
-    'easypaisa' => ['Easypaisa', 'EP', '#16A34A', 'easypaisa_number'],
+    'easypaisa' => ['Easypaisa', 'EP', '#15803D', 'easypaisa_number'],
     'jazzcash'  => ['JazzCash', 'JC', '#C62828', 'jazzcash_number'],
     'sadapay'   => ['SadaPay', 'SP', '#0F766E', 'sadapay_number'],
     'nayapay'   => ['NayaPay', 'NP', '#7C3AED', 'nayapay_number'],
-    'upaisa'    => ['UPaisa', 'UP', '#F97316', 'upaisa_number'],
+    'upaisa'    => ['UPaisa', 'UP', '#C2410C', 'upaisa_number'],
     'raast'     => ['Raast ID', 'RA', '#1266E3', 'raast_id'],
 ];
 $generalTitle = trim(setting('payment_account_title', ''));
@@ -101,7 +101,7 @@ $renderCountdown = function (string $variant) use ($earlyEndsTs, $pkTz): void {
 };
 
 $freeFeats = [
-    ['#16A34A', '&#128214;', 'Har subject ke pehle 2 chapters', 'Chapter tests aur MCQ bank try karo', true],
+    ['#15803D', '&#128214;', 'Har subject ke pehle 2 chapters', 'Chapter tests aur MCQ bank try karo', true],
     ['#1266E3', '&#128196;', 'PDF apne naam/logo ke saath', 'Free par halka watermark hota hai', true],
     ['#0F766E', '&#128197;', 'Test Schedule + E-Sheet', 'Dono free tools', true],
     ['#94A3B8', '&#128274;', 'Saray chapters / full-book tests', 'Sirf Pro mein', false],
@@ -113,9 +113,9 @@ $proFeats = [
     ['#7C3AED', '&#10003;', 'Poora MCQ Bank + subjective sawal', 'MCQ, short aur long — bubble sheet + answer key'],
     ['#E11D63', '&#128196;', 'Complete Files', 'Poori subject ya poori class ki ek file, print/PDF'],
     ['#0F766E', '&#128218;', 'Past Papers + Pairing Scheme', 'Pro papers aur institute naam wali printable scheme'],
-    ['#F97316', 'W', 'Word download', 'Edit karne ke liye .docx, rozana limit ke saath'],
+    ['#C2410C', 'W', 'Word download', 'Edit karne ke liye .docx, rozana limit ke saath'],
     ['#0891B2', '&#128197;', 'Test Schedule + E-Sheet', 'Schedule generator aur printable answer sheet'],
-    ['#16A34A', '&#127979;', 'Institute naam/logo wala paper', 'Baghair watermark, academy branding ke saath'],
+    ['#15803D', '&#127979;', 'Institute naam/logo wala paper', 'Baghair watermark, academy branding ke saath'],
     ['#DB2777', '&#128172;', 'Support chat', 'Screenshot ke saath sawal bhejo'],
 ];
 include __DIR__ . '/includes/header.php';
@@ -161,7 +161,7 @@ include __DIR__ . '/includes/header.php';
     <p class="plan-sub">Zyada classes, kam per-class price. Bundle chuno:</p>
     <div class="bundle-grid plans-bundles" role="group" aria-label="Bundle chuno">
       <?php for ($n = 1; $n <= 4; $n++): ?>
-      <button type="button" class="bundle-card bundle-tile<?= $n === 4 ? ' best' : '' ?>" data-bundle="<?= $n ?>" aria-label="<?= $n ?> class<?= $n > 1 ? 'es' : '' ?> bundle, Rs <?= e(number_format($prices[$n])) ?>">
+      <button type="button" class="bundle-card bundle-tile<?= $n === 4 ? ' best' : '' ?>" data-bundle="<?= $n ?>">
         <?php if ($n === 4): ?><span class="badge pro bundle-best-badge">Best value</span><?php endif; ?>
         <span class="bundle-n"><?= $n ?> class<?= $n > 1 ? 'es' : '' ?></span>
         <span class="price">Rs <?= e(number_format($prices[$n])) ?></span>

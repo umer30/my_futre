@@ -170,12 +170,12 @@ $threads = $st->fetchAll();
 <form method="post" enctype="multipart/form-data">
   <?= csrf_field() ?>
   <input type="hidden" name="action" value="new_thread">
-  <label>Subject</label>
-  <input name="subject" maxlength="190" required placeholder="Maslan: Payment kar di, Pro activate nahi hua">
-  <label>Message</label>
-  <textarea name="body" rows="4" maxlength="4000" placeholder="Apna masla tafseel se likho..."></textarea>
-  <label>Screenshot / image (optional, max 2 MB)</label>
-  <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
+  <label for="f-subject">Subject</label>
+  <input id="f-subject" name="subject" maxlength="190" required placeholder="Maslan: Payment kar di, Pro activate nahi hua">
+  <label for="f-body">Message</label>
+  <textarea id="f-body" name="body" rows="4" maxlength="4000" placeholder="Apna masla tafseel se likho..."></textarea>
+  <label for="f-image">Screenshot / image (optional, max 2 MB)</label>
+  <input id="f-image" type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif">
   <p><button class="btn" type="submit">Thread banao</button></p>
 </form>
 <?php include __DIR__ . '/includes/footer.php'; ?>

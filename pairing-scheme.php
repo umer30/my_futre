@@ -407,15 +407,15 @@ Free printable par site ka mark aayega; Pro par institute ka naam, logo aur addr
 </section>
 <?php endif; ?>
 <form method="get" class="no-print">
-  <label>Subject</label>
-  <select name="subject_id" onchange="this.form.submit()">
+  <label for="f-subject-id">Subject</label>
+  <select id="f-subject-id" name="subject_id" onchange="this.form.submit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $subjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
     <?php endforeach; ?>
   </select>
-  <label>Medium</label>
-  <select name="medium" onchange="this.form.submit()">
+  <label for="f-medium">Medium</label>
+  <select id="f-medium" name="medium" onchange="this.form.submit()">
     <?php foreach (['dual' => 'Dual (English + Urdu)', 'english' => 'English', 'urdu' => 'Urdu'] as $v => $label): ?>
     <option value="<?= e($v) ?>" <?= $medium === $v ? 'selected' : '' ?>><?= e($label) ?></option>
     <?php endforeach; ?>

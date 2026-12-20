@@ -50,7 +50,7 @@ include __DIR__ . '/includes/header.php';
 <form method="post">
 <?= csrf_field() ?>
 <?= bot_guard_fields('forgot') ?>
-<label>Email</label><input type="email" name="email" required autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>">
+<label for="f-email">Email</label><input id="f-email" type="email" name="email" required autocomplete="email" value="<?= e($_POST['email'] ?? '') ?>">
 <p><button class="btn" type="submit">Send reset link</button></p>
 </form>
 <p><a href="login.php">Wapas log in</a></p>

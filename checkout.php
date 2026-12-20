@@ -192,10 +192,10 @@ Discount: − Rs <?= e(number_format($couponResult['discount'])) ?><br>
 <p style="color:var(--muted)">Coupon lagane se pehle <?= $planKey ? 'plan ki price upar hai' : 'class(es) select karo' ?>, phir "Coupon lagao" dabao — discounted amount yahin dikh jayega. Payment usi discounted amount ki karni hai.</p>
 <?php endif; ?>
 <?php endif; ?>
-<label>Method</label>
-<select name="method"><?php foreach (['jazzcash'=>'JazzCash','easypaisa'=>'Easypaisa','sadapay'=>'SadaPay','nayapay'=>'NayaPay','upaisa'=>'UPaisa','raast'=>'Raast ID'] as $mk=>$ml): ?><option value="<?= $mk ?>" <?= $formMethod === $mk ? 'selected' : '' ?>><?= $ml ?></option><?php endforeach; ?></select>
-<label>Transaction ID</label><input name="transaction_id" value="<?= e($formTxn) ?>">
-<label>Payment screenshot (JPG/PNG/WebP, max 2 MB)</label><input type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
+<label for="f-method">Method</label>
+<select id="f-method" name="method"><?php foreach (['jazzcash'=>'JazzCash','easypaisa'=>'Easypaisa','sadapay'=>'SadaPay','nayapay'=>'NayaPay','upaisa'=>'UPaisa','raast'=>'Raast ID'] as $mk=>$ml): ?><option value="<?= $mk ?>" <?= $formMethod === $mk ? 'selected' : '' ?>><?= $ml ?></option><?php endforeach; ?></select>
+<label for="f-transaction-id">Transaction ID</label><input id="f-transaction-id" name="transaction_id" value="<?= e($formTxn) ?>">
+<label for="f-screenshot">Payment screenshot (JPG/PNG/WebP, max 2 MB)</label><input id="f-screenshot" type="file" name="screenshot" accept="image/jpeg,image/png,image/webp">
 <p><button class="btn" type="submit" name="form_action" value="submit_payment">Payment submit karo</button></p>
 </form>
 <?php include __DIR__ . '/includes/footer.php'; ?>

@@ -104,12 +104,12 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <p style="margin-top:0">Abhi available balance <b>Rs <?= e(number_format($stats['available'], 2)) ?></b> hai. Withdrawal ke liye kam se kam <b>Rs <?= e(number_format($minWithdraw)) ?></b> chahiye — aur doston ko link bhejo.</p>
 <?php else: ?>
   <form method="post" data-once><?= csrf_field() ?><input type="hidden" name="action" value="payout">
-  <label>Amount (Rs) — available Rs <?= e(number_format($stats['available'], 2)) ?> tak</label>
-  <input name="amount" type="number" step="0.01" min="<?= e($minWithdraw) ?>" max="<?= e($stats['available']) ?>" value="<?= e($stats['available']) ?>" required style="max-width:260px">
-  <label>Method</label>
-  <select name="method" style="max-width:260px"><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option></select>
-  <label>Account number *</label><input name="account_number" required placeholder="03XX-XXXXXXX" maxlength="30" style="max-width:260px" value="<?= e($_POST['account_number'] ?? ($user['mobile'] ?? '')) ?>">
-  <label>Account title (naam)</label><input name="account_title" maxlength="160" style="max-width:320px" value="<?= e($_POST['account_title'] ?? $user['name']) ?>">
+  <label for="f-amount">Amount (Rs) — available Rs <?= e(number_format($stats['available'], 2)) ?> tak</label>
+  <input id="f-amount" name="amount" type="number" step="0.01" min="<?= e($minWithdraw) ?>" max="<?= e($stats['available']) ?>" value="<?= e($stats['available']) ?>" required style="max-width:260px">
+  <label for="f-method">Method</label>
+  <select id="f-method" name="method" style="max-width:260px"><option value="jazzcash">JazzCash</option><option value="easypaisa">Easypaisa</option></select>
+  <label for="f-account-number">Account number *</label><input id="f-account-number" name="account_number" required placeholder="03XX-XXXXXXX" maxlength="30" style="max-width:260px" value="<?= e($_POST['account_number'] ?? ($user['mobile'] ?? '')) ?>">
+  <label for="f-account-title">Account title (naam)</label><input id="f-account-title" name="account_title" maxlength="160" style="max-width:320px" value="<?= e($_POST['account_title'] ?? $user['name']) ?>">
   <p><button class="btn" type="submit">Payout request bhejo</button></p>
   </form>
 <?php endif; ?>

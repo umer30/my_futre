@@ -128,7 +128,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <h2 style="margin-top:0">Teacher ho? Institute code se join karo</h2>
   <p style="color:var(--muted)">Academy owner se join code lo aur yahan lagao — saari classes Pro khul jayengi.</p>
   <form method="post"><?= csrf_field() ?><input type="hidden" name="action" value="join">
-  <label>Institute join code</label><input name="join_code" required maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase">
+  <label for="f-join-code">Institute join code</label><input id="f-join-code" name="join_code" required maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase">
   <p><button class="btn" type="submit">Join karo</button></p>
   </form>
 </div>
@@ -142,13 +142,13 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <form method="post" class="panel" style="max-width:640px">
 <?= csrf_field() ?><input type="hidden" name="action" value="lead">
 <?= bot_guard_fields('lead') ?>
-<label>Academy ka naam *</label><input name="academy_name" required maxlength="200" value="<?= e($_POST['academy_name'] ?? '') ?>">
-<label>Owner / contact person ka naam *</label><input name="owner_name" required maxlength="160" value="<?= e($_POST['owner_name'] ?? ($user['name'] ?? '')) ?>">
-<label>Mobile / WhatsApp number *</label><input name="phone" required maxlength="20" placeholder="03XX-XXXXXXX" value="<?= e($_POST['phone'] ?? ($user['mobile'] ?? '')) ?>">
-<label>Shehar</label><input name="city" maxlength="100" value="<?= e($_POST['city'] ?? ($user['city'] ?? '')) ?>">
-<label>Teachers ki tadaad</label><input type="number" name="teacher_count" min="0" max="500" value="<?= e($_POST['teacher_count'] ?? '') ?>">
-<label>Kon si classes chahiye?</label><input name="classes_wanted" maxlength="120" placeholder="Maslan: 9, 10 aur 1st Year" value="<?= e($_POST['classes_wanted'] ?? '') ?>">
-<label>Message (optional)</label><textarea name="message" rows="3" maxlength="1000"><?= e($_POST['message'] ?? '') ?></textarea>
+<label for="f-academy-name">Academy ka naam *</label><input id="f-academy-name" name="academy_name" required maxlength="200" value="<?= e($_POST['academy_name'] ?? '') ?>">
+<label for="f-owner-name">Owner / contact person ka naam *</label><input id="f-owner-name" name="owner_name" required maxlength="160" value="<?= e($_POST['owner_name'] ?? ($user['name'] ?? '')) ?>">
+<label for="f-phone">Mobile / WhatsApp number *</label><input id="f-phone" name="phone" required maxlength="20" placeholder="03XX-XXXXXXX" value="<?= e($_POST['phone'] ?? ($user['mobile'] ?? '')) ?>">
+<label for="f-city">Shehar</label><input id="f-city" name="city" maxlength="100" value="<?= e($_POST['city'] ?? ($user['city'] ?? '')) ?>">
+<label for="f-teacher-count">Teachers ki tadaad</label><input id="f-teacher-count" type="number" name="teacher_count" min="0" max="500" value="<?= e($_POST['teacher_count'] ?? '') ?>">
+<label for="f-classes-wanted">Kon si classes chahiye?</label><input id="f-classes-wanted" name="classes_wanted" maxlength="120" placeholder="Maslan: 9, 10 aur 1st Year" value="<?= e($_POST['classes_wanted'] ?? '') ?>">
+<label for="f-message">Message (optional)</label><textarea id="f-message" name="message" rows="3" maxlength="1000"><?= e($_POST['message'] ?? '') ?></textarea>
 <p><button class="btn" type="submit">Request bhejo</button></p>
 <?php if ($wallet !== ''): ?><p style="color:var(--muted)">Direct payment ke liye JazzCash / Easypaisa: <b><?= e($wallet) ?></b></p><?php endif; ?>
 </form>

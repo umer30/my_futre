@@ -52,12 +52,12 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
 <p>Pehle class chuno, phir subject — har subject ke chapter-wise, two-chapter, quarter, half aur full-book ready tests milenge. Ya seedha subject select karo:</p>
 <div class="class-grid">
 <?php $seenClass = []; $ccStyles = ['cc-blue','cc-purple','cc-teal','cc-orange']; $ccIdx = 0; foreach ($subjects as $s): if (isset($seenClass[(int)$s['class_id']])) continue; $seenClass[(int)$s['class_id']] = true; ?>
-  <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$s['class_id'] ?>"><span class="class-tile"><?= e((stripos($s['class_label'], '1st') !== false ? '11' : (stripos($s['class_label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$s['class_label']) ?: 'TS')))) ?></span><h3><?= e($s['class_label']) ?></h3><p>Ready tests har chapter ke</p><span class="pill">9 subjects · 2 chapters free</span><span class="chev">&rsaquo;</span></a>
+  <a class="class-card <?= $ccStyles[$ccIdx++ % 4] ?>" href="class.php?id=<?= (int)$s['class_id'] ?>"><span class="class-tile"><?= e((stripos($s['class_label'], '1st') !== false ? '11' : (stripos($s['class_label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$s['class_label']) ?: 'TS')))) ?></span><h2 class="h3"><?= e($s['class_label']) ?></h2><p>Ready tests har chapter ke</p><span class="pill">9 subjects · 2 chapters free</span><span class="chev">&rsaquo;</span></a>
 <?php endforeach; ?>
 </div>
 <form method="get" class="no-print">
-  <label>Ya subject seedha select karo</label>
-  <select name="subject_id" onchange="this.form.submit()">
+  <label for="f-subject-id">Ya subject seedha select karo</label>
+  <select id="f-subject-id" name="subject_id" onchange="this.form.submit()">
     <option value="0">— Subject chuno —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>"><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>

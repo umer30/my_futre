@@ -91,8 +91,8 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <div class="wizard no-print">
 <h2>Step 1 — Class aur subject</h2>
 <form data-ajax-form method="get">
-<label>Subject</label>
-<select name="subject_id" onchange="this.form.requestSubmit()">
+<label for="f-subject-id">Subject</label>
+<select id="f-subject-id" name="subject_id" onchange="this.form.requestSubmit()">
 <?php foreach ($subjects as $s): ?>
   <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id']===$selectedSubjectId?'selected':'' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
 <?php endforeach; ?>
@@ -141,13 +141,13 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
   <button type="button" class="mode-btn preset" data-mcq="30" data-short="0" data-long="0" data-time="40">Sirf MCQ<small>30 marks · 40 min</small></button>
 </div>
 <div class="grid">
-  <div><label>MCQ count</label><input type="number" id="f-mcq" name="mcq_count" min="0" max="50" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 10) ?>"></div>
-  <div><label>Short questions</label><input type="number" id="f-short" name="short_count" min="0" max="50" value="<?= e(is_scalar($_POST['short_count'] ?? null) ? $_POST['short_count'] : 5) ?>"></div>
-  <div><label>Long questions</label><input type="number" id="f-long" name="long_count" min="0" max="20" value="<?= e(is_scalar($_POST['long_count'] ?? null) ? $_POST['long_count'] : 2) ?>"></div>
-  <div><label>Time (minutes)</label><input type="number" id="f-time" name="time_minutes" min="10" max="300" step="5" value="<?= e(is_scalar($_POST['time_minutes'] ?? null) ? $_POST['time_minutes'] : 40) ?>"></div>
+  <div><label for="f-mcq">MCQ count</label><input type="number" id="f-mcq" name="mcq_count" min="0" max="50" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 10) ?>"></div>
+  <div><label for="f-short">Short questions</label><input type="number" id="f-short" name="short_count" min="0" max="50" value="<?= e(is_scalar($_POST['short_count'] ?? null) ? $_POST['short_count'] : 5) ?>"></div>
+  <div><label for="f-long">Long questions</label><input type="number" id="f-long" name="long_count" min="0" max="20" value="<?= e(is_scalar($_POST['long_count'] ?? null) ? $_POST['long_count'] : 2) ?>"></div>
+  <div><label for="f-time">Time (minutes)</label><input type="number" id="f-time" name="time_minutes" min="10" max="300" step="5" value="<?= e(is_scalar($_POST['time_minutes'] ?? null) ? $_POST['time_minutes'] : 40) ?>"></div>
 </div>
-<label>Medium</label>
-<select name="medium">
+<label for="f-medium">Medium</label>
+<select id="f-medium" name="medium">
   <option value="dual">Dual (English + Urdu)</option>
   <option value="english" <?= (($_POST['medium'] ?? '')==='english')?'selected':'' ?>>English only</option>
   <option value="urdu" <?= (($_POST['medium'] ?? '')==='urdu')?'selected':'' ?>>Urdu only</option>

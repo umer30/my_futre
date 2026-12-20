@@ -183,8 +183,8 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <p class="no-print">Class aur subjects select karo, start date do — har din ek test, subjects bari bari, Sundays aur holidays skip (agar tick karo). Schedule print bhi hoga aur log in ho to save bhi.</p>
 
 <form data-ajax-form method="get" class="no-print">
-  <label>Class</label>
-  <select name="class_id" onchange="this.form.requestSubmit()">
+  <label for="f-class-id">Class</label>
+  <select id="f-class-id" name="class_id" onchange="this.form.requestSubmit()">
     <?php foreach ($classes as $c): ?>
     <option value="<?= (int)$c['id'] ?>" <?= (int)$c['id'] === $classId ? 'selected' : '' ?>><?= e($c['label']) ?></option>
     <?php endforeach; ?>
@@ -195,8 +195,8 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <form method="post" class="no-print">
 <?= csrf_field() ?>
 <input type="hidden" name="class_id" value="<?= (int)$classRow['id'] ?>">
-<label>Schedule title (optional)</label>
-<input name="title" value="<?= e($_POST['title'] ?? '') ?>" placeholder="e.g. <?= e($classRow['label']) ?> Test Schedule — December">
+<label for="f-title">Schedule title (optional)</label>
+<input id="f-title" name="title" value="<?= e($_POST['title'] ?? '') ?>" placeholder="e.g. <?= e($classRow['label']) ?> Test Schedule — December">
 <label>Subjects tick karo</label>
 <?php foreach ($subjects as $s): ?>
 <div><label style="font-weight:normal">
@@ -206,18 +206,18 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 </label></div>
 <?php endforeach; ?>
 <div class="grid">
-  <div><label>Start date</label><input type="date" name="start_date" value="<?= e($_POST['start_date'] ?? date('Y-m-d')) ?>" required></div>
-  <div><label>Test type / sequence</label>
-    <select name="category">
+  <div><label for="f-start-date">Start date</label><input id="f-start-date" type="date" name="start_date" value="<?= e($_POST['start_date'] ?? date('Y-m-d')) ?>" required></div>
+  <div><label for="f-category">Test type / sequence</label>
+    <select id="f-category" name="category">
       <?php foreach (['chapter'=>'Chapter-wise','two_chapter'=>'Two-chapter','quarter'=>'Quarter book','half'=>'Half book','full'=>'Full book','mixed'=>'Mixed sequence (chapter, two-chapter, quarter, half, full...)'] as $v => $label): ?>
       <option value="<?= e($v) ?>" <?= (($_POST['category'] ?? '') === $v) ? 'selected' : '' ?>><?= e($label) ?></option>
       <?php endforeach; ?>
     </select></div>
-  <div><label>Rounds (har subject ke kitne tests)</label><input type="number" name="rounds" min="1" max="12" value="<?= e($_POST['rounds'] ?? 3) ?>"></div>
+  <div><label for="f-rounds">Rounds (har subject ke kitne tests)</label><input id="f-rounds" type="number" name="rounds" min="1" max="12" value="<?= e($_POST['rounds'] ?? 3) ?>"></div>
 </div>
 <label style="font-weight:normal"><input type="checkbox" name="skip_sundays" value="1" <?= ($_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_POST['skip_sundays'])) ? 'checked' : '' ?>> Sundays skip karo</label>
-<label>Holidays (optional, comma se alag dates, YYYY-MM-DD)</label>
-<input name="holidays" value="<?= e($_POST['holidays'] ?? '') ?>" placeholder="2026-12-25, 2027-01-01">
+<label for="f-holidays">Holidays (optional, comma se alag dates, YYYY-MM-DD)</label>
+<input id="f-holidays" name="holidays" value="<?= e($_POST['holidays'] ?? '') ?>" placeholder="2026-12-25, 2027-01-01">
 <p><button class="btn" type="submit" name="generate" value="1">Generate schedule</button></p>
 </form>
 <?php endif; ?>

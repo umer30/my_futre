@@ -281,7 +281,9 @@
   var savedY = history.state && history.state.tsNav ? history.state.y : 0;
   if (savedY) window.addEventListener('load', function () { window.scrollTo(0, savedY); }, { once: true });
   var sheetFlag = history.state && history.state.tsSheet ? 1 : undefined; // sheet.js (IP-6.5) ke liye rakho
-  history.replaceState({ tsNav: 1, i: curI, tsSheet: sheetFlag, y: savedY || window.scrollY }, '');
+  // y: load ke waqt scrollY mat padho (browser ko layout jaldi karna parta hai — Lighthouse forced reflow);
+  // asli jagah pagehide aur navigation se pehle save hoti hai (IP-6.11).
+  history.replaceState({ tsNav: 1, i: curI, tsSheet: sheetFlag, y: savedY || 0 }, '');
   window.addEventListener('popstate', function (e) {
     if (window.TSSheet && window.TSSheet.onPop(e)) return; // pehle khula popup/menu band (IP-6.5)
     if (!e.state || !e.state.tsNav) return;

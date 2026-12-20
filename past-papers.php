@@ -280,43 +280,43 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
 
 <h2>Saaray papers (filter se dhoondo)</h2>
 <form method="get" class="no-print">
-  <label>Class</label>
-  <select name="class_id">
+  <label for="f-class-id">Class</label>
+  <select id="f-class-id" name="class_id">
     <option value="0">— Saari classes —</option>
     <?php foreach ($classes as $c): ?>
     <option value="<?= (int)$c['id'] ?>" <?= (int)$c['id'] === $classId ? 'selected' : '' ?>><?= e($c['label']) ?></option>
     <?php endforeach; ?>
   </select>
-  <label>Subject</label>
-  <select name="subject_id">
+  <label for="f-subject-id">Subject</label>
+  <select id="f-subject-id" name="subject_id">
     <option value="0">— Saaray subjects —</option>
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $subjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
     <?php endforeach; ?>
   </select>
-  <label>Board</label>
-  <select name="board">
+  <label for="f-board">Board</label>
+  <select id="f-board" name="board">
     <option value="">— Saaray boards —</option>
     <?php foreach (past_paper_boards() as $b): ?>
     <option value="<?= e($b) ?>" <?= $b === $board ? 'selected' : '' ?>><?= e($b) ?> Board</option>
     <?php endforeach; ?>
   </select>
-  <label>Saal</label>
-  <select name="year">
+  <label for="f-year">Saal</label>
+  <select id="f-year" name="year">
     <option value="0">— Saaray saal —</option>
     <?php foreach ($years as $y): ?>
     <option value="<?= (int)$y ?>" <?= (int)$y === $year ? 'selected' : '' ?>><?= (int)$y ?></option>
     <?php endforeach; ?>
   </select>
-  <label>Group</label>
-  <select name="group">
+  <label for="f-group">Group</label>
+  <select id="f-group" name="group">
     <option value="">— Dono groups —</option>
     <?php foreach (past_paper_groups() as $g): ?>
     <option value="<?= e($g) ?>" <?= $g === $group ? 'selected' : '' ?>><?= e($g) ?></option>
     <?php endforeach; ?>
   </select>
-  <label>Search (title mein)</label>
-  <input name="q" value="<?= e($q) ?>" placeholder="Maslan Physics">
+  <label for="f-q">Search (title mein)</label>
+  <input id="f-q" name="q" value="<?= e($q) ?>" placeholder="Maslan Physics">
   <p><button class="btn" type="submit">Papers dhoondo</button>
   <a class="btn ghost" href="past-papers.php">Filter saaf karo</a></p>
 </form>

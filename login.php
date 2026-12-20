@@ -60,8 +60,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <?= csrf_field() ?>
 <input type="hidden" name="next" value="<?= e($nextUrl) ?>">
 <?= bot_guard_fields('login') ?>
-<label>Email</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
-<label>Password</label><input type="password" name="password" required>
+<label for="f-email">Email</label><input id="f-email" type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
+<label for="f-password">Password</label><input id="f-password" type="password" name="password" required>
 <p><button class="btn" type="submit">Log in</button></p>
 </form>
 <?= google_button_html($pdo, 'login') ?>

@@ -51,8 +51,8 @@ include __DIR__ . '/includes/header.php';
 <?php else: ?>
 <?php if ($error): ?><div class="alert err"><?= e($error) ?></div><?php endif; ?>
 <form method="post"><?= csrf_field() ?><input type="hidden" name="token" value="<?= e($token) ?>">
-<label>Naya password (kam az kam 12 characters)</label><input type="password" name="password" required minlength="12" autocomplete="new-password">
-<label>Password dobara likho</label><input type="password" name="password_confirm" required minlength="12" autocomplete="new-password">
+<label for="f-password">Naya password (kam az kam 12 characters)</label><input id="f-password" type="password" name="password" required minlength="12" autocomplete="new-password">
+<label for="f-password-confirm">Password dobara likho</label><input id="f-password-confirm" type="password" name="password_confirm" required minlength="12" autocomplete="new-password">
 <p><button class="btn" type="submit">Update password</button></p></form>
 <?php endif; ?>
 </div>

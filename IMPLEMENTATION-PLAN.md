@@ -122,7 +122,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 | [x] IP-6.8 | Har tap par foran press effect, koi delay nahi | **done 19 Dec** — sab links/buttons/cards, touch ~35–50ms, scroll par nahi (automated 17/17, sw v53) — Umer confirm pending |
 | [x] IP-6.9 | Install karne par app jaisa: icon ke shortcuts, browser bar nahi | **done 19 Dec** — 4 shortcuts + apne icons, `id`, `launch_handler`, status bar header ke rang ki, iPhone status bar `default` (automated 27/27, sw v54) — asli phone par Umer confirm pending |
 | [x] IP-6.10 | Offline mein bhi pichle khule pages dikhen (sirf public pages) | **done 19 Dec** — server `X-TS-Offline: public` (sirf guest + 15 public pages), SW `test-series-pages` (max 40), logout par saaf, `offline.html` par saved list, offline patti (automated 27/27, sw v57) — asli phone par Umer confirm pending |
-| [ ] IP-6.11 | Speed: Lighthouse mobile 90+ | naapa nahi |
+| [x] IP-6.11 | Speed: Lighthouse mobile 90+ | **done 20 Dec** — 21 pages: Accessibility/Best Practices/SEO 100, Performance 98–100 (bundles 93–99); labels, headings, contrast, font preload, forced reflow, font cache, gzip (localhost XAMPP; live par dobara naapna) |
 | [ ] IP-6.12 | Umer asli phone (Android + iPhone) par test kare | sirf insaan |
 
 ---

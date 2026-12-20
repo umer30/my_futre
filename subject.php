@@ -26,8 +26,8 @@ $hasPro = has_active_subscription($user, (int)$subject['class_id']);
 ?>
 <?php
 $subjStyle = [
-    'physics' => ['Ph', '#1266E3'], 'chemistry' => ['Ch', '#7C3AED'], 'biology' => ['Bi', '#16A34A'],
-    'mathematics' => ['Ma', '#F97316'], 'computer' => ['CS', '#0F766E'], 'english' => ['En', '#E11D63'],
+    'physics' => ['Ph', '#1266E3'], 'chemistry' => ['Ch', '#7C3AED'], 'biology' => ['Bi', '#15803D'],
+    'mathematics' => ['Ma', '#C2410C'], 'computer' => ['CS', '#0F766E'], 'english' => ['En', '#E11D63'],
     'urdu' => ['Ur', '#9F1239'], 'islamiyat' => ['Is', '#0F766E'], 'tarjuma' => ['TQ', '#7C3AED'],
 ];
 $skey = strtolower((string)($subject['slug'] ?? $subject['name']));
@@ -38,7 +38,7 @@ $testTypes = [
     ['chapter', 'Chapter-wise tests', '#1266E3', '&#128214;'],
     ['two_chapter', 'Two-chapter tests', '#7C3AED', '&#128218;'],
     ['quarter', 'Quarter book tests', '#0F766E', '&#9684;'],
-    ['half', 'Half book tests', '#F97316', '&#9685;'],
+    ['half', 'Half book tests', '#C2410C', '&#9685;'],
     ['full', 'Full book tests', '#E11D63', '&#9733;'],
 ];
 ?>
@@ -69,7 +69,7 @@ $testTypes = [
 
 <div class="subject-cols">
   <div class="panel">
-    <h3>Test type chuno</h3>
+    <h2 class="h3">Test type chuno</h2>
     <?php foreach ($testTypes as $i => $tt): ?>
     <a class="opt-row<?= $i === 0 ? ' first' : '' ?>" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($tt[0]) ?>">
       <span class="opt-tile" style="background:<?= e($tt[2]) ?>"><?= $tt[3] ?></span>
@@ -79,7 +79,7 @@ $testTypes = [
     </a>
     <?php endforeach; ?>
     <a class="opt-row" href="mcq-bank.php?subject_id=<?= (int)$subject['id'] ?>">
-      <span class="opt-tile" style="background:#16A34A">&#10003;</span>
+      <span class="opt-tile" style="background:#15803D">&#10003;</span>
       <span><b>MCQ Bank</b><small>Single chapter 15 · multi-chapter 30 MCQs, bubble sheet</small></span>
       <span class="chev">&rsaquo;</span>
     </a>
@@ -90,7 +90,7 @@ $testTypes = [
     </a>
   </div>
   <div class="panel">
-    <h3>Is subject mein kya milta hai</h3>
+    <h2 class="h3">Is subject mein kya milta hai</h2>
     <div class="check-row"><span class="tick">&#10003;</span><span>Har chapter mein 10 MCQs, English + Urdu</span></div>
     <div class="check-row"><span class="tick">&#10003;</span><span>Board pattern ready tests, answer key ke saath</span></div>
     <div class="check-row"><span class="tick">&#10003;</span><span>Dual / English / Urdu medium</span></div>

@@ -85,8 +85,8 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <p class="no-print">Single chapter = 15 MCQs. Multi chapter = up to 30 MCQs. Free chapters sab ke liye open hain; Pro chapters ke liye us class ki subscription chahiye.</p>
 
 <form data-ajax-form method="get" class="no-print">
-  <label>Subject</label>
-  <select name="subject_id" onchange="this.form.requestSubmit()">
+  <label for="f-subject-id">Subject</label>
+  <select id="f-subject-id" name="subject_id" onchange="this.form.requestSubmit()">
     <?php foreach ($subjects as $s): ?>
     <option value="<?= (int)$s['id'] ?>" <?= (int)$s['id'] === $selectedSubjectId ? 'selected' : '' ?>><?= e($s['class_label']) ?> — <?= e($s['name']) ?></option>
     <?php endforeach; ?>
@@ -101,15 +101,15 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <form method="post" class="no-print">
 <?= csrf_field() ?>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
-<label>Mode</label>
+<label for="mcq-mode">Mode</label>
 <select name="mode" id="mcq-mode">
   <option value="single" <?= (($_POST['mode'] ?? '') === 'single') ? 'selected' : '' ?>>Single chapter — 15 MCQs</option>
   <option value="multi" <?= (($_POST['mode'] ?? '') === 'multi') ? 'selected' : '' ?>>Multi chapter — up to 30 MCQs</option>
 </select>
 
 <div id="mcq-single">
-<label>Single chapter (single mode ke liye)</label>
-<select name="chapter_id">
+<label for="f-chapter-id">Single chapter (single mode ke liye)</label>
+<select id="f-chapter-id" name="chapter_id">
   <?php foreach ($chapters as $ch): $open = can_access_chapter($user, $ch, (int)$subject['class_id']); ?>
   <option value="<?= (int)$ch['id'] ?>" <?= $preChapter === (int)$ch['id'] ? 'selected' : '' ?> <?= $open ? '' : 'disabled' ?>>
     Chapter <?= (int)$ch['number'] ?>: <?= e($ch['title_en']) ?> <?= !empty($ch['is_free']) ? '(Free)' : ($open ? '(Pro unlocked)' : '(Pro locked)') ?>
@@ -133,8 +133,8 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 <?php endforeach; ?>
 </div>
 
-<label>MCQ count (multi mode, max 30)</label>
-<input type="number" name="mcq_count" min="1" max="30" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 30) ?>">
+<label for="f-mcq-count">MCQ count (multi mode, max 30)</label>
+<input id="f-mcq-count" type="number" name="mcq_count" min="1" max="30" value="<?= e(is_scalar($_POST['mcq_count'] ?? null) ? $_POST['mcq_count'] : 30) ?>">
 </div>
 <script>
 function syncMcqMode(){var m=document.getElementById('mcq-mode').value;
@@ -142,8 +142,8 @@ document.getElementById('mcq-single').style.display=m==='single'?'block':'none';
 document.getElementById('mcq-multi').style.display=m==='multi'?'block':'none';}
 document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncMcqMode();
 </script>
-<label>Medium</label>
-<select name="medium">
+<label for="f-medium">Medium</label>
+<select id="f-medium" name="medium">
   <option value="dual">Dual (English + Urdu)</option>
   <option value="english" <?= (($_POST['medium'] ?? '') === 'english') ? 'selected' : '' ?>>English only</option>
   <option value="urdu" <?= (($_POST['medium'] ?? '') === 'urdu') ? 'selected' : '' ?>>Urdu only</option>

@@ -388,7 +388,7 @@ function render_paper(array $opts): void {
     <?php endif; ?>
 
     <?php if ($shorts): ?>
-    <h3 class="bp-part">(Part - I : <span class="urdu">حصہ اول</span>)</h3>
+    <h2 class="bp-part">(Part - I : <span class="urdu">حصہ اول</span>)</h2>
     <?php $qNo = $mcqs ? 2 : 1; foreach ($shortGroups as $gi => $chunk): $attempt = $attemptPerGroup[$gi]; $groupMarks = $sum($chunk) / max(1, count($chunk)) * $attempt; ?>
     <div class="bp-qgroup">
       <div class="bp-qgroup-head">
@@ -418,7 +418,7 @@ function render_paper(array $opts): void {
     <?php endif; ?>
 
     <?php if ($longs): ?>
-    <h3 class="bp-part">Part - II : <span class="urdu">حصہ دوم</span></h3>
+    <h2 class="bp-part">Part - II : <span class="urdu">حصہ دوم</span></h2>
     <div class="bp-note-line"><span><b>Note: Attempt any <?= e($words[$longAttempt] ?? (string)$longAttempt) ?> (<?= $longAttempt ?>) questions.</b></span><span class="urdu">نوٹ: کوئی سے <?= $longAttempt ?> سوالات کے جوابات تحریر کریں۔</span></div>
     <?php $longStart = ($mcqs ? 2 : 1) + count($shortGroups); foreach ($longGroups as $gi => $group): ?>
     <div class="bp-long-group">

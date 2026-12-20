@@ -97,33 +97,33 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <input type="hidden" name="ref" value="<?= e($refCode) ?>">
 <input type="hidden" name="next" value="<?= e($nextUrl) ?>">
 <?= bot_guard_fields('register') ?>
-<label>Account type</label>
+<label for="role">Account type</label>
 <select name="role" id="role">
   <option value="institute">Institute</option>
   <option value="teacher">Teacher</option>
   <option value="student" selected>Student / Parent</option>
 </select>
-<label>Your name *</label><input name="name" required value="<?= e($_POST['name'] ?? '') ?>">
+<label for="f-name">Your name *</label><input id="f-name" name="name" required value="<?= e($_POST['name'] ?? '') ?>">
 <div data-role="institute">
-  <label>Institute name</label><input name="institute_name" value="<?= e($_POST['institute_name'] ?? '') ?>">
-  <label>Contact person</label><input name="contact_person" value="<?= e($_POST['contact_person'] ?? '') ?>">
-  <label>Address (paper par print hoga)</label><input name="address" value="<?= e($_POST['address'] ?? '') ?>">
+  <label for="f-institute-name">Institute name</label><input id="f-institute-name" name="institute_name" value="<?= e($_POST['institute_name'] ?? '') ?>">
+  <label for="f-contact-person">Contact person</label><input id="f-contact-person" name="contact_person" value="<?= e($_POST['contact_person'] ?? '') ?>">
+  <label for="f-address">Address (paper par print hoga)</label><input id="f-address" name="address" value="<?= e($_POST['address'] ?? '') ?>">
 </div>
 <div data-role="teacher">
-  <label>Subject taught</label><input name="subject_taught" value="<?= e($_POST['subject_taught'] ?? '') ?>">
+  <label for="f-subject-taught">Subject taught</label><input id="f-subject-taught" name="subject_taught" value="<?= e($_POST['subject_taught'] ?? '') ?>">
 </div>
 <div data-role="student">
-  <label>Class</label>
-  <select name="class_id"><option value="">— select —</option>
+  <label for="f-class-id">Class</label>
+  <select id="f-class-id" name="class_id"><option value="">— select —</option>
   <?php foreach ($classes as $c): ?><option value="<?= (int)$c['id'] ?>"><?= e($c['label']) ?></option><?php endforeach; ?>
   </select>
 </div>
-<label>Institute join code (agar academy ne diya hai, warna khaali chhodo)</label><input name="institute_code" maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase" value="<?= e($_POST['institute_code'] ?? ($_GET['code'] ?? '')) ?>">
-<label>City</label><input name="city" value="<?= e($_POST['city'] ?? '') ?>">
-<label>Email *</label><input type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
-<label>Mobile / WhatsApp</label><input name="mobile" value="<?= e($_POST['mobile'] ?? '') ?>">
-<label>Password * (min 8)</label><input type="password" name="password" required>
-<label>Confirm password *</label><input type="password" name="password_confirm" required>
+<label for="f-institute-code">Institute join code (agar academy ne diya hai, warna khaali chhodo)</label><input id="f-institute-code" name="institute_code" maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase" value="<?= e($_POST['institute_code'] ?? ($_GET['code'] ?? '')) ?>">
+<label for="f-city">City</label><input id="f-city" name="city" value="<?= e($_POST['city'] ?? '') ?>">
+<label for="f-email">Email *</label><input id="f-email" type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
+<label for="f-mobile">Mobile / WhatsApp</label><input id="f-mobile" name="mobile" value="<?= e($_POST['mobile'] ?? '') ?>">
+<label for="f-password">Password * (min 8)</label><input id="f-password" type="password" name="password" required>
+<label for="f-password-confirm">Confirm password *</label><input id="f-password-confirm" type="password" name="password_confirm" required>
 <p><button class="btn" type="submit">Account banao</button></p>
 </form>
 <?= google_button_html($pdo, 'register') ?>

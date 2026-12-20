@@ -39,6 +39,7 @@ if ($showAnnounce) {
 <title><?= e($pageTitle) ?> — Test Series</title>
 <meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+<link rel="preload" href="<?= e($base) ?>assets/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
 <!-- PWA -->
 <link rel="manifest" href="<?= e($base) ?>manifest.webmanifest">

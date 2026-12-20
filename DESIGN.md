@@ -103,6 +103,10 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Swipe down (`assets/js/sheet.js`): 30% height (max 140px) ya flick (>0.55px/ms aakhri 120ms, >40px)
   par band (.2s), warna .28s wapas. Band = backdrop click, is liye naya popup bhi yahi pattern rakhe:
   backdrop par click se band, aur card selector `sheet.js` ki `CARDS` list mein.
+- Accessibility (IP-6.11): safed text wali tile/button par `#F97316`/`#16A34A` nahi — `#C2410C`/`#15803D`
+  (4.5:1). Hara text `--green-ink`. Har form field ka `<label for>` + `id`. Heading darja na chhodo: card
+  ke andar chhota title chahiye to `<h2 class="h3">`; footer `.foot-h`. Paragraph ke text link underline.
+  Naya font aaye to `includes/header.php` mein preload aur file ka naya naam (1 saal cache).
 - Offline (IP-6.10): patti `.ts-offline` = `--ink` par `--card` text, pill, halka safed ring (gehre
   footer par bhi dikhe); desktop neeche beech, phone par baayen (support button ki jagah chhod kar).
   `offline.html` apne inline tokens rakhta hai (style.css ke baghair bhi chale). Naya public page bane
