@@ -176,3 +176,41 @@ function support_bubble_html(array $m, array $viewer, string $base): string {
     $html .= '<div class="chat-time">' . e($m['created_at']) . '</div></div></div>';
     return $html;
 }
+
+/** Chat panel: user ki sab se taaza OPEN baat-cheet (thread), warna null. */
+function support_latest_open_thread(PDO $pdo, array $user): ?array {
+    $st = $pdo->prepare(
+        "SELECT id FROM support_threads WHERE user_id = ? AND status = 'open'
+         ORDER BY COALESCE(last_message_at, created_at) DESC, id DESC LIMIT 1"
+    );
+    $st->execute([(int)$user['id']]);
+    $id = (int)$st->fetchColumn();
+    return $id > 0 ? support_get_thread($pdo, $id, $user) : null;
+}
+
+/**
+ * Chat panel: naya thread + pehla message ek transaction mein (support.php wala tareeqa).
+ * Subject pehle message ki pehli line se banta hai. Returns [thread, message id] ya null + $error.
+ */
+function support_create_thread(PDO $pdo, array $user, string $body, ?array $file, ?string &$error): ?array {
+    $error = null;
+    $line = trim((string)strtok(trim($body), "\n"));
+    $subject = $line !== '' ? mb_substr($line, 0, 80) : 'Chat: screenshot';
+    $st = $pdo->prepare("SELECT COUNT(*) FROM support_threads WHERE user_id = ? AND status = 'open'");
+    $st->execute([(int)$user['id']]);
+    if ((int)$st->fetchColumn() >= 5) { $error = 'Pehle se 5 open baatein hain. Support page par unhi mein likhein.'; return null; }
+    $pdo->beginTransaction();
+    try {
+        $st = $pdo->prepare('INSERT INTO support_threads (user_id, subject, last_message_at) VALUES (?, ?, NOW())');
+        $st->execute([(int)$user['id'], $subject]);
+        $thread = support_get_thread($pdo, (int)$pdo->lastInsertId(), $user);
+        $msgId = $thread ? support_send_message($pdo, $thread, $user, $body, $file, $error) : null;
+        if (!$msgId) throw new RuntimeException($error ?: 'Message nahi gaya.');
+        $pdo->commit();
+        return [$thread, $msgId];
+    } catch (Throwable $ex) {
+        $pdo->rollBack();
+        $error = $ex->getMessage();
+        return null;
+    }
+}

@@ -10,9 +10,9 @@
  *    us ki copy PAGE_CACHE mein; offline par wahi copy. Logged-in / Pro HTML kabhi nahi.
  *    Logout (POST logout.php) par PAGE_CACHE saaf.
  *  - Static assets (css/js/icons/images): cache-first
- *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
+ *  - POST, login/logout, admin/, support-poll, support-chat, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v66';
+var CACHE_VERSION = 'v67';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 // Offline pages ka alag cache: SW update par nahi mitta (sirf logout par, ya PAGE_MAX se purane).
 var PAGE_CACHE = 'test-series-pages';
@@ -32,6 +32,7 @@ var PRECACHE = [
   'assets/js/pwa.js',
   'assets/js/nav.js',
   'assets/js/sheet.js',
+  'assets/js/support-chat.js',
   'assets/js/print-flow.js',
   'assets/js/paper-fit.js',
   'assets/js/dashboard.js',
@@ -70,7 +71,7 @@ function isNeverCache(url) {
   var path = url.pathname;
   return (
     path.indexOf('/admin/') !== -1 ||
-    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|past-paper-download|past-paper-preview|past-paper-print|past-paper-word|support-poll|support-image|google-auth)\.php$/.test(path) ||
+    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|past-paper-download|past-paper-preview|past-paper-print|past-paper-word|support-poll|support-chat|support-image|google-auth)\.php$/.test(path) ||
     path.indexOf('/uploads/') !== -1
   );
 }

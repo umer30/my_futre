@@ -72,10 +72,54 @@ $tbItems = [
   <a href="<?= e($base . $tb[0]) ?>"<?= $tbActive === $tbKey ? ' aria-current="page"' : '' ?>><svg viewBox="0 0 24 24" aria-hidden="true"><?= $tb[2] ?></svg><span><?= e($tb[1]) ?></span></a>
 <?php endforeach; ?>
 </nav>
-<a class="floating-support no-print" href="<?= e($base) ?>support.php" aria-label="Support chat">
+<?php $scPanel = !$tbUser || ($tbUser['role'] ?? '') !== 'admin'; // admin ki apni inbox hai (admin/support.php) ?>
+<a class="floating-support no-print" href="<?= e($base) ?>support.php" aria-label="Support chat"<?= $scPanel ? ' aria-haspopup="dialog" aria-controls="sc-backdrop" aria-expanded="false"' : '' ?>>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H9l-5 4V5a2 2 0 0 1 2-2zm3 6.5h10v2H7v-2zm0 4h7v2H7v-2z"/></svg>
   <?php if ($fsUnread > 0): ?><span class="fs-badge"><?= $fsUnread ?></span><?php endif; ?>
 </a>
+<?php if ($scPanel): ?>
+<!-- Support chat panel (waqax #14 jaisa): page ke upar khulta hai; JS na ho to button support.php kholta hai -->
+<div class="sc-backdrop no-print" id="sc-backdrop" hidden data-guest="<?= $tbUser ? '0' : '1' ?>">
+  <section class="sc-panel" role="dialog" aria-modal="true" aria-labelledby="sc-title">
+    <header class="sc-head">
+      <span class="sc-avatar" aria-hidden="true">PS</span>
+      <span class="sc-head-text"><strong id="sc-title">PaperSetter Support</strong><small>Aam tor par kuch ghanton mein jawab</small></span>
+      <?php if ($tbUser): ?><a class="sc-all" href="<?= e($base) ?>support.php">Sab baatein</a><?php endif; ?>
+      <button type="button" class="sc-close" data-sc-close aria-label="Chat band karein">&times;</button>
+    </header>
+    <div class="sc-body" id="sc-list">
+      <div class="chat-row sc-welcome"><div class="chat-bubble from-admin"><div class="chat-who">Support Team</div><div class="chat-text">Assalam o Alaikum! Payment, Pro activation, paper ya account &mdash; jo bhi sawal ho yahan likhein. Screenshot bhi bhej sakte hain.</div></div></div>
+      <?php if (!$tbUser): ?>
+      <div class="sc-guest">
+        <p>Chat ke liye free account banayein. Sirf 1 minute lagta hai.</p>
+        <a class="btn" href="<?= e($base) ?>register.php">Free account banayein</a>
+        <a class="btn ghost" href="<?= e($base) ?>login.php">Log in</a>
+      </div>
+      <?php else: ?>
+      <div id="sc-msgs" aria-live="polite"></div>
+      <p class="sc-loading" id="sc-loading">Baat-cheet load ho rahi hai&hellip;</p>
+      <?php endif; ?>
+    </div>
+    <?php if ($tbUser): ?>
+    <p class="sc-note" id="sc-note" hidden></p>
+    <form class="sc-compose" id="sc-form" novalidate>
+      <?= csrf_field() ?>
+      <div class="sc-chip" id="sc-chip" hidden><span id="sc-chip-name"></span><button type="button" id="sc-chip-x" aria-label="Screenshot hatao">&times;</button></div>
+      <div class="sc-row">
+        <button type="button" class="sc-icon" id="sc-attach" aria-label="Screenshot / image lagao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5 12.6 19.9a5 5 0 0 1-7.1-7.1l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7l-8.5 8.5a1.7 1.7 0 0 1-2.4-2.4l7.8-7.8"/></svg></button>
+        <button type="button" class="sc-icon sc-cam" id="sc-camera" aria-label="Camera se tasveer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+        <label class="sr-only" for="sc-input">Message</label>
+        <textarea class="sc-input" id="sc-input" rows="1" maxlength="4000" placeholder="Message likhein&hellip;"></textarea>
+        <button type="submit" class="sc-send" id="sc-send" aria-label="Bhejein"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4-6.5z"/><path d="m12 13.5 8-9.5"/></svg></button>
+      </div>
+      <input type="file" id="sc-file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+      <input type="file" id="sc-cam" accept="image/*" capture="environment" hidden>
+      <p class="sc-err" id="sc-err" role="alert"></p>
+    </form>
+    <?php endif; ?>
+  </section>
+</div>
+<?php endif; ?>
 <!-- PWA -->
 <div id="pwa-install" class="pwa-install no-print" hidden>
   <span class="pwa-install-mark">PS</span>
@@ -104,6 +148,8 @@ $tbItems = [
 </script>
 <script src="<?= e($base) ?>assets/js/nav.js" defer></script>
 <script src="<?= e($base) ?>assets/js/sheet.js" defer></script>
+<?php if ($scPanel): ?><script src="<?= e($base) ?>assets/js/support-chat.js" defer></script>
+<?php endif; ?>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <script src="<?= e($base) ?>assets/js/paper-fit.js" defer></script>
 <!-- /PWA -->

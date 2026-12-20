@@ -29,8 +29,9 @@ print ya Word mein.
    counts, medium) → generate → paper.
 4. **Pro khareedna:** Plans → class/bundle select → JazzCash/Easypaisa par payment
    → transaction ID + screenshot upload → admin approve → subscription active.
-5. **Support:** Login → Support thread (message + screenshot) → admin reply →
-   polling se jawab page par aa jata hai.
+5. **Support:** har page par neeche daayein gol button → **chat panel** page ke upar khulta hai
+   (alag page nahi; guest ko "free account banayein") → message / screenshot / camera tasveer →
+   admin reply → panel khula ho to har 5 sec mein jawab aa jata hai. Purani baatein `support.php` par.
 6. **Admin:** Payments queue approve/reject, questions import (CSV), ready tests
    banana, settings (prices/wallet/validity), support inbox, users.
 
@@ -46,7 +47,7 @@ print ya Word mein.
 - Test Schedule generator (dates, Sunday skip), printable E-Sheet.
 - Word download Pro-only, rozana limit (default 5, Admin > Settings `word_daily_limit`; `downloads` table se count).
 - Manual payment + screenshot (private storage), duplicate transaction check.
-- Support chat threads, image attach, unread badges, admin close/reopen.
+- Support chat threads, image attach, unread badges, admin close/reopen; har page par chat panel (20 Dec).
 - PWA install + offline page; dark mode.
 - Admin CRUD: classes, subjects, chapters, questions, patterns, ready tests + question
   assignment, coupons, institutes + leads, past papers, pairing schemes, users, settings,
@@ -95,7 +96,7 @@ print ya Word mein.
 **Account:** `login.php`, `register.php`, `logout.php`, `google-auth.php`,
 `forgot-password.php` + `reset-password.php` (token link, 1 ghanta; email live
 server ke mail setup par jati hai), `dashboard.php`, `create-admin.php` (sirf pehla admin).
-**Support:** `support.php`, `support-poll.php`, `support-image.php`.
+**Support:** `support.php`, `support-chat.php` (panel JSON), `support-poll.php`, `support-image.php`.
 **Baqi:** `policy.php`, `offline.html`.
 **Admin (`admin/`):** `index.php`, `payments.php`, `payment-file.php`, `users.php`,
 `classes.php`, `subjects.php`, `chapters.php`, `questions.php`, `import-questions.php`,

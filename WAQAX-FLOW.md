@@ -127,9 +127,105 @@ Print and share), footnotes.
 Gol button → **WhatsApp jaisa panel** page ke upar (alag page nahi): "Usually replies within a few
 hours", welcome message, attach, camera, **voice note**; guest ko "Create your free account to chat".
 
-**Hum:** support alag page (`support.php`) — panel jaisa banana Stage 7 task ho sakta hai.
+**Hum (20 Dec):** panel ban gaya — gol button se page ke upar (computer: neeche daayein card; phone:
+poori neeche wali sheet, kheencho / Back = band), welcome message, screenshot attach, phone par camera,
+guest ko "free account banayein". Purani baatein `support.php`. **Voice note abhi nahi.**
 
 ## 15. Policy pages `/privacy` `/terms` `/refund` `/service-policy` `/contact`
 
 Alag saaf layout: "Back to website" · breadcrumb Home › Help · title · "Last updated" · Print button ·
 "On this page" numbered sections · neeche doosri policies ke links.
+
+---
+
+# Login ke baad aur tools ka andar ka flow (20 Dec 2026 raat, Umer ke login se)
+
+## 16. Logged-in header aur menu
+
+- Nav: **Dashboard · Test series · Schedule · Past Papers · Pairing Scheme · My Teachers · Plans**.
+  "Test series" / "Schedule" naya page nahi kholte — **"Choose your class" popup** (4 classes).
+- Daayein: "● Free plan · **Upgrade**" pill, phir logo + institute naam wala button.
+- Account menu: naam + email · Dashboard · Past Papers · Pairing Scheme · E-Sheet · **History** ·
+  **My Teachers** · **Institute profile** · Plans & upgrade · Log out.
+- Dashboard banner: "Good evening, {naam}", logo + institute + shehar, YOUR PLAN + Go Pro button,
+  3 stats (Total downloads · PDF files · Word files, har ek par "None today").
+
+**Hum:** logged-in header aur dashboard banner ko isi tarteeb par lao.
+
+## 17. Institute profile `#profile`
+
+Logo (plain background khud hatata hai; logo na ho to naam watermark) · institute naam · address ·
+phone + "paper par print karo" · doosra phone · **Footer text (paper ke neeche apni line)** · apna naam ·
+**live preview** (paper header). Rule: **Free par naam/logo kitni dafa bhi badlo, Pro par kul 3 dafa**
+(account sharing rokne ke liye); phone kabhi bhi.
+
+**Hum:** footer text field + Pro par branding change limit (3) + live preview (hamare paas preview hai).
+
+## 18. History (popup) aur Save
+
+Paper toolbar mein **Save** button. Account menu → History popup: "Your saved tests", class-wise cards
+(Class 9 · 3 saved). Aakhri 5 tests **isi device par** (browser storage).
+
+## 19. My Teachers (Pro)
+
+Free par Go Pro popup: "Add teacher Pro users ke liye; har teacher ko **username** do, sirf us ki
+classes/subjects". Login par "Email ya username".
+
+## 20. Past Papers — poora flow
+
+Popup: **Choose the class** (9th · 1st Year, "N subjects ready") → **Choose the subject** (2-letter tile,
+"9 boards · Group I & II"; "More subjects are being added") → **Choose the board and group** (har board
+card: naam, "Board · 2026 · FBD" code, Group I / Group II buttons; jo group nahi woh button nahi) →
+chhota **"paper ban raha hai" loader** (sheet + scan line) → **paper page**: title "Physics 9th ·
+Faisalabad Board 2026 · Group I", chips "Past paper … 60 marks" + "Past Paper 2026 · as the board set it",
+"Syllabus · Group I · Faisalabad Board 2026" dropdown, Options (Dual · Key · Fit), pages "1/3",
+zoom, Save, Download PDF, Download Word. Paper hamare board-style jaisa (institute header, "FULL BOOK
+PRE-BOARD PAPER", board naam, answer sheet bubbles, MCQ table). Free par "WAQAX Preview" watermark.
+"Back to Boards" → popup wapas board step par. Footer: "Free account: 5 past papers PDF … Pro unlimited".
+
+**Hum:** flow same hai (past-paper-view). Farq: "Back to Boards" step par wapas aur loader check karo.
+
+## 21. Pairing Scheme — viewer
+
+Popup: class (4) → subject (har card: "60 marks · 2 hours", English/Urdu "2 pages"), neeche
+"Made from the official PECTAA pairing scheme 2027". Subject par **full-screen viewer**:
+- Upar patli bar: back · "9TH CLASS · PAIRING SCHEME 2027" · subject. Neeche info patti (Free = WAQAX mark).
+- A4 sheet: institute header (logo box + naam pill + address) · title band "9TH CLASS PAIRING SCHEME 2027" ·
+  SUBJECT pill · boards line ("For all Punjab boards: … Annual Examination 2027") · 4 stat boxes
+  (Total marks · Total time · Objective marks/time · Subjective marks/time) ·
+  **Q#1 MCQ table** (chapter # → MCQs, 3 column pairs, "Total MCQs from 9 chapters = 12") ·
+  **Short questions** (Q#2/Q#3/Q#4 cards: chapter → S.Q table, "Attempt any 5 out of 8", "5 × 2 = 10") ·
+  **Long questions** (Q#5/6/7 cards: chapters, "(a) 4 + (b) 5 Marks") · Note box · totals bar
+  (Objective · Short · Long · TOTAL dark) · footer line (site · class/subject · Page 1 of 1).
+- Neeche sticky: **Back** · **Download PDF** (red).
+
+**Hum:** pairing sheet maujood hai — is layout (Q-cards, totals bar, sticky Back/Download) se milao.
+
+## 22. PECTAA Test Papers
+
+Popup: class (9th "9 subjects · 173 tests", 10th "9 subjects · 166 tests") → subject ("19 tests") →
+**category** (rangeen cards: Chapter-wise 9 · Two chapters 4 · Half book 2 · Full book 2 · **Term papers** 2) →
+list (har test: number, "Test 01 · 30 marks · 8 MCQs, 7 short, 2 long · 2 pages", **View** + **Download PDF**) →
+View = wahi full-screen viewer (upar back + "9TH CLASS · PHYSICS · PECTAA 2027 · Chapter 1", beech mein
+**PECTAA ki asal PDF** pages, neeche Back + Download PDF).
+
+**Hum:** naya module chahiye (IP-7.13). Data: **PECTAA ki official PDFs** (PECTAA ki website / school ko
+milne wali files) admin panel se upload — kisi doosri site se nahi.
+
+## 23. E-Sheet builder
+
+Popup "Which E-Sheet do you want?": **Maths** (34 pages) | **Science** (Physics · Chemistry · Biology ·
+Computer, 26 pages). Click → full-screen builder: upar back + "Maths E-Sheet" + ×; Maths/Science toggle
+cards; **Header preview** (har page ka upar); description; Free/Pro note (Free = site naam/logo/watermark,
+Pro = institute naam/logo/address/phone); **Colours: 9 themes** (Navy & Red, Maroon & Navy, Green & Red,
+Teal & Orange, Royal Blue & Sky, Purple & Pink, Charcoal & Red, Midnight & Teal, Black & White);
+daayein **Page preview** (title page: date boxes, Exam/Part/Annual/Morning-Evening bubbles, Roll No +
+Paper Code bubble grids, instructions English + Urdu, Name/Father's name/Roll in words/signatures);
+neeche sticky **Download PDF**.
+
+**Hum:** hamara e-sheet ek simple page hai — builder (Maths/Science, 9 colours, preview) banana (IP-7.10).
+
+## 24. My Ready Schedule (Pro)
+
+Free par: "No class yet — Pro for a class opens its schedules here" + Go Pro. Pro: apni dates se
+schedule, class-wise save, us ke saare tests ek PDF mein.

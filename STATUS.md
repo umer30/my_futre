@@ -92,7 +92,27 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   section. **Koi SQL nahi** (nayi setting `paper_edit_free_limit` na ho to default 2). `sw.js` **v63**.
 - **Masihi Taleem 9 — Umer ne abhi chhoda (20 Dec):** kitab ki fehrist / text nahi mila; mazhabi mazmoon andaze se
   nahi likhna. Kitab (PDF ya fehrist) mile to banega; Smart Syllabus + pairing PECTAA 1255 page 13-15 se tayyar.
+- **Support chat panel (20 Dec) done** — tafseel neeche "Support chat panel" section. **Koi SQL nahi**
+  (purani `support_threads` / `support_messages`). `sw.js` **v67**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Support chat panel (waqax #14 jaisa) — verified 20 Dec (automated 28/28 `sc.mjs`: guest, user 1280 light + dark, phone 390, admin; regression ip64 37/37, ip65 31/31, back-top 6/6)
+- Har page par neeche daayein gol button ab **panel** kholta hai (alag page nahi). JS na ho / Ctrl+click = purana
+  `support.php`. Admin ko panel nahi (us ki inbox `admin/support.php`).
+- **Guest:** welcome message + "Free account banayein" / "Log in".
+- **User:** sab se taazi open baat-cheet + messages; pehla message nayi baat-cheet banata hai (subject = pehli
+  line). Enter = bhejo (computer), Shift+Enter nayi line; phone par Enter nayi line. Screenshot attach (JPG/PNG/WebP/GIF,
+  2 MB, client + server check), phone par camera button. Panel khula ho to har 5 sec `support-poll.php` (tab chhupa ho
+  to nahi). Support baat-cheet band kare to note; agla message nayi baat-cheet. Purani baaton mein naya jawab ho to
+  note + badge. "Sab baatein" = `support.php`.
+- Phone (<=640px): neeche se poori sheet, body scroll band; `sheet.js` mein `.sc-backdrop` joda — neeche kheencho /
+  Back = band. Bina refresh page badlo to panel aur messages wahi rehte hain (`<main>` ke bahar).
+- Naye: `support-chat.php` (JSON, CSRF, ownership, session lock foran chhorta hai), `assets/js/support-chat.js`,
+  `includes/support.php` mein `support_latest_open_thread()` + `support_create_thread()`, footer markup, CSS
+  (`.sc-*`, `.sr-only`). `sw.js` v67: `support-chat.php` kabhi cache nahi, `support-chat.js` precache. Print par panel nahi.
+- **Voice note abhi nahi** (waqax mein hai; audio storage + admin player chahiye — Umer kahe to agla kaam).
+- **Live test Umer ke XAMPP par** (Ctrl+F5): guest aur login dono se button dabao, message + screenshot bhejo,
+  Admin > Support se jawab do — panel mein ~5 sec mein aana chahiye; phone par neeche kheench kar band karo.
 
 ## Waqax jaisa page transition + tab bar band (20 Dec 2026)
 - waqax.com live naapa (WAQAX-FLOW.md section 0): koi slide / View Transition nahi; naya content foran,

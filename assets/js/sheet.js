@@ -4,7 +4,7 @@
 // waisa hi chalta hai. Document par ek listener, is liye bina refresh aaye pages par bhi kaam karta hai.
 (function () {
   'use strict';
-  var CARDS = '.modal-backdrop > .modal-card, .pairing-backdrop > .pairing-modal, .pairing-dl-backdrop > .pairing-dl-modal, .paper-opts > *';
+  var CARDS = '.modal-backdrop > .modal-card, .pairing-backdrop > .pairing-modal, .pairing-dl-backdrop > .pairing-dl-modal, .paper-opts > *, .sc-backdrop > .sc-panel';
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var HANDLE_ZONE = 56; // card ke upar itne px se kheencho to andar scroll ho tab bhi sheet chale
   var st = null;
@@ -111,7 +111,7 @@
   // Popup khulte hi usi URL ki ek history entry ({tsSheet:1}). Back = pehle pichla step (jahan
   // "wapas" button ho), warna band. X / swipe / Escape se band ho to woh entry chupke se hatao.
   // nav.js apne popstate se pehle TSSheet.onPop() poochta hai.
-  var LAYERS = '.modal-backdrop, .pairing-backdrop, .pairing-dl-backdrop, .paper-opts';
+  var LAYERS = '.modal-backdrop, .pairing-backdrop, .pairing-dl-backdrop, .paper-opts, .sc-backdrop'; // .sc-backdrop = support chat panel
   var STEP_BACK = '#pp-back, #pairing-back, .modal-back-link[data-back]';
   var layer = null, skipPop = 0;
   var reuse = !!(history.state && history.state.tsSheet); // reload ke baad pichli sheet entry dobara istemal

@@ -1752,3 +1752,69 @@ html[data-theme="dark"] .badge.smart-part{background:#0B2A3D;color:#7DD3FC}
  body:not(:has(#paperbar)) .ts-offline{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
  body:not(:has(#paperbar)) .pe-toast{bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Support chat panel (20 Dec 2026, waqax #14 jaisa): gol button se page ke upar, alag page nahi.
+   Computer: neeche daayein card. Phone (<=640px): neeche se poori sheet (sheet.js: kheencho / Back = band). */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sc-backdrop{position:fixed;inset:0;z-index:112;background:rgba(7,17,36,.16);animation:tsFadeIn .16s ease-out both}
+.sc-backdrop[hidden]{display:none}
+.sc-panel{position:absolute;right:22px;bottom:22px;width:min(384px,calc(100vw - 32px));height:min(600px,calc(100vh - 44px));height:min(600px,calc(100dvh - 44px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 80px -20px rgba(4,12,28,.55);overflow:hidden;transform-origin:bottom right;animation:scIn .22s ease both}
+@keyframes scIn{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.sc-head{position:relative;display:flex;align-items:center;gap:11px;padding:14px 12px 14px 16px;background:var(--blue);color:#fff;flex:none}
+.sc-avatar{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--blue);font-weight:900;font-style:italic;display:flex;align-items:center;justify-content:center}
+.sc-head-text{flex:1;min-width:0;line-height:1.25}
+.sc-head-text strong{display:block;font-size:15.5px}
+.sc-head-text small{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.92}
+.sc-head-text small::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#4ADE80}
+.sc-all{flex:none;color:#fff!important;font-size:12.5px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px 4px;white-space:nowrap}
+.sc-close{flex:none;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.sc-close:hover{background:rgba(255,255,255,.26)}
+.sc-head a:focus-visible,.sc-close:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.sc-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 14px 8px;background:var(--bg)}
+.sc-body .chat-row{margin:8px 0}
+.sc-body .chat-bubble{max-width:86%;font-size:14.5px;line-height:1.45;padding:9px 12px;background:var(--card)}
+.sc-body .chat-row.mine .chat-bubble{background:var(--blue)}
+.sc-body .chat-row.mine .chat-who{display:none} /* apne message par apna naam nahi (WhatsApp jaisa) */
+.sc-backdrop[data-guest="1"] .sc-panel{height:auto!important;max-height:calc(100dvh - 44px)}
+.sc-body .chat-img{max-width:100%;max-height:260px;object-fit:contain}
+.sc-body .chat-time{font-size:11px}
+.sc-loading{color:var(--muted);font-size:13px;text-align:center;margin:14px 0}
+.sc-loading[hidden]{display:none}
+.sc-guest{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0 6px;text-align:center}
+.sc-guest p{margin:0 0 6px;font-weight:600;color:var(--navy)}
+.sc-guest .btn{display:flex;justify-content:center;width:100%;margin-top:10px}
+.sc-note{flex:none;margin:0;padding:8px 14px;font-size:13px;background:var(--pale);color:var(--blue);border-top:1px solid var(--line)}
+.sc-note[hidden]{display:none}
+.sc-note a{font-weight:700}
+.sc-compose{flex:none;margin:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.sc-row{display:flex;align-items:flex-end;gap:4px}
+.sc-icon{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.sc-icon:hover{background:var(--pale);color:var(--blue)}
+.sc-icon svg,.sc-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sc-cam{display:none}
+@media (pointer:coarse){.sc-cam{display:flex}}
+.sc-input{flex:1;min-width:0;width:auto;max-width:none;resize:none;height:42px;min-height:42px;max-height:120px;margin:0 2px;padding:10px 14px;border-radius:21px;line-height:1.4;font-size:15px}
+.sc-send{flex:none;width:42px;height:42px;border:0;border-radius:50%;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .15s,transform .12s}
+.sc-send:hover{background:var(--blue2)}
+.sc-send:active{transform:scale(.94)}
+.sc-send:disabled{opacity:.55;cursor:default;transform:none}
+.sc-icon:focus-visible,.sc-send:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sc-chip{display:flex;align-items:center;gap:4px;width:fit-content;max-width:100%;margin:0 0 8px;padding:4px 4px 4px 12px;border-radius:99px;background:var(--pale);color:var(--blue);font-size:13px;font-weight:600}
+.sc-chip[hidden]{display:none}
+.sc-chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-chip button{flex:none;width:28px;height:28px;border:0;border-radius:50%;background:none;color:inherit;font-size:18px;line-height:1;cursor:pointer}
+.sc-err{margin:6px 6px 0;font-size:13px;font-weight:600;color:var(--red)}
+.sc-err:empty{display:none}
+html[data-theme="dark"] .sc-head{background:#0E2A52}
+html[data-theme="dark"] .sc-avatar{color:#0E2A52}
+html[data-theme="dark"] .sc-note{color:#7DB8FF}
+html[data-theme="dark"] .sc-err{color:#FF8A80}
+@media(max-width:640px){
+ .sc-backdrop{background:rgba(7,17,36,.58)}
+ .sc-panel{left:0;right:0;bottom:0;width:auto;height:calc(100vh - 40px);height:calc(100dvh - 40px);border-radius:22px 22px 0 0;border-bottom:0;animation:tsCardUp .28s cubic-bezier(.16,1,.3,1) both}
+ .sc-head{padding-top:20px}
+ .sc-head::before{content:"";position:absolute;top:7px;left:50%;width:40px;height:4px;border-radius:9px;background:rgba(255,255,255,.55);transform:translateX(-50%)}
+ .sc-input{font-size:16px} /* iPhone input par zoom na kare */
+}
+@media (prefers-reduced-motion:reduce){.sc-backdrop,.sc-panel{animation:none}}
+@media print{.sc-backdrop{display:none!important}}

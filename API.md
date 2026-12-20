@@ -8,6 +8,7 @@
 ## Internal endpoints (actual)
 | Endpoint | Method | Kaam | Auth |
 |---|---|---|---|
+| `support-chat.php` | GET `?action=open` / POST `action=send` | Chat panel: taaza open baat-cheet + messages (admin jawab read mark, `unread` baqi); send = message / image (thread na ho to nayi banti, subject = pehli line). JSON; guest **401**, ghalat CSRF **403**, validation **422** | Login (admin ko `{admin:true}`); POST par CSRF; sirf apni baat-cheet |
 | `support-poll.php` | GET | Support thread ke naye messages JSON mein (`thread_id`, `after_id`) | Login; sirf apna thread, admin koi bhi |
 | `support-image.php` | GET | Support chat ki image private serve karna | Login + thread ownership ya admin |
 | `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) — paper edit ke text edits bhi | Login + Pro entitlement + CSRF |
@@ -32,7 +33,7 @@
 - **Auth:** PHP session cookie. Authorization hamesha server-side
   (`require_login`, `require_admin`, ownership checks) — client par bharosa nahi.
 - **CSRF:** har POST form mein `csrf_field()`, handler mein `csrf_check()`.
-- **JSON:** `support-poll.php` aur `coupon-check.php` JSON dete hain; error par bhi JSON,
+- **JSON:** `support-chat.php`, `support-poll.php` aur `coupon-check.php` JSON dete hain; error par bhi JSON,
   HTML error page nahi. `coupon-check.php` limit par **429** + `{"ok":false,"message":...}`
   (15 checks / 10 min, user + IP).
 - **Rate limits / anti-bot:** `includes/security.php` (`rate_limit_*`, `bot_guard_*`).
