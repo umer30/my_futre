@@ -80,6 +80,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class12.sql`** (local import ho chuki). Koi code nahi.
 - **Class 9 baqi 7 subjects Smart Syllabus 2027 + official pairing schemes (20 Dec) done** — tafseel neeche "Class 9
   Smart Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class9.sql`** (local import ho chuki). Koi code nahi.
+- **1st Year Islamiyat official pairing scheme 2027 (20 Dec) done** — tafseel neeche "1st Year Islamiyat pairing"
+  section. **SQL: `database/update-pairing-islamiyat11-2027.sql`** (local import ho chuki). Koi code nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -95,6 +97,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## 1st Year Islamiyat pairing 2027 — verified 20 Dec (automated 9/9: Pro, 1280 + 390 dark)
+- **Source:** PECTAA notification 06.11.2026 (No. 1239, Annex-A), Grade-11: 50 marks, 2 ghante — MCQ 10, mukhtasar
+  10 + 10, ahadith tarjuma 4, tafseeli 16 (5 rows, jor 50).
+- PDF ki scheme book ke 7 abwab ke hisaab se; site par 27 asbaq. Mapping model paper ke MCQs aur nikale asbaq se mila
+  kar: baab 1 = 1-2, baab 2 = 3-11, baab 3 = 12-15, baab 4 = 16-18, baab 5 = 19-21, baab 6 = 22-24, baab 7 = 25-27.
+  Chapter chips mein poore nikale asbaq 18, 20, 26 nahi. Mapping pairing note aur Syllabus box ke note mein likhi hai.
+- Syllabus box ka purana note ("site par abhi estimated") isi SQL ke UPDATE se badla (sirf purane text par chalta hai).
+- Ahadith tarjuma (4) short/long fields mein nahi — admin editor mein "calculated total" warning aa sakti hai, data theek.
+- Generator: `scratchpad/tools/gen_isl11.py` (session scratchpad; SQL file hi asal source hai).
+- **Umer ke steps:** phpMyAdmin mein `database/update-pairing-islamiyat11-2027.sql` import (local ho chuki; live par
+  `update-smart-syllabus-2027-class11.sql` ke baad) → Ctrl+F5 → Pairing Scheme > 1st Year Islamiyat; Syllabus >
+  1st Year Islamiyat.
 
 ## Class 9 Smart Syllabus 2027 + pairing schemes (7 subjects) — verified 20 Dec (automated 35/35: Pro, 1280 + 390 dark; regression cs9 25/25, sm12 29/29)
 - **Source:** PECTAA notification 06.11.2026 (No. 1238, Annex-A), Grade-9, session 2026-27, Exam 2027.
@@ -135,8 +150,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Islamiyat site ke asbaq 18, 20, 26 poore + 24 (Sufiya) ka hissa + ahadith 3, 5, 8, 12 note.
   Tarjuma-tul-Quran notification mein nahi (koi box nahi).
 - **Official pairing 2027 (7 subjects, 48 rows, har scheme ka jor = total):** Urdu 100, English 100, Maths 100,
-  Physics 85, Chemistry 85, Biology 85, Computer 75. **Islamiyat ki scheme nahi dali** — PDF mein abwab (7)
-  ke hisaab se hai, site par 27 asbaq; pairing page par Islamiyat abhi estimated (50 marks wali scheme baad mein).
+  Physics 85, Chemistry 85, Biology 85, Computer 75. Islamiyat ki scheme baad mein alag SQL se dali (upar
+  "1st Year Islamiyat pairing").
 - English unit 9 "To Peace (Poem)" → "Freedom (Poem)", unit 12 "Artificial Intelligence" → "The Impact of AI on
   Society, Human Relationships, and Ethics" (naye book ke naam; dono exam mein nahi).
 - Urdu/English mein insha/translation wale sawal sirf rows mein hain (short/long fields mein nahi) — admin editor
@@ -1510,9 +1525,8 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
 1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
    `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` →
-   `update-smart-syllabus-2027-class9.sql` (sab local ho chuki, 20 Dec). Ab chaaron classes ka Smart Syllabus 2027
-   hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya). 1st Year Islamiyat ki pairing scheme (abwab → site ke asbaq)
-   baad mein.
+   `update-smart-syllabus-2027-class9.sql` → `update-pairing-islamiyat11-2027.sql` (sab local ho chuki, 20 Dec).
+   Ab chaaron classes ka Smart Syllabus 2027 aur official pairing hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya).
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
    Syllabus + pairing + model paper hai, magar site par subject hi nahi:
    - **General Science 9** (50 marks, 2 ghante; chapters 1-6; nikle topics: 1.5, 3.2 Enzyme, 4.2 Balanced

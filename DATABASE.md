@@ -263,6 +263,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 28. `database/update-smart-syllabus-2027-class9.sql` — Class 9 ke baqi 7 subjects ka Smart Syllabus 2027
     (72 rows) + 7 official pairing schemes 2027 (51 rows, Islamiyat samet), source PECTAA notification
     06.11.2026 (No. 1238). Computer 9 nahi chhedta (step 25). Step 24 ke baad.
+29. `database/update-pairing-islamiyat11-2027.sql` — 1st Year Islamiyat ki official pairing scheme 2027
+    (50 marks, 5 rows; abwab → site ke asbaq) + Islamiyat-11 smart note ka text update. Step 26 ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
