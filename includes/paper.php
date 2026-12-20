@@ -116,8 +116,57 @@ function save_generated_paper(PDO $pdo, ?array $user, array $subject, array $cha
             json_encode(array_map(fn($q) => (int)$q['id'], $questions)),
             $medium, 'normal', $answerKey ? 1 : 0, $code, $watermarked ? 1 : 0,
         ]);
+        // Guest ka paper: sirf isi session mein edit ho sake (paper-edit.php, IP-WAQAX 4.7).
+        if (!$user) {
+            $own = is_array($_SESSION['own_papers'] ?? null) ? $_SESSION['own_papers'] : [];
+            $own[] = $code;
+            $_SESSION['own_papers'] = array_slice($own, -30);
+        }
     } catch (Throwable $ex) { /* preview still works even if save fails */ }
     return $code;
+}
+
+/** Saved paper by code (paper-edit.php). */
+function fetch_paper_by_code(PDO $pdo, string $code): ?array {
+    if ($code === '' || strlen($code) > 40) return null;
+    $st = $pdo->prepare('SELECT * FROM generated_papers WHERE paper_code = ? LIMIT 1');
+    $st->execute([$code]);
+    return $st->fetch() ?: null;
+}
+
+/** Paper edit sirf banane wala kare: account ka paper us user ka; guest paper usi session mein. Admin sab. */
+function can_edit_paper(?array $user, array $paper): bool {
+    if ($user && ($user['role'] ?? '') === 'admin') return true;
+    $owner = (int)($paper['user_id'] ?? 0);
+    if ($owner > 0) return $user !== null && $owner === (int)$user['id'];
+    $own = is_array($_SESSION['own_papers'] ?? null) ? $_SESSION['own_papers'] : [];
+    return in_array((string)$paper['paper_code'], $own, true);
+}
+
+/** Paper ke apne text edits (pattern_json.text_edits: {qid: {en, ur}}) — question bank nahi badalta. */
+function paper_text_edits(array $pattern): array {
+    $ed = $pattern['text_edits'] ?? [];
+    return is_array($ed) ? $ed : [];
+}
+function apply_text_edits(array $questions, array $edits): array {
+    if (!$edits) return $questions;
+    foreach ($questions as $i => $q) {
+        $k = (string)(int)$q['id'];
+        if (isset($edits[$k]) && is_array($edits[$k])) {
+            if (array_key_exists('en', $edits[$k])) $questions[$i]['text_en'] = (string)$edits[$k]['en'];
+            if (array_key_exists('ur', $edits[$k])) $questions[$i]['text_ur'] = (string)$edits[$k]['ur'];
+            $questions[$i]['_edited'] = true;
+        }
+    }
+    return $questions;
+}
+
+/** "Paper edit karo" patti paper ke upar (make-test, ready-test, MCQ bank). Stateless RT-<id> code par nahi. */
+function paper_edit_cta(string $code, string $medium, bool $answerKey): string {
+    if ($code === '' || str_starts_with($code, 'RT-')) return '';
+    $q = http_build_query(['code' => $code, 'medium' => $medium] + ($answerKey ? ['answer_key' => 1] : []));
+    return '<div class="pe-cta no-print"><span><b>Koi sawal badalna hai?</b> Doosre chapter se chuno, text likho ya hatao.</span>'
+        . '<a class="btn small" href="paper-edit.php?' . e($q) . '" data-pe-link>&#9998; Paper edit karo</a></div>';
 }
 
 function paper_medium_from_request(): string {
@@ -216,8 +265,11 @@ function render_paper(array $opts): void {
     $watermarked = !empty($opts['watermarked']);
     $code = (string)($opts['code'] ?? '-');
     $title = trim((string)($opts['title'] ?? '')) ?: 'Test Paper';
-    $rightLabel = trim((string)($opts['board_label'] ?? '')) ?: 'Test Series';
+    $rightLabel = trim((string)($opts['board_label'] ?? '')) ?: 'PaperSetter.pk';
     $syllabus = trim((string)($opts['syllabus_line'] ?? ''));
+    // Edit mode (paper-edit.php): har sawal par data-qid — baqi pages ka HTML bilkul wahi.
+    $editable = !empty($opts['editable']);
+    $qa = fn(array $q) => $editable ? ' data-qid="' . (int)$q['id'] . '"' . (!empty($q['_edited']) ? ' data-edited="1"' : '') : '';
     $fmt = fn($n) => rtrim(rtrim(number_format((float)$n, 2), '0'), '.');
     $sum = fn(array $list) => array_sum(array_map(fn($q) => (float)($q['marks'] ?? 0), $list));
 
@@ -355,7 +407,7 @@ function render_paper(array $opts): void {
       </tr></thead>
       <tbody>
       <?php foreach ($mcqs as $i => $q): $qopts = json_decode($q['options_json'] ?? '{}', true) ?: []; ?>
-        <tr>
+        <tr<?= $qa($q) ?>>
           <?php if ($showUr): ?>
             <?php foreach (['D', 'C', 'B', 'A'] as $letter): ?>
             <td class="bp-opt"><?php if (isset($qopts[$letter])): ?><?php if (!empty($qopts[$letter]['ur'])): ?><span class="urdu bp-ur"><?= e($qopts[$letter]['ur']) ?></span><?php endif; ?><?php if ($showEn && !empty($qopts[$letter]['en'])): ?><span class="bp-en"><?= e($qopts[$letter]['en']) ?></span><?php endif; ?><?php if (!$showEn && empty($qopts[$letter]['ur']) && !empty($qopts[$letter]['en'])): ?><span class="bp-en"><?= e($qopts[$letter]['en']) ?></span><?php endif; ?><?php endif; ?></td>
@@ -397,7 +449,7 @@ function render_paper(array $opts): void {
         <span class="urdu bp-qgroup-ur"><?= $qNo ?>۔ کوئی سے <?= $attempt ?> سوالات کے مختصر جوابات تحریر کریں۔</span>
       </div>
       <?php foreach ($chunk as $i => $q): ?>
-      <div class="bp-subj-row">
+      <div class="bp-subj-row"<?= $qa($q) ?>>
         <div class="bp-subj-en"><?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?></div>
         <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?><span class="bp-roman">(<?= e($roman[$i] ?? (string)($i + 1)) ?>)</span></div>
       </div>
@@ -409,7 +461,7 @@ function render_paper(array $opts): void {
     <?php if ($others): ?>
     <div class="bp-qgroup">
       <?php foreach ($others as $i => $q): ?>
-      <div class="bp-subj-row">
+      <div class="bp-subj-row"<?= $qa($q) ?>>
         <div class="bp-subj-en"><b>Q<?= $i + 1 ?>.</b> <?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?> <span class="bp-q-marks">(<?= e($fmt($q['marks'] ?? 0)) ?>)</span></div>
         <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?></div>
       </div>
@@ -423,7 +475,7 @@ function render_paper(array $opts): void {
     <?php $longStart = ($mcqs ? 2 : 1) + count($shortGroups); foreach ($longGroups as $gi => $group): ?>
     <div class="bp-long-group">
       <?php foreach ($group as $pi => $q): ?>
-      <div class="bp-subj-row bp-long-row">
+      <div class="bp-subj-row bp-long-row"<?= $qa($q) ?>>
         <div class="bp-subj-en"><span class="bp-q-marks">(<?= e($fmt($q['marks'] ?? 0)) ?>)</span> <?php if ($showEn): ?><?= e(trim((string)($q['text_en'] ?? '')) ?: trim((string)($q['text_ur'] ?? ''))) ?><?php endif; ?></div>
         <div class="bp-subj-ur"><?php if ($showUr && trim((string)($q['text_ur'] ?? '')) !== ''): ?><span class="urdu"><?= e($q['text_ur']) ?></span><?php endif; ?>
           <span class="bp-roman"><?php if ($longParts): ?>(<?= $pi === 0 ? 'a' : 'b' ?>)<?php endif; ?><?= $pi === 0 ? ' <b>' . ($longStart + $gi) . '</b>' : '' ?></span></div>
@@ -471,7 +523,75 @@ function render_paper(array $opts): void {
   </section>
   <?php endif; ?>
 
-  <?php if ($watermarked): ?><div class="bp-free-foot">Free sample — Test Series · Go Pro par institute ka naam aur logo baghair mark ke aayega</div><?php endif; ?>
+  <?php if ($watermarked): ?><div class="bp-free-foot">Free sample — PaperSetter.pk · Go Pro par institute ka naam aur logo baghair mark ke aayega</div><?php endif; ?>
 </div>
     <?php
+}
+
+/**
+ * Saved paper (generated_papers) ko dobara render ke liye tayyar karo — paper-edit.php.
+ * Title/marks/choice wahi jo asal page (make-test / ready-test / MCQ bank) deta tha.
+ * Returns null agar subject na mile.
+ */
+function saved_paper_view(PDO $pdo, array $paper, ?array $user, string $medium, bool $answerKey): ?array {
+    $subject = fetch_subject($pdo, (int)$paper['subject_id']);
+    if (!$subject) return null;
+    $pattern = json_decode((string)($paper['pattern_json'] ?? '{}'), true);
+    $pattern = is_array($pattern) ? $pattern : [];
+    $ids = json_decode((string)($paper['question_ids_json'] ?? '[]'), true);
+    $ids = is_array($ids) ? array_values(array_map('intval', $ids)) : [];
+    $questions = apply_text_edits(questions_by_ids($pdo, $ids), paper_text_edits($pattern));
+    $parts = split_questions_by_type($questions);
+    $sum = function (array $list): float { $t = 0.0; foreach ($list as $q) $t += (float)$q['marks']; return $t; };
+    $time = max(5, (int)($pattern['time_minutes'] ?? 40));
+    $opts = [
+        'subject' => $subject, 'user' => $user,
+        'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'], 'longs' => $parts['longs'], 'others' => $parts['others'],
+        'time' => $time, 'medium' => $medium, 'answer_key' => $answerKey,
+        'code' => (string)$paper['paper_code'],
+        'watermarked' => !has_active_subscription($user, (int)$subject['class_id']),
+        'bubble_sheet' => true, 'editable' => true,
+    ];
+    $kind = 'make';
+    $back = 'make-test.php?subject_id=' . (int)$subject['id'];
+    $title = 'Create Your Own Test';
+    if (!empty($pattern['ready_test_id'])) {
+        $st = $pdo->prepare('SELECT rt.*, p.short_total, p.short_attempt, p.long_total, p.long_attempt, p.total_marks AS pattern_marks
+            FROM ready_tests rt LEFT JOIN patterns p ON p.id = rt.pattern_id WHERE rt.id = ?');
+        $st->execute([(int)$pattern['ready_test_id']]);
+        $test = $st->fetch() ?: null;
+        $kind = 'ready';
+        $title = $test ? (string)$test['title'] : 'Ready Test';
+        $back = 'ready-test.php?id=' . (int)$pattern['ready_test_id'];
+        if ($test) {
+            // ready-test.php jaisa: choice ho to sirf attempted share marks mein.
+            $sec = function (array $list, int $attempt, int $total) use ($sum): float {
+                $s = $sum($list);
+                if ($total > 0 && $attempt > 0 && $attempt < $total && count($list) > $attempt) return round($s * $attempt / max(1, count($list)));
+                return $s;
+            };
+            $tm = $sum($parts['mcqs'])
+                + $sec($parts['shorts'], (int)($test['short_attempt'] ?? 0), (int)($test['short_total'] ?? 0))
+                + $sec($parts['longs'], (int)($test['long_attempt'] ?? 0), (int)($test['long_total'] ?? 0))
+                + $sum($parts['others']);
+            $opts['total_marks'] = $tm > 0 ? $tm : (float)($test['pattern_marks'] ?? 0);
+            $opts['syllabus_line'] = category_label((string)($test['category'] ?? '')) . ' test';
+            foreach (['short_attempt', 'short_total', 'long_attempt', 'long_total'] as $k) $opts[$k] = (int)($test[$k] ?? 0);
+            $note = '';
+            if ($opts['short_attempt'] && $opts['short_total'] && $opts['short_attempt'] < $opts['short_total']) $note .= 'Short questions: attempt any ' . $opts['short_attempt'] . ' of ' . $opts['short_total'] . '. ';
+            if ($opts['long_attempt'] && $opts['long_total'] && $opts['long_attempt'] < $opts['long_total']) $note .= 'Long questions: attempt any ' . $opts['long_attempt'] . ' of ' . $opts['long_total'] . '.';
+            $opts['attempt_note'] = trim($note);
+        }
+    } elseif (!empty($pattern['mcq_bank'])) {
+        $kind = 'mcq';
+        $back = 'mcq-bank.php?subject_id=' . (int)$subject['id'];
+        $title = 'MCQ Bank — ' . (($pattern['mode'] ?? '') === 'single' ? 'Single Chapter' : 'Multi Chapter') . ' (' . count($parts['mcqs']) . ' MCQs)';
+    }
+    if (!isset($opts['total_marks'])) $opts['total_marks'] = $sum($questions);
+    $opts['title'] = $title;
+    return [
+        'subject' => $subject, 'opts' => $opts, 'questions' => $questions, 'ids' => $ids,
+        'pattern' => $pattern, 'kind' => $kind, 'back' => $back, 'title' => $title,
+        'missing' => max(0, count($ids) - count($questions)),
+    ];
 }

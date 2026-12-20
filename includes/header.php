@@ -3,7 +3,7 @@
 require_once __DIR__ . '/support.php';
 send_security_headers();
 $base = $base ?? '';
-$pageTitle = $pageTitle ?? 'Test Series';
+$pageTitle = $pageTitle ?? 'PaperSetter.pk';
 $user = function_exists('current_user') ? current_user() : null;
 $supportUnread = $user ? support_unread_count($user) : 0;
 $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
@@ -36,8 +36,8 @@ if ($showAnnounce) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e($pageTitle) ?> — Test Series</title>
-<meta name="description" content="Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.">
+<title><?= e($pageTitle === 'PaperSetter.pk' ? $pageTitle : $pageTitle . ' — PaperSetter.pk') ?></title>
+<meta name="description" content="PaperSetter.pk — Punjab Board paper generator aur test series: chapter-wise, quarter, half aur full-book ready tests aur MCQ bank — Class 9 to 2nd Year.">
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="preload" href="<?= e($base) ?>assets/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
@@ -49,7 +49,7 @@ if ($showAnnounce) {
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Test Series">
+<meta name="apple-mobile-web-app-title" content="PaperSetter">
 <!-- /PWA -->
 </head>
 <body<?= $isAdminArea ? ' class="admin-body"' : '' ?>>
@@ -69,9 +69,9 @@ if ($showAnnounce) {
 <header class="top no-print">
   <div class="top-inner">
   <a class="brand" href="<?= e($base) ?>index.php">
-    <span class="brand-mark">TS</span>
+    <span class="brand-mark">PS</span>
     <span class="brand-text">
-      <span class="brand-name">Test&nbsp;Series <span class="year">2027</span></span>
+      <span class="brand-name">PaperSetter<span class="tld">.pk</span></span>
       <span class="brand-sub">Punjab Board Test Series</span>
     </span>
   </a>

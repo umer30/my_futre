@@ -16,7 +16,7 @@
 | `ready_test_questions` | Test ↔ sawal | `ready_test_id` FK, `question_id` FK, `sort_order` |
 | `payments` | Manual payment | `user_id`, `amount`, `method` (jazzcash/easypaisa/other), `transaction_id`, `screenshot_path` (private), `status` (pending/verified/rejected/refunded), `plan_type` (classes/institute/institute_plus), `plan_label`, `coupon_code`, `discount_amount`, `original_amount` (`amount` = asal paid/discounted) |
 | `subscriptions` | Pro access | `user_id`, class/bundle, `starts_at`/`expires_at` **DATETIME**, `status` (active/expired/cancelled) |
-| `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked` |
+| `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked`; `question_ids_json` paper edit se badalta hai; `pattern_json` mein edit ke liye `text_edits` ({qid: {en, ur}}, sirf is paper ka text) aur `original_ids` ("asal paper wapas") — naya column nahi |
 | `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
 | `schedules` | Test schedules | `user_id`, `title`, `start_date`, `skip_sundays`, `holidays_json`/`subject_ids_json`/`schedule_json` (TEXT) |
 | `settings` | Key-value settings | `setting_key` PK, `setting_value` — prices (`price_*`), `wallet_number`, `pro_valid_until`, Word daily limit |

@@ -134,7 +134,7 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     <ul class="dash-recent-list">
     <?php foreach (array_slice($papers, 0, 4) as $g): ?>
       <li><span class="dash-recent-main"><b><?= e($g['subject_name']) ?></b><small><?= e($mediumLabel[$g['medium']] ?? ucfirst((string)$g['medium'])) ?> · <?= e(date('d M, g:i a', strtotime($g['created_at']))) ?> · <span class="dash-code"><?= e($g['paper_code']) ?></span></small></span>
-      <form method="post" action="download-word.php"><?= csrf_field() ?><input type="hidden" name="paper_id" value="<?= (int)$g['id'] ?>"><button class="btn small ghost" type="submit">Word</button></form></li>
+      <span class="dash-recent-acts"><a class="btn small ghost" href="paper-edit.php?code=<?= e(urlencode((string)$g['paper_code'])) ?>">Kholo / edit</a><form method="post" action="download-word.php"><?= csrf_field() ?><input type="hidden" name="paper_id" value="<?= (int)$g['id'] ?>"><button class="btn small ghost" type="submit">Word</button></form></span></li>
     <?php endforeach; ?>
     </ul>
     <?php endif; ?>
@@ -212,8 +212,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 <div class="dash-tabpanel panel" id="acc-papers" role="tabpanel" aria-labelledby="acc-tab-papers">
   <h3 class="dash-tabpanel-title">Recent generated papers</h3>
   <?php if (!$papers): ?><div class="empty-state"><h3>Abhi koi paper nahi banaya</h3><p>Jo test banao ge woh yahan aayega.</p><a class="btn small" href="make-test.php">Test banao</a></div>
-  <?php else: ?><table><tr><th>Date</th><th>Subject</th><th>Code</th><th>Medium</th><th>Word (Pro)</th></tr>
-  <?php foreach ($papers as $g): ?><tr><td><?= e($g['created_at']) ?></td><td><?= e($g['subject_name']) ?></td><td><?= e($g['paper_code']) ?></td><td><?= e($g['medium']) ?></td><td><form method="post" action="download-word.php"><?= csrf_field() ?><input type="hidden" name="paper_id" value="<?= (int)$g['id'] ?>"><button class="btn small ghost" type="submit">Word</button></form></td></tr><?php endforeach; ?>
+  <?php else: ?><table><tr><th>Date</th><th>Subject</th><th>Code</th><th>Medium</th><th>Kholo</th><th>Word (Pro)</th></tr>
+  <?php foreach ($papers as $g): ?><tr><td><?= e($g['created_at']) ?></td><td><?= e($g['subject_name']) ?></td><td><?= e($g['paper_code']) ?></td><td><?= e($g['medium']) ?></td><td><a class="btn small ghost" href="paper-edit.php?code=<?= e(urlencode((string)$g['paper_code'])) ?>">Kholo / edit</a></td><td><form method="post" action="download-word.php"><?= csrf_field() ?><input type="hidden" name="paper_id" value="<?= (int)$g['id'] ?>"><button class="btn small ghost" type="submit">Word</button></form></td></tr><?php endforeach; ?>
   </table><?php endif; ?>
 </div>
 

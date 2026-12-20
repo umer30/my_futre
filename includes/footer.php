@@ -3,7 +3,7 @@
 <footer class="foot no-print">
   <div class="foot-inner">
     <div>
-      <a class="foot-plaque" href="<?= e($base) ?>index.php"><span class="brand-mark">TS</span>Test&nbsp;Series</a>
+      <a class="foot-plaque" href="<?= e($base) ?>index.php"><span class="brand-mark">PS</span>PaperSetter.pk</a>
       <p>Punjab Board classes 9, 10, 1st Year aur 2nd Year ke liye ready tests, MCQ bank aur paper generator — apne institute ke naam aur logo ke saath print karein.</p>
       <div class="foot-pills">
         <a href="<?= e($base) ?>policy.php?page=contact">Contact</a>
@@ -38,7 +38,7 @@
     </div>
   </div>
   <div class="foot-bottom">
-    <span>&copy; <?= date('Y') ?> Test Series. Saray rights mehfooz hain.</span>
+    <span>&copy; <?= date('Y') ?> PaperSetter.pk. Saray rights mehfooz hain.</span>
     <span><a href="<?= e($base) ?>policy.php?page=privacy">Privacy</a><a href="<?= e($base) ?>policy.php?page=terms">Terms</a></span>
   </div>
 </footer>
@@ -78,8 +78,8 @@ $tbItems = [
 </a>
 <!-- PWA -->
 <div id="pwa-install" class="pwa-install no-print" hidden>
-  <span class="pwa-install-mark">TS</span>
-  <span class="pwa-install-text"><strong>Test Series app install karein</strong><small id="pwa-install-hint">Home screen se ek tap mein khulegi, offline page bhi milega.</small></span>
+  <span class="pwa-install-mark">PS</span>
+  <span class="pwa-install-text"><strong>PaperSetter app install karein</strong><small id="pwa-install-hint">Home screen se ek tap mein khulegi, offline page bhi milega.</small></span>
   <button id="pwa-install-btn" class="btn small" type="button">Install</button>
   <button id="pwa-install-close" class="pwa-install-close" type="button" aria-label="Band karein">&times;</button>
 </div>

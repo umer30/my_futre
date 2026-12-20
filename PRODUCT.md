@@ -15,7 +15,7 @@ web
 - **Admin** (Umer): payments, content, settings, support.
 
 ## Product Purpose
-Har chapter ka test haath se banane mein waqt lagta hai. Test Series tayyar
+Har chapter ka test haath se banane mein waqt lagta hai. PaperSetter.pk tayyar
 board-pattern papers deta hai: Class 9, 10, 1st Year, 2nd Year — 36 subjects,
 468 chapters — ready tests, MCQ bank aur apna paper (Make Test), institute ke
 naam/logo ke saath A4 print, PDF ya Word mein. Kamyabi: teacher do minute mein
@@ -41,7 +41,7 @@ institute ki branding — free demo sign-up ke baghair (har subject ke pehle 2 c
 - Language: Roman Urdu + English UI copy; Urdu (Nastaliq, RTL) paper content.
 
 ## Brand Commitments
-- Naam **Test Series**, "TS" mark, royal-blue identity (Umer ne 17 Dec 2026 ko
+- Naam **PaperSetter.pk** (20 Dec 2026, pehle "Test Series"), "PS" mark, royal-blue identity (Umer ne 17 Dec 2026 ko
   "pehchan wahi, behtar" chuna — redesign nahi, refinement + naya font).
 - Reference site ka naam, logo, copy ya sawal copy nahi hote.
 

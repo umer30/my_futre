@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF" id="theme-color-meta">
-<title>Offline — Test Series</title>
+<title>Offline — PaperSetter.pk</title>
 <script>try{if(localStorage.getItem('ts-theme')==='dark'){document.documentElement.setAttribute('data-theme','dark');document.getElementById('theme-color-meta').content='#071426';}}catch(e){}</script>
 <style>
   *{box-sizing:border-box}
@@ -58,7 +58,7 @@
               var m = /<title>([^<]*)<\/title>/i.exec(html);
               var t = document.createElement('textarea');
               t.innerHTML = m ? m[1] : '';
-              return { url: r.url, title: t.value.replace(/\s+[—-]\s+Test Series\s*$/, '').trim() };
+              return { url: r.url, title: t.value.replace(/\s+[—-]\s+(PaperSetter\.pk|Test Series)\s*$/, '').trim() };
             });
           }));
         });

@@ -10,7 +10,9 @@
 |---|---|---|---|
 | `support-poll.php` | GET | Support thread ke naye messages JSON mein (`thread_id`, `after_id`) | Login; sirf apna thread, admin koi bhi |
 | `support-image.php` | GET | Support chat ki image private serve karna | Login + thread ownership ya admin |
-| `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) | Login + Pro entitlement + CSRF |
+| `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) — paper edit ke text edits bhi | Login + Pro entitlement + CSRF |
+| `paper-edit.php?code=` | GET | Bana hua paper edit mode mein (sawal par tap → popup) | Paper ka malik (account) ya usi session ka guest paper; admin |
+| `paper-edit.php` | POST | JSON actions: `get`, `list` (chapter ke sawal), `replace`, `random`, `text`, `delete`, `reset`; jawab mein naya paper HTML | Malik + CSRF; naya sawal same subject + same type + khula chapter (Pro sawal free user ko nahi), paper mein kam se kam 1 sawal |
 | `coupon-check.php` | POST | Coupon validate, JSON (15 / 10 min, phir 429) | Login + CSRF |
 | `google-auth.php` | POST | Google ID token verify karke login | CSRF + session nonce |
 | `admin/payment-file.php` | GET | Payment screenshot admin ko dikhana | Admin only |

@@ -67,8 +67,9 @@ if (($user['role'] ?? '') !== 'admin') {
 $questionIds = json_decode($paper['question_ids_json'] ?? '[]', true);
 $questions = questions_by_ids($pdo, is_array($questionIds) ? $questionIds : []);
 if (!$questions) word_blocked('Is paper ke sawal ab question bank mein nahi hain. Paper dobara generate karo.');
-$parts = split_questions_by_type($questions);
 $pattern = json_decode($paper['pattern_json'] ?? '{}', true) ?: [];
+$questions = apply_text_edits($questions, paper_text_edits($pattern)); // paper edit mode ka text
+$parts = split_questions_by_type($questions);
 $medium = in_array($_POST['medium'] ?? '', ['dual', 'english', 'urdu'], true) ? $_POST['medium'] : ($paper['medium'] ?? 'dual');
 $answerKey = isset($_POST['answer_key']) ? !empty($_POST['answer_key']) : !empty($paper['answer_key']);
 $time = (int)($pattern['time_minutes'] ?? 40);

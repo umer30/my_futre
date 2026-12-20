@@ -60,7 +60,7 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 | 4.4 | Paper extras toggles: Answer key, Bubble sheet, **Paper code** | ✅ 19 Dec: "Paper code" switch (ready test, make test, MCQ bank, past paper view) — screen, print aur Word teeno; pasand yaad rehti hai |
 | 4.5 | Layout (normal / fit) | ✅ |
 | 4.6 | Zoom − / + %, **page count** ("1 / 2", "1 page" badge) | ⚠️ screen par auto-fit zoom hai (`paper-fit.js`); −/+ aur page count nahi |
-| 4.7 | **Edit mode**: kisi bhi sawal par click → doosre chapter se sawal chuno, text edit, **Swap**, **Delete** | ❌ (hamara planned Nav Phase C, IP-0.7) |
+| 4.7 | **Edit mode**: kisi bhi sawal par click → doosre chapter se sawal chuno, text edit, **Swap**, **Delete** | ✅ 20 Dec: `paper-edit.php` — doosre (khule) chapter se list mein se chuno, random badlo, text edit (sirf paper), hatao, asal paper wapas; ready test, apna test, MCQ bank aur dashboard se |
 | 4.8 | Download PDF (colour / B&W) | ✅ (browser print se) |
 | 4.9 | Download Word (Pro, 5/din) | ✅ (limit setting se, default 5) |
 | 4.10 | Header: logo box, institute naam, address/phone, Obtained marks box, title bar, Name/Roll No/Paper Code/Marks/Time, bubble row, English + Urdu side by side | ✅ (16 Dec board-style design) |

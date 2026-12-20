@@ -4,7 +4,7 @@
 > Last updated: **20 Dec 2026**
 
 ## Ye site kya hai
-Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam "Test Series",
+Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam **PaperSetter.pk** — 20 Dec se, pehle "Test Series",
 apni wording). Classes **9, 10, 1st Year, 2nd Year** — institutes, teachers aur students
 ke liye printable ready tests, MCQ bank aur apna paper banana.
 
@@ -54,7 +54,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (email verify, asal email, nav B/C/D, live hosting; Stage 2 verified phases). Sirf docs.
 - **[WAQAX-GAP.md](WAQAX-GAP.md) (19 Dec):** waqax.com se features ka farq (sirf feature/flow, copy nahi).
   "Hum" column code + DB se verify. Sab se bara farq: data (Physics 9th 186 vs 809 sawal), subjects
-  (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format, paper edit mode.
+  (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format (paper edit mode 20 Dec ko ban gaya).
   Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
 - **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
 - **IP-6.1 phone tab bar (19 Dec) done** — tafseel neeche "Phone tab bar" section. sw v46. Koi SQL nahi.
@@ -68,6 +68,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.9 install par app jaisa (19 Dec) done** — tafseel neeche "Install shortcuts" section. sw v54. Koi SQL nahi.
 - **IP-6.10 offline pichle public pages (19 Dec) done** — tafseel neeche "Offline pages" section. sw v57. Koi SQL nahi.
 - **IP-6.11 Lighthouse mobile 90+ (20 Dec) done** — tafseel neeche "Lighthouse" section. sw v59. Koi SQL nahi.
+- **IP-3.3 naam PaperSetter.pk (20 Dec) done** — tafseel neeche "Naam PaperSetter.pk" section. sw v60. Koi SQL nahi.
+- **Paper edit mode (WAQAX-GAP 4.7, 20 Dec) done** — tafseel neeche "Paper edit mode" section. sw v61. Koi SQL nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -83,6 +85,46 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Paper edit mode (WAQAX-GAP 4.7) — verified 20 Dec (automated 50/50: free, Pro, 2 guests, 1280 + 390 touch, dark, print, Word)
+- Naya page **`paper-edit.php?code=`** + `assets/js/paper-edit.js`. Ready test, apna test (make-test), MCQ bank ke
+  paper ke upar patti "Koi sawal badalna hai? ✎ Paper edit karo"; dashboard par har paper ka "Kholo / edit".
+- Paper par kisi sawal par tap/click (keyboard: Tab + Enter) → popup (phone par bottom sheet, swipe/Back se band):
+  **Doosra sawal chuno** (chapter chuno → us chapter ke sawal ki list, paper wale nahi dikhte), **Random badlo**
+  (isi chapter ka koi aur), **Text edit karo** (English/Urdu, sirf is paper mein — question bank nahi badalta),
+  **Hatao**. Sidebar mein **"Asal paper wapas"** (saare edits khatam). Har action ke baad sirf paper badalta hai,
+  scroll wahi; badla sawal hara chamakta hai, toast aata hai.
+- **Server checks** (`paper-edit.php` POST, JSON): paper ka malik (account; guest ka paper sirf usi browser
+  session mein; admin sab), CSRF, sawal paper mein ho, naya sawal **same subject + same type + khula chapter**
+  (free user ko Pro chapter ki list/sawal 403 — Pro sawal browser ko nahi jate), paper mein pehle se na ho,
+  kam se kam 1 sawal rahe, text 2000 harf tak.
+- Ready test ka paper edit ho to us session ka ready-test code chhor diya jata hai — ready-test page agli dafa naya
+  record banata hai, taake wahan ka Word button asal (be-edit) paper de.
+- Data: naya column nahi. `generated_papers.question_ids_json` badalta hai; `pattern_json` mein `text_edits` aur
+  `original_ids`. Print/PDF aur **Word** (download-word.php) dono mein edited paper (docx mein edited text test hua).
+- `render_paper()` sirf edit page par sawalon par `data-qid` lagata hai; baqi pages ka HTML wahi. Paper ki shakal
+  (`bp.mjs` screen + print, saare heading styles, paper height 1992) **bilkul wahi**. Edit ki outline/rang sirf
+  `@media screen`; print mein patti/popup/toast chhupe.
+- Regression: 6.2 30/30, 6.5 31/31, 6.7 26/26, 6.8 17/17, 6.10 27/27 (v61), 6.11 13/13.
+- **Faisla Umer ka (abhi sab ke liye khula):** edit mode free users ke liye bhi chalta hai (sirf khule chapters ke
+  sawal). Sirf Pro karna ho to ek line ka kaam hai.
+- Abhi nahi: MCQ options edit, naya sawal add karna, sawal upar/neeche karna, marks badalna.
+
+## Naam PaperSetter.pk (IP-0.4 + IP-3.3) — verified 20 Dec (automated 22/22, 390 + 1280, light + dark, print)
+- Umer ne naam **PaperSetter.pk** rakha. Badla: header brand (`PaperSetter` + halka `.pk`, mark **PS**;
+  purana "2027" badge hata diya), `<title>` suffix "— PaperSetter.pk", meta description, footer plaque +
+  copyright, install popup ("PaperSetter app install karein"), admin mark PS, manifest (name PaperSetter.pk,
+  short_name PaperSetter), iPhone app title PaperSetter, app icon "PS" (`icon.php`), paper title bar ki right
+  label + free sample footer (`includes/paper.php`), pairing sheet mark/watermark, offline page title,
+  forgot-password email subject fallback, `config.example.php` app_name. "Punjab Board Test Series" sub-line
+  aur "test series" (cheez ka naam) wahi rakhe.
+- Andar ke naam (cache `test-series-*`, `ts-theme` key, `sess` prefix) **jaan-boojh kar nahi badle** — users ko
+  nazar nahi aate aur badalne se saved offline pages/theme mit jate.
+- Test: brand ek line, phone par Menu button se nahi takrata, overflow 0, page/title/footer mein purana naam
+  nahi, paper label (138px) screen + print mein box ke andar, pairing, manifest, icon PNG, admin mark, 0 JS errors.
+- **Umer:** local aur live `config.php` mein `'app_name' => 'PaperSetter.pk'` khud likho (config GitHub par nahi
+  jata; forgot-password email ka subject isi se banta hai). Phone par purani install wali app ka naam/icon
+  dobara install karne par badlega.
 
 ## Lighthouse mobile (IP-6.11) — verified 20 Dec (Lighthouse 13.9.1, mobile, 21 pages, localhost XAMPP)
 - **Pehle:** Performance 95–100, Best Practices 100, SEO 100, lekin **Accessibility 85–100**
@@ -1218,7 +1260,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
    IP-6.2 se IP-6.11 ban gaye, IP-6.12 (asli phone test, Umer) baqi.
-   Paper edit (sawal swap/delete) is list mein nahi.
+   (Paper edit mode 20 Dec ko ban gaya — WAQAX-GAP 4.7.)
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).
 (PRD.md "PLANNED" isi list ke mutabiq — 19 Dec IP-3.1.)
@@ -1230,7 +1272,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   15 teachers Rs 15,000 / 25,000, poora session).
 - Referral reward 20% cash commission bana diya hai (Phase 2); percent/min
   withdrawal Admin > Settings se badal sakte ho, final confirm karna baqi hai.
-- Site ka final naam (abhi neutral "Test Series" hai).
+- ~~Site ka final naam~~ — **20 Dec: PaperSetter.pk** (IP-0.4, IP-3.3 done).
 - Live hosting kab (HTTPS ke baghair PWA install asal users ke liye nahi chalega).
 - Method-wise payment numbers + account title Admin > Settings mein (IP-2.2, Umer baad mein dega).
 - Database + config + uploads ka backup chalana / weekly reminder (confirm nahi).
@@ -1351,5 +1393,5 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
    ek dafa Chapters mein maujood number de kar error dekh le aur classes.php se Logout kar ke dekh le.
 4. ~~Go Pro preselect 5 jaghen~~ — **done 19 Dec** (automated, upar "Go Pro preselect 5 jaghen").
 5. Urdu/Tarjuma/Islamiyat sawal ka human spot-review (MCQ + subjective).
-6. Faislay: institute prices, referral % final, site ka naam, live hosting kab, backups,
-   `X-Powered-By` header chhupana, orange "Go Pro" button contrast (2.8).
+6. Faislay: institute prices, referral % final, live hosting kab, backups,
+   `X-Powered-By` header chhupana. (Site ka naam = PaperSetter.pk, 20 Dec; Go Pro contrast IP-6.11 mein theek.)

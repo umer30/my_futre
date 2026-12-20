@@ -1,4 +1,4 @@
-﻿/* Test Series â€” service worker (PWA)
+﻿/* PaperSetter.pk — service worker (PWA)
  *
  * IMPORTANT: jab bhi assets/css/style.css ya koi static file change ho,
  * neeche CACHE_VERSION barha do (v1 -> v2 ...), warna purani cached file
@@ -12,7 +12,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v59';
+var CACHE_VERSION = 'v61';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 // Offline pages ka alag cache: SW update par nahi mitta (sirf logout par, ya PAGE_MAX se purane).
 var PAGE_CACHE = 'test-series-pages';

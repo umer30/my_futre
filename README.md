@@ -1,4 +1,4 @@
-# Test Series — Punjab Board Test Series / Paper Generator (PHP + MariaDB, XAMPP)
+# PaperSetter.pk — Punjab Board Test Series / Paper Generator (PHP + MariaDB, XAMPP)
 
 > **AI / Developer: sab se pehle [STATUS.md](STATUS.md) parho** — wahan likha hai
 > kya ho gaya hai, kya test pending hai, aur aagay kya banana hai.
@@ -297,16 +297,16 @@ Setup steps:
    safe hai).
 2. [Google Cloud Console](https://console.cloud.google.com/) kholo,
    apne Google account se login karo, upar se **naya project** banao
-   (naam maslan `Test Series`).
+   (naam maslan `PaperSetter`).
 3. Left menu **APIs & Services > OAuth consent screen**: User type
-   **External** select karo, app name `Test Series`, apna email support
+   **External** select karo, app name `PaperSetter.pk`, apna email support
    aur developer contact mein lagao, Save karo. Scopes mein kuch add
    karne ki zaroorat nahi (email/profile default hai). Test users mein
    apna email add kar do, ya app ko **Publish** kar do taake har koi
    login kar sake.
 4. **APIs & Services > Credentials > Create Credentials > OAuth client
    ID**: Application type **Web application**, naam maslan
-   `Test Series Web`.
+   `PaperSetter Web`.
 5. **Authorized JavaScript origins** mein ye add karo:
    - Localhost test ke liye: `http://localhost`
    - Live site ke liye: `https://aapka-domain.com` (apna asal domain)

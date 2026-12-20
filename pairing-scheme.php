@@ -171,7 +171,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
        . '<a class="btn ghost" href="pairing-scheme.php?class_id=' . (int)$subject['class_id'] . '&subject_id=' . (int)$subject['id'] . '&medium=' . e($medium) . '">Pairing Scheme par wapas</a>'
        . ($isPro ? '' : ' <a class="btn amber" href="' . e(go_pro_url((int)$subject['class_id'])) . '">Go Pro — apna naam/logo lagao</a>') . '</div>';
     echo '<div class="paper pairing-paper" id="pairing-sheet">';
-    if (!$isPro) echo '<div class="pairing-watermark" aria-hidden="true">Test Series</div>';
+    if (!$isPro) echo '<div class="pairing-watermark" aria-hidden="true">PaperSetter.pk</div>';
     // Institute header
     echo '<div class="pairing-sheet-head">';
     if ($isPro && $user && !empty($user['logo_path'])) {
@@ -187,7 +187,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo '<small>' . e(trim(($user['address'] ?? '') . ' ' . ($user['phone'] ?? ''))) . '</small>';
         }
     } else {
-        echo '<span class="pairing-sheet-name">Test Series</span><small>Punjab Board Test Series</small>';
+        echo '<span class="pairing-sheet-name">PaperSetter.pk</span><small>Punjab Board Test Series</small>';
     }
     echo '</span></div>';
     // Dark title bar + subject pill
@@ -253,7 +253,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
            . '</div>';
     }
     if (!$isPro) {
-        echo '<p class="pairing-mark">Test Series · ' . e($subject['class_label']) . ' ' . e($subject['name'])
+        echo '<p class="pairing-mark">PaperSetter.pk · ' . e($subject['class_label']) . ' ' . e($subject['name'])
            . ' Pairing Scheme' . ($adminScheme ? '' : ' (Estimated)') . ' · Pro par institute ka naam, logo aur address</p>';
     } else {
         echo '<p class="pairing-mark">' . e($subject['class_label']) . ' ' . e($subject['name']) . ' Pairing Scheme' . ($adminScheme ? '' : ' (Estimated)') . '</p>';
@@ -266,7 +266,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <button class="pairing-dl-close" type="button" id="pairing-dl-close" aria-label="Band karo">&times;</button>
     <div class="pairing-dl-eyebrow">DOWNLOAD PDF</div>
     <h2 id="pairing-dl-title">Colour ya black &amp; white?</h2>
-    <p class="pairing-dl-note"><?php if ($isPro): ?>Pro sheet par aapke institute ka naam aur logo aayega.<?php else: ?>Free PDF par <b>Test Series</b> ka mark aayega. Pro par aapke institute ka naam aur logo lag jayega.<?php endif; ?></p>
+    <p class="pairing-dl-note"><?php if ($isPro): ?>Pro sheet par aapke institute ka naam aur logo aayega.<?php else: ?>Free PDF par <b>PaperSetter.pk</b> ka mark aayega. Pro par aapke institute ka naam aur logo lag jayega.<?php endif; ?></p>
     <div class="pairing-dl-options">
       <button class="pairing-dl-option" type="button" data-print-mode="colour">
         <span class="pairing-dl-preview colour" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
@@ -523,7 +523,7 @@ marks ki guarantee nahi deti.</div>
 
     <div class="pairing-foot">
       <span class="pairing-info">i</span>
-      <span>Free account: PDF par <b>Test Series</b> ka mark aayega · <a id="pairing-gopro" href="<?= e(go_pro_url($classId)) ?>"><b>Go Pro</b></a>:
+      <span>Free account: PDF par <b>PaperSetter.pk</b> ka mark aayega · <a id="pairing-gopro" href="<?= e(go_pro_url($classId)) ?>"><b>Go Pro</b></a>:
       har scheme par <b>aapke institute ka naam, logo aur address</b>, unlimited PDF.</span>
     </div>
   </div>

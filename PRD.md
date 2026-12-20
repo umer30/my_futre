@@ -67,7 +67,6 @@ print ya Word mein.
   bina refresh, skeleton, bottom-sheet popups + Back button, slide animation, paper page bottom bar,
   press effect, manifest shortcuts, offline pichle public pages, Lighthouse 90+. IP-6.1–6.11 ban chuke,
   6.12 (asli phone test) baqi.
-  Paper edit (sawal swap/delete) abhi list mein nahi.
 - **Live hosting** (IP-0.5 → Stage 4): deploy, `create-admin.php`, Google console mein live domain,
   weekly backup, PWA install test, Cloudflare Turnstile keys (Turnstile ka code ban chuka, keys
   khaali = band).
@@ -119,4 +118,5 @@ doosray boards (sirf Punjab Board), English-only curriculum.
 - Paper print bilkul saaf A4 aaye, Urdu sahi dikhe.
 - Complete Files (`bundles.php`): subject/class complete file (MCQ+short+long, answer key), free preview 2 chapters/subject, Pro full + subject Word.
 - Past Papers (`past-papers.php`): class/subject/board/group popup, admin-added PDF/external link ya structured sawal data (koi fake seed nahi). Data ho to view page par medium/answer key/bubble/layout, institute header, Print/PDF + Word (Pro, rozana limit); data na ho to sirf PDF aur Word par saaf note. Free account default 5 papers, Pro unlimited, preview limit nahi khaata.
+- Paper edit mode (`paper-edit.php`, 20 Dec): bana hua paper (ready test, apna test, MCQ bank, dashboard se) kholo, kisi sawal par tap karo → doosre khule chapter se list mein se chuno, random badlo, text edit (sirf is paper mein, bank nahi), hatao, "asal paper wapas". Har action server par check (malik, same subject/type, chapter entitlement); print/PDF/Word mein edited paper.
 - Pairing Scheme (`pairing-scheme.php`): Admin > Pairing Schemes editor se har class/subject ki asal scheme enter hoti hai (total marks, MCQ count/marks, short/long total+attempt+marks each, chapter-wise rows); jis subject ki scheme enter na ho wahan estimated weightage fallback (saaf label). Summary free, printable sheet free par site mark, Pro par institute naam/logo, colour/B&W.

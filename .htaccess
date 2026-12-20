@@ -1,4 +1,4 @@
-# Test Series — root Apache rules (XAMPP + live hosting).
+# PaperSetter.pk — root Apache rules (XAMPP + live hosting).
 # Sensitive files/folders direct HTTP se band. PHP pages, assets/, sw.js,
 # manifest aur offline.html waise hi chalte hain. uploads/ ke apne .htaccess hain.
 

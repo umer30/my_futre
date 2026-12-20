@@ -6,7 +6,7 @@ return [
     'db_name' => 'test_series',
     'db_user' => 'root',
     'db_pass' => '', // Set a unique database password on live hosting.
-    'app_name' => 'Test Series',
+    'app_name' => 'PaperSetter.pk',
     'timezone' => 'Asia/Karachi', // PHP aur DB NOW() dono isi waqt par chalte hain
     // Production: exact HTTPS URL without trailing slash.
     'base_url' => 'http://localhost/my_futre',

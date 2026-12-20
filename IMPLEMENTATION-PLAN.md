@@ -20,10 +20,10 @@
 | [x] IP-0.1 | Vite/Tailwind/Vue — **hata do** (Umer, 18 Dec 2026) | IP-1.1 |
 | [ ] IP-0.2 | Institute prices final | IP-3.2 |
 | [ ] IP-0.3 | Referral % aur minimum withdrawal final | IP-3.2 |
-| [ ] IP-0.4 | Site ka final naam | IP-3.3 |
+| [x] IP-0.4 | Site ka final naam — **PaperSetter.pk** (20 Dec) | IP-3.3 |
 | [ ] IP-0.5 | Live hosting kab aur kahan (PHP/MariaDB versions TRD.md se milane hain) | Stage 4 |
 | [ ] IP-0.6 | Email verification abhi chahiye ya live ke baad? (Turnstile code ban chuka, sirf keys) | Stage 5 |
-| [x] IP-0.7 | Mobile app-jaisa experience — **haan** (Umer, 19 Dec 2026): naya Stage 6 list. Paper edit (purana Phase C) is list mein nahi — abhi PLANNED nahi | Stage 6 |
+| [x] IP-0.7 | Mobile app-jaisa experience — **haan** (Umer, 19 Dec 2026): naya Stage 6 list. Paper edit (purana Phase C) Umer ne 20 Dec ko maanga — **ban gaya** (WAQAX-GAP 4.7, `paper-edit.php`) | Stage 6 |
 | [x] IP-0.8 | Half book ka pehla half Free? — **nahi**, half book poora Pro rahega (Umer, 19 Dec 2026) | koi kaam nahi |
 | [x] IP-0.9 | 9th/10th ke Tech + Arts subjects (~37) add karne hain? — **haan** (Umer, 19 Dec 2026) | Stage 7 |
 | [x] IP-0.10 | "Paper Desk" (chat se paper, AI kharcha) chahiye? — **nahi** (Umer, 19 Dec 2026) | koi kaam nahi |
@@ -72,7 +72,7 @@ error aaye to exact message → AI sirf wahi fix kare.
 
 - [x] **IP-3.1 PRD.md "PLANNED" section** STATUS ke mutabiq rakho (har naye faislay par). — 19 Dec sync done; aagay har faislay par dobara.
 - [ ] **IP-3.2 Prices/referral** settings mein lagao (IP-0.2, IP-0.3 ke baad). SQL: shayad settings update file.
-- [ ] **IP-3.3 Naam badlo** (IP-0.4 ke baad) — header, footer, manifest, `<title>`, paper header, docs. `sw.js` CACHE_VERSION barhao.
+- [x] **IP-3.3 Naam badlo** (20 Dec, PaperSetter.pk, sw v60) — header, footer, manifest, `<title>`, paper header, docs. `sw.js` CACHE_VERSION barhao.
 
 ## Stage 4 — Live hosting (IP-0.5 ke baad)
 

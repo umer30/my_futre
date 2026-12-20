@@ -30,7 +30,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $from = (string)($cfg['mail_from'] ?? '');
                     if ($baseUrl !== '' && filter_var($baseUrl, FILTER_VALIDATE_URL) && str_starts_with($baseUrl, 'https://') && filter_var($from, FILTER_VALIDATE_EMAIL)) {
                         $link = $baseUrl . '/reset-password.php?token=' . rawurlencode($rawToken);
-                        $subject = 'Password reset — ' . (string)($cfg['app_name'] ?? 'Test Series');
+                        $subject = 'Password reset — ' . (string)($cfg['app_name'] ?? 'PaperSetter.pk');
                         $body = "Password reset request mili hai. Link 1 hour mein expire ho jayega:\n\n" . $link . "\n\nAgar aap ne request nahi ki, is email ko ignore kar dein.";
                         $headers = "From: " . $from . "\r\nContent-Type: text/plain; charset=UTF-8";
                         if (!mail($email, $subject, $body, $headers)) error_log('Password reset email could not be sent; configure a production mail transport.');

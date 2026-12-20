@@ -210,6 +210,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
   <span class="chat-hint">Naya paper chahiye to upar Generate dobara dabao, sawal badal jayenge.</span>
 </div></div>
 <?= paper_action_bar() ?>
+<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => 'Create Your Own Test',
     'mcqs' => $paper['mcqs'], 'shorts' => $paper['shorts'], 'longs' => $paper['longs'], 'others' => [],

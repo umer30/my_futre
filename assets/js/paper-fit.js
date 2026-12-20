@@ -35,6 +35,7 @@
   }
   init();
   document.addEventListener('ts:page', init);
+  document.addEventListener('ts:paper', init); // paper-edit.js ne paper badla
 })();
 
 // Paper code on/off: sidebar/toolbar switch [data-paper-code-toggle]. Screen + print par header ka
@@ -60,4 +61,5 @@
   }
   init();
   document.addEventListener('ts:page', init);
+  document.addEventListener('ts:paper', init); // paper-edit.js ne paper badla
 })();

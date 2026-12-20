@@ -161,6 +161,7 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('MCQ practice paper — ' . $subject['class_label'] . ' ' . $subject['name'])) ?>">WhatsApp share</a>
 </div></div>
 <?= paper_action_bar() ?>
+<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $paper['title'],
     'mcqs' => $paper['mcqs'], 'shorts' => [], 'longs' => [], 'others' => [],

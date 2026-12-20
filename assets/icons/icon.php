@@ -2,7 +2,7 @@
 // PWA icon generator — PNG icons code se bante hain, taake repo mein
 // binary PNG files rakhni na paren (push sirf text files ka hota hai).
 // Usage: icon.php?size=192 | 512 | 180 | 96, optional &maskable=1
-// App shortcuts (IP-6.9): &g=make | classes | past | dash — "TS" ki jagah chhota nishan.
+// App shortcuts (IP-6.9): &g=make | classes | past | dash — "PS" ki jagah chhota nishan.
 // GD na ho to SVG fallback milta hai.
 
 $size = isset($_GET['size']) ? (int) $_GET['size'] : 192;
@@ -39,7 +39,7 @@ if (!function_exists('imagecreatetruecolor')) {
         . '<rect width="512" height="512" fill="url(#g)"/>'
         . '<rect x="' . $pad . '" y="' . $pad . '" width="' . $tile . '" height="' . $tile . '" rx="64" fill="#FFFFFF"/>'
         . ($glyph !== '' ? $glyphSvg[$glyph] : '<text x="256" y="256" font-family="Arial, Helvetica, sans-serif" font-size="190" font-weight="bold"'
-        . ' fill="#0B5ED7" text-anchor="middle" dominant-baseline="central">TS</text>')
+        . ' fill="#0B5ED7" text-anchor="middle" dominant-baseline="central">PS</text>')
         . '</svg>';
     exit;
 }
@@ -78,7 +78,7 @@ foreach ([[$x1 + $radius, $y1 + $radius], [$x2 - $radius, $y1 + $radius],
     imagefilledellipse($img, $c[0], $c[1], $radius * 2, $radius * 2, $white);
 }
 
-// Shortcut glyph (IP-6.9): tile ke andar 0-100 coordinates par neela nishan, "TS" ki jagah.
+// Shortcut glyph (IP-6.9): tile ke andar 0-100 coordinates par neela nishan, "PS" ki jagah.
 if ($glyph !== '') {
     $blue = imagecolorallocate($img, 0x0B, 0x5E, 0xD7);
     $k = $tile / 100;
@@ -108,11 +108,11 @@ if ($glyph !== '') {
     exit;
 }
 
-// "TS" text: sab se bara built-in font chhote canvas par, phir scale up
+// "PS" text: sab se bara built-in font chhote canvas par, phir scale up
 // (crisp, bold look; koi font file dependency nahi).
 $blue = imagecolorallocate($img, 0x0B, 0x5E, 0xD7);
 $font = 5;
-$text = 'TS';
+$text = 'PS';
 $tw = imagefontwidth($font) * strlen($text);
 $th = imagefontheight($font);
 $small = imagecreatetruecolor($tw + 2, $th + 2);

@@ -1,8 +1,8 @@
 {
   "id": ".",
-  "name": "Test Series",
-  "short_name": "Test Series",
-  "description": "Punjab Board test series: chapter-wise, quarter, half aur full-book ready tests, MCQ bank aur paper generator — Class 9 to 2nd Year.",
+  "name": "PaperSetter.pk",
+  "short_name": "PaperSetter",
+  "description": "PaperSetter.pk — Punjab Board paper generator aur test series: chapter-wise, quarter, half aur full-book ready tests aur MCQ bank — Class 9 to 2nd Year.",
   "lang": "en",
   "start_url": ".",
   "scope": ".",

@@ -1,4 +1,4 @@
-/* Test Series — PWA install + service worker registration.
+/* PaperSetter.pk — PWA install + service worker registration.
  * Paths is script ki apni location se nikalte hain, is liye subfolder
  * (localhost/my_futre/) aur admin pages (../) dono par sahi chalta hai.
  */

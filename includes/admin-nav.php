@@ -33,7 +33,7 @@ $adminIcons = [
 ];
 ?>
 <aside class="admin-side no-print" id="admin-side">
-  <a class="admin-brand" href="index.php"><span class="admin-brand-mark">TS</span><span class="admin-brand-text">Admin Panel</span></a>
+  <a class="admin-brand" href="index.php"><span class="admin-brand-mark">PS</span><span class="admin-brand-text">Admin Panel</span></a>
   <nav aria-label="Admin">
 <?php foreach ($adminSections as $sec => $links): ?>
   <h4><?= e($sec) ?></h4>

@@ -177,6 +177,7 @@ if ($questions && $canPersist) {
 <?php if (!$questions): ?>
 <div class="alert">Is test ke chapters mein abhi sawal nahi hain. Admin se sawal add/import karwao, phir ye paper banega.</div>
 <?php else: ?>
+<?= paper_edit_cta((string)$code, (string)$medium, (bool)$answerKey) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $test['title'],
     'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'], 'longs' => $parts['longs'], 'others' => $parts['others'],
