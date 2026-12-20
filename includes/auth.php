@@ -79,3 +79,24 @@ function is_pro_user(?array $user): bool {
     $st->execute([(int)$user['id']]);
     return (int)$st->fetchColumn() > 0;
 }
+
+/** Institute profile columns (database/update-institute-profile.sql) import ho chuke? Na hon to purana profile chalta rahe. */
+function profile_columns_ready(?PDO $pdo): bool {
+    if (!$pdo) return false;
+    static $ready = null;
+    if ($ready !== null) return $ready;
+    try { $pdo->query('SELECT paper_footer, brand_changes FROM users LIMIT 1'); return $ready = true; }
+    catch (Throwable $ex) { return $ready = false; }
+}
+
+/**
+ * Pro account institute naam / logo kul kitni dafa BADAL sakta hai (account sharing rokne ke liye, waqax #17).
+ * null = koi had nahi: free user (jitni dafa chahe), admin, had 0, ya columns abhi import nahi hue.
+ * Pehli dafa bharna (khali se naam / pehla logo) ginti mein nahi aata; address, phone, footer hamesha khule.
+ */
+function brand_change_limit(?array $user): ?int {
+    if (!$user || ($user['role'] ?? '') === 'admin' || !array_key_exists('brand_changes', $user)) return null;
+    if (!is_pro_user($user)) return null;
+    $limit = max(0, (int)setting('brand_change_limit', '3'));
+    return $limit > 0 ? $limit : null;
+}

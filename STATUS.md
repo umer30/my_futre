@@ -96,7 +96,28 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (purani `support_threads` / `support_messages`). `sw.js` **v67**.
 - **Logged-in header + dashboard stats (20 Dec) done** — tafseel neeche "Logged-in header" section. **Koi SQL nahi**.
   `sw.js` **v68**.
+- **Institute profile (20 Dec) done** — tafseel neeche "Institute profile" section. **SQL:
+  `database/update-institute-profile.sql`** (local import ho chuki, 2 dafa, idempotent). `sw.js` **v69**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Institute profile (waqax #17) — verified 20 Dec (automated `pf.mjs`: Pro, free, admin, screen + print PDF, Word)
+- **SQL `database/update-institute-profile.sql`:** `users` par `paper_footer` (VARCHAR 150, NULL) aur `brand_changes`
+  (INT, default 0). `ADD COLUMN IF NOT EXISTS` — dobara import safe, purana data wahi.
+- **Footer line:** Dashboard > Branding mein "Paper ke neeche apni line" (optional, max 150, faltu spaces saaf).
+  Paper ke aakhri stars ke neeche (answer key page par nahi), print mein zero height (`.bp-footer-line`, jaise
+  `.bp-end`) — PDF pages nahi barhte (test: 3 = 3, answer key ke saath 4 = 4). Word mein bhi (answer key se pehle).
+  Khali = kuch nahi chhapta. Live preview mein "Paper ke aakhir mein" dabba.
+- **Pro par naam / logo badalne ki had** (account sharing rokne ke liye): Admin > Settings `brand_change_limit`
+  (default 3, 0 = had nahi). Pehli dafa naam / logo lagana count nahi; free / admin par had nahi. Had poori:
+  naam readonly, logo band, peeli note; server par bhi check (readonly hata kar bhejo to bhi nahi badalta).
+  Address, phone, footer hamesha badal sakte hain. Flash "Naam/logo badalne: 2 / 3 istemal".
+- **Admin > Users:** "Naam/logo badla" column (N / 3) + **Reset** (CSRF, confirm) — Support par asal wajah ho to.
+- Files: `includes/auth.php` (`profile_columns_ready`, `brand_change_limit`), `dashboard.php`, `includes/paper.php`,
+  `includes/docx.php`, `admin/settings.php`, `admin/users.php`, `style.css`, `sw.js` v69.
+- SQL import na ho to: footer field / had nahi dikhti, baqi profile pehle jaisa chalta hai (crash nahi).
+- **Umer ke steps:** phpMyAdmin mein `database/update-institute-profile.sql` import (local ho chuki) → Ctrl+F5 →
+  Dashboard > Branding: footer line likh kar save, koi ready test print preview mein neeche line dekho;
+  Admin > Users mein naya column.
 
 ## Logged-in header (waqax #16 jaisi tarteeb) — verified 20 Dec (automated 27/27 `hd.mjs`: free, Pro dark, admin, guest, 1101–1366 + 390; regression ip64 37/37, ip65 31/31, sc 28/28)
 - `includes/header.php` (sirf logged-in, guest header waisa hi): **Dashboard · Test series · Schedule · Past Papers ·
@@ -1687,7 +1708,8 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
    `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` →
    `update-smart-syllabus-2027-class9.sql` → `update-pairing-islamiyat11-2027.sql` →
-   `update-general-science-9.sql` → `update-general-science-10.sql` → `update-ethics-9.sql` (sab local ho chuki, 20 Dec).
+   `update-general-science-9.sql` → `update-general-science-10.sql` → `update-ethics-9.sql` →
+   `update-institute-profile.sql` (sab local ho chuki, 20 Dec).
    Ab chaaron classes ka Smart Syllabus 2027 aur official pairing hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya).
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
    Syllabus + pairing + model paper hai, magar site par subject hi nahi (General Science 9, 10 aur Ethics 9 ab done, 20 Dec):

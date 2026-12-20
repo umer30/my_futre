@@ -165,7 +165,9 @@ phone + "paper par print karo" · doosra phone · **Footer text (paper ke neeche
 **live preview** (paper header). Rule: **Free par naam/logo kitni dafa bhi badlo, Pro par kul 3 dafa**
 (account sharing rokne ke liye); phone kabhi bhi.
 
-**Hum:** footer text field + Pro par branding change limit (3) + live preview (hamare paas preview hai).
+**Hum (20 Dec, done):** footer line field (paper + Word ke aakhir mein) + Pro par naam/logo kul 3 dafa (Admin >
+Settings se badlo, Admin > Users se reset) + live preview mein footer bhi. Baqi: logo ka background khud hatana,
+doosra phone aur "phone print karo" toggle abhi nahi.
 
 ## 18. History (popup) aur Save
 

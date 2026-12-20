@@ -290,6 +290,9 @@ function render_paper(array $opts): void {
     $city = trim((string)($user['city'] ?? ''));
     $addrLine = trim(trim((string)($user['address'] ?? '')) . ' ' . trim((string)($user['phone'] ?? '')));
     $logo = $user['logo_path'] ?? null;
+    // Institute profile: paper ke aakhir mein user ki apni line (update-institute-profile.sql); khali = kuch nahi.
+    $footerLine = trim((string)($user['paper_footer'] ?? ''));
+    $footHtml = $footerLine !== '' ? '<div class="bp-footer-line">' . e($footerLine) . '</div>' : '';
     $watermarked = !empty($opts['watermarked']);
     $code = (string)($opts['code'] ?? '-');
     $title = trim((string)($opts['title'] ?? '')) ?: 'Test Paper';
@@ -454,6 +457,7 @@ function render_paper(array $opts): void {
       </tbody>
     </table>
     <div class="bp-end">— — — &#9734; &#9734; &#9734; &#9734; &#9734; — — —</div>
+    <?php if (!($shorts || $longs || $others)) echo $footHtml; ?>
   </section>
   <?php endif; ?>
 
@@ -513,6 +517,7 @@ function render_paper(array $opts): void {
     <?php endforeach; ?>
     <?php endif; ?>
     <div class="bp-end">— — — &#9734; &#9734; &#9734; &#9734; &#9734; — — —</div>
+    <?= $footHtml ?>
   </section>
   <?php endif; ?>
 

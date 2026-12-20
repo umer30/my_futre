@@ -20,24 +20,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo && ($_POST['action'] ?? '') ==
 }
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     csrf_check();
+    // Institute profile (waqax #17): Pro par naam / logo BADALNE ki had (server par); pehli dafa bharna free.
+    $profileExtra = profile_columns_ready($pdo);
+    $brandLimit = brand_change_limit($user);
+    $brandUsed = (int)($user['brand_changes'] ?? 0);
+    $oldInst = trim((string)($user['institute_name'] ?? ''));
+    $newInst = trim(is_string($_POST['institute_name'] ?? null) ? $_POST['institute_name'] : '');
+    $wantsLogo = !empty($_FILES['logo']['name']);
+    $brandChange = ($oldInst !== '' && $newInst !== $oldInst) || ($wantsLogo && !empty($user['logo_path']));
+    if ($brandLimit !== null && $brandChange && $brandUsed >= $brandLimit) {
+        $error = 'Pro account par institute ka naam aur logo kul ' . $brandLimit . ' dafa badal sakte hain; aap ki had poori ho chuki hai. '
+            . 'Badalna zaroori ho to Support par likhein. Address, phone aur footer line abhi bhi badal sakte hain (naam/logo pehle jaisa rakh kar save karein).';
+    }
     $logoPath = $user['logo_path'] ?? null;
-    if (!empty($_FILES['logo']['name'])) {
+    if (!$error && $wantsLogo) {
         $err = null;
         $p = store_image_upload($_FILES['logo'], 'logos', $err);
         if ($p) $logoPath = $p; else $error = 'Logo: ' . $err;
     }
     if (!$error) {
-        $st = $pdo->prepare('UPDATE users SET name=?, institute_name=?, city=?, mobile=?, address=?, phone=?, logo_path=? WHERE id=?');
-        $st->execute([
+        $sets = 'name=?, institute_name=?, city=?, mobile=?, address=?, phone=?, logo_path=?';
+        $vals = [
             trim($_POST['name'] ?? $user['name']),
-            trim($_POST['institute_name'] ?? '') ?: null,
+            $newInst !== '' ? $newInst : null,
             trim($_POST['city'] ?? '') ?: null,
             trim($_POST['mobile'] ?? '') ?: null,
             trim($_POST['address'] ?? '') ?: null,
             trim($_POST['phone'] ?? '') ?: null,
-            $logoPath, (int)$user['id'],
-        ]);
-        flash('Profile save ho gaya.');
+            $logoPath,
+        ];
+        $counted = false;
+        if ($profileExtra) {
+            $footer = trim((string)preg_replace('/\s+/u', ' ', is_string($_POST['paper_footer'] ?? null) ? $_POST['paper_footer'] : ''));
+            $sets .= ', paper_footer=?';
+            $vals[] = $footer !== '' ? mb_substr($footer, 0, 150) : null;
+            if ($brandLimit !== null && $brandChange) { $sets .= ', brand_changes=brand_changes+1'; $counted = true; }
+        }
+        $vals[] = (int)$user['id'];
+        $st = $pdo->prepare('UPDATE users SET ' . $sets . ' WHERE id=?');
+        $st->execute($vals);
+        flash('Profile save ho gaya.' . ($counted ? ' Naam/logo badalne: ' . ($brandUsed + 1) . ' / ' . $brandLimit . ' istemal.' : ''));
         redirect('dashboard.php');
     }
 }
@@ -75,6 +97,11 @@ if (empty($user['logo_path'])) $brandMissing[] = 'logo';
 $accTab = ($error || $brandMissing) ? 'branding' : 'papers';
 $mediumLabel = ['english' => 'English', 'urdu' => 'Urdu', 'dual' => 'Dual'];
 $showReferral = referral_tables_ready($pdo);
+$profileExtra = profile_columns_ready($pdo);
+$brandLimit = brand_change_limit($user);
+$brandUsed = (int)($user['brand_changes'] ?? 0);
+$brandLocked = $brandLimit !== null && $brandUsed >= $brandLimit;
+$brandSetting = max(0, (int)setting('brand_change_limit', '3'));
 include __DIR__ . '/includes/header.php';
 if (!empty($_SESSION['flash_err'])) { echo '<div class="alert err">' . e($_SESSION['flash_err']) . '</div>'; unset($_SESSION['flash_err']); }
 if ($error) echo '<div class="alert err">' . e($error) . '</div>';
@@ -190,12 +217,20 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     <form method="post" enctype="multipart/form-data" class="dash-brand-form">
     <?= csrf_field() ?>
     <div><label for="pf-name">Name</label><input id="pf-name" name="name" value="<?= e($user['name']) ?>" required></div>
-    <div><label for="pf-inst">Institute name</label><input id="pf-inst" name="institute_name" value="<?= e($user['institute_name'] ?? '') ?>" data-preview="inst"></div>
+    <?php if ($brandLimit !== null): ?>
+    <p class="dash-brand-full dash-brand-note<?= $brandLocked ? ' is-locked' : '' ?>">Pro account par institute ka naam aur logo kul <b><?= (int)$brandLimit ?> dafa</b> badal sakte hain (account sharing rokne ke liye) &middot; istemal <b><?= min($brandUsed, $brandLimit) ?> / <?= (int)$brandLimit ?></b>.<?= $brandLocked ? ' Had poori ho gayi &mdash; badalna ho to <a href="support.php">Support</a> par likhein.' : '' ?> Address, phone aur footer line kabhi bhi badlein.</p>
+    <?php elseif ($profileExtra && $brandSetting > 0 && ($user['role'] ?? '') !== 'admin'): ?>
+    <p class="dash-brand-full dash-brand-note">Free account par naam aur logo jitni dafa chahein badlein. Pro lene ke baad kul <?= $brandSetting ?> dafa badal sakenge, is liye sahi naam aur logo pehle laga lein.</p>
+    <?php endif; ?>
+    <div><label for="pf-inst">Institute name</label><input id="pf-inst" name="institute_name" value="<?= e($user['institute_name'] ?? '') ?>" data-preview="inst"<?= $brandLocked ? ' readonly aria-describedby="pf-lock"' : '' ?>><?php if ($brandLocked): ?><small class="dash-brand-lock" id="pf-lock">Had poori &mdash; naam ab nahi badlega</small><?php endif; ?></div>
     <div><label for="pf-city">City</label><input id="pf-city" name="city" value="<?= e($user['city'] ?? '') ?>" data-preview="city"></div>
     <div><label for="pf-mobile">Mobile / WhatsApp</label><input id="pf-mobile" name="mobile" value="<?= e($user['mobile'] ?? '') ?>"></div>
     <div><label for="pf-address">Address</label><input id="pf-address" name="address" value="<?= e($user['address'] ?? '') ?>" data-preview="address"></div>
     <div><label for="pf-phone">Phone (paper par)</label><input id="pf-phone" name="phone" value="<?= e($user['phone'] ?? '') ?>" data-preview="phone"></div>
-    <div class="dash-brand-full"><label for="pf-logo">Logo (JPG/PNG/WebP, max 2 MB)</label><input id="pf-logo" type="file" name="logo" accept="image/jpeg,image/png,image/webp" data-preview="logo"></div>
+    <?php if ($profileExtra): ?>
+    <div class="dash-brand-full"><label for="pf-footer">Paper ke neeche apni line <span class="dash-brand-opt">(optional, max 150)</span></label><input id="pf-footer" name="paper_footer" maxlength="150" value="<?= e($user['paper_footer'] ?? '') ?>" data-preview="footer" placeholder="Maslan: Admission open &mdash; Class 9 se 2nd Year"></div>
+    <?php endif; ?>
+    <div class="dash-brand-full"><label for="pf-logo">Logo (JPG/PNG/WebP, max 2 MB)</label><input id="pf-logo" type="file" name="logo" accept="image/jpeg,image/png,image/webp" data-preview="logo"<?= $brandLocked ? ' disabled' : '' ?>></div>
     <p class="dash-brand-full"><button class="btn" type="submit">Save profile</button></p>
     </form>
     <div class="dash-brand-preview" aria-hidden="true">
@@ -205,6 +240,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
         <div><b data-preview-out="inst" data-empty="Aap ke institute ka naam"><?= e(trim($user['institute_name'] ?? '') ?: 'Aap ke institute ka naam') ?></b>
         <small><span data-preview-out="address"><?= e($user['address'] ?? '') ?></span> <span data-preview-out="city"><?= e($user['city'] ?? '') ?></span> <span data-preview-out="phone"><?= e($user['phone'] ?? '') ?></span></small></div>
       </div>
+      <?php if ($profileExtra): ?><span class="dash-brand-preview-label dash-brand-preview-label2">Paper ke aakhir mein</span>
+      <div class="dash-brand-foot"><span class="bp-end-stars" aria-hidden="true">&#9734; &#9734; &#9734;</span><span data-preview-out="footer" data-empty="(apni line yahan aayegi)"><?= e(trim((string)($user['paper_footer'] ?? '')) ?: '(apni line yahan aayegi)') ?></span></div><?php endif; ?>
     </div>
   </div>
 </div>

@@ -9,7 +9,7 @@
 | `classes` | 4 classes | `name` (9/10/11/12), `label`, `sort_order` |
 | `subjects` | 39 subjects (Class 9 aur 10 General Science + Class 9 Ethics samet) | `class_id` FK, `name`, `slug` |
 | `chapters` | 476 chapters (Class 9 Computer naye book ke 9 units + General Science 9 ke 6 + General Science 10 ke 5, number 7-11 + Ethics 9 ke 5) | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
-| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url` |
+| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url`, `paper_footer` (paper ke neeche apni line, max 150, NULL = kuch nahi), `brand_changes` (Pro par naam/logo kitni dafa badla; had `settings.brand_change_limit`, admin reset) |
 | `questions` | Sawal bank | `chapter_id` FK, `type` (mcq/short/long/composition/grammar/translation), `marks`, `text_en`, `text_ur`, `options_json` (TEXT), `correct_option`, `is_exercise`, `is_active` |
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
 | `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
@@ -276,6 +276,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 32. `database/update-ethics-9.sql` — naya subject Ethics / Akhlaqiat (Class 9): 5 abwab (PCTB kitab), 90 sawal
     (EN + UR), 6 patterns, 10 ready tests, Smart Syllabus 2 note rows ("kuch nahi nikala"); official pairing nahi
     (PECTAA ne nahi di — estimated fallback). Step 24 ke baad.
+33. `database/update-institute-profile.sql` — `users` par `paper_footer` + `brand_changes` (Institute profile:
+    footer line, Pro par naam/logo badalne ki had). `ADD COLUMN IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

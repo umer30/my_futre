@@ -124,6 +124,10 @@ function build_paper_docx(array $opts): ?string {
         foreach ($list as $i => $q) $body .= $questionText($q, $i + 1);
     }
 
+    // Institute profile: paper ke aakhir mein user ki apni line (answer key se pehle).
+    $footerLine = trim((string)($user['paper_footer'] ?? ''));
+    if ($footerLine !== '') $body .= docx_para($footerLine, ['align' => 'center', 'size' => 18]);
+
     if (!empty($opts['answer_key']) && $mcqs) {
         $body .= docx_para('MCQ Answer Key', ['bold' => true, 'align' => 'center', 'size' => 24]);
         $rows = [['Q', 'Answer', 'Q', 'Answer', 'Q', 'Answer', 'Q', 'Answer', 'Q', 'Answer']];
