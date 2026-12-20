@@ -22,8 +22,8 @@
 | Loading | Grey shimmer skeleton (sirf jab data der se aaye) |
 
 **Hum (20 Dec patch ke baad):** isi tarah — slide/View Transition hata di, `main.ts-enter` =
-opacity .55 → 1 + 6px, 0.22s ease, header nahi hilta. Farq: hum Back par purana scroll wapas
-laate hain (waqax top par le jata hai) — chahiye to ye bhi waqax jaisa kar sakte hain.
+opacity .55 → 1 + 6px, 0.22s ease, header nahi hilta. Back/Forward par bhi ab top par (20 Dec,
+waqax jaisa); purani scroll jagah sirf refresh (F5) par.
 
 ## 1. Mobile (390px)
 

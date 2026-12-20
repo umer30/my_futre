@@ -111,6 +111,9 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (`plans-toast`, `ts-offline`, `pe-toast`) ~80px upar latke the; ab `body:not(:has(#paperbar))` par
   wapas neeche (18-22px + safe area). Paper pages (paperbar wale) ka offset waisa hi. Sirf `style.css`,
   `sw.js` **v65**, koi SQL nahi.
+- **Back par bhi top (20 Dec):** `nav.js` — Back/Forward (bina reload, poora reload, aur bfcache) par page
+  ab hamesha top par khulta hai, h1 par focus (naye page jaisa). Purani scroll jagah sirf refresh (F5) par.
+  Purana rule (STATUS neeche "scroll yaad") ab sirf refresh ke liye. `sw.js` **v66**, koi SQL nahi.
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
 - Claude ne Umer ka manual checklist khud chalaya (asli XAMPP + MariaDB, temp `e2e-*@example.invalid`

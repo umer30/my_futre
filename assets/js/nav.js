@@ -274,9 +274,11 @@
   document.addEventListener('focusin', intent);
 
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  // Poore reload ke baad (jaise dashboard se Back) purani scroll jagah wapas.
+  // Waqax jaisa (20 Dec 2026): Back/Forward par page hamesha top par. Purani scroll jagah sirf
+  // refresh (F5) par wapas aati hai.
   var savedY = history.state && history.state.tsNav ? history.state.y : 0;
-  if (savedY) window.addEventListener('load', function () { window.scrollTo(0, savedY); }, { once: true });
+  var navEntry = performance.getEntriesByType ? performance.getEntriesByType('navigation')[0] : null;
+  if (savedY && navEntry && navEntry.type === 'reload') window.addEventListener('load', function () { window.scrollTo(0, savedY); }, { once: true });
   var sheetFlag = history.state && history.state.tsSheet ? 1 : undefined; // sheet.js (IP-6.5) ke liye rakho
   // y: load ke waqt scrollY mat padho (browser ko layout jaldi karna parta hai — Lighthouse forced reflow);
   // asli jagah pagehide aur navigation se pehle save hoti hai (IP-6.11).
@@ -288,10 +290,10 @@
     if (!eligible(url, NAV_PAGES)) { location.reload(); return; }
     navDir = e.state.i && e.state.i > curI ? 'forward' : 'back';
     if (e.state.i) curI = e.state.i;
-    go(url, false, e.state.y || 0);
+    go(url, false); // scrollY nahi diya = naye page jaisa: top par + h1 par focus
   });
   // Back-forward cache se wapas aaya page skeleton/progress line ke saath na reh jaye.
-  window.addEventListener('pageshow', function (e) { if (e.persisted) { skelStop(); barDone(); } });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { skelStop(); barDone(); window.scrollTo(0, 0); } });
   window.addEventListener('pagehide', function () {
     try { history.replaceState({ tsNav: 1, i: (history.state && history.state.i) || curI, tsSheet: history.state && history.state.tsSheet ? 1 : undefined, y: window.scrollY }, ''); } catch (err) {}
   });
