@@ -31,6 +31,8 @@ if ($pdo && $selectedSubjectId) {
 }
 $smart = $subject ? smart_syllabus($pdo, (int)$subject['id']) : null;
 $smartOn = false;
+// Smart mode default on (20 Dec): page khulte hi board ka smart syllabus; teacher band kare to POST ke baad band rahe.
+$smartUi = $smart !== null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo && $subject) {
     csrf_check();
@@ -43,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
     $timeMinutes = max(10, min(300, (int)($_POST['time_minutes'] ?? 40)));
     // Smart Syllabus: poore nikale gaye chapters server-side bhi hatao.
     $smartOn = $smart !== null && !empty($_POST['smart']);
+    $smartUi = $smartOn;
     if ($smartOn) {
         $kept = smart_filter_chapter_ids($smart, $chapterIds);
         $dropped = array_values(array_diff($chapterIds, $kept));
@@ -121,7 +124,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <form method="post" class="no-print" id="make-form">
 <?= csrf_field() ?>
 <input type="hidden" name="subject_id" value="<?= (int)$subject['id'] ?>">
-<input type="hidden" name="smart" id="f-smart" value="<?= $smartOn ? '1' : '0' ?>">
+<input type="hidden" name="smart" id="f-smart" value="<?= $smartUi ? '1' : '0' ?>">
 
 <div class="wizard">
 <h2>Step 2 — Chapters chuno</h2>
@@ -227,7 +230,14 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
     sync();
   });});
   ['f-mcq','f-short','f-long','f-time'].forEach(function(id){document.getElementById(id).addEventListener('input',sync);});
-  if(smartIn&&smartIn.value==='1')setMode('smart');
+  // Smart default: koi chapter pehle se tick nahi (naya page) to smart wale open chapters tick;
+  // link se aaya chapter (?chapter_id) agar smart mein nahi to smart band.
+  if(smartIn&&smartIn.value==='1'){
+    setMode('smart');
+    var pre=checks.filter(function(c){return c.checked;});
+    if(!pre.length){openChecks().forEach(function(c){c.checked=!c.hasAttribute('data-smart-out');});}
+    else if(pre.some(function(c){return c.hasAttribute('data-smart-out');})){setMode('multi');}
+  }
   sync();
 })();
 </script>
@@ -242,7 +252,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
   <span class="chat-hint">Naya paper chahiye to upar Generate dobara dabao, sawal badal jayenge.</span>
 </div></div>
 <?= paper_action_bar() ?>
-<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
+<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key'], $user, (int)$subject['class_id']) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => 'Create Your Own Test',
     'mcqs' => $paper['mcqs'], 'shorts' => $paper['shorts'], 'longs' => $paper['longs'], 'others' => [],

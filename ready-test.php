@@ -57,9 +57,10 @@ $smartKept = smart_filter_chapter_ids($smart, $chapterIds);
 $smartHit = $smart !== null && $chapterIds && count($smartKept) < count($chapterIds);
 $smartAll = $smartHit && !$smartKept;
 $smartDrop = count($chapterIds) - count($smartKept);
-$smartOn = $smartHit && !$smartAll && !empty($_GET['smart']);
+// Smart default on (20 Dec): sirf ?smart=0 par band (switch se).
+$smartOn = $smartHit && !$smartAll && (string)($_GET['smart'] ?? '1') !== '0';
 if ($smartOn) $chapterIds = $smartKept;
-$smartQs = $smartOn ? '&smart=1' : '';
+$smartQs = ($smartHit && !$smartAll && !$smartOn) ? '&smart=0' : '';
 
 // Chapters of this test must also pass chapter entitlement unless the test itself is free.
 // (A free two-chapter/quarter test covering free chapters is fine; a free test pointing at
@@ -175,9 +176,9 @@ if ($questions && $canPersist) {
   <?php if ($smartHit && !$smartAll): ?>
   <div class="lbl"><?= e(smart_label($smart)) ?></div>
   <div class="switch-row"><span>Sirf smart syllabus</span>
-    <label class="switch"><input type="checkbox" <?= $smartOn ? 'checked' : '' ?> aria-label="<?= e(smart_label($smart)) ?>: sirf exam wale chapters" onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $answerKey ? '&answer_key=1' : '' ?>'+(this.checked?'&smart=1':'');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
+    <label class="switch"><input type="checkbox" <?= $smartOn ? 'checked' : '' ?> aria-label="<?= e(smart_label($smart)) ?>: sirf exam wale chapters" onchange="var u='ready-test.php?id=<?= (int)$test['id'] ?>&medium=<?= e($medium) ?><?= $answerKey ? '&answer_key=1' : '' ?>'+(this.checked?'':'&smart=0');if(history.state&&history.state.tsSheet)location.replace(u);else location.href=u"><i></i></label>
   </div>
-  <p class="hint"><?= (int)$smartDrop ?> chapter board exam mein nahi; switch on karo to paper sirf exam wale chapters se banta hai. <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel</a></p>
+  <p class="hint"><?= (int)$smartDrop ?> chapter board exam mein nahi; switch on ho to paper sirf exam wale chapters se banta hai (default on). <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel</a></p>
   <?php endif; ?>
   <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
@@ -200,7 +201,7 @@ if ($questions && $canPersist) {
 <?php if (!$questions): ?>
 <div class="alert">Is test ke chapters mein abhi sawal nahi hain. Admin se sawal add/import karwao, phir ye paper banega.</div>
 <?php else: ?>
-<?= paper_edit_cta((string)$code, (string)$medium, (bool)$answerKey) ?>
+<?= paper_edit_cta((string)$code, (string)$medium, (bool)$answerKey, $user, (int)$subject['class_id']) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $test['title'],
     'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'], 'longs' => $parts['longs'], 'others' => $parts['others'],

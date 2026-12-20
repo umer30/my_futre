@@ -22,6 +22,8 @@ if ($pdo && $selectedSubjectId) {
 }
 $smart = $subject ? smart_syllabus($pdo, (int)$subject['id']) : null;
 $smartOn = false;
+// Smart mode default on (20 Dec): multi mode ki list khulte hi smart wale chapters; teacher band kare to band rahe.
+$smartUi = $smart !== null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo && $subject) {
     csrf_check();
@@ -39,6 +41,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
         $count = max(1, min(30, (int)($_POST['mcq_count'] ?? 30)));
         // Smart Syllabus (sirf multi mode): poore nikale gaye chapters server-side bhi hatao.
         $smartOn = $smart !== null && !empty($_POST['smart']);
+        $smartUi = $smartOn;
         if ($smartOn) {
             $kept = smart_filter_chapter_ids($smart, $requested);
             $dropped = array_values(array_diff($requested, $kept));
@@ -135,7 +138,7 @@ $preChapter = (int)($_GET['chapter_id'] ?? 0);
 </div>
 <div id="mcq-multi">
 <label>Multi chapters (multi mode ke liye tick karo)</label>
-<input type="hidden" name="smart" id="f-smart" value="<?= $smartOn ? '1' : '0' ?>">
+<input type="hidden" name="smart" id="f-smart" value="<?= $smartUi ? '1' : '0' ?>">
 <?php if ($smart): ?><p class="hint smart-hint"><button type="button" class="btn small ghost smart-pick" id="mcq-smart"><?= e(smart_label($smart)) ?> ke chapters tick karo</button>
   <?= $smart['excluded'] ? count($smart['excluded']) . ' chapter poore exam mein nahi.' : 'Koi poora chapter nahi nikla.' ?>
   <a href="syllabus.php?subject_id=<?= (int)$subject['id'] ?>#smart">Tafseel dekho</a></p><?php endif; ?>
@@ -175,7 +178,13 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
   boxes.forEach(function(c){c.addEventListener('change',function(){
     if(c.checked&&c.hasAttribute('data-smart-out'))mark(false);
   });});
-  mark(smartIn.value==='1');
+  // Smart default: multi list mein koi chapter tick nahi to smart wale open chapters tick;
+  // pehle se tick chapter smart mein nahi to smart band.
+  if(smartIn.value==='1'){
+    var pre=boxes.filter(function(c){return c.checked;});
+    if(!pre.length){boxes.forEach(function(c){if(!c.disabled)c.checked=!c.hasAttribute('data-smart-out');});mark(true);}
+    else mark(!pre.some(function(c){return c.hasAttribute('data-smart-out');}));
+  } else mark(false);
 })();
 </script>
 <label for="f-medium">Medium</label>
@@ -197,7 +206,7 @@ document.getElementById('mcq-mode').addEventListener('change',syncMcqMode);syncM
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('MCQ practice paper — ' . $subject['class_label'] . ' ' . $subject['name'])) ?>">WhatsApp share</a>
 </div></div>
 <?= paper_action_bar() ?>
-<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
+<?= paper_edit_cta((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key'], $user, (int)$subject['class_id']) ?>
 <?php render_paper([
     'subject' => $subject, 'user' => $user, 'title' => $paper['title'],
     'mcqs' => $paper['mcqs'], 'shorts' => [], 'longs' => [], 'others' => [],

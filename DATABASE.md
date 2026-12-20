@@ -230,6 +230,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     data enter hota hai, warna estimated scheme fallback).
 20. `database/update-past-paper-limit.sql` — past_paper_downloads table +
     `past_paper_free_limit` setting (default 5; Pro unlimited).
+    (20 Dec, koi SQL nahi) `paper_edit_free_limit` setting — free account / guest har paper ke kitne sawal edit
+    kar sakta hai (default 2 jab row na ho; 0 = band; Pro unlimited). Admin > Settings se banti hai.
 21. `database/update-past-paper-questions.sql` — past_paper_questions table
     (khali, koi seed nahi; data Admin > Past Papers > Edit se add hota hai,
     phir medium/answer-key/bubble ke saath PDF + Word banta hai).

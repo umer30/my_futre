@@ -162,11 +162,38 @@ function apply_text_edits(array $questions, array $edits): array {
     return $questions;
 }
 
-/** "Paper edit karo" patti paper ke upar (make-test, ready-test, MCQ bank). Stateless RT-<id> code par nahi. */
-function paper_edit_cta(string $code, string $medium, bool $answerKey): string {
+/** Paper edit ki had: us class ka Pro (ya admin / institute) = null (koi had nahi); free account aur guest =
+ *  Admin > Settings `paper_edit_free_limit` (default 2) sawal har paper mein; 0 = free par edit band. */
+function paper_edit_limit(?array $user, int $classId): ?int {
+    if (has_active_subscription($user, $classId)) return null;
+    return max(0, (int)setting('paper_edit_free_limit', '2'));
+}
+
+/** Paper mein asal se kitne sawal badle hue hain: badle ya hataye gaye asal sawal + jin asal sawalon ka
+ *  text badla. Badle hue sawal ko dobara badalna ya us ka text likhna ginti nahi barhata. */
+function paper_edit_count(array $ids, array $pattern): int {
+    $ids = array_map('intval', $ids);
+    $orig = (isset($pattern['original_ids']) && is_array($pattern['original_ids'])) ? array_map('intval', $pattern['original_ids']) : $ids;
+    $n = count(array_diff($orig, $ids));
+    $kept = array_intersect($ids, $orig);
+    foreach (array_keys(paper_text_edits($pattern)) as $k) if (in_array((int)$k, $kept, true)) $n++;
+    return $n;
+}
+
+/** "Paper edit karo" patti paper ke upar (make-test, ready-test, MCQ bank). Stateless RT-<id> code par nahi.
+ *  Free account ko had batati hai; had 0 ho to Go Pro. */
+function paper_edit_cta(string $code, string $medium, bool $answerKey, ?array $user = null, int $classId = 0): string {
     if ($code === '' || str_starts_with($code, 'RT-')) return '';
+    $limit = paper_edit_limit($user, $classId);
+    if ($limit === 0) {
+        return '<div class="pe-cta no-print"><span><b>Paper edit Pro feature hai.</b> Sawal badlo, text likho ya hatao — Go Pro se khulega.</span>'
+            . '<a class="btn small" href="' . e(go_pro_url($classId)) . '">Go Pro</a></div>';
+    }
     $q = http_build_query(['code' => $code, 'medium' => $medium] + ($answerKey ? ['answer_key' => 1] : []));
-    return '<div class="pe-cta no-print"><span><b>Koi sawal badalna hai?</b> Doosre chapter se chuno, text likho ya hatao.</span>'
+    $line = $limit === null
+        ? 'Doosre chapter se chuno, text likho ya hatao.'
+        : 'Free mein har paper ke ' . $limit . ' sawal badal sakte ho; Pro par jitne chaho.';
+    return '<div class="pe-cta no-print"><span><b>Koi sawal badalna hai?</b> ' . e($line) . '</span>'
         . '<a class="btn small" href="paper-edit.php?' . e($q) . '" data-pe-link>&#9998; Paper edit karo</a></div>';
 }
 

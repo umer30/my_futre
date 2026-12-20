@@ -12,7 +12,7 @@
 | `support-image.php` | GET | Support chat ki image private serve karna | Login + thread ownership ya admin |
 | `download-word.php` | POST | Paper ki .docx Word file (Pro, 5/day limit) — paper edit ke text edits bhi | Login + Pro entitlement + CSRF |
 | `paper-edit.php?code=` | GET | Bana hua paper edit mode mein (sawal par tap → popup) | Paper ka malik (account) ya usi session ka guest paper; admin |
-| `paper-edit.php` | POST | JSON actions: `get`, `list` (chapter ke sawal), `replace`, `random`, `text`, `delete`, `reset`; jawab mein naya paper HTML | Malik + CSRF; naya sawal same subject + same type + khula chapter (Pro sawal free user ko nahi), paper mein kam se kam 1 sawal |
+| `paper-edit.php` | POST | JSON actions: `get`, `list` (chapter ke sawal), `replace`, `random`, `text`, `delete`, `reset`; jawab mein naya paper HTML + `used` / `limit` (free had) | Malik + CSRF; naya sawal same subject + same type + khula chapter (Pro sawal free user ko nahi), paper mein kam se kam 1 sawal; free account/guest har paper ke `paper_edit_free_limit` (default 2) sawal — upar 403 + `pro_url` |
 | `coupon-check.php` | POST | Coupon validate, JSON (15 / 10 min, phir 429) | Login + CSRF |
 | `google-auth.php` | POST | Google ID token verify karke login | CSRF + session nonce |
 | `admin/payment-file.php` | GET | Payment screenshot admin ko dikhana | Admin only |
@@ -62,6 +62,6 @@
 - Pehle PRD/STATUS update karo aur Umer se approval lo.
 - `bundles.php` POST (CSRF): action=print|word, subject_id ya class_id, medium, answer_key. Word sirf Pro subject file, daily limit.
 - `past-papers.php` GET filters (class_id, subject_id, board, year, group, q); `past-paper-view.php` GET id — paper view page (sidebar + preview + download); `past-paper-preview.php` GET id — inline PDF preview, entitlement check, free limit nahi khaata; `past-paper-download.php` POST (CSRF) id — entitlement + free-limit check ke baad private PDF ya external link redirect; `past-paper-print.php` POST (CSRF) id+medium/answer_key/bubble/layout — structured paper ka print/PDF (limit log); `past-paper-word.php` POST (CSRF) id+medium/answer_key — structured paper ki .docx, sirf Pro + rozana Word limit. `admin/past-papers.php` POST (CSRF, admin) create/update/delete + PDF upload + structured sawal add/edit/delete/reorder/bulk paste import.
-- Smart Syllabus: `make-test.php` POST `smart=1` aur `mcq-bank.php` POST (multi) `smart=1` — server poore nikale chapters hata deta hai (warning); `ready-test.php` GET `smart=1` — test mein nikala hua chapter ho to sirf baqi chapters se paper; `syllabus.php#smart` box. Data `smart_syllabus` table.
+- Smart Syllabus: `make-test.php` POST `smart=1` aur `mcq-bank.php` POST (multi) `smart=1` — server poore nikale chapters hata deta hai (warning); `ready-test.php` GET — test mein nikala hua chapter ho to default sirf baqi chapters se paper (20 Dec se default on; `smart=0` = band); Make Test / MCQ Bank form mein bhi `smart` default 1; `syllabus.php#smart` box. Data `smart_syllabus` table.
 - `pairing-scheme.php` GET subject_id + medium (free summary; admin scheme ho to woh, warna estimated); POST (CSRF) printable sheet colour/B&W, free par site mark, Pro par institute branding.
 - `admin/pairing-schemes.php` POST (CSRF, admin) save/delete/copy scheme + paste-rows import.

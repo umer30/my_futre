@@ -32,6 +32,7 @@ $fields = [
     'pro_valid_until' => 'Pro valid until (maslan: 31 July 2027)',
     'word_daily_limit' => 'Word download daily limit (Pro)',
     'past_paper_free_limit' => 'Past Papers — free account lifetime limit (default 5, Pro unlimited)',
+    'paper_edit_free_limit' => 'Paper edit — free account har paper ke kitne sawal badal sakta hai (default 2, Pro unlimited, 0 = free par edit band)',
     'support_email' => 'Support email',
     'institute_price_early' => 'Institute Plan early-bird price (Rs)',
     'institute_price' => 'Institute Plan regular price (Rs)',
@@ -51,7 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
     $st = $pdo->prepare('INSERT INTO settings (setting_key,setting_value) VALUES (?,?) ON DUPLICATE KEY UPDATE setting_value=VALUES(setting_value)');
     foreach ($fields as $key => $label) {
         $val = trim(is_string($_POST[$key] ?? null) ? $_POST[$key] : '');
-        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit' || $key === 'past_paper_free_limit' || $key === 'referral_min_withdraw') {
+        if (str_starts_with($key, 'price_') || str_contains($key, 'price') || str_contains($key, 'teacher_limit') || $key === 'word_daily_limit' || $key === 'past_paper_free_limit' || $key === 'paper_edit_free_limit' || $key === 'referral_min_withdraw') {
             $val = (string)max(0, (int)$val);
         } elseif ($key === 'referral_commission_percent') {
             $val = (string)max(0, min(100, (float)$val));
@@ -71,7 +72,7 @@ include __DIR__ . '/../includes/header.php';
 <form method="post"><?= csrf_field() ?>
 <?php foreach ($fields as $key => $label): ?>
 <label><?= e($label) ?></label>
-<input name="<?= e($key) ?>"<?= $key === 'turnstile_secret_key' ? ' type="password" autocomplete="new-password"' : '' ?> value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15','referral_commission_percent'=>'20','referral_min_withdraw'=>'500'][$key] ?? '')) ?>">
+<input name="<?= e($key) ?>"<?= $key === 'turnstile_secret_key' ? ' type="password" autocomplete="new-password"' : '' ?> value="<?= e(setting($key, ['institute_price_early'=>'7500','institute_price'=>'12000','institute_plus_price_early'=>'15000','institute_plus_price'=>'25000','institute_teacher_limit'=>'5','institute_plus_teacher_limit'=>'15','referral_commission_percent'=>'20','referral_min_withdraw'=>'500','paper_edit_free_limit'=>'2'][$key] ?? '')) ?>">
 <?php endforeach; ?>
 <p><button class="btn" type="submit">Save settings</button></p>
 </form>

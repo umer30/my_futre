@@ -3,6 +3,8 @@
 // doosre chapter se sawal chuno, random badlo, text likho ya hatao. Sirf paper badalta hai,
 // question bank nahi. Har action server par check: paper ka malik, same subject, chapter
 // entitlement (Pro sawal free user ko kabhi nahi bheje jate), same type.
+// Had (20 Dec): us class ka Pro = jitne chaho; free/guest = har paper ke `paper_edit_free_limit`
+// (Admin > Settings, default 2) sawal — paper_edit_limit() / paper_edit_count(), server par.
 require_once __DIR__ . '/includes/paper.php';
 $base = ''; $pageTitle = 'Paper edit karo';
 $pdo = db(); $user = current_user();
@@ -30,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!$view) $out(['ok' => false, 'error' => 'Subject nahi mila.'], 404);
     $subject = $view['subject'];
     $classId = (int)$subject['class_id'];
+    $limit = paper_edit_limit($user, $classId);
     $ids = $view['ids'];
     $pattern = $view['pattern'];
     $edits = paper_text_edits($pattern);
@@ -60,7 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'get') {
         $out(['ok' => true, 'type' => $target['type'], 'chapter_id' => (int)$target['chapter_id'],
             'en' => (string)($target['text_en'] ?? ''), 'ur' => (string)($target['text_ur'] ?? ''),
-            'edited' => !empty($target['_edited']), 'can_delete' => count($ids) > 1]);
+            'edited' => !empty($target['_edited']), 'can_delete' => count($ids) > 1,
+            'limit' => $limit, 'used' => paper_edit_count($ids, $pattern)]);
     }
     if ($action === 'list') {
         $ch = $openChapter((int)($_POST['chapter_id'] ?? 0));
@@ -116,6 +120,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $out(['ok' => false, 'error' => 'Ghalat action.'], 400);
     }
 
+    // Free had: naya sawal badalne se ginti had se upar jaye to mana (pehle se badle sawal par kaam chalta rahe).
+    if ($action !== 'reset' && $limit !== null) {
+        $probe = $pattern;
+        if (!isset($probe['original_ids'])) $probe['original_ids'] = $before;
+        $probe['text_edits'] = $edits;
+        $usedBefore = paper_edit_count($before, $pattern);
+        $usedAfter = paper_edit_count($ids, $probe);
+        if ($usedAfter > $limit && $usedAfter > $usedBefore) {
+            $out(['ok' => false, 'error' => $limit === 0
+                    ? 'Paper edit Pro feature hai. Go Pro se khulega.'
+                    : 'Free account har paper mein sirf ' . $limit . ' sawal badal sakta hai. Zyada ke liye Go Pro karo, ya "Asal paper wapas" se pehle wale edit hatao.',
+                'pro_url' => go_pro_url($classId), 'limit' => $limit, 'used' => $usedBefore], 403);
+        }
+    }
+
     if ($action !== 'reset' && !isset($pattern['original_ids'])) $pattern['original_ids'] = $before;
     if ($edits) $pattern['text_edits'] = $edits; else unset($pattern['text_edits']);
     $st = $pdo->prepare('UPDATE generated_papers SET question_ids_json = ?, pattern_json = ? WHERE id = ?');
@@ -134,7 +153,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $html = ob_get_clean();
     $out(['ok' => true, 'msg' => $msg, 'html' => $html, 'count' => count($view['questions']),
         'marks' => rtrim(rtrim(number_format((float)$view['opts']['total_marks'], 2), '0'), '.'),
-        'edited' => isset($pattern['original_ids']) || !empty($pattern['text_edits'])]);
+        'edited' => isset($pattern['original_ids']) || !empty($pattern['text_edits']),
+        'limit' => $limit, 'used' => paper_edit_count(array_values($ids), $pattern)]);
 }
 
 // ---------- Page ----------
@@ -157,6 +177,8 @@ if (!$view) {
 $subject = $view['subject'];
 $classId = (int)$subject['class_id'];
 $edited = isset($view['pattern']['original_ids']) || !empty($view['pattern']['text_edits']);
+$limit = paper_edit_limit($user, $classId);
+$used = paper_edit_count($view['ids'], $view['pattern']);
 $backLabel = ['ready' => 'Ready test', 'mcq' => 'MCQ bank', 'make' => 'Apna test'][$view['kind']] ?? 'Wapas';
 $self = fn(array $over) => 'paper-edit.php?' . http_build_query(array_merge(['code' => $code, 'medium' => $medium] + ($answerKey ? ['answer_key' => 1] : []), $over));
 $chapterList = [];
@@ -168,6 +190,8 @@ foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
 <nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= $classId ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><span class="sep">/</span><span class="here">Paper edit</span></nav>
 <h1 class="no-print" style="font-size:28px">Paper edit karo <span class="badge free">Edit mode</span></h1>
 <p class="pe-intro no-print">Kisi bhi sawal par <b>tap/click</b> karo: doosre chapter se sawal chuno, random badlo, text likho ya hatao. Sirf ye paper badalta hai, question bank nahi.</p>
+<?php if ($limit === 0): ?><div class="alert no-print">Paper edit <b>Pro feature</b> hai. Paper print ya PDF ho sakta hai, magar sawal badalne ke liye <a href="<?= e(go_pro_url($classId)) ?>">Go Pro</a> karo.</div>
+<?php elseif ($limit !== null): ?><div class="alert no-print">Free account: har paper ke <b><?= (int)$limit ?> sawal</b> badal sakte ho (badalna, text likhna ya hatana). Pro par jitne chaho — <a href="<?= e(go_pro_url($classId)) ?>">Go Pro</a>.</div><?php endif; ?>
 <?php if ($view['missing']): ?><div class="alert no-print"><?= (int)$view['missing'] ?> sawal ab question bank mein active nahi, woh paper mein nahi dikhte.</div><?php endif; ?>
 
 <div class="paper-layout" id="pe-root" data-code="<?= e($code) ?>" data-medium="<?= e($medium) ?>" data-answer-key="<?= $answerKey ? '1' : '0' ?>">
@@ -195,6 +219,7 @@ foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
   <div class="paper-toolbar no-print">
     <span class="status-pill">&#9998; Edit mode</span>
     <span class="meta-pill"><b id="pe-count"><?= count($view['questions']) ?></b> sawal</span>
+    <?php if ($limit !== null): ?><span class="meta-pill" id="pe-free">Free edit <b id="pe-used"><?= (int)$used ?></b>/<?= (int)$limit ?></span><?php endif; ?>
     <span class="meta-pill"><b id="pe-marks"><?= e(rtrim(rtrim(number_format((float)$view['opts']['total_marks'], 2), '0'), '.')) ?></b> marks</span>
     <span class="spacer"></span>
     <button class="btn small red" type="button" onclick="window.print()">Print</button>
@@ -235,5 +260,5 @@ foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
   </div>
 </div>
 <div class="pe-toast no-print" id="pe-toast" role="status" aria-live="polite" hidden></div>
-<script src="assets/js/paper-edit.js" defer></script>
+<?php if ($limit !== 0): ?><script src="assets/js/paper-edit.js" defer></script><?php endif; ?>
 <?php include __DIR__ . '/includes/footer.php'; ?>

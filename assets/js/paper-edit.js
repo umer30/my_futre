@@ -31,7 +31,20 @@
       .catch(function () { return { ok: false, error: 'Internet nahi mila. Connection check karke dobara try karo.' }; });
   }
 
-  function say(t, isErr) { msg.textContent = t || ''; msg.classList.toggle('err', !!isErr); }
+  function say(t, isErr, proUrl) {
+    msg.textContent = t || '';
+    msg.classList.toggle('err', !!isErr);
+    // Free had poori: saath Go Pro link (server pro_url bhejta hai)
+    if (proUrl) {
+      var a = document.createElement('a');
+      a.className = 'btn small'; a.href = proUrl; a.textContent = 'Go Pro';
+      msg.appendChild(document.createTextNode(' ')); msg.appendChild(a);
+    }
+  }
+  function setUsed(r) {
+    var u = document.getElementById('pe-used');
+    if (u && r && typeof r.used === 'number') u.textContent = r.used;
+  }
   function showToast(t) {
     toast.textContent = t; toast.hidden = false;
     clearTimeout(toastTimer);
@@ -156,6 +169,7 @@
     document.getElementById('pe-count').textContent = r.count;
     document.getElementById('pe-marks').textContent = r.marks;
     document.getElementById('pe-reset').hidden = !r.edited;
+    setUsed(r);
     prepRows();
   }
 
@@ -171,7 +185,7 @@
     post(data).then(function (r) {
       busy = false;
       sheet.classList.remove('pe-busy');
-      if (!r.ok) { if (sheet.hidden) showToast(r.error); else say(r.error, true); return; }
+      if (!r.ok) { if (sheet.hidden) showToast(r.error); else say(r.error, true, r.pro_url); return; }
       close();
       apply(r);
       showToast(r.msg);

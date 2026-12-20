@@ -88,6 +88,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   **SQL: `database/update-general-science-10.sql`** (local import ho chuki). Code: sirf counts (38 / 476).
 - **Naya subject Ethics 9 (20 Dec) done** — tafseel neeche "Ethics 9" section.
   **SQL: `database/update-ethics-9.sql`** (local import ho chuki). Code: Et icon + counts (39 / 481).
+- **Smart mode default on + paper edit Pro / free had (20 Dec) done** — tafseel neeche "Smart default + paper edit had"
+  section. **Koi SQL nahi** (nayi setting `paper_edit_free_limit` na ho to default 2). `sw.js` **v63**.
 - **Masihi Taleem 9 — Umer ne abhi chhoda (20 Dec):** kitab ki fehrist / text nahi mila; mazhabi mazmoon andaze se
   nahi likhna. Kitab (PDF ya fehrist) mile to banega; Smart Syllabus + pairing PECTAA 1255 page 13-15 se tayyar.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
@@ -105,6 +107,30 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## Smart default + paper edit had — verified 20 Dec (automated 28/28 `pe20.mjs`; regression pe 50/50 (had 99 par), cs9 25/25, sm12 29/29, sm9 35/35)
+- **Umer ka faisla:** Smart mode default on; paper edit sirf Pro ke liye, free walon ko 1-2 sawal.
+- **Smart default on:**
+  - **Ready Test:** switch khud on (paper sirf exam wale chapters se); band karne par `&smart=0` (medium / answer key
+    links mein rehta hai). Pehle `&smart=1` se on hota tha.
+  - **Make Test:** page khulte hi "Smart Syllabus 2027" mode on aur smart wale khule chapters tick. Chapter link se
+    aaye (`?chapter_id`) aur woh chapter smart mein nahi to smart band, sirf woh chapter tick. Generate ke baad
+    teacher ki chunni halat (smart on/off) rehti hai.
+  - **MCQ Bank:** multi list mein smart wale chapters pehle se tick + button on; single mode waisa hi.
+- **Paper edit had** (`paper_edit_limit()` / `paper_edit_count()` in `includes/paper.php`, server par):
+  - Us class ka Pro (ya admin / institute) = jitne chaho. Free account aur guest = har paper ke **2 sawal**
+    (Admin > Settings "Paper edit — free account", `paper_edit_free_limit`; 0 = free par edit band).
+  - Ginti = badle ya hataye gaye asal sawal + jin asal sawalon ka text badla. Pehle se badle sawal ko dobara
+    badalna / text likhna / hatana ginti nahi barhata; "Asal paper wapas" se ginti 0.
+  - Had se upar naya edit: 403 + "Go Pro" link (popup mein). Edit page par free alert + "Free edit 1/2" pill;
+    "Paper edit karo" patti par free ki had likhi. Had 0 par patti mein Go Pro, edit page par JS load nahi.
+- Files: `includes/paper.php`, `paper-edit.php`, `assets/js/paper-edit.js`, `make-test.php`, `mcq-bank.php`,
+  `ready-test.php`, `admin/settings.php`, `sw.js` (v63). CSS nahi badla; print style wahi (naye alert `.no-print`).
+- Purana `smart.mjs` 44/48: 2 checks "default off" maante thay (ab jaan boojh kar on), 2 "Class 9 par smart nahi"
+  (Class 9 ka smart data baad mein aaya) — dono purani tawaqqo, bug nahi.
+- **Umer ke steps:** koi SQL nahi → Ctrl+F5 (naya sw v63) → free account se: paper banao → "Paper edit karo" →
+  2 sawal badlo, teesra mana + Go Pro; Pro account se jitne chaho. Ready test / Make Test kholo: Smart pehle se on.
+  Admin > Settings mein "Paper edit — free account" (2) badal kar dekh sakte ho.
 
 ## Ethics 9 (naya subject) — verified 20 Dec (automated 19/19: Pro + free, 1280 + 390 dark, Urdu paper; GS9 regression 19/19)
 - **Kyun:** non-Muslim talaba Islamiyat ki jagah Ethics (Akhlaqiat) parhte hain; site par subject nahi tha (Stage 7 TO DO).
@@ -274,8 +300,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   - **Make Test:** naya button "Smart Syllabus 2027" — saare khule chapter tick, poore nikale untick; nikala hua chapter
     khud tick karo to smart band (teacher ki marzi). Server bhi smart=1 par nikale chapter hatata hai (warning ke saath).
   - **MCQ Bank (multi):** "Smart Syllabus 2027 ke chapters tick karo" button, wahi server check; single list mein label.
-  - **Ready Test:** jis test mein nikala hua chapter ho, sidebar mein "Sirf smart syllabus" switch (`&smart=1`, medium/
-    answer key links mein rehta hai); test ke saare chapter nikle hon to alert, switch nahi. Ready Tests list par
+  - **Ready Test:** jis test mein nikala hua chapter ho, sidebar mein "Sirf smart syllabus" switch (20 Dec se default
+    on; band = `&smart=0`, medium/answer key links mein rehta hai); test ke saare chapter nikle hon to alert, switch nahi. Ready Tests list par
     aise tests par "Smart 2027 mein nahi" badge.
   - Smart se bane paper par line **"Smart Syllabus 2027"** (ready test: "Full book test · Smart Syllabus 2027"),
     `pattern_json.smart = 2027`; paper edit page par bhi.
@@ -314,8 +340,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (`bp.mjs` screen + print, saare heading styles, paper height 1992) **bilkul wahi**. Edit ki outline/rang sirf
   `@media screen`; print mein patti/popup/toast chhupe.
 - Regression: 6.2 30/30, 6.5 31/31, 6.7 26/26, 6.8 17/17, 6.10 27/27 (v61), 6.11 13/13.
-- **Faisla Umer ka (abhi sab ke liye khula):** edit mode free users ke liye bhi chalta hai (sirf khule chapters ke
-  sawal). Sirf Pro karna ho to ek line ka kaam hai.
+- **20 Dec faisla ho gaya:** edit Pro ke liye; free account / guest ko har paper ke 2 sawal (setting
+  `paper_edit_free_limit`) — upar "Smart default + paper edit had" section.
 - Abhi nahi: MCQ options edit, naya sawal add karna, sawal upar/neeche karna, marks badalna.
 
 ## Naam PaperSetter.pk (IP-0.4 + IP-3.3) — verified 20 Dec (automated 22/22, 390 + 1280, light + dark, print)
