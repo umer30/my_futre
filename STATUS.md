@@ -76,6 +76,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   "Class 9 Computer naya book" section. **SQL: `database/update-cs9-new-book-2027.sql`** (local import ho chuki).
 - **1st Year Smart Syllabus 2027 + official pairing schemes (20 Dec) done** — tafseel neeche "1st Year Smart
   Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class11.sql`** (local import ho chuki). Koi code nahi.
+- **2nd Year Smart Syllabus 2027 + official pairing schemes (20 Dec) done** — tafseel neeche "2nd Year Smart
+  Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class12.sql`** (local import ho chuki). Koi code nahi.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -91,6 +93,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## 2nd Year Smart Syllabus 2027 + pairing schemes — verified 20 Dec (automated 29/29: Pro, 1280 + 390 dark)
+- **Source:** PECTAA notification 14.11.2026 (No. 1258, Annex-A), Grade-12, session 2026-27, Exam 2027.
+- **Book vs site chapters:** naye book mein Physics 13-21, Chemistry 17-33, Biology 13-25; site par 1 se shuru
+  (Physics/Biology = book − 12, Chemistry = book − 16). SQL mein site ke numbers; detail text mein "Book ch N".
+- **Smart Syllabus (88 rows):** English units 2, 3, 6, 8, 12 poore; Urdu asbaq 7, 9, 10, 11, 16, 22 poore; Pak Studies
+  baab 3, 4 poore; Biology ch 10 (book 22, Biostatistics) poora + baqi ke topics; Computer unit 5 poora + 8 units ke
+  topics; Physics 9, Maths 11, Chemistry 17 chapters ke topics. Tarjuma-tul-Quran ka smart syllabus nahi.
+- **Official pairing 2027 (8 subjects, 50 rows, har scheme ka jor = total):** English 100, Urdu 100, Maths 100,
+  Physics 85, Chemistry 85, Biology 85, Computer 75, Pak Studies 50.
+- Generator: `scratchpad/tools/gen_smart12.py` (session scratchpad; SQL file hi asal source hai).
+- **Umer ke steps:** phpMyAdmin mein `database/update-smart-syllabus-2027-class12.sql` import (local ho chuki;
+  live par `update-smart-syllabus-2027.sql` ke baad) → Ctrl+F5 → Syllabus > 2nd Year Chemistry/Physics;
+  Make Test > 2nd Year English > "Smart Syllabus 2027"; Pairing Scheme > 2nd Year Chemistry/Pak Studies.
 
 ## 1st Year Smart Syllabus 2027 + pairing schemes — verified 20 Dec (automated 29/29: Pro, 1280 + 390 dark; regression smart 48/48, cs9 25/25)
 - **Source:** PECTAA notification 06.11.2026 (No. 1239, Annex-A), Grade-11, session 2026-27, Exam 2027.
@@ -1474,10 +1490,10 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 
 ## Pending checklist — Umer (19 Dec 2026)
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
-1a. **Live par** `database/update-smart-syllabus-2027.sql`, phir `database/update-cs9-new-book-2027.sql` aur
-   `database/update-smart-syllabus-2027-class11.sql` import (local ho chuki, 20 Dec). 9th ke baqi subjects /
-   12th ka smart syllabus notification mile to usi tarah dalega. 1st Year Islamiyat ki pairing scheme (abwab →
-   site ke asbaq) baad mein.
+1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
+   `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` (local ho chuki, 20 Dec).
+   9th ke baqi subjects ka smart syllabus notification mile to usi tarah dalega. 1st Year Islamiyat ki pairing
+   scheme (abwab → site ke asbaq) baad mein.
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
    Syllabus + pairing + model paper hai, magar site par subject hi nahi:
    - **General Science 9** (50 marks, 2 ghante; chapters 1-6; nikle topics: 1.5, 3.2 Enzyme, 4.2 Balanced
