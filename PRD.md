@@ -9,7 +9,7 @@ waqt lagta hai. Tayyar chapter-wise tests, MCQ bank aur print-ready paper
 (Dual/English/Urdu medium, answer key, bubble sheet) ek jagah chahiye.
 
 ## Value proposition
-Class 9, 10, 1st Year, 2nd Year — 37 subjects, 471 chapters, har chapter ke
+Class 9, 10, 1st Year, 2nd Year — 38 subjects, 476 chapters, har chapter ke
 ready tests + 10 MCQ. Paper 2 minute mein, institute ke naam/logo ke saath,
 print ya Word mein.
 
@@ -42,7 +42,7 @@ print ya Word mein.
   Dual/English/Urdu, answer key toggle, free par watermark.
 - MCQ Bank single (15) / multi chapter (up to 30), OMR-style grid.
 - Syllabus Division (quarter/half/full chapter groups).
-- Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 9 (General Science samet), Class 10 ke 9, 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch; poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.
+- Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 9 (General Science samet), Class 10 ke 10 (General Science samet), 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch; poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.
 - Test Schedule generator (dates, Sunday skip), printable E-Sheet.
 - Word download Pro-only, rozana limit (default 5, Admin > Settings `word_daily_limit`; `downloads` table se count).
 - Manual payment + screenshot (private storage), duplicate transaction check.
@@ -120,4 +120,4 @@ doosray boards (sirf Punjab Board), English-only curriculum.
 - Complete Files (`bundles.php`): subject/class complete file (MCQ+short+long, answer key), free preview 2 chapters/subject, Pro full + subject Word.
 - Past Papers (`past-papers.php`): class/subject/board/group popup, admin-added PDF/external link ya structured sawal data (koi fake seed nahi). Data ho to view page par medium/answer key/bubble/layout, institute header, Print/PDF + Word (Pro, rozana limit); data na ho to sirf PDF aur Word par saaf note. Free account default 5 papers, Pro unlimited, preview limit nahi khaata.
 - Paper edit mode (`paper-edit.php`, 20 Dec): bana hua paper (ready test, apna test, MCQ bank, dashboard se) kholo, kisi sawal par tap karo → doosre khule chapter se list mein se chuno, random badlo, text edit (sirf is paper mein, bank nahi), hatao, "asal paper wapas". Har action server par check (malik, same subject/type, chapter entitlement); print/PDF/Word mein edited paper.
-- Pairing Scheme (`pairing-scheme.php`): Admin > Pairing Schemes editor se har class/subject ki asal scheme enter hoti hai (total marks, MCQ count/marks, short/long total+attempt+marks each, chapter-wise rows); jis subject ki scheme enter na ho wahan estimated weightage fallback (saaf label). Official PECTAA scheme 2027 SQL se dali (20 Dec): Class 9 ke 9 subjects (General Science samet), Class 10 ke 8, 1st Year ke 8, 2nd Year ke 8. Summary free, printable sheet free par site mark, Pro par institute naam/logo, colour/B&W.
+- Pairing Scheme (`pairing-scheme.php`): Admin > Pairing Schemes editor se har class/subject ki asal scheme enter hoti hai (total marks, MCQ count/marks, short/long total+attempt+marks each, chapter-wise rows); jis subject ki scheme enter na ho wahan estimated weightage fallback (saaf label). Official PECTAA scheme 2027 SQL se dali (20 Dec): Class 9 ke 9 subjects (General Science samet), Class 10 ke 9 (General Science samet), 1st Year ke 8, 2nd Year ke 8. Summary free, printable sheet free par site mark, Pro par institute naam/logo, colour/B&W.
