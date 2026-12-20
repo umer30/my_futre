@@ -125,6 +125,7 @@ function pairing_subject_meta(array $subject): array {
         'computer-science' => ['CS', 's-grey'], 'english' => ['En', 's-pink'],
         'urdu' => ['Ur', 's-grey'], 'islamiyat' => ['Is', 's-grey'],
         'tarjuma-tul-quran' => ['TQ', 's-green'], 'pakistan-studies' => ['PS', 's-teal'],
+        'general-science' => ['GS', 's-orange'],
     ];
     $slug = (string)($subject['slug'] ?? '');
     if (isset($map[$slug])) return ['abbr' => $map[$slug][0], 'color' => $map[$slug][1]];
@@ -423,7 +424,7 @@ Free printable par site ka mark aayega; Pro par institute ka naam, logo aur addr
 </form>
 
 <?php if (!$data): ?>
-<p>Upar se subject select karo — saari 4 classes ke 36 subjects ki pairing scheme hamaray chapters aur question bank se banti hai.</p>
+<p>Upar se subject select karo — saari 4 classes ke 37 subjects ki pairing scheme hamaray chapters aur question bank se banti hai.</p>
 <?php else: $subject = $data['subject']; $canPrint = has_active_subscription($user, (int)$subject['class_id']); ?>
 <h2><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?>
 <?php if ($adminScheme): ?> <span class="pairing-admin-badge">Admin scheme <?= (int)$adminScheme['session_year'] ?></span><?php endif; ?></h2>

@@ -82,6 +82,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Smart Syllabus" section. **SQL: `database/update-smart-syllabus-2027-class9.sql`** (local import ho chuki). Koi code nahi.
 - **1st Year Islamiyat official pairing scheme 2027 (20 Dec) done** — tafseel neeche "1st Year Islamiyat pairing"
   section. **SQL: `database/update-pairing-islamiyat11-2027.sql`** (local import ho chuki). Koi code nahi.
+- **Naya subject General Science 9 (20 Dec) done** — tafseel neeche "General Science 9" section.
+  **SQL: `database/update-general-science-9.sql`** (local import ho chuki). Code: sirf GS icon + counts (37 / 471).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
@@ -97,6 +99,27 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Fix:** `assets/js/nav.js` GET-form check `f.method` → `f.getAttribute('method')` (plans popup ka
   `<input name="method">` `form.method` ko chhupa deta tha → TypeError). `sw.js` CACHE_VERSION **v41**.
 - Abhi bhi insaan wala test: asli phone/Safari, asli Google login, asli JazzCash/Easypaisa payment.
+
+## General Science 9 (naya subject) — verified 20 Dec (automated 19/19: Pro + free, 1280 + 390 dark, Urdu paper)
+- **Kyun:** PECTAA notification 14.11.2026 (No. 1255) mein General Science 9 ka Smart Syllabus + pairing hai; site par
+  subject hi nahi tha (Stage 7 TO DO).
+- **Subject + 6 chapters** (purani Punjab book; Class 9 mein sort 10): 1 Introduction and Role of Science, 2 Our Life
+  and Chemistry, 3 Biochemistry and Biotechnology, 4 Human Health, 5 Diseases – Causes and Prevention, 6 Environment
+  and Natural Resources (Urdu naam bhi). Chapter 1-2 free; quarter = 1-2, half = 1-3, full = 1-6.
+- **108 sawal, PaperSetter.pk ke apne likhe** (har chapter 10 MCQ + 5 short + 3 long, English + Urdu). PECTAA model
+  paper se koi sawal copy nahi. Smart Syllabus 2027 ke nikale topics (1.5, 3.2 Enzyme, 4.2 Balanced Diet, Whooping
+  Cough/Diphtheria, 5.4 Mental Diseases, 6.3, 6.7) par jaan boojh kar sawal nahi banaye.
+- 6 patterns + 12 ready tests (6 chapter, 3 two-chapter, quarter, half, full) — baqi subjects jaise.
+- **Smart Syllabus 2027** (7 rows, koi chapter poora nahi nikla) + **official pairing 2027**: 50 marks, 2 ghante —
+  MCQ 12 (har chapter 2), short 4/6 + 4/6 (har 3 marks), detailed 2/3 (4 + 3).
+- Code: GS icon (`class.php`, `subject.php`, `pairing-scheme.php`, `past-papers.php`); footer / institute /
+  pairing intro mein counts 37 subjects · 471 chapters · 4,750+ MCQs. CSS nahi badla (sw version wahi).
+- **Had:** sawal abhi kam hain (108); asal book se milana aur mazeed sawal admin se add karna behtar hoga.
+  Urdu text ka insaan wala spot-review pending.
+- Generator: `scratchpad/tools/gen_gsci9.py` + `scratchpad/gsci9/data.py` (session scratchpad; SQL file asal source).
+- **Umer ke steps:** phpMyAdmin mein `database/update-general-science-9.sql` import (local ho chuki; live par
+  `update-smart-syllabus-2027.sql` ke baad) → Ctrl+F5 → Class 9 > General Science > Chapter 1 test (Urdu medium);
+  Make Test > General Science; Pairing Scheme > Class 9 General Science.
 
 ## 1st Year Islamiyat pairing 2027 — verified 20 Dec (automated 9/9: Pro, 1280 + 390 dark)
 - **Source:** PECTAA notification 06.11.2026 (No. 1239, Annex-A), Grade-11: 50 marks, 2 ghante — MCQ 10, mukhtasar
@@ -1525,12 +1548,12 @@ Ek waqt mein ek sawal. "next" ka matlab agla phase shuru karo.
 1. **IP-2.2:** Admin > Settings mein method-wise payment numbers + payment account title.
 1a. **Live par is tarteeb se import:** `database/update-smart-syllabus-2027.sql` → `update-cs9-new-book-2027.sql` →
    `update-smart-syllabus-2027-class11.sql` → `update-smart-syllabus-2027-class12.sql` →
-   `update-smart-syllabus-2027-class9.sql` → `update-pairing-islamiyat11-2027.sql` (sab local ho chuki, 20 Dec).
+   `update-smart-syllabus-2027-class9.sql` → `update-pairing-islamiyat11-2027.sql` →
+   `update-general-science-9.sql` (sab local ho chuki, 20 Dec).
    Ab chaaron classes ka Smart Syllabus 2027 aur official pairing hai (Tarjuma-tul-Quran ka PECTAA ne nahi diya).
 1b. **TO DO — naye subjects (data abhi nahi, Stage 7):** PECTAA 14.11.2026 notification mein in ka Smart
-   Syllabus + pairing + model paper hai, magar site par subject hi nahi:
-   - **General Science 9** (50 marks, 2 ghante; chapters 1-6; nikle topics: 1.5, 3.2 Enzyme, 4.2 Balanced
-     Diet, Whooping Cough/Diphtheria, 5.4 Mental Diseases, 6.3, 6.7) — General Science 10 bhi (20.11.2026 PDF).
+   Syllabus + pairing + model paper hai, magar site par subject hi nahi (General Science 9 ab done, 20 Dec):
+   - **General Science 10** (20.11.2026 PDF).
    - **Masihi Taleem 9** (lazmi, 100 marks, 3 ghante; har baab ka ek sabaq nikla: baab 1-3 sabaq 3, baab 4-6
      sabaq 4).
    - **Ethics 9** (kuch nahi nikala).

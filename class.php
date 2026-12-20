@@ -29,6 +29,7 @@ $subjStyle = [
     'physics' => ['Ph', '#1266E3'], 'chemistry' => ['Ch', '#7C3AED'], 'biology' => ['Bi', '#15803D'],
     'mathematics' => ['Ma', '#C2410C'], 'computer' => ['CS', '#0F766E'], 'english' => ['En', '#E11D63'],
     'urdu' => ['Ur', '#9F1239'], 'islamiyat' => ['Is', '#0F766E'], 'tarjuma' => ['TQ', '#7C3AED'],
+    'general-science' => ['GS', '#B45309'],
 ];
 $classNum = stripos($class['label'], '1st') !== false ? '11' : (stripos($class['label'], '2nd') !== false ? '12' : (preg_replace('/\D+/', '', (string)$class['label']) ?: 'TS'));
 $totalReady = 0; $totalQ = 0;

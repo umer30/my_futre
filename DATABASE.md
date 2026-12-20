@@ -7,8 +7,8 @@
 | Table | Kaam | Ahem columns / relations |
 |---|---|---|
 | `classes` | 4 classes | `name` (9/10/11/12), `label`, `sort_order` |
-| `subjects` | 36 subjects | `class_id` FK, `name`, `slug` |
-| `chapters` | 465 chapters (Class 9 Computer naye book ke 9 units) | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
+| `subjects` | 37 subjects (Class 9 General Science samet) | `class_id` FK, `name`, `slug` |
+| `chapters` | 471 chapters (Class 9 Computer naye book ke 9 units + General Science 9 ke 6) | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
 | `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url` |
 | `questions` | Sawal bank | `chapter_id` FK, `type` (mcq/short/long/composition/grammar/translation), `marks`, `text_en`, `text_ur`, `options_json` (TEXT), `correct_option`, `is_exercise`, `is_active` |
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
@@ -265,6 +265,9 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     06.11.2026 (No. 1238). Computer 9 nahi chhedta (step 25). Step 24 ke baad.
 29. `database/update-pairing-islamiyat11-2027.sql` — 1st Year Islamiyat ki official pairing scheme 2027
     (50 marks, 5 rows; abwab → site ke asbaq) + Islamiyat-11 smart note ka text update. Step 26 ke baad.
+30. `database/update-general-science-9.sql` — naya subject General Science (Class 9): 6 chapters, 108 sawal
+    (EN + UR), 6 patterns, 12 ready tests, Smart Syllabus 2027 (7 rows) + official pairing 2027 (4 rows),
+    source PECTAA notification 14.11.2026 (No. 1255). Step 24 ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
@@ -276,7 +279,7 @@ SELECT c.name, COUNT(*) AS mcqs FROM questions q
 JOIN chapters ch ON ch.id=q.chapter_id
 JOIN subjects s ON s.id=ch.subject_id
 JOIN classes c ON c.id=s.class_id GROUP BY c.name;
-SELECT COUNT(*) AS total_chapters FROM chapters;  -- 465 hona chahiye (update-cs9-new-book-2027.sql ke baad; us se pehle 468)
+SELECT COUNT(*) AS total_chapters FROM chapters;  -- 471 hona chahiye (update-cs9-new-book-2027.sql + update-general-science-9.sql ke baad)
 SELECT c.name, q.type, COUNT(*) AS total FROM questions q
 JOIN chapters ch ON ch.id=q.chapter_id
 JOIN subjects s ON s.id=ch.subject_id

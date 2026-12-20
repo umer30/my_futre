@@ -12,7 +12,7 @@
         <a href="<?= e($base) ?>policy.php?page=refund">Refund</a>
         <a href="<?= e($base) ?>support.php">Support</a>
       </div>
-      <p class="fine">4 classes · 36 subjects · 465 chapters · 4,680+ MCQs · English / Urdu / Dual medium · A4 print-ready</p>
+      <p class="fine">4 classes · 37 subjects · 471 chapters · 4,750+ MCQs · English / Urdu / Dual medium · A4 print-ready</p>
     </div>
     <div>
       <h2 class="foot-h">Quick links</h2>
