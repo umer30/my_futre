@@ -196,17 +196,14 @@
       document.dispatchEvent(new CustomEvent('ts:page', { detail: { url: url.href } }));
     };
 
-    if (!reduceMotion && document.startViewTransition) {
-      document.documentElement.setAttribute('data-nav-dir', navDir);
-      // Naam sirf transition ke dauran: hamesha laga rahe to <main> stacking context ban kar
-      // andar ke modals ko header ke neeche daba sakta hai.
-      main.style.viewTransitionName = 'ts-page';
-      nextMain.style.viewTransitionName = 'ts-page';
-      var vt = document.startViewTransition(apply);
-      vt.finished.then(clearName, clearName);
-    } else {
-      apply();
-      if (!reduceMotion) main.classList.add('ts-enter');
+    // Waqax jaisa (20 Dec 2026): koi slide / View Transition nahi. Naya content foran aata hai,
+    // header/patti apni jagah, aur sirf <main> 0.22s mein halka sa fade + 6px upar (main.ts-enter).
+    apply();
+    if (!reduceMotion) {
+      main.classList.remove('ts-enter');
+      void main.offsetWidth; // animation dobara shuru karne ke liye
+      main.classList.add('ts-enter');
+      main.addEventListener('animationend', function () { main.classList.remove('ts-enter'); }, { once: true });
     }
     return true;
   }

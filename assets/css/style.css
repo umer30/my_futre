@@ -1471,7 +1471,9 @@ html[data-theme="dark"] tbody tr:not(.paper tr):hover{background:rgba(18,41,74,.
 ::view-transition-new(ts-page){animation:tsIn .24s cubic-bezier(.16,1,.3,1) both}
 @keyframes tsOut{to{opacity:0}}
 @keyframes tsIn{from{opacity:0;transform:translateY(10px)}}
-.ts-enter{animation:tsIn .24s cubic-bezier(.16,1,.3,1)}
+/* Page badalna (waqax jaisa): sirf content 0.55 → 1 opacity aur 6px upar, 0.22s ease */
+@keyframes tsPageIn{from{opacity:.55;transform:translateY(6px)}}
+.ts-enter{animation:tsPageIn .22s ease}
 @media (prefers-reduced-motion:reduce){.ts-progress.on{animation:none;transform:scaleX(.85)}::view-transition-group(ts-page),::view-transition-old(ts-page),::view-transition-new(ts-page){animation:none}.ts-enter{animation:none}}
 @media print{.ts-progress{display:none!important}}
 /* Aage/peeche slide (IP-6.6): link = daayen se aaye, Back = baayen se; tab bar/filter = upar wala fade */
@@ -1738,3 +1740,7 @@ html[data-theme="dark"] .badge.smart-part{background:#0B2A3D;color:#7DD3FC}
 .meta-pill.smart-pill{background:var(--pale);color:var(--blue)}
 .lc-side .badge.smart-out{white-space:nowrap}
 @media(max-width:600px){.smart-box{padding:14px}.smart-table,.smart-table tbody,.smart-table tr,.smart-table td{display:block;width:auto}.smart-table tr:first-child{display:none}.smart-table tr{border-top:1px solid var(--line);padding:10px 0}.smart-table td{border:0;padding:2px 0}.smart-table td:first-child{min-width:0;font-weight:700}}
+
+/* Waqax flow (20 Dec 2026): mobile par neeche tab bar NAHI (waqax mein nahi hai). Wapas chahiye to
+   ye block hata do — tab bar ka markup/CSS footer.php aur upar maujood hai. */
+.tabbar,.tabbar-spacer{display:none!important}

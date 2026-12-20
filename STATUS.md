@@ -94,6 +94,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   nahi likhna. Kitab (PDF ya fehrist) mile to banega; Smart Syllabus + pairing PECTAA 1255 page 13-15 se tayyar.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
+## Waqax jaisa page transition + tab bar band (20 Dec 2026)
+- waqax.com live naapa (WAQAX-FLOW.md section 0): koi slide / View Transition nahi; naya content foran,
+  scroll top, sirf `<main>` 0.55 → 1 opacity + 6px upar, 0.22s ease; header/patti nahi hilte.
+  Purana hamara: daayen/baayen slide + View Transition jo header ke upar se neeche phisalti dikhti thi.
+- `assets/js/nav.js`: View Transition branch hata kar `apply()` + `main.ts-enter` (har dafa restart,
+  animationend par class hat-ti hai). `style.css`: `@keyframes tsPageIn`, `.ts-enter` 0.22s ease.
+- Waqax mobile par **neeche tab bar nahi** — `.tabbar,.tabbar-spacer{display:none!important}` (style.css
+  aakhir; wapas chahiye to woh block hatao). `sw.js` **v64** (v63 smart/paper-edit commit mein lag chuka tha).
+  **Koi SQL nahi.**
+- Naya doc **WAQAX-FLOW.md**: waqax ka page-by-page flow (home → dashboard → class → subjects → subject →
+  test list → paper → create test → schedule → popups → signup/login → plans → support → policies).
+- **Live test Umer ke XAMPP par** (Ctrl+F5): desktop + phone par page badlo — content foran, halka fade,
+  header bilkul na hile; phone par neeche tab bar na ho.
+
 ## Automated browser test (headless Edge, Umer ke PC par) — 18 Dec 2026 raat
 - Claude ne Umer ka manual checklist khud chalaya (asli XAMPP + MariaDB, temp `e2e-*@example.invalid`
   users; baad mein saara test data, uploads aur sessions saaf; DB pehle jaisa).
