@@ -33,6 +33,7 @@
 | `pairing_schemes` | Admin-entered pairing scheme per class/subject/year | `class_id`, `subject_id`, `session_year` (unique teeno), `total_marks`, `duration`, structured `mcq_count`/`mcq_marks`, `short_total`/`short_attempt`/`short_marks_each`, `long_total`/`long_attempt`/`long_marks_each`, `note`, `is_active` |
 | `pairing_scheme_rows` | Scheme ki chapter-wise rows | `scheme_id` FK cascade, `section`, `question_label`, `chapters_text`, `attempt_rule`, `marks`, `sort_order` |
 | `smart_syllabus` | Board ka Smart Syllabus (PECTAA ALP) per subject/year | `subject_id` FK cascade, `session_year`, `chapter_id` (FK cascade; NULL = subject note), `whole_chapter` (1 = poora chapter exam mein nahi, smart paper se nikalta hai; 0 = sirf kuch topics, dikhaya jata hai), `detail` TEXT, `sort_order`. Year = `pro_valid_until` ka saal |
+| `smart_syllabus_files` | Official PECTAA Smart Syllabus PDFs (admin upload, public page `smart-syllabus.php`) | `class_id` FK cascade, `subject_id` (FK cascade; NULL = poori class ki file), `session_year`, `title`, `file_path` (uploads/smart-syllabus, `.htaccess` deny — sirf `smart-syllabus-file.php`), `page_from`/`page_to` (class PDF mein subject ke pages), `page_count`, `source_note`, `sort_order`, `is_active` |
 | `past_papers` | Board past papers (admin-added) | `class_id`, `subject_id`, `board` (boards table ka naam, maslan `Lahore`; purani likhai `DG Khan` SQL se `D.G. Khan` ho jati hai), `year`, `group_name`, `title`, `file_path` (private uploads/past-papers) ya `external_url`, `is_pro` (1 = us class ki subscription lazmi) |
 | `past_paper_questions` | Past paper ka structured data (admin-added) | `past_paper_id` FK cascade, `type` mcq/short/long, `question_en/ur`, `options_json`, `correct_option`, `marks`, `sort_order` |
 | `past_paper_downloads` | Free-limit ginne ke liye download log | `user_id` FK, `past_paper_id` FK (dono cascade); free limit alag papers ki ginti par hai |
@@ -93,6 +94,8 @@ erDiagram
     pairing_schemes ||--o{ pairing_scheme_rows : "has"
     subjects ||--o{ smart_syllabus : "has"
     chapters |o--o{ smart_syllabus : "excluded in"
+    classes ||--o{ smart_syllabus_files : "has"
+    subjects |o--o{ smart_syllabus_files : "has"
     classes ||--o{ past_papers : "has"
     subjects ||--o{ past_papers : "has"
     past_papers ||--o{ past_paper_questions : "has"
@@ -307,6 +310,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     Koi naya column nahi. Idempotent.
 43. `database/update-test-papers-10-chemistry.sql` — Phase 4c: Chemistry 10th ke 24 papers (13 chapter + 6 combined
     30 marks, 2 half + 1 full + 2 term 60 marks), English + Urdu. 35 ke baad. Koi naya column nahi. Idempotent.
+44. `database/update-smart-syllabus-files.sql` — Smart Syllabus module: naya `smart_syllabus_files` table (official
+    PECTAA PDFs). `CREATE TABLE IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

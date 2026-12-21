@@ -3,7 +3,7 @@
 $adminSections = [
   'Overview' => ['index.php'=>'Dashboard','reports.php'=>'Reports'],
   'Content' => ['classes.php'=>'Classes','subjects.php'=>'Subjects','chapters.php'=>'Chapters','questions.php'=>'Questions','import-questions.php'=>'Import Questions','ready-tests.php'=>'Ready Tests','patterns.php'=>'Paper Patterns'],
-  'Papers' => ['past-papers.php'=>'Past Papers','boards.php'=>'Boards','pairing-schemes.php'=>'Pairing Schemes'],
+  'Papers' => ['past-papers.php'=>'Past Papers','boards.php'=>'Boards','pairing-schemes.php'=>'Pairing Schemes','smart-syllabus.php'=>'Smart Syllabus'],
   'Business' => ['payments.php'=>'Payments','institutes.php'=>'Institutes','referrals.php'=>'Referrals','coupons.php'=>'Coupons'],
   'System' => ['users.php'=>'Users','support.php'=>'Support','settings.php'=>'Settings'],
 ];
@@ -24,6 +24,7 @@ $adminIcons = [
   'past-papers.php'=>'<path d="M7 3h7l4 4v14H7zM14 3v4h4"/>',
   'boards.php'=>'<path d="M4 21V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/>',
   'pairing-schemes.php'=>'<circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3"/>',
+  'smart-syllabus.php'=>'<path d="M6 3h12v18H6zM9 8h6M9 12h3M14 15l-4 4M10 15l4 4"/>',
   'payments.php'=>'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/>',
   'institutes.php'=>'<path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/>',
   'referrals.php'=>'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .7 3 2.4 3 5"/>',

@@ -13,7 +13,7 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 if (!$user && $base === '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_SESSION['flash'])
     && in_array($currentPage, ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
         'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
-        'pairing-scheme.php', 'plans.php', 'test-papers.php'], true)
+        'pairing-scheme.php', 'plans.php', 'test-papers.php', 'smart-syllabus.php'], true)
     && !headers_sent()) {
     header('X-TS-Offline: public');
 }
@@ -46,7 +46,14 @@ if ($showAnnounce) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($pageTitle === 'PaperSetter.pk' ? $pageTitle : $pageTitle . ' — PaperSetter.pk') ?></title>
-<meta name="description" content="PaperSetter.pk — Punjab Board paper generator aur test series: chapter-wise, quarter, half aur full-book ready tests aur MCQ bank — Class 9 to 2nd Year.">
+<meta name="description" content="<?= e($metaDescription ?? 'PaperSetter.pk — Punjab Board paper generator aur test series: chapter-wise, quarter, half aur full-book ready tests aur MCQ bank — Class 9 to 2nd Year.') ?>">
+<?php if (!empty($canonicalUrl)): ?>
+<link rel="canonical" href="<?= e($canonicalUrl) ?>">
+<meta property="og:type" content="website">
+<meta property="og:url" content="<?= e($canonicalUrl) ?>">
+<meta property="og:title" content="<?= e($pageTitle) ?>">
+<?php if (!empty($metaDescription)): ?><meta property="og:description" content="<?= e($metaDescription) ?>"><?php endif; ?>
+<?php endif; ?>
 <script>try{if(localStorage.getItem('ts-theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
 <link rel="preload" href="<?= e($base) ?>assets/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e($base) ?>assets/css/style.css">
@@ -120,6 +127,7 @@ if ($showAnnounce) {
           <a<?= $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
           <a<?= in_array($currentPage, ['test-papers.php', 'test-paper.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>test-papers.php">Test Papers</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+          <a<?= $currentPage === 'smart-syllabus.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>smart-syllabus.php">Smart Syllabus</a>
           <a<?= $currentPage === 'e-sheet.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
           <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
@@ -133,11 +141,12 @@ if ($showAnnounce) {
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
       <a<?= $base === '' && in_array($currentPage, ['test-papers.php', 'test-paper.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>test-papers.php">Test Papers</a>
       <span class="nav-more">
-        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
+        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php','smart-syllabus.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
         <span class="nav-more-menu">
           <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+          <a<?= $currentPage === 'smart-syllabus.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>smart-syllabus.php">Smart Syllabus</a>
           <a href="#saved-tests" data-history-open role="button" aria-haspopup="dialog" aria-controls="hist-pop">Saved tests</a>
         </span>
       </span>

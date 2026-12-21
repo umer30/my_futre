@@ -107,6 +107,12 @@ $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M
       <span class="badge free">Free tool</span>
       <?= $chev ?>
     </a>
+    <a class="tool-row" href="smart-syllabus.php">
+      <span class="tool-ico t-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17H6z"/><path d="M9 8h6M9 11.5h3.5M10 15l4 4M14 15l-4 4"/></svg></span>
+      <span class="tool-text"><b>Smart Syllabus 2027</b><small>Har class aur subject ke exam se nikale gaye chapters aur topics, PECTAA ke mutabiq.</small></span>
+      <span class="badge free">Free</span>
+      <?= $chev ?>
+    </a>
     <a class="tool-row" href="institute.php">
       <span class="tool-ico t-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5V9.5l7-5 7 5v11"/><path d="M9.5 20.5v-5h5v5M9 11.5h.01M15 11.5h.01"/></svg></span>
       <span class="tool-text"><b>Institute Plan</b><small>Academy ke saaray teachers ek package mein, join code se sab ko Pro.</small></span>

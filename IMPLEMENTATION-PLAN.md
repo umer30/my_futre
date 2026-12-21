@@ -90,6 +90,12 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [ ] **IP-5.1 Email bhejna** — live server ka mail setup (`mail_from`), forgot-password ka asal email test.
 - [ ] **IP-5.2 Email verification** — register par token, `email_verified_at` set; nayi table `update-email-verify.sql` (idempotent).
 
+### Smart Syllabus module (22 Dec 2026)
+- [x] **SS-1** Public page `smart-syllabus.php` (class → subject → chapters, share, viewer) + `smart-syllabus-file.php`.
+- [x] **SS-2** `admin/smart-syllabus.php` (rows CRUD + PDF upload) + `update-smart-syllabus-files.sql`.
+- [x] **SS-3** Links (header, footer, home, dashboard, admin nav), nav.js, offline list, sw v79, docs.
+- [ ] **SS-4** Umer: SQL import + PECTAA official PDFs upload + XAMPP par check (phone bhi).
+
 ## Stage 6 — Mobile app jaisa experience (Umer ki list, 19 Dec 2026)
 
 > Har task alag phase: build → automated test (headless Edge 390 + 1280, light/dark) → STATUS →

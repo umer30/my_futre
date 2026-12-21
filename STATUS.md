@@ -162,7 +162,33 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   14–19 combined 30 marks; Half 1/2, Full, Term 1/2 — 60 marks), English + Urdu medium switch.
   **SQL: `database/update-test-papers-10-chemistry.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi
   (sw wahi v81).
+- **22 Dec — Smart Syllabus module (public page):** `smart-syllabus.php` (class → subject → excluded chapters/topics,
+  official PECTAA PDF view/download, share), `smart-syllabus-file.php`, `admin/smart-syllabus.php`. **SQL:
+  `database/update-smart-syllabus-files.sql`** (naya table, local import 2 dafa). `sw.js` **v82**. Tafseel neeche.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
+- **Kya hai:** waqasnawaz.org/smart-syllabus jaisa flow, **text apna** (unki site ka kuch copy nahi). Data wahi
+  `smart_syllabus` table jo paper generator use karta hai (PECTAA notifications se) — naya data nahi daala.
+- **URLs (query string, pretty rewrite nahi — `$base` relative paths aur nav.js swap ki wajah se):**
+  `smart-syllabus.php` (class cards + FAQ), `?class=9th-class|10th-class|1st-year|2nd-year` (subjects group-wise:
+  Compulsory / Science / Technical / Arts-Other, har ek par "X chapter bahar · Y mein kuch topics bahar"),
+  `?class=…&subject=<slug>` (hero, official PDF card, related links: pairing scheme, test papers, smart ready tests,
+  class ke baqi subjects; chapter list — Poora bahar / Kuch topics nahi / Poora exam mein + details; doosre subjects
+  aur doosri classes ke chips). Ghalat class/subject = 404. Canonical + OG meta (`$canonicalUrl`, `$metaDescription`).
+- **PDF:** admin upload (sirf `%PDF-`, 20 MB, random naam, `uploads/smart-syllabus/` — `.htaccess` deny). Class ki ek
+  PDF + subject ke pages (`page_from`) → "View Online" full-screen viewer `#page=N` par khulta hai (Back / Esc /
+  Download). `smart-syllabus-file.php?id=` sirf active file, CSP sandbox; `&dl=1` download.
+- **Share:** native share (phone), WhatsApp, Facebook, link copy.
+- **Tarjuma-tul-Quran / Ethics:** PECTAA ne ALP jaari nahi kiya — row na ho to bhi "Poora syllabus exam mein".
+- **Links:** header (More menu + account menu), footer, home "Paper ke saath aur kya milta hai", dashboard tile,
+  admin sidebar Papers > Smart Syllabus. `nav.js` NAV/PREFETCH list + header offline list mein shamil.
+- **Checks (22 Dec):** saare views 200, ghalat slug 404, PHP warnings nahi, `php -l` saari files; headless Chrome 1280 +
+  390 + dark: horizontal overflow nahi, JS errors nahi; viewer khulna/Esc; nav.js se class → subject bina reload;
+  admin: login → row add/edit (public page par dikhi)/delete, ghalat CSRF 403, PDF upload, nakli PDF reject, serve
+  `application/pdf`, chhupi file 404. Test data baad mein saaf.
+- **Umer ke steps:** `git pull` → phpMyAdmin `database/update-smart-syllabus-files.sql` → Admin > Smart Syllabus se
+  PECTAA ki official PDFs upload (class-wise, subject ke page number ke saath) → `/smart-syllabus.php` dekho.
 
 ## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry 10th, verified 22 Dec (Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
 - **Phase 4c Chemistry 10th (22 Dec):** 24 papers. PDF header naya (`Test 01 • Chapter 14 • 30 marks`) — title/syllabus

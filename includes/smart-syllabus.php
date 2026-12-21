@@ -69,3 +69,163 @@ function smart_chapter_badge(?array $smart, int $chapterId): string {
     }
     return '';
 }
+
+/* ===================== Public Smart Syllabus module (smart-syllabus.php) =====================
+ * Class -> subject -> excluded topics (smart_syllabus table) + official PECTAA PDFs
+ * (smart_syllabus_files, database/update-smart-syllabus-files.sql). Free, login nahi.
+ */
+
+/** classes.name (9/10/11/12) => URL slug. */
+function ss_class_slugs(): array {
+    return ['9' => '9th-class', '10' => '10th-class', '11' => '1st-year', '12' => '2nd-year'];
+}
+
+function ss_class_slug(array $class): string {
+    return ss_class_slugs()[(string)$class['name']] ?? ('class-' . (int)$class['id']);
+}
+
+/** "9th Class" / "1st Year" (page titles ke liye). */
+function ss_class_title(array $class): string {
+    return ['9' => '9th Class', '10' => '10th Class', '11' => '1st Year', '12' => '2nd Year'][(string)$class['name']] ?? (string)$class['label'];
+}
+
+/** Class ka rang (DESIGN.md: 9 blue, 10 purple, 1st teal, 2nd orange). */
+function ss_class_style(array $class): array {
+    return ['9' => ['cc-blue', '9', 'th'], '10' => ['cc-purple', '10', 'th'], '11' => ['cc-teal', '1', 'st'], '12' => ['cc-orange', '2', 'nd']][(string)$class['name']] ?? ['cc-blue', (string)$class['name'], ''];
+}
+
+/** Subject group (DB mein group column nahi — slug se). */
+function ss_subject_group(string $slug): string {
+    $slug = strtolower($slug);
+    if (in_array($slug, ['english', 'urdu', 'islamiyat', 'islamiat', 'pakistan-studies', 'tarjuma-tul-quran'], true)) return 'compulsory';
+    if (in_array($slug, ['physics', 'chemistry', 'biology', 'mathematics', 'computer-science'], true)) return 'science';
+    if (str_ends_with($slug, '-tech') || in_array($slug, ['ict', 'agriculture', 'health-sciences', 'fashion-designing', 'communication-skills'], true)) return 'tech';
+    return 'other';
+}
+
+function ss_group_labels(): array {
+    return ['compulsory' => 'Compulsory', 'science' => 'Science', 'tech' => 'Tech', 'other' => 'Arts / Other'];
+}
+
+/** Subject tile ke 2 huroof (Ph, Ch, TQ…). */
+function ss_subject_abbr(string $name): string {
+    $map = ['tarjuma-tul-quran' => 'TQ', 'computer science' => 'CS', 'pakistan studies' => 'PS', 'general science' => 'GS'];
+    $k = strtolower(trim($name));
+    if (isset($map[$k])) return $map[$k];
+    if (stripos($k, 'tarjuma') === 0) return 'TQ';
+    return mb_substr(mb_convert_case($k, MB_CASE_TITLE), 0, 2);
+}
+
+function smart_syllabus_table_ready(?PDO $pdo): bool {
+    if (!$pdo) return false;
+    try { $pdo->query('SELECT 1 FROM smart_syllabus LIMIT 1'); return true; } catch (Throwable $ex) { return false; }
+}
+
+function smart_syllabus_files_ready(?PDO $pdo): bool {
+    if (!$pdo) return false;
+    try { $pdo->query('SELECT 1 FROM smart_syllabus_files LIMIT 1'); return true; } catch (Throwable $ex) { return false; }
+}
+
+/**
+ * Har subject ki ginti: [subject_id => ['excluded' => n, 'partial' => n, 'notes' => n]] (is session year ki).
+ * Sirf notes = PECTAA ne ALP nahi diya (poora syllabus).
+ */
+function ss_subject_counts(?PDO $pdo, int $classId): array {
+    if (!$pdo || !smart_syllabus_table_ready($pdo)) return [];
+    $out = [];
+    try {
+        $st = $pdo->prepare('SELECT x.subject_id,
+                SUM(x.chapter_id IS NOT NULL AND x.whole_chapter = 1) AS excluded_rows,
+                COUNT(DISTINCT CASE WHEN x.chapter_id IS NOT NULL AND x.whole_chapter = 1 THEN x.chapter_id END) AS excluded,
+                COUNT(DISTINCT CASE WHEN x.chapter_id IS NOT NULL AND x.whole_chapter = 0 THEN x.chapter_id END) AS partial,
+                SUM(x.chapter_id IS NULL) AS notes
+            FROM smart_syllabus x JOIN subjects s ON s.id = x.subject_id
+            WHERE s.class_id = ? AND x.session_year = ? GROUP BY x.subject_id');
+        $st->execute([$classId, pairing_session_year()]);
+        foreach ($st->fetchAll() as $r) {
+            $out[(int)$r['subject_id']] = ['excluded' => (int)$r['excluded'], 'partial' => (int)$r['partial'], 'notes' => (int)$r['notes']];
+        }
+    } catch (Throwable $ex) { return []; }
+    return $out;
+}
+
+/** Active official PDFs: class ki poori file(s) (subject_id NULL) ya ek subject ki. */
+function ss_files(?PDO $pdo, int $classId, ?int $subjectId = null): array {
+    if (!$pdo || !smart_syllabus_files_ready($pdo)) return [];
+    try {
+        if ($subjectId === null) {
+            $st = $pdo->prepare('SELECT * FROM smart_syllabus_files WHERE class_id = ? AND subject_id IS NULL AND is_active = 1 AND session_year = ? ORDER BY sort_order, id');
+            $st->execute([$classId, pairing_session_year()]);
+        } else {
+            $st = $pdo->prepare('SELECT * FROM smart_syllabus_files WHERE class_id = ? AND subject_id = ? AND is_active = 1 AND session_year = ? ORDER BY sort_order, id');
+            $st->execute([$classId, $subjectId, pairing_session_year()]);
+        }
+        return $st->fetchAll();
+    } catch (Throwable $ex) { return []; }
+}
+
+/** File ka size "4.4 MB" (file na mile to ''). */
+function ss_file_size(array $file): string {
+    $path = smart_file_path($file);
+    if (!$path) return '';
+    $b = filesize($path);
+    return $b >= 1048576 ? number_format($b / 1048576, 1) . ' MB' : max(1, (int)round($b / 1024)) . ' KB';
+}
+
+/** uploads/smart-syllabus ke andar ki asal path, warna null. */
+function smart_file_path(array $file): ?string {
+    if (empty($file['file_path'])) return null;
+    $path = realpath(__DIR__ . '/../' . $file['file_path']);
+    $baseDir = realpath(__DIR__ . '/../uploads/smart-syllabus');
+    if (!$path || !$baseDir || strpos($path, $baseDir . DIRECTORY_SEPARATOR) !== 0 || !is_file($path)) return null;
+    return $path;
+}
+
+/** Official PDF save (sirf asal PDF, max 20 MB, random naam, direct access band). */
+function store_smart_pdf(array $file, ?string &$error, int $maxBytes = 20971520): ?string {
+    $error = null;
+    if (($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) { $error = 'PDF upload nahi hui.'; return null; }
+    if (($file['size'] ?? 0) <= 0 || ($file['size'] ?? 0) > $maxBytes) { $error = 'PDF bohat bari hai (max 20 MB).'; return null; }
+    if (!is_uploaded_file($file['tmp_name'] ?? '')) { $error = 'PDF upload nahi hui.'; return null; }
+    $mime = mime_content_type($file['tmp_name']);
+    $head = (string)file_get_contents($file['tmp_name'], false, null, 0, 5);
+    if ($mime !== 'application/pdf' || $head !== '%PDF-') { $error = 'Sirf asal PDF file allowed hai.'; return null; }
+    $dir = __DIR__ . '/../uploads/smart-syllabus';
+    if (!is_dir($dir)) mkdir($dir, 0775, true);
+    if (!is_file($dir . '/.htaccess')) {
+        file_put_contents($dir . '/.htaccess', "# Smart Syllabus PDFs: direct access band, sirf smart-syllabus-file.php se.\nRequire all denied\nDeny from all\nOptions -Indexes\n");
+    }
+    if (!is_file($dir . '/index.html')) file_put_contents($dir . '/index.html', '');
+    $name = bin2hex(random_bytes(16)) . '.pdf';
+    if (!move_uploaded_file($file['tmp_name'], $dir . '/' . $name)) { $error = 'PDF save nahi hui.'; return null; }
+    return 'uploads/smart-syllabus/' . $name;
+}
+
+function delete_smart_pdf(?string $rel): void {
+    if (!$rel) return;
+    $path = smart_file_path(['file_path' => $rel]);
+    if ($path) @unlink($path);
+}
+
+/** Page ka poora (absolute) URL — share links aur canonical ke liye. */
+function ss_abs_url(string $relative): string {
+    $baseUrl = rtrim((string)(app_config()['base_url'] ?? ''), '/');
+    if ($baseUrl === '') {
+        $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off');
+        $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+        $baseUrl = ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir;
+    }
+    return $baseUrl . '/' . ltrim($relative, '/');
+}
+
+function ss_url(?array $class = null, ?array $subject = null): string {
+    $u = 'smart-syllabus.php';
+    if ($class) $u .= '?class=' . rawurlencode(ss_class_slug($class));
+    if ($class && $subject) $u .= '&subject=' . rawurlencode((string)$subject['slug']);
+    return $u;
+}
+
+/** Jin subjects ka PECTAA ne ALP jaari hi nahi kiya (poora syllabus exam mein). */
+function ss_no_alp_slugs(): array {
+    return ['tarjuma-tul-quran', 'ethics'];
+}

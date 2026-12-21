@@ -69,7 +69,7 @@ print ya Word mein.
 - Support chat threads, image attach, unread badges, admin close/reopen; har page par chat panel (20 Dec).
 - PWA install + offline page; dark mode.
 - Admin CRUD: classes, subjects, chapters, questions, patterns, ready tests + question
-  assignment, coupons, institutes + leads, past papers, pairing schemes, users, settings,
+  assignment, coupons, institutes + leads, past papers, pairing schemes, smart syllabus (rows + PDFs), users, settings,
   support inbox, reports + CSV.
 - Baad ke phases: Institute Plan, Teacher Referral, coupons, past papers, pairing scheme,
   Complete File bundles, Google Sign-In, security hardening, forgot password — sab ban chuke
@@ -108,7 +108,8 @@ print ya Word mein.
 (Complete Files), `download-word.php`.
 **Past papers / pairing:** `past-papers.php`, `past-paper-view.php`,
 `past-paper-preview.php`, `past-paper-download.php`, `past-paper-print.php`,
-`past-paper-word.php`, `pairing-scheme.php`.
+`past-paper-word.php`, `pairing-scheme.php`, `smart-syllabus.php` + `smart-syllabus-file.php`
+(public Smart Syllabus 2027: class → subject → excluded chapters/topics, official PDF, share).
 **Tools:** `schedule.php`, `e-sheet.php`.
 **Plans / payment:** `plans.php`, `checkout.php`, `coupon-check.php` (AJAX),
 `institute.php`, `referral.php`.
@@ -120,7 +121,7 @@ server ke mail setup par jati hai), `dashboard.php`, `create-admin.php` (sirf pe
 **Admin (`admin/`):** `index.php`, `payments.php`, `payment-file.php`, `users.php`,
 `classes.php`, `subjects.php`, `chapters.php`, `questions.php`, `import-questions.php`,
 `patterns.php`, `ready-tests.php`, `ready-test-questions.php`, `past-papers.php`,
-`pairing-schemes.php`, `coupons.php`, `institutes.php`, `referrals.php`,
+`pairing-schemes.php`, `smart-syllabus.php`, `coupons.php`, `institutes.php`, `referrals.php`,
 `reports.php`, `support.php`, `settings.php`.
 
 ## Free vs Pro

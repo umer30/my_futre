@@ -23,6 +23,8 @@
 | `offline.html` | GET | Offline fallback page | Public |
 | `test-papers.php` | GET `?class_id=&subject_id=` | Test Papers list (class tab, subject chip, series sections) | Public (free) |
 | `test-paper.php?id=` | GET (`&print=1` = khud print, `&medium=english\|urdu\|dual` — sirf Urdu wale papers, default dual) | Ek test paper; login + Institute profile ho to apna naam/logo/footer; 404 agar nahi | Public (free) |
+| `smart-syllabus.php` | GET `?class=<slug>&subject=<slug>` (dono optional) | Smart Syllabus: class cards → subjects → excluded chapters/topics + official PDF; ghalat slug 404 | Public (free) |
+| `smart-syllabus-file.php?id=` | GET (`&dl=1` = download) | Official Smart Syllabus PDF inline (CSP sandbox); sirf active file, warna 404 | Public (free) |
 | `test-paper-word.php?id=` | GET (`&medium=` jaisa upar) | Test paper ki .docx (koi quota nahi); 404 agar nahi, 500 agar ZipArchive nahi | Public (free) |
 
 ## Form POST endpoints (pages khud handle karte hain)
@@ -73,3 +75,4 @@ sirf apne institute ke teacher members; `reset` sirf owner ke banaye accounts), 
 - Smart Syllabus: `make-test.php` POST `smart=1` aur `mcq-bank.php` POST (multi) `smart=1` — server poore nikale chapters hata deta hai (warning); `ready-test.php` GET — test mein nikala hua chapter ho to default sirf baqi chapters se paper (20 Dec se default on; `smart=0` = band); Make Test / MCQ Bank form mein bhi `smart` default 1; `syllabus.php#smart` box. Data `smart_syllabus` table.
 - `pairing-scheme.php` GET subject_id + medium (free summary; admin scheme ho to woh, warna estimated); POST (CSRF) printable sheet colour/B&W, free par site mark, Pro par institute branding.
 - `admin/pairing-schemes.php` POST (CSRF, admin) save/delete/copy scheme + paste-rows import.
+- `admin/smart-syllabus.php` POST (CSRF, admin) `row_add` / `row_edit` / `row_delete` (smart_syllabus rows, subject + chapter class ke andar check) aur `file_add` (PDF upload) / `file_toggle` / `file_delete`.
