@@ -1,0 +1,44 @@
+# Test Papers source files (waqax §22)
+
+Har paper ek `.txt` file: `database/test-papers/<class>/<folder>/<slug>.txt`
+(jaise `9/english/test-01.txt`). Source: PECTAA Smart Syllabus 2026–27 ki PDFs (Word files nahi milti).
+PECTAA logo aur "Free download: waqasnawaz.org" footer **nahi** rakhte — paper par user ka apna school naam/logo aata hai.
+
+## Banana / import
+```
+C:\xampp\php\php.exe database\test-papers\build-sql.php 9 english English
+```
+Ye `database/update-test-papers-9-english.sql` banata hai (idempotent, `(subject_id, slug)` par update).
+Pehle `database/update-test-papers.sql` (table), phir data file phpMyAdmin mein import.
+Generated `.sql` haath se edit na karo — `.txt` badlo aur dobara build karo.
+
+## File format
+Upar `@meta` lines, phir **ek khali line**, phir body.
+
+```
+@series chapter        chapter | combined | half | full | term
+@sort 1                list mein tarteeb
+@title Test 1 — Unit 1: The Saviour of Mankind
+@syllabus Unit 1; Poem "Daffodils" (revision); ...
+@marks 40
+@marks_note Objective: 8 + Subjective: 32
+@time Objective 20 minutes; Subjective 2 hours 10 minutes   (optional)
+@dir rtl               (optional — Urdu / Islamiat / Tarjama ke poore paper ke liye)
+```
+
+| Line | Matlab |
+|---|---|
+| `== Objective` | section banner |
+| `## Q.1 (A) \| Choose the correct form of verb... \| 2` | sawal heading: label \| text \| marks |
+| `? stem \| A \| B \| C \| D` | MCQ (poore paper mein 1, 2, 3 … khud number) |
+| `- text` | (i), (ii) … item |
+| `n- text` | 1. 2. … item |
+| `u- text` | Urdu (RTL) item (1) (2) … |
+| `> text` | paragraph / passage |
+| `~ text` | nazm / shair ki ek line (lagataar lines ek block) |
+| `* a \| b \| c` | words list (a • b • c) |
+| `OR` | darmiyan mein OR |
+| `. text` | saadi line (heading se pehle = paper ka note) |
+| `__word__` | underline (PDF mein underlined lafz) |
+
+Marks check: har paper mein `##` marks ka jod `@marks` ke barabar hona chahiye (E2E test yahi dekhta hai).

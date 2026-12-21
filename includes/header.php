@@ -13,7 +13,7 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 if (!$user && $base === '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_SESSION['flash'])
     && in_array($currentPage, ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
         'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
-        'pairing-scheme.php', 'plans.php'], true)
+        'pairing-scheme.php', 'plans.php', 'test-papers.php'], true)
     && !headers_sent()) {
     header('X-TS-Offline: public');
 }
@@ -29,7 +29,7 @@ if ($user && !$isAdminArea && function_exists('db') && ($hdrPdo = db())) {
 }
 // Jis ke paas pehle se saari classes ka Pro hai (class subscriber, institute owner/teacher, admin) us ko "Go Pro" offer nahi.
 $hdrAllPro = $user && $hdrClassCount > 0 && $hdrPro >= $hdrClassCount;
-$showAnnounce = (!$hdrAllPro && $base === '' && !in_array($currentPage, ['index.php', 'ready-test.php', 'make-test.php', 'mcq-bank.php', 'past-paper-view.php', 'login.php', 'register.php', 'forgot-password.php', 'reset-password.php'], true));
+$showAnnounce = (!$hdrAllPro && $base === '' && !in_array($currentPage, ['index.php', 'ready-test.php', 'make-test.php', 'mcq-bank.php', 'past-paper-view.php', 'test-paper.php', 'login.php', 'register.php', 'forgot-password.php', 'reset-password.php'], true));
 $announceChips = [];
 if ($showAnnounce) {
     $validUntil = function_exists('setting') ? setting('pro_valid_until', '') : '';
@@ -118,6 +118,7 @@ if ($showAnnounce) {
           <a<?= in_array($currentPage, ['my-schedule.php', 'schedule-pdf.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>my-schedule.php">My Ready Schedule</a>
           <?php if (has_institute_pro($user)): ?><a<?= $currentPage === 'my-teachers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>my-teachers.php">My Teachers</a><?php endif; ?>
           <a<?= $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
+          <a<?= in_array($currentPage, ['test-papers.php', 'test-paper.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>test-papers.php">Test Papers</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
           <a<?= $currentPage === 'e-sheet.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
@@ -130,6 +131,7 @@ if ($showAnnounce) {
     <?php else: ?>
       <a<?= $base === '' && $currentPage === 'plans.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>plans.php">Pricing</a>
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
+      <a<?= $base === '' && in_array($currentPage, ['test-papers.php', 'test-paper.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>test-papers.php">Test Papers</a>
       <span class="nav-more">
         <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
         <span class="nav-more-menu">

@@ -234,8 +234,11 @@ list (har test: number, "Test 01 · 30 marks · 8 MCQs, 7 short, 2 long · 2 pag
 View = wahi full-screen viewer (upar back + "9TH CLASS · PHYSICS · PECTAA 2027 · Chapter 1", beech mein
 **PECTAA ki asal PDF** pages, neeche Back + Download PDF).
 
-**Hum:** naya module chahiye (IP-7.13). Data: **PECTAA ki official PDFs** (PECTAA ki website / school ko
-milne wali files) admin panel se upload — kisi doosri site se nahi.
+**Hum (21 Dec, Phase 1 done — English 9th):** `test-papers.php` → `test-paper.php` → `test-paper-word.php`. Umer ke faisle:
+sawal PECTAA PDFs se, lekin PDF nahi dikhate — hamare paper format mein (board-paper header, user ka school naam/logo),
+PECTAA logo aur waqasnawaz footer nahi; free; answer key nahi; edit nahi. Farq: popup ki jagah page par class tab +
+subject chip + series sections; har card par View · PDF · Word (waqax par sirf View + Download PDF).
+Baqi subjects (Phase 2–3) aur 10th **PLANNED**.
 
 ## 23. E-Sheet builder
 

@@ -2300,3 +2300,58 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
  .mt-reset input{width:100%}
  .mt-reset,.mt-actions{width:100%}
 }
+
+/* Test Papers (waqax §22) */
+.tp-hero h1{margin-bottom:6px}
+.tp-hero p{color:var(--muted);max-width:760px}
+.tp-brand-tip{background:var(--pale);border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--ink);font-size:14.5px;max-width:820px}
+.tp-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 10px}
+.tp-tab{padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.tp-tab.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.tp-chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.tp-chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none}
+.tp-chip small{color:var(--muted);font-weight:700;margin-inline-start:4px}
+.tp-chip.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tp-chip.active small{color:#cfe0f5}
+.tp-section{margin:0 0 26px}
+.tp-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:6px;margin-bottom:12px}
+.tp-section-head h2{margin:0;font-size:20px}
+.tp-section-head span{color:var(--muted);font-size:13.5px}
+.tp-list{display:grid;gap:10px}
+.tp-card{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;box-shadow:var(--shadow)}
+.tp-card-main{flex:1 1 380px;min-width:0}
+.tp-card h3{margin:0 0 3px;font-size:16.5px}
+.tp-card h3 a{color:var(--ink);text-decoration:none}
+.tp-card h3 a:hover{color:var(--blue)}
+.tp-card-syl{margin:0 0 4px;color:var(--muted);font-size:13.5px}
+.tp-card-meta{margin:0;display:flex;gap:12px;font-size:13px;font-weight:700;color:var(--teal)}
+.tp-card-actions{display:flex;gap:6px;flex-wrap:wrap}
+.tp-card-actions .btn{padding:7px 14px;font-size:14px}
+.tp-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:820px;margin:0 auto 10px}
+.tp-toolbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.tp-pager{display:flex;justify-content:space-between;gap:10px;max-width:820px;margin:14px auto}
+.tp-paper .bp-meta small{font-weight:400;color:#444}
+.tp-title{font-family:Arial,sans-serif;font-size:17px;text-align:center;margin:10px 0 2px;color:#0B2A4A}
+.tp-body{font-size:15px;line-height:1.55;color:#111}
+.tp-banner{margin:16px 0 8px;padding:5px 10px;background:#0B2A4A;color:#fff;text-align:center;font-family:Arial,sans-serif;font-weight:800;letter-spacing:.5px;border-radius:4px}
+.tp-note{font-style:italic;font-size:13.5px;margin:6px 0}
+.tp-q{margin:12px 0;break-inside:auto}
+.tp-q-head{font-weight:700;margin-bottom:6px}
+.tp-q-label{color:#0B2A4A}
+.tp-q-marks{white-space:nowrap}
+.tp-mcq{margin:0 0 8px;break-inside:avoid}
+.tp-mcq-stem{margin-bottom:3px}
+.tp-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px 10px;padding-inline-start:20px}
+.tp-opt b{font-weight:600}
+.tp-n{font-weight:700;min-width:26px;display:inline-block}
+.tp-item{display:flex;gap:6px;margin:3px 0;padding-inline-start:6px}
+.tp-urdu{font-size:19px;line-height:2;justify-content:flex-start}
+.tp-para{margin:4px 0 8px;text-align:justify}
+.tp-verse{margin:4px 0 8px;padding-inline-start:28px;font-style:italic}
+.tp-words{margin:4px 0;padding-inline-start:6px}
+.tp-or{text-align:center;font-weight:800;margin:4px 0}
+.tp-plain{margin:3px 0;padding-inline-start:6px}
+.tp-rtl .tp-body{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif;line-height:2.1;font-size:17px}
+@media (max-width:640px){.tp-card-actions{width:100%}.tp-card-actions .btn{flex:1;justify-content:center}}
+@media print{.tp-paper{font-size:13px}.tp-body{font-size:13.5px;line-height:1.45}.tp-urdu{font-size:16px}.tp-banner{background:#0B2A4A!important}body.print-bw .tp-banner{background:#fff!important;color:#000;border:1.5px solid #000}}
+.tp-toolbar~.tp-brand-tip{max-width:820px;margin:0 auto 10px;box-sizing:border-box}

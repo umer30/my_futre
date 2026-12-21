@@ -113,7 +113,30 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   aur admin ko nahi. `includes/header.php` (`$hdrAllPro`). **Koi SQL nahi**, CSS nahi (sw wahi v76). Checked 21 Dec:
   free / guest / Pro 4 classes / admin / institute owner / sirf Class 9 teacher × dashboard, schedule, past papers
   (curl, E2E users, baad mein saaf); smoke 10/10, mt19 38/38, ms24 38/38, pp20 41/41.
+- **Test Papers — Phase 1: English 9th (21 Dec) done** — tafseel neeche "Test Papers" section. **SQL: pehle
+  `database/update-test-papers.sql` (table), phir `database/update-test-papers-9-english.sql` (14 papers)** — local import
+  ho chuki, 2 dafa, idempotent. `sw.js` **v77**. Baqi subjects (Phase 2–3) aur 10th abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Test Papers (waqax §22) — Phase 1 English 9th, verified 21 Dec (automated 25/25 `tp22.mjs`; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38, smoke 10/10)
+- Umer ke faisle (21 Dec): sawal **PECTAA Smart Syllabus 2026–27 ki PDFs** se (Word files nahi hain), hamare paper format
+  mein; PECTAA logo aur "waqasnawaz.org" footer **nahi**; paper par user ka apna school naam/logo (Institute profile);
+  **free** (login ke baghair bhi dekh / print / Word); **answer key nahi**; teacher **edit nahi** kar sakta; question bank
+  aur chapters table bilkul alag (nahi chhuye). Chapters PECTAA wale — Umer book bhejega to comparison hoga.
+- Pages: `test-papers.php` (class tab → subject chip → sections Chapter-wise / Combined / Half / Full / Term, har card
+  View · PDF · Word), `test-paper.php?id=` (board-paper header: institute naam/logo/footer line, Print/PDF, pichla/agla),
+  `test-paper-word.php?id=` (.docx). Header: guest top nav + login account menu mein "Test Papers"; paper page par Go Pro
+  banner nahi. Helpers: `includes/test-papers.php` (markup parse + HTML + Word).
+- Data: `test_papers` table, har paper ka matan `body` mein saada markup. Source `.txt`: `database/test-papers/9/english/`
+  (format `database/test-papers/README.md`), `build-sql.php` se SQL banti hai.
+- English 9th: Test 1–8 (chapter, 40 marks), Test 9–10 (half, 75), Test 11 + Full-Book Paper (full, 75), Term 1–2 (75).
+  Underlined lafz `__word__` se, Q.8 ke Urdu jumle PDF images se type kiye — **Umer ek dafa check kare**.
+- Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
+  list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
+  (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
+- **PLANNED:** Phase 2 Biology, Chemistry, Computer, Physics, Maths; Phase 3 Urdu, Tarjama-tul-Quran, Islamiat (images se
+  type, Umer check); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
+  aaye to stored papers se khud match karna.
 
 ## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)
 - `my-teachers.php` (account menu + dashboard Institute tab se): institute **owner** naam + **username** + password se

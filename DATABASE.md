@@ -281,6 +281,12 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 34. `database/update-my-teachers.sql` — My Teachers (waqax #19): `users.email` NULL ho sakta hai, `users.username`
     (unique index), `institute_members` par `class_ids_json`, `subject_ids_json`, `created_by_owner`.
     `IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
+35. `database/update-test-papers.sql` — Test Papers (waqax §22): naya `test_papers` table (`class_id`, `subject_id` FK
+    cascade, `slug` — `(subject_id, slug)` unique, `series` chapter/combined/half/full/term, `sort_order`, `title`,
+    `syllabus`, `total_marks`, `marks_note`, `time_text`, `direction` ltr/rtl, `body` MEDIUMTEXT markup, `is_active`).
+    Question bank / chapters se koi relation nahi. Kisi bhi step ke baad.
+36. `database/update-test-papers-9-english.sql` — English 9th ke 14 papers (35 ke baad). `database/test-papers/` ki
+    `.txt` files se `build-sql.php` banata hai; `INSERT … SELECT … ON DUPLICATE KEY UPDATE` (dobara import par update).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.
