@@ -1,0 +1,51 @@
+@series combined
+@sort 18
+@title Test 18 — Chapters 22, 23
+@syllabus Chapters 22, 23
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Dehydrohalogenation involves the removal of a molecule of: | Hydrogen halide (HX) | Oxygen | Water | Hydrogen gas
+=u ڈی ہائیڈرو ہیلوجینیشن میں کس مالیکیول کو نکالا جاتا ہے؟
+=o ہائیڈروجن ہیلائیڈ (HX) | آکسیجن | پانی | ہائیڈروجن گیس
+? Which of the following is a renewable starting material used in fermentation? | Natural gas | Coal | Cane-sugar | Crude oil
+=u فرمینٹیشن میں استعمال ہونے والا قابلِ تجدید (renewable) خام مال کون سا ہے؟
+=o قدرتی گیس | کوئلہ | گنے کا رس | کروڈ آئل
+? Which gas is commonly used for welding and cutting purposes? | Oxygen gas | Carbon dioxide | Acetylene gas | Nitrogen gas
+=u عام طور پر دھاتوں کو کاٹنے اور ویلڈنگ کے لیے کون سی گیس استعمال ہوتی ہے؟
+=o آکسیجن گیس | کاربن ڈائی آکسائیڈ | ایسیٹیلین گیس | نائٹروجن گیس
+? How many oxygen atoms are in one molecule of ethanol? | 2 | 3 | 4 | 1
+=u ایتھنول کے ایک مالیکیول میں کتنے آکسیجن ایٹمز ہوتے ہیں؟
+? Which set lists an alkane, an alkene and an alkyne, in that order? | C₂H₆, C₂H₄, C₂H₂ | C₂H₄, C₂H₆, C₂H₂ | C₂H₂, C₂H₄, C₂H₆ | C₂H₆, C₂H₂, C₂H₄
+=u کون سی ترتیب بالترتیب الکَین، الکِین (alkene) اور الکائن کو ظاہر کرتی ہے؟
+? What is the molecular formula of ethanol? | C₂H₄O₂ | C₂H₆O | CH₄O | C₃H₈O
+=u ایتھنول کا مالیکیولر فارمولا کیا ہے؟
+? Which bond is present between the carbon atoms in ethyne? | Triple bond | Double bond | Single bond | Ionic bond
+=u ایتھائن میں کاربن ایٹمز کے درمیان کون سا بانڈ ہوتا ہے؟
+=o ٹرپل بانڈ | ڈبل بانڈ | سنگل بانڈ | آئیونک بانڈ
+? Which gas is released when glucose is fermented to ethanol? | Hydrogen | Carbon dioxide | Oxygen | Nitrogen
+=u گلوکوز سے ایتھنول بنانے کی فرمینٹیشن میں کون سی گیس خارج ہوتی ہے؟
+=o ہائیڈروجن | کاربن ڈائی آکسائیڈ | آکسیجن | نائٹروجن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define hydrohalogenation of alkenes.
+=u الکِینز میں ہائیڈروجن ہیلائیڈز کی ایڈیشن (Hydrohalogenation) کی تعریف کریں۔
+- Define the process of fermentation.
+=u فرمینٹیشن کے عمل کی تعریف کریں۔
+- Write the balanced chemical equation for the combustion of acetylene gas in an acetylene torch.
+=u ایسیٹیلین ٹارچ میں ایسیٹیلین گیس کے جلنے کی متوازن کیمیائی مساوات (chemical equation) لکھیں۔
+- Write the molecular formula of ethanol and name the gas released in its preparation by fermentation.
+=u ایتھنول کا مالیکیولر فارمولا اور فرمینٹیشن سے اس کی تیاری میں خارج ہونے والی گیس کا نام لکھیں۔
+- Write the molecular formulae of ethane and ethyne.
+=u ایتھین (ethane) اور ایتھائن (ethyne) کے مالیکیولر فارمولے لکھیں۔
+- Write the chemical equation for the conversion of ethene and water into ethanol.
+=u ایتھین (ethene) اور پانی سے ایتھنول بننے کی کیمیکل مساوات لکھیں۔
+- Why are alkenes referred to as "unsaturated" compounds?
+=u الکِینز کو "ان سیچوریٹڈ" کمپاؤنڈز کیوں کہا جاتا ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare ethane, ethene and ethyne by their molecular formulae and the bonds between their carbon atoms.
+=u ایتھین (ethane)، ایتھین (ethene) اور ایتھائن (ethyne) کا ان کے مالیکیولر فارمولوں اور کاربن ایٹمز کے درمیان بانڈز کی بنیاد پر موازنہ کریں۔
+n- Describe the preparation of ethanol by fermentation.
+=u فرمینٹیشن پراسیس کے ذریعے ایتھنول کی تیاری کی وضاحت کریں۔

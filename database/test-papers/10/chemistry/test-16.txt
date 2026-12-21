@@ -1,0 +1,52 @@
+@series combined
+@sort 16
+@title Test 16 — Chapters 18, 19
+@syllabus Chapters 18, 19
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? You are given an unknown salt. It dissolves completely in water. Which of the following could it NOT be? | Potassium nitrate | Ammonium chloride | Lead (II) chloride | Sodium sulfate
+=u آپ کو ایک نامعلوم سالٹ دیا گیا ہے جو پانی میں مکمل حل ہو جاتا ہے۔ یہ مندرجہ ذیل میں سے کون سا سالٹ "نہیں" ہو سکتا؟
+=o پوٹاشیم نائٹریٹ | امونیم کلورائیڈ | لیڈ (II) کلورائیڈ | سوڈیم سلفیٹ
+? Which oxide reacts with water to form sodium hydroxide? | CO₂ | SO₂ | MgO | Na₂O
+=u کون سا آکسائیڈ پانی سے ری ایکٹ کر کے سوڈیم ہائیڈرو آکسائیڈ بناتا ہے؟
+? The ions in a sodium chloride crystal are held together by: | Magnetic repulsion | Nuclear repulsion | Electrostatic attraction | Gravitational attraction
+=u سوڈیم کلورائیڈ کے کرسٹل میں آئنز کس فورس سے جڑے ہوتے ہیں؟
+=o میگنیٹک دفع | نیوکلیئر دفع | الیکٹروسٹیٹک کشش | گریویٹیشنل کشش
+? Which of the following is a basic oxide? | Carbon dioxide | Sulphur dioxide | Sulphur trioxide | Sodium oxide
+=u مندرجہ ذیل میں سے کون سا بیسک آکسائیڈ ہے؟
+=o کاربن ڈائی آکسائیڈ | سلفر ڈائی آکسائیڈ | سلفر ٹرائی آکسائیڈ | سوڈیم آکسائیڈ
+? The shape of the crystal of NaCl is: | Cubic | Hexagonal | Rhombic | Trigonal
+=u NaCl کے کرسٹل کی شکل ہے:
+=o کیوبک | ہیگزاگونل | رومبک | ٹرائی گونل
+? The industrial production of ammonia is carried out by which process? | Ostwald process | Contact process | Haber process | Solvay process
+=u صنعتی پیمانے پر امونیا کس پراسس کے ذریعے تیار کی جاتی ہے؟
+=o اوسٹوالڈ پراسس | کانٹیکٹ پراسس | ہیبر پراسس | سالوے پراسس
+? What was common salt used as in the past? | Fuel | Medicine | Building material | Currency
+=u ماضی میں عام نمک (Common salt) کس طور پر استعمال کیا جاتا تھا؟
+=o ایندھن | دوا | تعمیراتی مواد | کرنسی (زرِ مبادلہ)
+? Which oxide can react with both acids and bases? | Al₂O₃ | Na₂O | CO₂ | SO₂
+=u کون سا آکسائیڈ ایسڈز اور بیسز دونوں کے ساتھ ری ایکٹ کر سکتا ہے؟
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define a salt and give one example.
+=u سالٹ کی تعریف کریں اور ایک مثال دیں۔
+- Give one example each of an amphoteric oxide and a neutral oxide.
+=u ایمفوٹیرک آکسائیڈ اور نیوٹرل آکسائیڈ کی ایک ایک مثال دیں۔
+- Name the salt formed when potassium hydroxide reacts with hydrochloric acid.
+=u پوٹاشیم ہائیڈرو آکسائیڈ اور ہائیڈروکلورک ایسڈ کے ری ایکشن سے بننے والے سالٹ کا نام لکھیں۔
+- Write the balanced chemical equation for the formation of sodium oxide.
+=u سوڈیم آکسائیڈ بننے کی متوازن کیمیائی مساوات لکھیں۔
+- Give an example of an acid reacting with a carbonate and name the gas formed.
+=u ایسڈ اور کاربونیٹ کے ری ایکشن کی ایک مثال دیں اور بننے والی گیس کا نام لکھیں۔
+- Write the balanced equation for the formation of ammonia from nitrogen and hydrogen.
+=u نائٹروجن اور ہائیڈروجن سے امونیا بننے کی متوازن مساوات لکھیں۔
+- What is the purpose of an evaporating dish?
+=u تبخیری ڈش (Evaporating dish) کا کیا مقصد ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the arrangement of sodium and chloride ions in a sodium chloride crystal and identify the force that holds them together.
+=u سوڈیم کلورائیڈ کرسٹل میں سوڈیم اور کلورائیڈ آئنز کی ترتیب بیان کریں اور انہیں جوڑنے والی فورس بتائیں۔
+n- Compare and contrast the four types of oxides.
+=u آکسائیڈز کی چار اقسام کا موازنہ کریں۔

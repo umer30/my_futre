@@ -1,0 +1,54 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 16
+@syllabus Chapter 16
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In a galvanic cell, electrons travel through the external circuit from the: | Cathode to anode | Salt bridge to anode | Salt bridge to cathode | Anode to cathode
+=u گیلوانک سیل کے بیرونی سرکٹ میں الیکٹرونز کس طرف جاتے ہیں؟
+=o کیتھوڈ سے اینوڈ کی طرف | سالٹ برج سے اینوڈ کی طرف | سالٹ برج سے کیتھوڈ کی طرف | اینوڈ سے کیتھوڈ کی طرف
+? Which part of a galvanic cell lets ions move between the two half-cells? | Salt bridge | Connecting wire | Voltmeter | Anode
+=u گیلوانک سیل کا کون سا حصہ آئنز کو دونوں ہاف سیلز کے درمیان حرکت کرنے دیتا ہے؟
+=o سالٹ برج | جوڑنے والی تار | وولٹ میٹر | اینوڈ
+? Which statement describes a galvanic cell? | It produces current without a reaction | A chemical reaction produces an electric current | It stores only heat | It requires light to operate
+=u کون سا بیان گیلوانک سیل کو ظاہر کرتا ہے؟
+=o یہ بغیر ری ایکشن کے کرنٹ بناتا ہے | کیمیکل ری ایکشن الیکٹرک کرنٹ پیدا کرتا ہے | یہ صرف حرارت ذخیرہ کرتا ہے | اسے کام کرنے کے لیے روشنی چاہیے
+? In a galvanic cell, which particles carry charge through the external wire? | Neutrons | Electrons | Positive ions | Negative ions
+=u گیلوانک سیل کی بیرونی تار میں کون سے ذرات چارج لے جاتے ہیں؟
+=o نیوٹرانز | الیکٹرونز | مثبت آئنز | منفی آئنز
+? In a galvanic cell, oxidation takes place at the: | Anode | Cathode | Salt bridge | External wire
+=u گیلوانک سیل میں آکسیڈیشن کس الیکٹروڈ پر ہوتی ہے؟
+=o اینوڈ | کیتھوڈ | سالٹ برج | بیرونی تار
+? A hydrogen fuel cell converts chemical energy primarily into: | Mechanical energy | Electrical energy | Sound energy | Light energy
+=u ہائیڈروجن فیول سیل کیمیکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o مکینیکل انرجی | الیکٹریکل انرجی | ساؤنڈ انرجی | روشنی کی انرجی
+? An electrolytic cell requires which input to drive its chemical reaction? | Light energy | Gravitational energy | Electrical energy | Sound energy
+=u الیکٹرولائٹک سیل میں کیمیکل ری ایکشن چلانے کے لیے کس ان پٹ کی ضرورت ہے؟
+=o روشنی کی انرجی | گریویٹیشنل انرجی | الیکٹریکل انرجی | ساؤنڈ انرجی
+? During electroplating, the object to be coated is connected as the: | Salt bridge | Voltmeter | Cathode | Anode
+=u الیکٹروپلیٹنگ میں جس جسم پر تہہ چڑھانی ہو اسے کس الیکٹروڈ کے طور پر جوڑا جاتا ہے؟
+=o سالٹ برج | وولٹ میٹر | کیتھوڈ | اینوڈ
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- State the function of a salt bridge in a galvanic cell.
+=u گیلوانک سیل میں سالٹ برج کا کام بیان کریں۔
+- Why are hydrogen fuel cells regarded as environmentally friendly?
+=u ہائیڈروجن فیول سیلز کو ماحول دوست کیوں سمجھا جاتا ہے؟
+- How do fuel cells produce electricity?
+=u فیول سیل کس طرح بجلی پیدا کرتا ہے؟
+- Find the oxidation number of sulphur in SO₄²⁻.
+=u SO₄²⁻ میں سلفر کا آکسیڈیشن نمبر معلوم کریں۔
+- Write down the formula for aluminium sulphate.
+=u ایلومینیم سلفیٹ کا فارمولا لکھیں۔
+- Name the reactants and the overall product of a hydrogen fuel cell.
+=u ہائیڈروجن فیول سیل کے ری ایکٹنٹس اور حتمی پراڈکٹ کے نام لکھیں۔
+- Write down the reactions which occur in a Zn-Mg galvanic cell.
+=u زنک-میگنیشیم (Zn-Mg) گیلوانک سیل میں وقوع پذیر ہونے والے ری ایکشنز لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the working of a fuel cell.
+=u فیول سیل کے کام کرنے کے طریقے کی وضاحت کریں۔
+n- Describe how a hydrogen fuel cell generates an electric current and state its overall reaction.
+=u بیان کریں کہ ہائیڈروجن فیول سیل الیکٹرک کرنٹ کیسے پیدا کرتا ہے اور اس کا مجموعی ری ایکشن لکھیں۔

@@ -1,0 +1,114 @@
+@series term
+@sort 24
+@title 2nd Term Test — Chapters 20–26
+@syllabus Chapters 20–26
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which observation shows that some air is dissolved in cold water? | Ice forms on warming | The water changes colour | The container becomes heavier | Small gas bubbles form on warming
+=u کون سا مشاہدہ ظاہر کرتا ہے کہ ٹھنڈے پانی میں کچھ ہوا حل ہوتی ہے؟
+=o گرم کرنے پر برف بنتی ہے | پانی کا رنگ بدل جاتا ہے | برتن زیادہ بھاری ہو جاتا ہے | گرم کرنے پر گیس کے چھوٹے بلبلے بنتے ہیں
+? Which formula gives only the actual number of each type of atom in a molecule? | Molecular formula | Empirical formula | Structural formula | General formula
+=u کون سا فارمولا صرف مالیکیول میں ہر قسم کے ایٹمز کی اصل تعداد بتاتا ہے؟
+=o مالیکیولر فارمولا | ایمپیریکل فارمولا | سٹرکچرل فارمولا | جنرل فارمولا
+? How many carbon atoms are in one molecule of propene? | 5 | 3 | 2 | 4
+=u پروپین (propene) کے ایک مالیکیول میں کتنے کاربن ایٹمز ہوتے ہیں؟
+? Which alcohol is formed by the fermentation of glucose? | Ethanol | Methanol | Propanol | Butanol
+=u گلوکوز کی فرمنٹیشن سے کون سا الکحل بنتا ہے؟
+=o ایتھانول | میتھانول | پروپانول | بیوٹانول
+? What is the common name of ethanoic acid? | Citric acid | Acetic acid | Formic acid | Lactic acid
+=u ایتھانوئک ایسڈ کا عام نام کیا ہے؟
+=o سٹرک ایسڈ | ایسیٹک ایسڈ | فارمک ایسڈ | لیکٹک ایسڈ
+? The building blocks of proteins are: | Monosaccharides | Nucleotides | Amino acids | Fatty acids
+=u پروٹینز کے بنیادی یونٹس کیا ہیں؟
+=o مونو سیکرائیڈز | نیوکلیوٹائیڈز | امینو ایسڈز | فیٹی ایسڈز
+? Which of the following is a synthetic polymer? | Cellulose | Animal fat | Polyester | Starch
+=u درج ذیل میں سے کون سا پولیمر، مصنوعی پولیمر ہے:
+=o سیلولوز | جانوروں کی چربی | پولی ایسٹر | سٹارچ
+? Arsenic and cadmium are specifically known to increase the risk of: | Certain cancers | Viral infections | Bacterial dysentery | Bone fractures
+=u آرسینک اور کیڈمیم کی موجودگی سے کس بیماری کے خدشات بڑھ جاتے ہیں؟
+=o مختلف قسم کے کینسرز | وائرل انفیکشنز | بیکٹیریل پیچش | ہڈیوں کا ٹوٹنا
+? The simplest aromatic compounds are those which contain at least one: | Cyclohexane ring | Cyclobutane ring | Heterocyclic ring | Benzene ring
+=u ایرومیٹک کمپاؤنڈز کی سادہ ترین قسم وہ ہے جس میں کم از کم ایک کیا ہوتا ہے؟
+=o سائیکلو ہیکسین رنگ | سائیکلو بیوٹین رنگ | ہیٹرو سائیکلک رنگ | بینزین رنگ
+? Which set lists an alkane, an alkene and an alkyne, in that order? | C₂H₂, C₂H₄, C₂H₆ | C₂H₆, C₂H₂, C₂H₄ | C₂H₆, C₂H₄, C₂H₂ | C₂H₄, C₂H₆, C₂H₂
+=u کون سی ترتیب بالترتیب الکین، الکین (alkene) اور الکائن کو ظاہر کرتی ہے؟
+? What is the molecular formula of ethanol? | CH₄O | C₃H₈O | C₂H₄O₂ | C₂H₆O
+=u ایتھانول کا مالیکیولر فارمولا کیا ہے؟
+? Which formula represents ethanoic acid? | CH₃COOH | C₂H₅OH | CH₄ | C₂H₄
+=u کون سا فارمولا ایتھانوئک ایسڈ کو ظاہر کرتا ہے؟
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- How do impurities affect the melting point of water?
+=u پانی میں کثافتوں کی موجودگی میلٹنگ پوائنٹ پر کیا اثر ڈالتی ہے؟
+- Differentiate structurally between a general Alkane and a general Alkyl group.
+=u عام الکین اور عام الکائل گروپ کے درمیان ساختی فرق بیان کریں۔
+- Define a saturated hydrocarbon and give one example.
+=u سیچوریٹڈ ہائیڈروکاربن کی تعریف کریں اور ایک مثال دیں۔
+- What are the reactants in the preparation of ethanol by hydration of ethene?
+=u ایتھین کی ہائیڈریشن سے ایتھانول کی تیاری میں ری ایکٹنٹس کیا ہیں؟
+- Write a balanced equation for the reaction of ethanoic acid with sodium hydroxide.
+=u ایتھانوئک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Name two sources of cellulose.
+=u سیلولوز کے دو ذرائع کے نام لکھیں۔
+- What do you understand by the term repeating unit?
+=u آپ ٹرم ریپیٹنگ یونٹ سے کیا مراد لیتے ہیں؟
+- What are the human sources of nitrates and phosphates in water?
+=u پانی میں نائٹریٹس اور فاسفیٹس شامل ہونے کے انسانی ذرائع کون سے ہیں؟
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What are common or trivial names?
+=u آرگینک کمپاؤنڈز کے کامن یا ٹریویل ناموں سے کیا مراد ہے؟
+- Write the balanced chemical equation for the combustion of acetylene gas in an acetylene torch.
+=u ایسیٹیلین ٹارچ میں ایتھائن کے جلنے کی متوازن کیمیائی مساوات (chemical equation) لکھیں۔
+- Write the molecular formula of ethanol and name the gas released in its preparation by fermentation.
+=u ایتھانول کا مالیکیولر فارمولا اور فرمنٹیشن سے اس کی تیاری میں خارج ہونے والی گیس کا نام لکھیں۔
+- Give the systematic names of formic acid and acetic acid.
+=u فارمک ایسڈ اور ایسیٹک ایسڈ کے سسٹمیٹک نام لکھیں۔
+- What is the primary function of carbohydrates in the human body?
+=u انسانی جسم میں کاربو ہائیڈریٹس کا بنیادی فعل کیا ہے؟
+- Write the formula of the repeating unit in polyethene.
+=u پولی ایتھین کے ریپیٹنگ یونٹ کا فارمولا لکھیں۔
+- Which pollutants are harmful for aquatic life?
+=u آلودگی کی کون سی شکلیں پانی میں موجود مخلوقات کے لیے ضرر رساں ہیں؟
+- What is meant by catenation in carbon compounds?
+=u کاربن کمپاؤنڈز میں کیٹینیشن سے کیا مراد ہے؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What chemical is used to react with moisture to produce acetylene gas for fruit ripening?
+=u پھلوں کو پکانے کے لیے ایسیٹیلین گیس پیدا کرنے کی خاطر کس کیمیکل کا نمی کے ساتھ ری ایکشن کروایا جاتا ہے؟
+- State the general physical property of alcohols that relates to their ability to catch fire easily.
+=u الکحلز کی اس طبعی خصوصیت کا نام بتائیں جس کی وجہ سے وہ آسانی سے آگ پکڑ لیتے ہیں۔
+- Write the condensed structural formulae of methanoic acid and ethanoic acid.
+=u میتھانوئک ایسڈ اور ایتھانوئک ایسڈ کے کنڈینسڈ سٹرکچرل فارمولے لکھیں۔
+- Name the building blocks of proteins and state one function of proteins.
+=u پروٹینز کے بنیادی یونٹس کے نام اور پروٹینز کا ایک کام لکھیں۔
+- Describe the difference between a monomer and a repeating unit in polyethene.
+=u پولی ایتھین میں مونومر اور ریپیٹنگ یونٹ میں فرق بیان کریں۔
+- How is water distilled in the laboratory?
+=u لیبارٹری میں پانی کیسے ڈسٹل کیا جاتا ہے؟
+- What is the condensed structural formula for Propane?
+=u پروپین (Propane) کا کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- Write the molecular formulae of ethane and ethyne.
+=u ایتھین (ethane) اور ایتھائن (ethyne) کے مالیکیولر فارمولے لکھیں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  |
+a- Explain how oxygen enters natural water and how a decrease in dissolved oxygen can affect aquatic animals.
+=u وضاحت کریں کہ آکسیجن قدرتی پانی میں کیسے داخل ہوتی ہے اور حل شدہ آکسیجن میں کمی سے آبی جانور کیسے متاثر ہوتے ہیں۔
+a- Explain structural formula giving examples.
+=u مثالیں دے کر سٹرکچرل فارمولا کی وضاحت کریں۔
+## Q.6 |  |
+a- State the uses of acetylene.
+=u ایتھائن (ایسیٹیلین) کے استعمالات بیان کریں۔
+a- Describe the preparation of ethanol by fermentation.
+=u فرمنٹیشن کے ذریعے ایتھانول کی تیاری کی وضاحت کریں۔
+## Q.7 |  |
+a- Describe the preparation of ethanoic acid by oxidation of ethanol. Write the equation and name the product.
+=u ایتھانول کی آکسیڈیشن سے ایتھانوئک ایسڈ کی تیاری بیان کریں۔ مساوات لکھیں اور پراڈکٹ کا نام بتائیں۔
+a- Classify carbohydrates into monosaccharides, disaccharides and polysaccharides, and give one example of each class.
+=u کاربو ہائیڈریٹس کو مونو سیکرائیڈز، ڈائی سیکرائیڈز اور پولی سیکرائیڈز میں تقسیم کریں اور ہر قسم کی ایک مثال دیں۔

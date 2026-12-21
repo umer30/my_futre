@@ -1,0 +1,52 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 21
+@syllabus Chapter 21
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Organic compounds are broadly classified into how many main classes based on their structure? | 1 | 2 | 3 | 4
+=u آرگینک کمپاؤنڈز کی ساخت کی بنیاد پر درجہ بندی عمومی طور پر کتنی بڑی اقسام میں کی جاتی ہے؟
+? The simplest aromatic compounds are those which contain at least one: | Cyclobutane ring | Heterocyclic ring | Benzene ring | Cyclohexane ring
+=u ایرومیٹک کمپاؤنڈز کی سادہ ترین قسم وہ ہے جس میں کم از کم ایک کیا ہوتا ہے؟
+=o سائیکلو بیوٹین رنگ | ہیٹرو سائیکلک رنگ | بینزین رنگ | سائیکلو ہیکسین رنگ
+? Which compound corresponds to the condensed structural formula CH₂ = CH₂? | Ethane | Ethene | Ethyne | Propane
+=u کنڈینسڈ فارمولا CH₂ = CH₂ کس کمپاؤنڈ کو ظاہر کرتا ہے؟
+? What is the exact difference in relative molecular mass between successive members of a homologous series? | 12 units | 14 units | 16 units | 18 units
+=u ہومولوگس سیریز کے ہر رکن میں آپس میں مالیکیولر ماس کے لحاظ سے کتنے یونٹس کا فرق ہوتا ہے؟
+=o 12 یونٹس | 14 یونٹس | 16 یونٹس | 18 یونٹس
+? Which formula gives only the actual number of each type of atom in a molecule? | Structural formula | General formula | Molecular formula | Empirical formula
+=u کون سا فارمولا صرف مالیکیول میں ہر قسم کے ایٹمز کی اصل تعداد بتاتا ہے؟
+=o سٹرکچرل فارمولا | جنرل فارمولا | مالیکیولر فارمولا | ایمپریکل فارمولا
+? What is the simplest member of saturated hydrocarbons? | Ethane | Propane | Methane | Butane
+=u سادہ ترین سیچوریٹڈ ہائیڈروکاربن کون سا ہے؟
+=o ایتھین | پروپین | میتھین | بیوٹین
+? Hydrocarbons containing at least one carbon to carbon double bond are called: | Alkanes | Alkenes | Alkynes | Alcohols
+=u ایسے ہائیڈروکاربنز جن میں کم از کم ایک کاربن-کاربن ڈبل بانڈ موجود ہو تو انہیں کیا کہتے ہیں؟
+=o الکینز | الکِینز | الکائنز | الکوحلز
+? Which property allows carbon atoms to form chains with one another? | Ionisation | Condensation | Diffusion | Catenation
+=u کون سی پراپرٹی کاربن ایٹمز کو ایک دوسرے کے ساتھ چین بنانے دیتی ہے؟
+=o آئنائزیشن | کنڈینسیشن | ڈفیوژن | کیٹینیشن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Write the molecular formula and condensed structural formula of propane.
+=u پروپین کا مالیکیولر فارمولا اور کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- Define open chain (or acyclic) compounds.
+=u اوپن چین یا اے سائیکلک کمپاؤنڈز کی تعریف کریں۔
+- What is the condensed structural formula for Propane?
+=u پروپین (Propane) کا کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- What is meant by catenation in carbon compounds?
+=u کاربن کمپاؤنڈز میں کیٹینیشن سے کیا مراد ہے؟
+- What is an open-chain compound? Give an example containing three carbon atoms.
+=u اوپن چین کمپاؤنڈ کیا ہے؟ تین کاربن ایٹمز والا ایک اوپن چین کمپاؤنڈ بطور مثال دیں۔
+- What are common or trivial names?
+=u آرگینک کمپاؤنڈز کے کامن یا ٹریویل ناموں سے کیا مراد ہے؟
+- Differentiate structurally between a general Alkane and a general Alkyl group.
+=u عام الکین اور عام الکائل گروپ کے درمیان ساختی فرق بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain structural formula giving examples.
+=u مثالیں دے کر سٹرکچرل فارمولا کی وضاحت کریں۔
+n- Comprehensively differentiate between Alkanes and Alkenes.
+=u الکینز (Alkanes) اور الکِینز (Alkenes) کے درمیان جامع فرق واضح کریں۔

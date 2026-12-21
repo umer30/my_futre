@@ -1,0 +1,54 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 14
+@syllabus Chapter 14
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The inter-particle attractions are the strongest in: | Solids | Liquids | Plasma | Gas
+=u ذرات کے مابین کشش سب سے زیادہ کس میں ہوتی ہے:
+=o ٹھوس | مائع | پلازمہ | گیس
+? The process of conversion of a gas into its liquid state upon cooling is known as: | Evaporation | Melting | Condensation | Boiling
+=u ٹھنڈا کرنے پر گیس کا مائع حالت میں تبدیل ہونے کا عمل کہلاتا ہے:
+=o ایواپوریشن | میلٹنگ | کنڈینسیشن | بوائلنگ
+? The freezing point of a substance occurs at the same temperature as its: | Boiling point | Melting point | Liquefaction point | Condensation point
+=u کسی شے کا فریزنگ پوائنٹ اس کے کس پوائنٹ کے برابر ٹمپریچر کو ظاہر کرتا ہے؟
+=o بوائلنگ پوائنٹ | میلٹنگ پوائنٹ | لیکویفیکشن پوائنٹ | کنڈینسیشن پوائنٹ
+? Where in a liquid does evaporation occur? | At the bottom of the container | In the middle of the liquid | Only at the surface of the liquid | Throughout the entire liquid
+=u مائع میں ایواپوریشن کا عمل کہاں واقع ہوتا ہے؟
+=o برتن کے پیندے میں | مائع کے درمیان میں | صرف مائع کی سطح پر | پورے مائع میں
+? Naphthalene balls disappear over time due to the process of: | Melting | Deposition | Sublimation | Freezing
+=u نیفتھالین کی گولیاں خود بخود غائب ہو جاتی ہیں، یہ کس عمل کی وجہ سے ہوتا ہے؟
+=o میلٹنگ | ڈیپوزیشن | سبلیمیشن | فریزنگ
+? Which change converts a solid directly into a gas? | Sublimation | Melting | Condensation | Freezing
+=u کون سی تبدیلی ٹھوس کو براہ راست گیس میں تبدیل کرتی ہے؟
+=o سبلیمیشن | میلٹنگ | کنڈینسیشن | فریزنگ
+? At the same temperature and pressure, equal volumes of different gases contain the same number of: | Protons | Molecules | Electrons | Collisions
+=u یکساں ٹمپریچر اور پریشر پر مختلف گیسوں کے برابر والیوم میں کس چیز کی تعداد برابر ہوتی ہے؟
+=o پروٹون | مالیکیولز | الیکٹران | ٹکراؤ
+? At constant temperature, doubling the pressure on a fixed mass of gas changes its volume to: | One quarter | Half | Double | Four times
+=u مستقل ٹمپریچر پر مقررہ ماس کی گیس کا پریشر دوگنا کرنے سے اس کا حجم کتنا رہ جاتا ہے؟
+=o ایک چوتھائی | آدھا | دوگنا | چار گنا
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Differentiate between evaporation and boiling.
+=u ایواپوریشن اور بوائلنگ میں فرق واضح کریں۔
+- Does ice sublime?
+=u کیا برف سبلائم (Sublime) کرتی ہے؟
+- How does the movement of particles in a solid differ from their movement in a gas?
+=u ٹھوس میں ذرات کی حرکت گیس میں ذرات کی حرکت سے کیسے مختلف ہے؟
+- Define condensation and give one example.
+=u کنڈینسیشن کی تعریف کریں اور ایک مثال دیں۔
+- State Boyle’s law and write its mathematical expression.
+=u بوائل کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- Write the mathematical expression for Boyle’s Law.
+=u بوائل کے قانون کا ریاضیاتی ایکسپریشن لکھیں۔
+- A fixed mass of gas occupies 4.0 dm³ at 100 kPa. Find its volume at 200 kPa if the temperature is constant.
+=u مقررہ ماس کی گیس 100 kPa پر 4.0 dm³ حجم گھیرتی ہے۔ مستقل ٹمپریچر پر 200 kPa پر اس کا حجم معلوم کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain the difference in the rates of diffusion of two gases based on kinetic theory.
+=u کائنیٹک تھیوری کی بنیاد پر دو گیسوں کے درمیان ڈفیوژن کی شرح میں فرق کی وضاحت کریں۔
+n- State Boyle’s Law and explain the pressure-volume relationship of gases using Kinetic Theory.
+=u کائنیٹک تھیوری کی رو سے گیس کے پریشر اور والیوم کے درمیان تعلق کی بنیاد پر بوائل کا قانون تفصیل سے بیان کریں۔

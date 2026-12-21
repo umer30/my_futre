@@ -1,0 +1,52 @@
+@series combined
+@sort 19
+@title Test 19 — Chapters 24, 25, 26
+@syllabus Chapters 24, 25, 26
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The total number of carbon atoms in propanoic acid is: | 2 | 4 | 5 | 3
+=u پروپانوئک ایسڈ میں کاربن ایٹمز کی کل تعداد ہے:
+? What is the recommended daily consumption of proteins for an adult? | 60 grams | 78 grams | 225 grams | 325 grams
+=u ایک بالغ انسان کے لیے روزانہ پروٹین کے استعمال کی کتنی مقدار درکار ہے؟
+=o 60 گرام | 78 گرام | 225 گرام | 325 گرام
+? A large number of ethene molecules add together to give one very big molecule called: | Bakelite | Polyester | Polyethene | Polyamide
+=u ایتھین کے مالیکیولز کی ایک بڑی تعداد آپس میں مل کر ایک بڑا مالیکیول بناتی ہے، اسے کیا کہتے ہیں؟
+=o بیکلائٹ | پولی ایسٹر | پولی ایتھین | پولی ایمائڈ
+? Which formula represents methanoic acid? | CH₃CHO | HCOOH | CH₃COOH | CH₃OH
+=u کون سا فارمولا میتھانوئک ایسڈ کو ظاہر کرتا ہے؟
+? What is the name of the alcohol that reacts with fatty acids to produce fats? | Methanol | Glycerol | Propanol | Ethanol
+=u فیٹی ایسڈز کس الکحل کے ساتھ مل کر چربی (Fats) بناتے ہیں؟
+=o میتھانول | گلیسرول | پروپانول | ایتھنول
+? A small molecule that joins with others to form a polymer is called a: | Monomer | Solvent | Salt | Catalyst
+=u دوسرے مالیکیولز کے ساتھ مل کر پولیمر بنانے والا چھوٹا مالیکیول کیا کہلاتا ہے؟
+=o مونومر | سالوینٹ | سالٹ | کیٹالسٹ
+? What is the common name of ethanoic acid? | Citric acid | Acetic acid | Formic acid | Lactic acid
+=u ایتھنوئک ایسڈ کا عام نام کیا ہے؟
+=o سٹرک ایسڈ | ایسیٹک ایسڈ | فارمک ایسڈ | لیکٹک ایسڈ
+? What type of linkage joins amino acids in a protein? | Ionic bond | Hydrogen bond | Peptide linkage | Ester linkage
+=u پروٹین میں امینو ایسڈز کس لنکیج کے ذریعے جڑے ہوتے ہیں؟
+=o آئیونک بانڈ | ہائیڈروجن بانڈ | پیپٹائیڈ لنکیج | ایسٹر لنکیج
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Write the overall chemical equation for the oxidative fermentation of ethanol.
+=u ایتھنول کی آکسیڈیٹو فرمینٹیشن کے عمل کی مجموعی کیمیکل مساوات تحریر کریں۔
+- What do the abbreviations DNA and RNA stand for?
+=u DNA اور RNA کے مکمل نام (انگریزی مخفف کے مطابق) کیا ہیں؟
+- Define a monomer and a polymer.
+=u مونومر اور پولیمر کی تعریف کریں۔
+- Give the systematic names of formic acid and acetic acid.
+=u فارمک ایسڈ اور ایسیٹک ایسڈ کے سسٹیمیٹک نام لکھیں۔
+- What is the primary function of carbohydrates in the human body?
+=u انسانی جسم میں کاربو ہائیڈریٹس کا بنیادی فعل کیا ہے؟
+- Write the formula of the repeating unit in polyethene.
+=u پولی ایتھین کے ریپیٹنگ یونٹ (repeating unit) کا فارمولا لکھیں۔
+- Write the molecular formula of ethanoic acid and state how many oxygen atoms are present in one molecule.
+=u ایتھنوئک ایسڈ کا مالیکیولر فارمولا اور اس کے ایک مالیکیول میں آکسیجن ایٹمز کی تعداد لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe two chemical reactions of ethanoic acid, one with sodium hydroxide and one with sodium carbonate. Write balanced equations.
+=u ایتھنوئک ایسڈ کے سوڈیم ہائیڈرو آکسائیڈ اور سوڈیم کاربونیٹ کے ساتھ ری ایکشنز بیان کریں۔ متوازن مساوات لکھیں۔
+n- Compare and contrast the four simple fatty acids.
+=u چار سادہ فیٹی ایسڈز کا تفصیلی موازنہ کریں۔

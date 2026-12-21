@@ -1,0 +1,52 @@
+@series combined
+@sort 17
+@title Test 17 — Chapters 20, 21
+@syllabus Chapters 20, 21
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What supplies dissolved oxygen to water during photosynthesis? | Water vapour | Aquatic plants | Dissolved salts | Suspended sand
+=u فوٹو سنتھیسز کے دوران پانی میں حل شدہ آکسیجن کون فراہم کرتا ہے؟
+=o آبی بخارات | آبی پودے | حل شدہ سالٹس | معلق ریت
+? Hydrocarbons containing at least one carbon to carbon double bond are called: | Alkynes | Alcohols | Alkanes | Alkenes
+=u ایسے ہائیڈروکاربنز جن میں کم از کم ایک کاربن-کاربن ڈبل بانڈ موجود ہو تو انہیں کیا کہتے ہیں؟
+=o الکائنز | الکوحلز | الکَینز | الکِینز
+? What is the pH of distilled water? | 6 | 7 | 8 | 5
+=u ڈسٹلڈ پانی کی pH کتنی ہوتی ہے؟
+? How many covalent bonds does a carbon atom normally form in organic compounds? | Four | Two | Three | Five
+=u آرگینک کمپاؤنڈز میں کاربن کا ایک ایٹم عام طور پر کتنے کوویلنٹ بانڈز بناتا ہے؟
+=o چار | دو | تین | پانچ
+? Which observation shows that some air is dissolved in cold water? | Ice forms on warming | The water changes colour | The container becomes heavier | Small gas bubbles form on warming
+=u کون سا مشاہدہ ظاہر کرتا ہے کہ ٹھنڈے پانی میں کچھ ہوا حل ہوتی ہے؟
+=o گرم کرنے پر برف بنتی ہے | پانی کا رنگ بدل جاتا ہے | برتن زیادہ بھاری ہو جاتا ہے | گرم کرنے پر گیس کے چھوٹے بلبلے بنتے ہیں
+? Organic compounds are broadly classified into how many main classes based on their structure? | 3 | 4 | 1 | 2
+=u آرگینک کمپاؤنڈز کی درجہ بندی عمومی طور پر کتنے طریقوں سے کی جاتی ہے؟
+? When water freezes, what generally happens to its density? | It increases | It stays the same | It becomes zero | It decreases
+=u پانی جمنے پر عام طور پر اس کی ڈینسٹی میں کیا تبدیلی آتی ہے؟
+=o بڑھ جاتی ہے | برقرار رہتی ہے | صفر ہو جاتی ہے | کم ہو جاتی ہے
+? Which compound corresponds to the condensed structural formula CH₂ = CH₂? | Ethane | Ethene | Ethyne | Propane
+=u کنڈینسڈ فارمولا CH₂ = CH₂ کس کمپاؤنڈ کو ظاہر کرتا ہے؟
+=o ایتھین (ethane) | ایتھین (ethene) | ایتھائن | پروپین
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- How is water distilled in the laboratory?
+=u لیبارٹری میں پانی کیسے ڈسٹل کیا جاتا ہے؟
+- What is the condensed structural formula for Propane?
+=u پروپین (Propane) کا کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- How do impurities affect the melting point of water?
+=u پانی میں کثافتوں کی موجودگی میلٹنگ پوائنٹ پر کیا اثر ڈالتی ہے؟
+- Differentiate structurally between a general Alkane and a general Alkyl group.
+=u عام الکَین اور عام الکائل گروپ کے درمیان ساختی فرق بیان کریں۔
+- Name two sources of dissolved oxygen in natural water.
+=u قدرتی پانی میں حل شدہ آکسیجن کے دو ذرائع لکھیں۔
+- Write the molecular formula and condensed structural formula of propane.
+=u پروپین کا مالیکیولر فارمولا اور کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- What happens to the solubility of oxygen in water as the water becomes warmer?
+=u پانی گرم ہونے پر پانی میں آکسیجن کی سولیوبلٹی میں کیا تبدیلی آتی ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare ice and liquid water by their particle arrangement and density. Explain why ice floats.
+=u آئس اور مائع پانی کا ذرات کی ترتیب اور ڈینسٹی کے لحاظ سے موازنہ کریں۔ وضاحت کریں کہ آئس پانی پر کیوں تیرتی ہے۔
+n- Explain how the tetravalency and catenation of carbon contribute to the variety of organic compounds.
+=u وضاحت کریں کہ کاربن کی ٹیٹرا ویلنسی اور کیٹینیشن آرگینک کمپاؤنڈز کی اقسام میں اضافے کا سبب کیسے بنتی ہیں۔

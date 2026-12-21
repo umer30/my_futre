@@ -1,0 +1,50 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 22
+@syllabus Chapter 22
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What is the molecular formula of ethene? | CH₄ | C₂H₄ | C₂H₂ | C₂H₆
+=u ایتھین کا مالیکیولر فارمولا کیا ہے؟
+? Dehydrohalogenation involves the removal of a molecule of: | Water | Hydrogen gas | Hydrogen halide (HX) | Oxygen
+=u ڈی ہائیڈرو ہیلوجینیشن میں کس مالیکیول کو نکالا جاتا ہے؟
+=o پانی | ہائیڈروجن گیس | ہائیڈروجن ہیلائیڈ (HX) | آکسیجن
+? What product is obtained when hydrogen is added to an alkene? | Alcohol | Alkyl halide | Alkane | Ester
+=u کیٹالسٹ کی موجودگی میں ہائیڈروجن گیس الکین میں جمع ہو کر کیا بناتی ہے؟
+=o الکوحل | الکائل ہیلائیڈ | الکین | ایسٹر
+? Which gas is commonly used for welding and cutting purposes? | Oxygen gas | Carbon dioxide | Acetylene gas | Nitrogen gas
+=u عام طور پر دھاتوں کو کاٹنے اور ویلڈنگ کے لیے کون سی گیس استعمال ہوتی ہے؟
+=o آکسیجن گیس | کاربن ڈائی آکسائیڈ | ایسیٹیلین گیس | نائٹروجن گیس
+? How many hydrogen atoms are present in one molecule of ethyne? | 2 | 4 | 6 | 8
+=u ایتھائن کے ایک مالیکیول میں کتنے ہائیڈروجن ایٹمز ہوتے ہیں؟
+? Which set lists an alkane, an alkene and an alkyne, in that order? | C₂H₆, C₂H₂, C₂H₄ | C₂H₆, C₂H₄, C₂H₂ | C₂H₄, C₂H₆, C₂H₂ | C₂H₂, C₂H₄, C₂H₆
+=u کون سی ترتیب بالترتیب الکین، الکین (alkene) اور الکائن کو ظاہر کرتی ہے؟
+? How many carbon atoms are in one molecule of propene? | 4 | 5 | 3 | 2
+=u پروپین (propene) کے ایک مالیکیول میں کتنے کاربن ایٹمز ہوتے ہیں؟
+? Which bond is present between the carbon atoms in ethyne? | Triple bond | Double bond | Single bond | Ionic bond
+=u ایتھائن میں کاربن ایٹمز کے درمیان کون سا بانڈ ہوتا ہے؟
+=o ٹرپل بانڈ | ڈبل بانڈ | سنگل بانڈ | آئنک بانڈ
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Do you expect ethyne to decolourize a cold solution of KMnO₄?
+=u کیا آپ توقع کرتے ہیں کہ ایتھائن، KMnO₄ کے ٹھنڈے محلول کو بے رنگ کر دے گی؟
+- Why are alkenes referred to as "unsaturated" compounds?
+=u الکینز کو "اَن سیچوریٹڈ" کمپاؤنڈز کیوں کہا جاتا ہے؟
+- Define hydrohalogenation of alkenes.
+=u الکینز میں ہائیڈروجن ہیلائیڈز کی ایڈیشن (Hydrohalogenation) کی تعریف کریں۔
+- What chemical is used to react with moisture to produce acetylene gas for fruit ripening?
+=u پھلوں کو پکانے کے لیے ایسیٹیلین گیس پیدا کرنے کی خاطر کس کیمیکل کا نمی کے ساتھ ری ایکشن کروایا جاتا ہے؟
+- Write the balanced chemical equation for the combustion of acetylene gas in an acetylene torch.
+=u ایسیٹیلین ٹارچ میں ایسیٹیلین گیس کے جلنے کی متوازن کیمیائی مساوات (chemical equation) لکھیں۔
+- Define a saturated hydrocarbon and give one example.
+=u سیچوریٹڈ ہائیڈروکاربن کی تعریف کریں اور ایک مثال دیں۔
+- Write the molecular formulae of ethane and ethyne.
+=u ایتھین (ethane) اور ایتھائن (ethyne) کے مالیکیولر فارمولے لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe two methods of preparation for ethene.
+=u ایتھین کی تیاری کے لیے دو طریقے بیان کریں۔
+n- State the uses of acetylene.
+=u ایسیٹیلین کے استعمالات بیان کریں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 17
+@syllabus Chapter 17
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? When reactant particles come close during a collision, their kinetic energy is converted into: | Thermal energy | Potential energy | Electrical energy | Light energy
+=u جب ری ایکٹنٹ کے ذرات کولیژن کے لیے ایک دوسرے کے قریب آتے ہیں، تو ان کی کائنیٹک انرجی کس میں تبدیل ہو جاتی ہے؟
+=o تھرمل انرجی | پوٹینشل انرجی | الیکٹریکل انرجی | روشنی کی انرجی
+? According to collision theory, a reaction only takes place when participating particles: | Repel each other | Change state | Collide with one another | Vibrate in place
+=u کولیژن تھیوری کے مطابق، ایک کیمیکل ری ایکشن صرف اُس وقت وقوع پذیر ہوتا ہے جب:
+=o ذرات ایک دوسرے کو دفع کریں | ذرات حالت تبدیل کریں | حصہ لینے والے ذرات آپس میں ٹکراتے ہیں | ذرات اپنی جگہ پر وائبریٹ کریں
+? A successful collision requires suitable orientation and sufficient: | Energy | Volume | Mass | Pressure
+=u کامیاب ٹکراؤ کے لیے مناسب سمت اور کافی کیا ہونا ضروری ہے؟
+=o انرجی | حجم | ماس | پریشر
+? What is the term for the minimum energy needed for reactant particles to react? | Kinetic energy | Nuclear energy | Activation energy | Electrical energy
+=u ری ایکٹنٹ ذرات کے ری ایکشن کے لیے درکار کم سے کم انرجی کیا کہلاتی ہے؟
+=o کائنیٹک انرجی | نیوکلیئر انرجی | ایکٹیویشن انرجی | الیکٹریکل انرجی
+? Activation energy is the: | Energy stored in a container | Minimum energy needed for a reaction | Total energy in the products | Maximum energy in a collision
+=u ایکٹیویشن انرجی کیا ہے؟
+=o برتن میں ذخیرہ شدہ انرجی | ری ایکشن کے لیے درکار کم سے کم انرجی | پراڈکٹس کی کل انرجی | ٹکراؤ میں زیادہ سے زیادہ انرجی
+? Which collision is most likely to produce a chemical reaction? | One with too little energy | One in which particles miss each other | One with unsuitable orientation | One with enough energy and suitable orientation
+=u کون سا ٹکراؤ کیمیکل ری ایکشن پیدا کرنے کا سب سے زیادہ امکان رکھتا ہے؟
+=o جس میں انرجی کم ہو | جس میں ذرات نہ ٹکرائیں | جس میں سمت نامناسب ہو | جس میں کافی انرجی اور مناسب سمت ہو
+? In a reaction, the amount of reactant usually does what as the reaction proceeds? | Remains constant | Becomes infinite | Decreases | Increases
+=u ری ایکشن کے آگے بڑھنے پر ری ایکٹنٹ کی مقدار میں عموماً کیا تبدیلی آتی ہے؟
+=o یکساں رہتی ہے | لامحدود ہو جاتی ہے | کم ہوتی ہے | بڑھتی ہے
+? Which quantity states the amount of product formed per unit time? | Rate of formation | Activation energy | Molar mass | Total volume
+=u کون سی مقدار فی یونٹ وقت بننے والی پراڈکٹ کی مقدار ظاہر کرتی ہے؟
+=o بننے کی شرح | ایکٹیویشن انرجی | مولر ماس | کل حجم
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- A reaction consumes 12 cm³ of gaseous reactant in 4 s. Find its average rate of consumption.
+=u ایک ری ایکشن 4 s میں 12 cm³ گیس ری ایکٹنٹ استعمال کرتا ہے۔ ری ایکٹنٹ کے استعمال کی اوسط شرح معلوم کریں۔
+- What is a successful collision?
+=u کامیاب کولیژن کسے کہتے ہیں؟
+- Define the rate of a chemical reaction.
+=u کیمیکل ری ایکشن کی شرح کی تعریف کریں۔
+- What two conditions must be met for a collision between reactant particles to be successful?
+=u ری ایکٹنٹ ذرات کے ٹکراؤ کو کامیاب بنانے کے لیے کون سی دو شرائط پوری ہونا ضروری ہیں؟
+- What is activation energy?
+=u ایکٹیویشن انرجی کیا ہے؟
+- Why does a collision with energy below the activation energy fail to form a product?
+=u ایکٹیویشن انرجی سے کم انرجی والا ٹکراؤ پراڈکٹ کیوں نہیں بناتا؟
+- A reaction forms 18 cm³ of product gas in 6 s. State the average rate of formation with its unit.
+=u ایک ری ایکشن 6 s میں 18 cm³ پراڈکٹ گیس بناتا ہے۔ بننے کی اوسط شرح اور اس کا یونٹ لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Discuss the "Collision Theory of Reaction Rate" in detail.
+=u ری ایکشن کے ریٹ سے متعلق "کولیژن تھیوری" پر تفصیلی بحث کریں۔
+n- Use collision theory to explain why some collisions between reactant particles form products while others do not.
+=u کولیژن تھیوری کی مدد سے وضاحت کریں کہ ری ایکٹنٹ ذرات کے کچھ ٹکراؤ پراڈکٹس کیوں بناتے ہیں جبکہ دوسرے کیوں نہیں بناتے۔

@@ -1,0 +1,116 @@
+@series half
+@sort 21
+@title Half Book Test 2 — Chapters 20–26
+@syllabus 2nd Half (Chapters 20–26)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? What is the color of anhydrous copper(II) sulphate? | Black | Yellow | White | Blue
+=u اینہائیڈرس (Anhydrous) کاپر سلفیٹ کا رنگ کیا ہوتا ہے؟
+=o کالا | پیلا | سفید | نیلا
+? The simplest aromatic compounds are those which contain at least one: | Heterocyclic ring | Benzene ring | Cyclohexane ring | Cyclobutane ring
+=u ایرومیٹک کمپاؤنڈز کی سادہ ترین قسم وہ ہے جس میں کم از کم ایک کیا ہوتا ہے؟
+=o ہیٹرو سائیکلک رنگ | بینزین رنگ | سائیکلو ہیکسین رنگ | سائیکلو بیوٹین رنگ
+? Which gas is commonly used for welding and cutting purposes? | Oxygen gas | Carbon dioxide | Acetylene gas | Nitrogen gas
+=u عام طور پر دھاتوں کو کاٹنے اور ویلڈنگ کے لیے کون سی گیس استعمال ہوتی ہے؟
+=o آکسیجن گیس | کاربن ڈائی آکسائیڈ | ایسیٹیلین گیس | نائٹروجن گیس
+? How many oxygen atoms are in one molecule of ethanol? | 2 | 3 | 4 | 1
+=u ایتھانول کے ایک مالیکیول میں کتنے آکسیجن ایٹمز ہوتے ہیں؟
+? Which formula represents methanoic acid? | HCOOH | CH₃COOH | CH₃OH | CH₃CHO
+=u کون سا فارمولا میتھانوئک ایسڈ کو ظاہر کرتا ہے؟
+? Which of the following is considered a nucleic acid? | Carbohydrate | RNA | Lipid | Protein
+=u مندرجہ ذیل میں سے نیوکلیک ایسڈ کون سا ہے؟
+=o کاربوہائیڈریٹ | RNA | لپڈ | پروٹین
+? A small molecule that joins with others to form a polymer is called a: | Monomer | Solvent | Salt | Catalyst
+=u دوسرے مالیکیولز کے ساتھ مل کر پولیمر بنانے والا چھوٹا مالیکیول کیا کہلاتا ہے؟
+=o مونومر | سالوینٹ | سالٹ | کیٹالسٹ
+? What supplies dissolved oxygen to water during photosynthesis? | Water vapour | Aquatic plants | Dissolved salts | Suspended sand
+=u فوٹو سنتھیسس کے دوران پانی میں حل شدہ آکسیجن کون فراہم کرتا ہے؟
+=o آبی بخارات | آبی پودے | حل شدہ سالٹس | معلق ریت
+? How many covalent bonds does a carbon atom normally form in organic compounds? | Three | Five | Four | Two
+=u آرگینک کمپاؤنڈز میں کاربن کا ایک ایٹم عام طور پر کتنے کوویلنٹ بانڈز بناتا ہے؟
+=o تین | پانچ | چار | دو
+? What product is obtained when hydrogen is added to an alkene? | Alkyl halide | Alkane | Ester | Alcohol
+=u کیٹالسٹ کی موجودگی میں ہائیڈروجن گیس الکینز میں جمع ہو کر کیا بناتی ہے؟
+=o الکائل ہیلائیڈ | الکین | ایسٹر | الکوحل
+? Alcohols are generally considered to be: | Flammable | Non-flammable | Incombustible | Inert
+=u الکوحلز کی عمومی خصوصیت کیا ہے؟
+=o آتش گیر | غیر آتش گیر | نہ جلنے والی | غیر عامل
+? What salt is formed when ethanoic acid reacts with sodium hydroxide? | Sodium carbonate | Magnesium ethanoate | Calcium ethanoate | Sodium ethanoate
+=u ایتھانوئک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن سے کون سا نمک بنتا ہے؟
+=o سوڈیم کاربونیٹ | میگنیشیم ایتھانوایٹ | کیلشیم ایتھانوایٹ | سوڈیم ایتھانوایٹ
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What happens to the solubility of oxygen in water as the water becomes warmer?
+=u پانی گرم ہونے پر پانی میں آکسیجن کی سولیوبلٹی میں کیا تبدیلی آتی ہے؟
+- Define open chain (or acyclic) compounds.
+=u اوپن چین یا اے سائیکلک کمپاؤنڈز کی تعریف کریں۔
+- Define hydrohalogenation of alkenes.
+=u الکینز کی ہائیڈرو ہیلوجینیشن (Hydrohalogenation) کی تعریف کریں۔
+- Define the process of fermentation.
+=u فرمنٹیشن کی تعریف کریں۔
+- Write the chemical formula for calcium ethanoate.
+=u کیلشیم ایتھانوایٹ کا کیمیائی فارمولا تحریر کریں۔
+- Name two monosaccharides.
+=u دو مونو سیکرائیڈز کے نام لکھیں۔
+- Name the monomer of polyethene and write its molecular formula.
+=u پولی ایتھین کے مونومر کا نام اور اس کا مالیکیولر فارمولا لکھیں۔
+- How is water distilled in the laboratory?
+=u لیبارٹری میں پانی کیسے ڈسٹل کیا جاتا ہے؟
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What is an open-chain compound? Give an example containing three carbon atoms.
+=u اوپن چین کمپاؤنڈ کیا ہے؟ تین کاربن ایٹمز والا ایک اوپن چین کمپاؤنڈ بطور مثال دیں۔
+- Why are alkenes referred to as "unsaturated" compounds?
+=u الکینز کو "ان سیچوریٹڈ" کمپاؤنڈز کیوں کہا جاتا ہے؟
+- Write the conditions involved in the hydration of ethene.
+=u ایتھین کی ہائیڈریشن کرنے کے لیے کون سی شرائط ضروری ہیں؟
+- Write the overall chemical equation for the oxidative fermentation of ethanol.
+=u ایتھانول کی آکسیڈیٹو فرمنٹیشن کے عمل کی کیمیکل مساوات تحریر کریں۔
+- What do the abbreviations DNA and RNA stand for?
+=u DNA اور RNA کے مکمل نام (انگریزی مخفف کے مطابق) کیا ہیں؟
+- Define a monomer and a polymer.
+=u مونومر اور پولیمر کی تعریف کریں۔
+- Explain why dissolved oxygen is important to aquatic animals.
+=u وضاحت کریں کہ حل شدہ آکسیجن آبی جانوروں کے لیے کیوں اہم ہے۔
+- What is the condensed structural formula for Propane?
+=u پروپین (Propane) کا کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Do you expect ethyne to decolourize a cold solution of KMnO₄?
+=u کیا آپ توقع کرتے ہیں کہ ایتھائن KMnO₄ کے ٹھنڈے محلول کو بے رنگ کر دے گی؟
+- What is formed when glucose undergoes alcoholic fermentation? Name both products.
+=u گلوکوز کی الکوحلک فرمنٹیشن میں کیا بنتا ہے؟ دونوں پراڈکٹس کے نام لکھیں۔
+- Write the molecular formula of ethanoic acid and state how many oxygen atoms are present in one molecule.
+=u ایتھانوئک ایسڈ کا مالیکیولر فارمولا اور اس کے ایک مالیکیول میں آکسیجن ایٹمز کی تعداد لکھیں۔
+- What is the primary role of lipids in the animal body?
+=u جانوروں کے جسم میں لپڈز کا بنیادی کام کیا ہے؟
+- Differentiate between addition and condensation polymerization based on how the molecular mass of the final product is calculated.
+=u بننے والے پولیمر کا مالیکیولر ماس معلوم کرنے کے طریقے کے لحاظ سے ایڈیشن اور کنڈینسیشن پولیمرائزیشن میں کیا فرق ہے؟
+- Name two sources of dissolved oxygen in natural water.
+=u قدرتی پانی میں حل شدہ آکسیجن کے دو ذرائع لکھیں۔
+- Write the molecular formula and condensed structural formula of propane.
+=u پروپین کا مالیکیولر فارمولا اور کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- What chemical is used to react with moisture to produce acetylene gas for fruit ripening?
+=u پھلوں کو پکانے کے لیے ایسیٹیلین گیس پیدا کرنے کی خاطر کس کیمیکل کا نمی کے ساتھ ری ایکشن کروایا جاتا ہے؟
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- Compare ice and liquid water by their particle arrangement and density. Explain why ice floats.
+=u آئس اور مائع پانی کا ذرات کی ترتیب اور ڈینسٹی کے لحاظ سے موازنہ کریں۔ وضاحت کریں کہ آئس پانی پر کیوں تیرتی ہے۔
+a- Explain structural formula giving examples.
+=u مثالیں دے کر سٹرکچرل فارمولا کی وضاحت کریں۔
+## Q.6 |  | 
+a- State the uses of acetylene.
+=u ایسیٹیلین (ایتھائن) کے استعمالات بیان کریں۔
+a- Describe the preparation of ethanol by fermentation. State the starting material, the role of yeast and the products.
+=u فرمنٹیشن کے ذریعے ایتھانول کی تیاری بیان کریں۔ ابتدائی میٹریل، ییسٹ کا کردار اور پراڈکٹس لکھیں۔
+## Q.7 |  | 
+a- Describe two chemical reactions of ethanoic acid, one with sodium hydroxide and one with sodium carbonate. Write balanced equations.
+=u ایتھانوئک ایسڈ کے سوڈیم ہائیڈرو آکسائیڈ اور سوڈیم کاربونیٹ کے ساتھ ری ایکشنز بیان کریں۔ متوازن مساوات لکھیں۔
+a- Classify carbohydrates into monosaccharides, disaccharides and polysaccharides, and give one example of each class.
+=u کاربو ہائیڈریٹس کو مونو سیکرائیڈز، ڈائی سیکرائیڈز اور پولی سیکرائیڈز میں تقسیم کریں اور ہر قسم کی ایک مثال دیں۔

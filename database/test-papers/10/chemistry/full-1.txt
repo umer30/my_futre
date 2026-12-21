@@ -1,0 +1,117 @@
+@series full
+@sort 22
+@title Full Book Test
+@syllabus Full Book (Chapters 14–26)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? The process of conversion of a gas into its liquid state upon cooling is known as: | Melting | Condensation | Boiling | Evaporation
+=u ٹھنڈا کرنے پر گیس کا مائع حالت میں تبدیل ہونے کا عمل کہلاتا ہے:
+=o میلٹنگ | کنڈینسیشن | بوائلنگ | ایواپوریشن
+? The concept of percentage composition relies fundamentally on comparing which physical property of the constituents? | Density | Melting point | Mass | Volume
+=u ماس کے لحاظ سے فیصد مقدار کا تصور بنیادی طور پر اجزاء کی کس خصوصیت کے موازنے پر مبنی ہے؟
+=o کثافت | نقطہ پگھلاؤ | ماس | حجم
+? Which statement describes a galvanic cell? | It produces current without a reaction | A chemical reaction produces an electric current | It stores only heat | It requires light to operate
+=u کون سا بیان گیلوانک سیل کو ظاہر کرتا ہے؟
+=o یہ بغیر ری ایکشن کے کرنٹ بناتا ہے | کیمیکل ری ایکشن الیکٹرک کرنٹ پیدا کرتا ہے | یہ صرف حرارت ذخیرہ کرتا ہے | اسے کام کرنے کے لیے روشنی چاہیے
+? Which collision is most likely to produce a chemical reaction? | One in which particles miss each other | One with unsuitable orientation | One with enough energy and suitable orientation | One with too little energy
+=u کون سا ٹکراؤ کیمیکل ری ایکشن پیدا کرنے کا سب سے زیادہ امکان رکھتا ہے؟
+=o جس میں ذرات نہ ٹکرائیں | جس میں سمت نامناسب ہو | جس میں کافی انرجی اور مناسب سمت ہو | جس میں انرجی کم ہو
+? You are given an unknown salt. It dissolves completely in water. Which of the following could it NOT be? | Ammonium chloride | Lead (II) chloride | Sodium sulfate | Potassium nitrate
+=u آپ کو ایک نامعلوم سالٹ دیا گیا ہے جو پانی میں مکمل حل ہو جاتا ہے۔ یہ مندرجہ ذیل میں سے کون سا سالٹ "نہیں" ہو سکتا؟
+=o امونیم کلورائیڈ | لیڈ (II) کلورائیڈ | سوڈیم سلفیٹ | پوٹاشیم نائٹریٹ
+? Which oxide reacts with water to form sodium hydroxide? | CO₂ | SO₂ | MgO | Na₂O
+=u کون سا آکسائیڈ پانی سے ری ایکٹ کر کے سوڈیم ہائیڈرو آکسائیڈ بناتا ہے؟
+? What supplies dissolved oxygen to water during photosynthesis? | Water vapour | Aquatic plants | Dissolved salts | Suspended sand
+=u فوٹوسنتھیسز کے دوران پانی میں حل شدہ آکسیجن کون فراہم کرتا ہے؟
+=o آبی بخارات | آبی پودے | حل شدہ سالٹس | معلق ریت
+? How many covalent bonds does a carbon atom normally form in organic compounds? | Three | Five | Four | Two
+=u آرگینک کمپاؤنڈز میں کاربن کا ایک ایٹم عام طور پر کتنے کوویلنٹ بانڈز بناتا ہے؟
+=o تین | پانچ | چار | دو
+? What product is obtained when hydrogen is added to an alkene? | Alkyl halide | Alkane | Ester | Alcohol
+=u کیٹالسٹ کی موجودگی میں ہائیڈروجن گیس الکین میں جمع ہو کر کیا بناتی ہے؟
+=o الکائل ہیلائیڈ | الکین | ایسٹر | الکوحل
+? Alcohols are generally considered to be: | Flammable | Non-flammable | Incombustible | Inert
+=u الکوحلز کی عمومی خصوصیت کیا ہے؟
+=o آتش گیر | غیر آتش گیر | نہ جلنے والی | غیر عامل
+? What salt is formed when ethanoic acid reacts with sodium hydroxide? | Sodium carbonate | Magnesium ethanoate | Calcium ethanoate | Sodium ethanoate
+=u ایتھانوئک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن سے کون سا نمک بنتا ہے؟
+=o سوڈیم کاربونیٹ | میگنیشیم ایتھانوایٹ | کیلشیم ایتھانوایٹ | سوڈیم ایتھانوایٹ
+? Which of the following is a natural polymer? | Ethene | Glucose | Water | Cellulose
+=u مندرجہ ذیل میں سے کون سا قدرتی پولیمر ہے؟
+=o ایتھین | گلوکوز | پانی | سیلولوز
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- How does the movement of particles in a solid differ from their movement in a gas?
+=u ٹھوس میں ذرات کی حرکت گیس میں ذرات کی حرکت سے کیسے مختلف ہے؟
+- Differentiate between evaporation and boiling.
+=u ایواپوریشن اور بوائلنگ میں فرق واضح کریں۔
+- Define the term "percentage composition by mass".
+=u "ماس کے لحاظ سے فیصد مقدار" کی تعریف کریں۔
+- Write down the reactions which occur in a Zn-Mg galvanic cell.
+=u Zn-Mg گیلوانک سیل میں وقوع پذیر ہونے والے ری ایکشنز کی نشاندہی کریں۔
+- Define the rate of a chemical reaction.
+=u کیمیکل ری ایکشن کی شرح کی تعریف کریں۔
+- What two conditions must be met for a collision between reactant particles to be successful?
+=u ری ایکٹنٹ ذرات کے ٹکراؤ کو کامیاب بنانے کے لیے کون سی دو شرائط پوری ہونا ضروری ہیں؟
+- Write the balanced equation for the reaction of hydrochloric acid with sodium hydroxide.
+=u ہائیڈروکلورک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Name the salt formed when potassium hydroxide reacts with hydrochloric acid.
+=u پوٹاشیم ہائیڈرو آکسائیڈ اور ہائیڈروکلورک ایسڈ کے ری ایکشن سے بننے والے سالٹ کا نام لکھیں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Give one example each of an amphoteric oxide and a neutral oxide.
+=u ایمفوٹیرک آکسائیڈ اور نیوٹرل آکسائیڈ کی ایک ایک مثال دیں۔
+- How is ammonia separated from the unreacted gases in the Haber process?
+=u ہیبر پراسس میں امونیا کو غیر ری ایکٹ شدہ گیسوں سے کیسے الگ کیا جاتا ہے؟
+- How do impurities affect the melting point of water?
+=u پانی میں کثافتوں کی موجودگی میلٹنگ پوائنٹ پر کیا اثر ڈالتی ہے؟
+- What are the human sources of nitrates and phosphates in water?
+=u پانی میں نائٹریٹس اور فاسفیٹس شامل ہونے کے انسانی ذرائع کون سے ہیں؟
+- What is meant by catenation in carbon compounds?
+=u کاربن کمپاؤنڈز میں کیٹی نیشن سے کیا مراد ہے؟
+- Write the molecular formula and condensed structural formula of propane.
+=u پروپین کا مالیکیولر فارمولا اور کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- Do you expect ethyne to decolourize a cold solution of KMnO₄?
+=u کیا آپ توقع کرتے ہیں کہ ایتھائن، KMnO₄ کے ٹھنڈے محلول کو بے رنگ کر دے گی؟
+- Why are alkenes referred to as "unsaturated" compounds?
+=u الکینز کو "اَن سیچوریٹڈ" کمپاؤنڈز کیوں کہا جاتا ہے؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What is formed when glucose undergoes alcoholic fermentation? Name both products.
+=u گلوکوز کی الکوحلک فرمنٹیشن میں کیا بنتا ہے؟ دونوں پراڈکٹس کے نام لکھیں۔
+- Write the conditions involved in the hydration of ethene.
+=u ایتھین کی ہائیڈریشن کرنے کے لیے کون سی شرائط ضروری ہیں؟
+- Write the overall chemical equation for the oxidative fermentation of ethanol.
+=u ایتھانول کی آکسیڈیٹو فرمنٹیشن کے عمل کی کیمیکل مساوات تحریر کریں۔
+- Write the chemical formula for calcium ethanoate.
+=u کیلشیم ایتھانوایٹ کا کیمیائی فارمولا تحریر کریں۔
+- Name two monosaccharides.
+=u دو مونو سیکرائیڈز کے نام لکھیں۔
+- Name the building blocks of proteins and state one function of proteins.
+=u پروٹینز کے بنیادی یونٹس کے نام اور پروٹینز کا ایک کام لکھیں۔
+- Describe the difference between a monomer and a repeating unit in polyethene.
+=u پولی ایتھین میں مونومر اور ریپیٹنگ یونٹ میں فرق بیان کریں۔
+- Write the formula of the repeating unit in polyethene.
+=u پولی ایتھین کے ریپیٹنگ یونٹ کا فارمولا لکھیں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- State Boyle’s Law and explain the pressure-volume relationship of gases using Kinetic Theory.
+=u کائنیٹک تھیوری کی رو سے گیس کے پریشر اور والیوم کے درمیان تعلق کی بنیاد پر بوائل کا قانون تفصیل سے بیان کریں۔
+a- A solution contains 0.20 mol of solute in 500 cm³ of solution. Convert the volume to dm³ and calculate its molar concentration.
+=u محلول کے 500 cm³ میں 0.20 mol سولیوٹ موجود ہے۔ حجم کو dm³ میں تبدیل کریں اور مولر کنسنٹریشن معلوم کریں۔
+## Q.6 |  | 
+a- Compare ice and liquid water by their particle arrangement and density. Explain why ice floats.
+=u آئس اور مائع پانی کا ذرات کی ترتیب اور ڈینسٹی کے لحاظ سے موازنہ کریں۔ وضاحت کریں کہ آئس پانی پر کیوں تیرتی ہے۔
+a- Compare ethane, ethene and ethyne by their molecular formulae and the bonds between their carbon atoms.
+=u ایتھین (ethane)، ایتھین (ethene) اور ایتھائن (ethyne) کا ان کے مالیکیولر فارمولوں اور کاربن ایٹمز کے درمیان بانڈز کی بنیاد پر موازنہ کریں۔
+## Q.7 |  | 
+a- Describe the preparation of ethanol by fermentation. State the starting material, the role of yeast and the products.
+=u فرمنٹیشن کے ذریعے ایتھانول کی تیاری بیان کریں۔ ابتدائی میٹریل، ییسٹ کا کردار اور پراڈکٹس لکھیں۔
+a- Draw the open-chain structures of glucose and fructose.
+=u گلوکوز اور فروکٹوز کی اوپن چین ساخت تشکیل دیں۔

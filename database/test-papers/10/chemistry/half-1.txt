@@ -1,0 +1,116 @@
+@series half
+@sort 20
+@title Half Book Test 1 — Chapters 14–19
+@syllabus 1st Half (Chapters 14–19)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? At constant temperature, doubling the pressure on a fixed mass of gas changes its volume to: | One quarter | Half | Double | Four times
+=u مستقل ٹمپریچر پر مقررہ ماس کی گیس کا پریشر دوگنا کرنے سے اس کا حجم کتنا رہ جاتا ہے؟
+=o ایک چوتھائی | آدھا | دوگنا | چار گنا
+? What is the standard pressure at RTP in atmospheres? | 760 atm | 298 atm | 1 atm | 2 atm
+=u RTP پر معیاری پریشر ایٹموسفیئرز میں کتنا ہوتا ہے؟
+? In a galvanic cell, electrons travel through the external circuit from the: | Cathode to anode | Salt bridge to anode | Salt bridge to cathode | Anode to cathode
+=u گیلوانک سیل کے بیرونی سرکٹ میں الیکٹرونز کس طرف جاتے ہیں؟
+=o کیتھوڈ سے اینوڈ کی طرف | سالٹ برج سے اینوڈ کی طرف | سالٹ برج سے کیتھوڈ کی طرف | اینوڈ سے کیتھوڈ کی طرف
+? According to collision theory, a reaction only takes place when participating particles: | Repel each other | Change state | Collide with one another | Vibrate in place
+=u کولیژن تھیوری کے مطابق، ایک کیمیکل ری ایکشن صرف اُس وقت وقوع پذیر ہوتا ہے جب:
+=o ذرات ایک دوسرے کو دفع کریں | ذرات حالت تبدیل کریں | حصہ لینے والے ذرات آپس میں ٹکراتے ہیں | ذرات اپنی جگہ پر وائبریٹ کریں
+? The melting points of ionic compounds depend upon which two primary factors? | Temperature and pressure | Mass and volume | The charges present on the ions and their sizes | Color and density
+=u آئیونک کمپاؤنڈز کے میلٹنگ پوائنٹس کا انحصار بنیادی طور پر کن دو عوامل پر ہوتا ہے؟
+=o درجہ حرارت اور دباؤ پر | ماس اور والیوم پر | آئنز پر موجود چارج اور ان کے سائز پر | رنگ اور ڈینسٹی پر
+? Which of the following elements gives an acidic oxide? | Sulfur | Zinc | Sodium | Calcium
+=u مندرجہ ذیل میں سے کون سا ایلیمنٹ ایسڈک آکسائیڈ بناتا ہے؟
+=o سلفر | زنک | سوڈیم | کیلشیم
+? At the same temperature and pressure, equal volumes of different gases contain the same number of: | Molecules | Electrons | Collisions | Protons
+=u یکساں ٹمپریچر اور پریشر پر مختلف گیسوں کے برابر والیوم میں کس چیز کی تعداد برابر ہوتی ہے؟
+=o مالیکیولز | الیکٹرانز | ٹکراؤ | پروٹونز
+? What is the molar mass of water, H₂O? Use H = 1 and O = 16. | 18 g mol⁻¹ | 16 g mol⁻¹ | 17 g mol⁻¹ | 20 g mol⁻¹
+=u پانی H₂O کا مولر ماس کیا ہے؟ H = 1 اور O = 16 استعمال کریں۔
+? A hydrogen fuel cell converts chemical energy primarily into: | Mechanical energy | Electrical energy | Sound energy | Light energy
+=u ہائیڈروجن فیول سیل کیمیکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o مکینیکل انرجی | الیکٹریکل انرجی | ساؤنڈ انرجی | روشنی کی انرجی
+? In a reaction, the amount of reactant usually does what as the reaction proceeds? | Remains constant | Becomes infinite | Decreases | Increases
+=u ری ایکشن کے آگے بڑھنے پر ری ایکٹنٹ کی مقدار میں عموماً کیا تبدیلی آتی ہے؟
+=o یکساں رہتی ہے | لامحدود ہو جاتی ہے | کم ہوتی ہے | بڑھتی ہے
+? The shape of the crystal of NaCl is: | Hexagonal | Rhombic | Trigonal | Cubic
+=u NaCl کے کرسٹل کی شکل ہے:
+=o ہیگزاگونل | رومبک | ٹرائیگونل | کیوبک
+? The industrial production of ammonia is carried out by which process? | Contact process | Haber process | Solvay process | Ostwald process
+=u صنعتی پیمانے پر امونیا کس پراسس کے ذریعے تیار کی جاتی ہے؟
+=o کانٹیکٹ پراسس | ہیبر پراسس | سالوے پراسس | اوسٹوالڈ پراسس
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- State Boyle’s law and write its mathematical expression.
+=u بوائل کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- What is the mass of 0.50 mol of CO₂? Use C = 12 and O = 16.
+=u CO₂ کے 0.50 mol کا ماس کیا ہے؟ C = 12 اور O = 16 استعمال کریں۔
+- How do fuel cells produce electricity?
+=u فیول سیل کس طرح بجلی پیدا کرتا ہے؟
+- A reaction consumes 12 cm³ of gaseous reactant in 4 s. Find its average rate of consumption.
+=u ایک ری ایکشن 4 s میں 12 cm³ گیسی ری ایکٹنٹ استعمال کرتا ہے۔ ری ایکٹنٹ کے استعمال کی اوسط شرح معلوم کریں۔
+- What two products form when an acid reacts with a soluble base?
+=u ایسڈ اور حل پذیر بیس کے ری ایکشن سے کون سی دو پراڈکٹس بنتی ہیں؟
+- What type of ions do metals usually form, and how?
+=u میٹلز عام طور پر کس قسم کے آئنز بناتی ہیں اور کیسے؟
+- Define condensation and give one example.
+=u کنڈینسیشن کی تعریف کریں اور ایک مثال دیں۔
+- Differentiate between an empirical formula and a molecular formula.
+=u ایمپریکل فارمولے اور مالیکیولر فارمولے میں فرق بیان کریں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Name the reactants and the overall product of a hydrogen fuel cell.
+=u ہائیڈروجن فیول سیل کے ری ایکٹنٹس اور حتمی پراڈکٹ کے نام لکھیں۔
+- What is activation energy?
+=u ایکٹیویشن انرجی کیا ہے؟
+- Write the formula of the salt formed when nitric acid reacts with potassium hydroxide.
+=u نائٹرک ایسڈ اور پوٹاشیم ہائیڈرو آکسائیڈ کے ری ایکشن سے بننے والے سالٹ کا فارمولا لکھیں۔
+- How is ammonia separated from the unreacted gases in the Haber process?
+=u ہیبر پراسس میں امونیا کو غیر ری ایکٹ شدہ گیسوں سے کیسے الگ کیا جاتا ہے؟
+- Does ice sublime?
+=u کیا برف سبلائم (Sublime) کرتی ہے؟
+- What are the first two steps in calculating an empirical formula?
+=u کسی کمپاؤنڈ کا ایمپریکل فارمولا معلوم کرنے کے پہلے دو اقدامات کیا ہیں؟
+- State the function of a salt bridge in a galvanic cell.
+=u گیلوانک سیل میں سالٹ برج کا کام بیان کریں۔
+- What two conditions must be met for a collision between reactant particles to be successful?
+=u ری ایکٹنٹ ذرات کے ٹکراؤ کو کامیاب بنانے کے لیے کون سی دو شرائط پوری ہونا ضروری ہیں؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Write the balanced equation for the reaction of hydrochloric acid with sodium hydroxide.
+=u ہائیڈروکلورک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Name the two gases fed into the Haber process and write their mole ratio.
+=u ہیبر پراسس میں داخل ہونے والی دو گیسوں کے نام اور ان کا مول تناسب لکھیں۔
+- How does the movement of particles in a solid differ from their movement in a gas?
+=u ٹھوس میں ذرات کی حرکت گیس میں ذرات کی حرکت سے کیسے مختلف ہے؟
+- 500 cm³ of hydrochloric acid contains 1.8 g of dissolved hydrogen chloride. Calculate the concentration of the acid in g/dm³. (Example 15.5)
+=u 1.8 گرام ہائیڈروجن کلورائیڈ گیس کو پانی میں حل کر کے 500 cm³ ہائیڈروکلورک ایسڈ بنایا گیا ہے۔ ہائیڈروکلورک ایسڈ کا ارتکاز g/dm³ میں معلوم کریں۔ (مثال 15.5)
+- Write down the formula for aluminium sulphate.
+=u ایلومینیم سلفیٹ کا فارمولا لکھیں۔
+- What is a successful collision?
+=u کامیاب کولیژن کسے کہتے ہیں؟
+- What are the two common uses of salts?
+=u سالٹس کے دو اہم استعمال بتائیں۔
+- Distinguish between an acidic oxide and a basic oxide. Give an example of each.
+=u ایسڈک آکسائیڈ اور بیسک آکسائیڈ میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- Explain the difference between evaporation and boiling in terms of where they occur in a liquid and the temperature at which they occur.
+=u ایواپوریشن اور بوائلنگ میں فرق بیان کریں کہ یہ مائع کے کس حصے اور کس ٹمپریچر پر ہوتے ہیں۔
+a- A solution contains 0.20 mol of solute in 500 cm³ of solution. Convert the volume to dm³ and calculate its molar concentration.
+=u 500 cm³ محلول میں 0.20 mol سولیوٹ موجود ہے۔ حجم کو dm³ میں تبدیل کریں اور مولر کنسنٹریشن معلوم کریں۔
+## Q.6 |  | 
+a- Describe the working of a fuel cell.
+=u فیول سیل کے کام کرنے کے طریقے کی وضاحت کریں۔
+a- Discuss the "Collision Theory of Reaction Rate" in detail.
+=u ری ایکشن کے ریٹ سے متعلق "کولیژن تھیوری" پر تفصیلی بحث کریں۔
+## Q.7 |  | 
+a- Describe the arrangement of sodium and chloride ions in a sodium chloride crystal and identify the force that holds them together.
+=u سوڈیم کلورائیڈ کرسٹل میں سوڈیم اور کلورائیڈ آئنز کی ترتیب بیان کریں اور انہیں جوڑنے والی فورس بتائیں۔
+a- Describe the manufacture of ammonia by the Haber process. Include the reactants, reaction conditions and method of separating ammonia.
+=u ہیبر پراسس کے ذریعے امونیا کی تیاری بیان کریں۔ ری ایکٹنٹس، ری ایکشن کی شرائط اور امونیا الگ کرنے کا طریقہ شامل کریں۔

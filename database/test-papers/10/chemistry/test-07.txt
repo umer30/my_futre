@@ -1,0 +1,53 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 20
+@syllabus Chapter 20
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What is the color of anhydrous copper(II) sulphate? | White | Blue | Black | Yellow
+=u این ہائیڈرس (Anhydrous) کاپر سلفیٹ کا رنگ کیا ہوتا ہے؟
+=o سفید | نیلا | کالا | پیلا
+? What is the pH of distilled water? | 5 | 6 | 7 | 8
+=u ڈسٹلڈ پانی کی pH کتنی ہوتی ہے؟
+? Arsenic and cadmium are specifically known to increase the risk of: | Certain cancers | Viral infections | Bacterial dysentery | Bone fractures
+=u آرسینک اور کیڈمیم کی موجودگی سے کس بیماری کے خدشات بڑھ جاتے ہیں؟
+=o مختلف قسم کے کینسرز | وائرل انفیکشنز | بیکٹیریل پیچش | ہڈیوں کا ٹوٹنا
+? Which observation shows that some air is dissolved in cold water? | The water changes colour | The container becomes heavier | Small gas bubbles form on warming | Ice forms on warming
+=u کون سا مشاہدہ ظاہر کرتا ہے کہ ٹھنڈے پانی میں کچھ ہوا حل ہوتی ہے؟
+=o پانی کا رنگ بدل جاتا ہے | برتن زیادہ بھاری ہو جاتا ہے | گرم کرنے پر گیس کے چھوٹے بلبلے بنتے ہیں | گرم کرنے پر برف بنتی ہے
+? Which gas do aquatic animals use for respiration? | Dissolved nitrogen | Dissolved carbon dioxide | Dissolved hydrogen | Dissolved oxygen
+=u آبی جانور ریسپائریشن کے لیے کون سی گیس استعمال کرتے ہیں؟
+=o حل شدہ نائٹروجن | حل شدہ کاربن ڈائی آکسائیڈ | حل شدہ ہائیڈروجن | حل شدہ آکسیجن
+? When water freezes, what generally happens to its density? | It decreases | It increases | It stays the same | It becomes zero
+=u پانی جمنے پر عام طور پر اس کی ڈینسٹی میں کیا تبدیلی آتی ہے؟
+=o کم ہو جاتی ہے | بڑھ جاتی ہے | برقرار رہتی ہے | صفر ہو جاتی ہے
+? Oxygen from the air enters natural water mainly by: | Diffusion | Freezing | Sublimation | Boiling
+=u ہوا سے آکسیجن بنیادی طور پر کس عمل کے ذریعے قدرتی پانی میں داخل ہوتی ہے؟
+=o ڈفیوژن | فریزنگ | سبلیمیشن | بوائلنگ
+? What supplies dissolved oxygen to water during photosynthesis? | Water vapour | Aquatic plants | Dissolved salts | Suspended sand
+=u فوٹوسنتھیسس کے دوران پانی میں حل شدہ آکسیجن کون فراہم کرتا ہے؟
+=o آبی بخارات | آبی پودے | حل شدہ سالٹس | معلق ریت
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- How is water distilled in the laboratory?
+=u لیبارٹری میں پانی کیسے ڈسٹل کیا جاتا ہے؟
+- Which pollutants are harmful for aquatic life?
+=u آلودگی کی کون سی شکلیں پانی میں موجود مخلوقات کے لیے ضرر رساں ہیں؟
+- How do impurities affect the melting point of water?
+=u پانی میں کثافتوں کی موجودگی میلٹنگ پوائنٹ پر کیا اثر ڈالتی ہے؟
+- What are the human sources of nitrates and phosphates in water?
+=u پانی میں نائٹریٹس اور فاسفیٹس شامل ہونے کے انسانی ذرائع کون سے ہیں؟
+- Name two sources of dissolved oxygen in natural water.
+=u قدرتی پانی میں حل شدہ آکسیجن کے دو ذرائع لکھیں۔
+- Explain why dissolved oxygen is important to aquatic animals.
+=u وضاحت کریں کہ حل شدہ آکسیجن آبی جانوروں کے لیے کیوں اہم ہے۔
+- What happens to the solubility of oxygen in water as the water becomes warmer?
+=u پانی گرم ہونے پر پانی میں آکسیجن کی سولیوبلٹی میں کیا تبدیلی آتی ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare ice and liquid water by their particle arrangement and density. Explain why ice floats.
+=u آئس اور مائع پانی کا ذرات کی ترتیب اور ڈینسٹی کے لحاظ سے موازنہ کریں۔ وضاحت کریں کہ آئس پانی پر کیوں تیرتی ہے۔
+n- Explain how oxygen enters natural water and how a decrease in dissolved oxygen can affect aquatic animals.
+=u وضاحت کریں کہ آکسیجن قدرتی پانی میں کیسے داخل ہوتی ہے اور حل شدہ آکسیجن میں کمی سے آبی جانور کیسے متاثر ہوتے ہیں۔

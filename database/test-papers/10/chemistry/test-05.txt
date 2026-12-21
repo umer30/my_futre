@@ -1,0 +1,54 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 18
+@syllabus Chapter 18
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The shape of the crystal of NaCl is: | Cubic | Hexagonal | Rhombic | Trigonal
+=u NaCl کے کرسٹل کی شکل ہے:
+=o کیوبک | ہیگزاگونل | رومبک | ٹرائیگونل
+? A salt is a chemical combination of: | Positive and negative ions | Neutral atoms | Two positive ions | Two negative ions
+=u سالٹ کن کا کیمیائی مجموعہ ہے؟
+=o مثبت اور منفی آئنز کا | نیوٹرل ایٹمز کا | دو مثبت آئنز کا | دو منفی آئنز کا
+? What was common salt used as in the past? | Building material | Currency | Fuel | Medicine
+=u ماضی میں عام نمک (Common salt) کس طور پر استعمال کیا جاتا تھا؟
+=o تعمیراتی مواد | کرنسی (زرِ مبادلہ) | ایندھن | دوا
+? The melting points of ionic compounds depend upon which two primary factors? | Mass and volume | The charges present on the ions and their sizes | Color and density | Temperature and pressure
+=u آئنک کمپاؤنڈز کے میلٹنگ پوائنٹس کا انحصار بنیادی طور پر کن دو عوامل پر ہوتا ہے؟
+=o ماس اور والیوم پر | آئنز پر موجود چارج اور ان کے سائز پر | رنگ اور ڈینسٹی پر | درجہ حرارت اور دباؤ پر
+? The ions in a sodium chloride crystal are held together by: | Nuclear repulsion | Electrostatic attraction | Gravitational attraction | Magnetic repulsion
+=u سوڈیم کلورائیڈ کے کرسٹل میں آئنز کس فورس سے جڑے ہوتے ہیں؟
+=o نیوکلیئر دفع | الیکٹروسٹیٹک کشش | گریویٹیشنل کشش | میگنیٹک دفع
+? What is the solubility of most sulfates? | Insoluble | Most soluble | Partially soluble | None are soluble
+=u زیادہ تر سلفیٹس کی حل پذیری کیا ہے؟
+=o ناقابلِ حل | زیادہ تر حل پذیر | جزوی حل پذیر | کوئی بھی حل پذیر نہیں
+? You are given an unknown salt. It dissolves completely in water. Which of the following could it NOT be? | Potassium nitrate | Ammonium chloride | Lead (II) chloride | Sodium sulfate
+=u آپ کو ایک نامعلوم سالٹ دیا گیا ہے جو پانی میں مکمل حل ہو جاتا ہے۔ یہ مندرجہ ذیل میں سے کون سا سالٹ "نہیں" ہو سکتا؟
+=o پوٹاشیم نائٹریٹ | امونیم کلورائیڈ | لیڈ (II) کلورائیڈ | سوڈیم سلفیٹ
+? When a dilute acid reacts with a reactive metal such as zinc, what gas is released? | Carbon dioxide | Hydrogen | Oxygen | Nitrogen
+=u ڈائیلوٹ ایسڈ زنک جیسی ری ایکٹو دھات سے ری ایکٹ کرے تو کون سی گیس خارج ہوتی ہے؟
+=o کاربن ڈائی آکسائیڈ | ہائیڈروجن | آکسیجن | نائٹروجن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What two products form when an acid reacts with a soluble base?
+=u ایسڈ اور حل پذیر بیس کے ری ایکشن سے کون سی دو پراڈکٹس بنتی ہیں؟
+- Define a salt and give one example.
+=u سالٹ کی تعریف کریں اور ایک مثال دیں۔
+- Write the balanced equation for the reaction of hydrochloric acid with sodium hydroxide.
+=u ہائیڈروکلورک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Name the salt formed when potassium hydroxide reacts with hydrochloric acid.
+=u پوٹاشیم ہائیڈرو آکسائیڈ اور ہائیڈروکلورک ایسڈ کے ری ایکشن سے بننے والے سالٹ کا نام لکھیں۔
+- Write the formula of the salt formed when nitric acid reacts with potassium hydroxide.
+=u نائٹرک ایسڈ اور پوٹاشیم ہائیڈرو آکسائیڈ کے ری ایکشن سے بننے والے سالٹ کا فارمولا لکھیں۔
+- What is the purpose of an evaporating dish?
+=u تبخیری ڈش (Evaporating dish) کا کیا مقصد ہے؟
+- What are the two common uses of salts?
+=u سالٹس کے دو اہم استعمال بتائیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain how a sodium chloride crystal forms.
+=u سوڈیم کلورائیڈ کرسٹل کی تشکیل کی وضاحت کریں۔
+n- Describe the arrangement of sodium and chloride ions in a sodium chloride crystal and identify the force that holds them together.
+=u سوڈیم کلورائیڈ کرسٹل میں سوڈیم اور کلورائیڈ آئنز کی ترتیب بیان کریں اور انہیں جوڑنے والی فورس بتائیں۔

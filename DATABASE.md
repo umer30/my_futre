@@ -305,6 +305,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 42. `database/update-test-papers-10-physics.sql` — Phase 4b: Physics 10th ke 24 papers (12 chapter + 6 combined 30
     marks, 2 half + 1 full (Test 21) + Full Paper + 2 term 60 marks), English + Urdu (`=u`/`=o`). 35 ke baad.
     Koi naya column nahi. Idempotent.
+43. `database/update-test-papers-10-chemistry.sql` — Phase 4c: Chemistry 10th ke 24 papers (13 chapter + 6 combined
+    30 marks, 2 half + 1 full + 2 term 60 marks), English + Urdu. 35 ke baad. Koi naya column nahi. Idempotent.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

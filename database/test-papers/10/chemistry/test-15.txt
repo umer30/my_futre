@@ -1,0 +1,54 @@
+@series combined
+@sort 15
+@title Test 15 — Chapters 16, 17
+@syllabus Chapters 16, 17
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In a galvanic cell, which particles carry charge through the external wire? | Neutrons | Electrons | Positive ions | Negative ions
+=u گیلوانک سیل کی بیرونی تار میں کون سے ذرات چارج لے جاتے ہیں؟
+=o نیوٹرانز | الیکٹرانز | مثبت آئنز | منفی آئنز
+? A successful collision requires suitable orientation and sufficient: | Energy | Volume | Mass | Pressure
+=u کامیاب ٹکراؤ کے لیے مناسب سمت اور کافی کیا ہونا ضروری ہے؟
+=o انرجی | حجم | ماس | پریشر
+? A hydrogen fuel cell converts chemical energy primarily into: | Mechanical energy | Electrical energy | Sound energy | Light energy
+=u ہائیڈروجن فیول سیل کیمیکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o مکینیکل انرجی | الیکٹریکل انرجی | ساؤنڈ انرجی | روشنی کی انرجی
+? In a reaction, the amount of reactant usually does what as the reaction proceeds? | Remains constant | Becomes infinite | Decreases | Increases
+=u ری ایکشن کے آگے بڑھنے پر ری ایکٹنٹ کی مقدار میں عموماً کیا تبدیلی آتی ہے؟
+=o یکساں رہتی ہے | لامحدود ہو جاتی ہے | کم ہوتی ہے | بڑھتی ہے
+? In a galvanic cell, electrons travel through the external circuit from the: | Cathode to anode | Salt bridge to anode | Salt bridge to cathode | Anode to cathode
+=u گیلوانک سیل کے بیرونی سرکٹ میں الیکٹرانز کس طرف جاتے ہیں؟
+=o کیتھوڈ سے اینوڈ کی طرف | سالٹ برج سے اینوڈ کی طرف | سالٹ برج سے کیتھوڈ کی طرف | اینوڈ سے کیتھوڈ کی طرف
+? According to collision theory, a reaction only takes place when participating particles: | Repel each other | Change state | Collide with one another | Vibrate in place
+=u کولیژن تھیوری کے مطابق، ایک کیمیکل ری ایکشن صرف اُس وقت وقوع پذیر ہوتا ہے جب:
+=o ذرات ایک دوسرے کو دفع کریں | ذرات حالت تبدیل کریں | حصہ لینے والے ذرات آپس میں ٹکراتے ہیں | ذرات اپنی جگہ پر وائبریٹ کریں
+? Which statement describes a galvanic cell? | It produces current without a reaction | A chemical reaction produces an electric current | It stores only heat | It requires light to operate
+=u کون سا بیان گیلوانک سیل کو ظاہر کرتا ہے؟
+=o یہ بغیر ری ایکشن کے کرنٹ بناتا ہے | کیمیکل ری ایکشن الیکٹرک کرنٹ پیدا کرتا ہے | یہ صرف حرارت ذخیرہ کرتا ہے | اسے کام کرنے کے لیے روشنی چاہیے
+? Which collision is most likely to produce a chemical reaction? | One in which particles miss each other | One with unsuitable orientation | One with enough energy and suitable orientation | One with too little energy
+=u کون سا ٹکراؤ کیمیکل ری ایکشن پیدا کرنے کا سب سے زیادہ امکان رکھتا ہے؟
+=o جس میں ذرات نہ ٹکرائیں | جس میں سمت نامناسب ہو | جس میں کافی انرجی اور مناسب سمت ہو | جس میں انرجی کم ہو
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Name the reactants and the overall product of a hydrogen fuel cell.
+=u ہائیڈروجن فیول سیل کے ری ایکٹنٹس اور حتمی پراڈکٹ کے نام لکھیں۔
+- What is activation energy?
+=u ایکٹیویشن انرجی کیا ہے؟
+- How do fuel cells produce electricity?
+=u فیول سیل کس طرح بجلی پیدا کرتا ہے؟
+- A reaction consumes 12 cm³ of gaseous reactant in 4 s. Find its average rate of consumption.
+=u ایک ری ایکشن 4 s میں 12 cm³ گیس ری ایکٹنٹ استعمال کرتا ہے۔ ری ایکٹنٹ کے استعمال کی اوسط شرح معلوم کریں۔
+- Write down the formula for aluminium sulphate.
+=u ایلومینیم سلفیٹ کا فارمولا لکھیں۔
+- What is a successful collision?
+=u کامیاب کولیژن کسے کہتے ہیں؟
+- State the function of a salt bridge in a galvanic cell.
+=u گیلوانک سیل میں سالٹ برج کا کام بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the working of a fuel cell.
+=u فیول سیل کے کام کرنے کے طریقے کی وضاحت کریں۔
+n- Use collision theory to explain why some collisions between reactant particles form products while others do not.
+=u کولیژن تھیوری کی مدد سے وضاحت کریں کہ ری ایکٹنٹ ذرات کے کچھ ٹکراؤ پراڈکٹس کیوں بناتے ہیں جبکہ دوسرے کیوں نہیں بناتے۔

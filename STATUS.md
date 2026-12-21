@@ -158,9 +158,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   combined 30 marks; 19/20 half, 21 + Full Paper full, Term 1/2 — 60 marks), English + Urdu medium switch.
   **SQL: `database/update-test-papers-10-physics.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi
   (sw wahi v81).
+- **Test Papers — Phase 4c: Chemistry 10th (22 Dec) — pending Umer test.** 24 papers (Test 1–13 chapter 14–26,
+  14–19 combined 30 marks; Half 1/2, Full, Term 1/2 — 60 marks), English + Urdu medium switch.
+  **SQL: `database/update-test-papers-10-chemistry.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi
+  (sw wahi v81).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics 10th, verified 22 Dec (Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry 10th, verified 22 Dec (Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4c Chemistry 10th (22 Dec):** 24 papers. PDF header naya (`Test 01 • Chapter 14 • 30 marks`) — title/syllabus
+  is se bhare; 60-marks papers mein Section II (Note do lines mein + Q.5–7 ke (a)/(b) heading mein jure) 9th format
+  mein toda (jod 52 → 60). Q.2 ke items ki Urdu converter ne nahi pakdi thi — layout dump se bhari. Urdu ke extra tags
+  "(فوری جانچ)" / "(تعمیری فکر پر مبنی سوال)" English mein nahi, is liye hataye. **Teacher check kare:** PECTAA
+  ethane/ethene dono ko "ایتھین" aur alkane/alkene dono ko "الکین" likhta hai — jahan dono ek jagah aate hain wahan
+  English bracket; PDF mein zinc ko "زنگ" likha tha → "Zn-Mg گیلوانک سیل"; kuch Urdu lines English ke mutabiq
+  ("دو استعمال" → "استعمالات").
 - **Phase 4b Physics 10th (22 Dec):** 24 papers, 9th science wala pipeline (converter + Urdu proofread). 10th PDFs mein
   Q.2/Q.3 ke marks `7x2 = 14` alag jagah thay (layout se bhare), har page ka footer "(PECTAA)" option ke aakhir mein
   chipka tha (hataya), Term/Full papers mein Urdu converter ne nahi pakdi thi (layout dump se poori bhari). Urdu mein
@@ -226,7 +237,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Chemistry, Biology, Computer, Urdu, Tarjuma,
+- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Biology, Computer, Urdu, Tarjuma,
   Pakistan Studies, Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 

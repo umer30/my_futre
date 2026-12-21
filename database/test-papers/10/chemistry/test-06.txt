@@ -1,0 +1,51 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 19
+@syllabus Chapter 19
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following oxides is neutral in character? | Al₂O₃ | SO₂ | CO₂ | NO
+=u کون سا آکسائیڈ نیوٹرل ہونے کی خصوصیات رکھتا ہے؟
+? The industrial production of ammonia is carried out by which process? | Contact process | Haber process | Solvay process | Ostwald process
+=u صنعتی پیمانے پر امونیا کس پراسس کے ذریعے تیار کی جاتی ہے؟
+=o کانٹیکٹ پراسس | ہیبر پراسس | سالوے پراسس | اوسٹوالڈ پراسس
+? Which raw material is heated to produce hydrogen for the Haber process? | Ethane | Methane | Coal | Ammonia
+=u ہیبر پراسس کے لیے ہائیڈروجن پیدا کرنے کے لیے کس خام مال کو گرم کیا جاتا ہے؟
+=o ایتھین | میتھین | کوئلہ | امونیا
+? Which oxide can react with both acids and bases? | Al₂O₃ | Na₂O | CO₂ | SO₂
+=u کون سا آکسائیڈ ایسڈز اور بیسز دونوں کے ساتھ ری ایکٹ کر سکتا ہے؟
+? Which of the following elements gives an acidic oxide? | Sodium | Calcium | Sulfur | Zinc
+=u مندرجہ ذیل میں سے کون سا ایلیمنٹ ایسڈک آکسائیڈ بناتا ہے؟
+=o سوڈیم | کیلشیم | سلفر | زنک
+? Which pH is typical of the solution formed when an acidic oxide reacts with water? | Always 14 | Less than 7 | Exactly 7 | Greater than 7
+=u ایسڈک آکسائیڈ کے پانی سے ری ایکشن سے بننے والے محلول کا pH عموماً کیا ہوتا ہے؟
+=o ہمیشہ 14 | 7 سے کم | بالکل 7 | 7 سے زیادہ
+? Which gas reacts with hydrogen to form ammonia in the Haber process? | Chlorine | Sulphur dioxide | Nitrogen | Oxygen
+=u ہیبر پراسس میں کون سی گیس ہائیڈروجن سے ری ایکٹ کر کے امونیا بناتی ہے؟
+=o کلورین | سلفر ڈائی آکسائیڈ | نائٹروجن | آکسیجن
+? Which oxide reacts with water to form sodium hydroxide? | SO₂ | MgO | Na₂O | CO₂
+=u کون سا آکسائیڈ پانی سے ری ایکٹ کر کے سوڈیم ہائیڈرو آکسائیڈ بناتا ہے؟
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Write the balanced equation for the formation of ammonia from nitrogen and hydrogen.
+=u نائٹروجن اور ہائیڈروجن سے امونیا بننے کی متوازن مساوات لکھیں۔
+- How is ammonia separated from the unreacted gases in the Haber process?
+=u ہیبر پراسس میں امونیا کو غیر ری ایکٹ شدہ گیسوں سے کیسے الگ کیا جاتا ہے؟
+- Distinguish between an acidic oxide and a basic oxide. Give an example of each.
+=u ایسڈک آکسائیڈ اور بیسک آکسائیڈ میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں۔
+- Write the balanced chemical equation for the formation of sodium oxide.
+=u سوڈیم آکسائیڈ بننے کی متوازن کیمیائی مساوات لکھیں۔
+- What type of ions do metals usually form, and how?
+=u میٹلز عام طور پر کس قسم کے آئنز بناتی ہیں اور کیسے؟
+- Name the two gases fed into the Haber process and write their mole ratio.
+=u ہیبر پراسس میں داخل ہونے والی دو گیسوں کے نام اور ان کا مول تناسب لکھیں۔
+- Give one example each of an amphoteric oxide and a neutral oxide.
+=u ایمفوٹیرک آکسائیڈ اور نیوٹرل آکسائیڈ کی ایک ایک مثال دیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the manufacture of ammonia by the Haber process. Include the reactants, reaction conditions and method of separating ammonia.
+=u ہیبر پراسس کے ذریعے امونیا کی تیاری بیان کریں۔ ری ایکٹنٹس، ری ایکشن کی شرائط اور امونیا الگ کرنے کا طریقہ شامل کریں۔
+n- Compare and contrast the four types of oxides.
+=u آکسائیڈز کی چار اقسام کا موازنہ کریں۔

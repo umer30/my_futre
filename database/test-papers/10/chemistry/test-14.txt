@@ -1,0 +1,52 @@
+@series combined
+@sort 14
+@title Test 14 — Chapters 14, 15
+@syllabus Chapters 14, 15
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Naphthalene balls disappear over time due to the process of: | Sublimation | Freezing | Melting | Deposition
+=u نیفتھالین کی گولیاں خود بخود غائب ہو جاتی ہیں، یہ کس عمل کی وجہ سے ہوتا ہے؟
+=o سبلیمیشن | فریزنگ | میلٹنگ | ڈیپوزیشن
+? Which expression gives the amount of a substance in moles? | Mass ÷ molar mass | Mass × molar mass | Molar mass ÷ mass | Mass + molar mass
+=u کون سا اظہار کسی مادے کی مقدار مولز میں دیتا ہے؟
+=o ماس ÷ مولر ماس | ماس × مولر ماس | مولر ماس ÷ ماس | ماس + مولر ماس
+? Which change converts a solid directly into a gas? | Sublimation | Melting | Condensation | Freezing
+=u کون سی تبدیلی ٹھوس کو براہِ راست گیس میں تبدیل کرتی ہے؟
+=o سبلیمیشن | میلٹنگ | کنڈینسیشن | فریزنگ
+? What is the empirical formula of C₂H₄? | C₂H₄ | CH₂ | CH₄ | C₂H₂
+=u C₂H₄ کا ایمپریکل فارمولا کیا ہے؟
+? The inter-particle attractions are the strongest in: | Plasma | Gas | Solids | Liquids
+=u ذرات کے مابین کشش سب سے زیادہ کس میں ہوتی ہے؟
+=o پلازما | گیس | ٹھوس | مائع
+? Volume occupied by 15 moles of ammonia gas at RTP: | 160 dm³ | 360 dm³ | 265 dm³ | 224 dm³
+=u RTP پر امونیا گیس کے 15 مولز کا والیوم:
+? The freezing point of a substance occurs at the same temperature as its: | Boiling point | Melting point | Liquefaction point | Condensation point
+=u کسی شے کا فریزنگ پوائنٹ اس کے کس پوائنٹ کے برابر ٹمپریچر کو ظاہر کرتا ہے؟
+=o بوائلنگ پوائنٹ | میلٹنگ پوائنٹ | لیکیوفیکشن پوائنٹ | کنڈینسیشن پوائنٹ
+? Where is the simple whole number ratio written to get the final empirical formula? | In brackets | As a superscript | As a prefix | As a subscript
+=u حتمی ایمپریکل فارمولا حاصل کرنے کے لیے مکمل اعداد (Whole numbers) کو ایلیمنٹس کے سمبلز کے ساتھ کہاں لکھا جاتا ہے؟
+=o بریکٹ میں | اوپر (Superscript) | شروع میں (Prefix) | نیچے (Subscript)
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define condensation and give one example.
+=u کنڈینسیشن کی تعریف کریں اور ایک مثال دیں۔
+- Differentiate between an empirical formula and a molecular formula.
+=u ایمپریکل فارمولے اور مالیکیولر فارمولے میں فرق بیان کریں۔
+- A fixed mass of gas occupies 4.0 dm³ at 100 kPa. Find its volume at 200 kPa if the temperature is constant.
+=u مقررہ ماس کی گیس 100 kPa پر 4.0 dm³ حجم گھیرتی ہے۔ مستقل ٹمپریچر پر 200 kPa پر اس کا حجم معلوم کریں۔
+- Calculate the volume of 0.5 mol of hydrogen at RTP. (Example 15.2)
+=u ہائیڈروجن گیس کے 0.5 مول کا RTP پر والیوم کیا ہوگا؟ (مثال 15.2)
+- Differentiate between evaporation and boiling.
+=u ایویپوریشن اور بوائلنگ میں فرق واضح کریں۔
+- Define the term "percentage composition by mass".
+=u "ماس کے لحاظ سے فیصد مقدار" کی تعریف کریں۔
+- Write the mathematical expression for Boyle’s Law.
+=u بوائل کے قانون کا ریاضیاتی ایکسپریشن لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- State Boyle’s Law and explain the pressure-volume relationship of gases using Kinetic Theory.
+=u کائنیٹک تھیوری کی رو سے گیس کے پریشر اور والیوم کے درمیان تعلق کی بنیاد پر بوائل کا قانون تفصیل سے بیان کریں۔
+n- A sample contains 11 g of CO₂. Calculate its amount in moles and the volume it occupies at RTP. Use C = 12, O = 16 and a molar gas volume of 24 dm³ mol⁻¹.
+=u ایک سیمپل میں 11 g CO₂ ہے۔ اس کی مقدار مولز میں اور RTP پر حجم معلوم کریں۔ C = 12، O = 16 اور گیس کا مولر حجم 24 dm³ mol⁻¹ استعمال کریں۔

@@ -1,0 +1,52 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 23
+@syllabus Chapter 23
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which alcohol is formed by the fermentation of glucose? | Ethanol | Methanol | Propanol | Butanol
+=u گلوکوز کی فرمنٹیشن سے کون سا الکوحل بنتا ہے؟
+=o ایتھانول | میتھانول | پروپانول | بیوٹانول
+? Which microorganism contains the enzymes necessary for the fermentation of glucose? | Bacteria | Virus | Yeast | Algae
+=u گلوکوز کی فرمنٹیشن کے لیے ضروری انزائمز کس مائیکرو آرگنزم میں ہوتے ہیں؟
+=o بیکٹیریا | وائرس | ییسٹ | الجی
+? Which of the following is a renewable starting material used in fermentation? | Crude oil | Natural gas | Coal | Cane-sugar
+=u فرمنٹیشن میں استعمال ہونے والا قابلِ تجدید (renewable) خام مال کون سا ہے؟
+=o کروڈ آئل | قدرتی گیس | کوئلہ | گنے کا رس
+? Alcohols are generally considered to be: | Flammable | Non-flammable | Incombustible | Inert
+=u الکوحلز کی عمومی خصوصیت کیا ہے؟
+=o آتش گیر | غیر آتش گیر | نہ جلنے والی | غیر عامل
+? How many oxygen atoms are in one molecule of ethanol? | 1 | 2 | 3 | 4
+=u ایتھانول کے ایک مالیکیول میں کتنے آکسیجن ایٹمز ہوتے ہیں؟
+? Which gas is released when glucose is fermented to ethanol? | Hydrogen | Carbon dioxide | Oxygen | Nitrogen
+=u گلوکوز سے ایتھانول بنانے کی فرمنٹیشن میں کون سی گیس خارج ہوتی ہے؟
+=o ہائیڈروجن | کاربن ڈائی آکسائیڈ | آکسیجن | نائٹروجن
+? Which compound has the condensed structural formula CH₃CH₂OH? | Ethene | Ethanol | Methanol | Ethanoic acid
+=u کس کمپاؤنڈ کا کنڈینسڈ سٹرکچرل فارمولا CH₃CH₂OH ہے؟
+=o ایتھین | ایتھانول | میتھانول | ایتھانوئک ایسڈ
+? What is the molecular formula of ethanol? | C₃H₈O | C₂H₄O₂ | C₂H₆O | CH₄O
+=u ایتھانول کا مالیکیولر فارمولا کیا ہے؟
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Write the conditions involved in the hydration of ethene.
+=u ایتھین کی ہائیڈریشن کرنے کے لیے کون سی شرائط ضروری ہیں؟
+- Define the process of fermentation.
+=u فرمنٹیشن کی تعریف کریں۔
+- Write the molecular formula of ethanol and name the gas released in its preparation by fermentation.
+=u ایتھانول کا مالیکیولر فارمولا اور فرمنٹیشن سے اس کی تیاری میں خارج ہونے والی گیس کا نام لکھیں۔
+- State the general physical property of alcohols that relates to their ability to catch fire easily.
+=u الکوحلز کی اس طبعی خصوصیت کا نام بتائیں جس کی وجہ سے وہ آسانی سے آگ پکڑ لیتے ہیں۔
+- What are the reactants in the preparation of ethanol by hydration of ethene?
+=u ایتھین کی ہائیڈریشن سے ایتھانول کی تیاری میں ری ایکٹنٹس کیا ہیں؟
+- Write the chemical equation for the conversion of ethene and water into ethanol.
+=u ایتھین اور پانی سے ایتھانول بننے کی کیمیکل مساوات لکھیں۔
+- What is formed when glucose undergoes alcoholic fermentation? Name both products.
+=u گلوکوز کی الکوحلک فرمنٹیشن میں کیا بنتا ہے؟ دونوں پراڈکٹس کے نام لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the preparation of ethanol by fermentation.
+=u فرمنٹیشن کے ذریعے ایتھانول کی تیاری کی وضاحت کریں۔
+n- Describe the preparation of ethanol by fermentation. State the starting material, the role of yeast and the products.
+=u فرمنٹیشن کے ذریعے ایتھانول کی تیاری بیان کریں۔ ابتدائی میٹیریل، ییسٹ کا کردار اور پراڈکٹس لکھیں۔

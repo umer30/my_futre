@@ -1,0 +1,54 @@
+@series chapter
+@sort 13
+@title Test 13 — Chapter 26
+@syllabus Chapter 26
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a synthetic polymer? | Starch | Cellulose | Animal fat | Polyester
+=u درج ذیل میں سے کون سا پولیمر، مصنوعی پولیمر ہے؟
+=o سٹارچ | سیلولوز | جانوروں کی چربی | پولی ایسٹر
+? Which of the following polymers is obtained by condensation polymerization? | Polyvinyl chloride | Polystyrene | Polyamide | Polyethene
+=u درج ذیل میں سے کون سا پولیمر، کنڈینسیشن پولیمرائزیشن سے حاصل ہوتا ہے؟
+=o پولی وینائل کلورائیڈ | پولی سٹائرین | پولی امائیڈ | پولی ایتھین
+? A large number of ethene molecules add together to give one very big molecule called: | Polyester | Polyethene | Polyamide | Bakelite
+=u ایتھین کے مالیکیولز کی ایک بڑی تعداد آپس میں مل کر ایک بہت بڑا مالیکیول بناتی ہے، اسے کیا کہتے ہیں؟
+=o پولی ایسٹر | پولی ایتھین | پولی امائیڈ | بیکلائٹ
+? Which of the following is a natural polymer? | Ethene | Glucose | Water | Cellulose
+=u مندرجہ ذیل میں سے کون سا قدرتی پولیمر ہے؟
+=o ایتھین | گلوکوز | پانی | سیلولوز
+? Which monomer is polymerized to give polyethylene? | Propylene | Ethylene | Styrene | Vinyl
+=u پولی ایتھیلین (polyethylene) بنانے کے لیے کس مونومر کی پولیمرائزیشن کی جاتی ہے؟
+=o پروپائلین | ایتھیلین | سٹائرین | وینائل
+? Which change occurs when ethene molecules join by addition polymerisation? | Carbon atoms are removed | The monomers split into ions | Carbon–carbon double bonds open | Water is released
+=u ایڈیشن پولیمرائزیشن میں ایتھین کے مالیکیولز جڑتے وقت کون سی تبدیلی آتی ہے؟
+=o کاربن ایٹمز نکل جاتے ہیں | مونومرز آئنز میں ٹوٹ جاتے ہیں | کاربن کاربن ڈبل بانڈ کھلتے ہیں | پانی خارج ہوتا ہے
+? A small molecule that joins with others to form a polymer is called a: | Monomer | Solvent | Salt | Catalyst
+=u دوسرے مالیکیولز کے ساتھ مل کر پولیمر بنانے والا چھوٹا مالیکیول کیا کہلاتا ہے؟
+=o مونومر | سالوینٹ | سالٹ | کیٹالسٹ
+? Which monomer forms polyethene? | Propane | Ethene | Ethane | Methane
+=u کون سا مونومر پولی ایتھین بناتا ہے؟
+=o پروپین | ایتھین | ایتھین (ethane) | میتھین
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define a monomer and a polymer.
+=u مونومر اور پولیمر کی تعریف کریں۔
+- What do you understand by the term repeating unit?
+=u آپ ٹرم ریپیٹنگ یونٹ سے کیا مراد لیتے ہیں؟
+- What is an addition polymer? Give one example.
+=u ایڈیشن پولیمر کیا ہوتا ہے؟ اس کی ایک مثال دیں۔
+- Differentiate between addition and condensation polymerization based on how the molecular mass of the final product is calculated.
+=u بننے والے پولیمر کا مالیکیولر ماس معلوم کرنے کے طریقے کے لحاظ سے ایڈیشن اور کنڈینسیشن پولیمرائزیشن میں کیا فرق ہے؟
+- Write the formula of the repeating unit in polyethene.
+=u پولی ایتھین کے ریپیٹنگ یونٹ کا فارمولا لکھیں۔
+- Name the monomer of polyethene and write its molecular formula.
+=u پولی ایتھین کے مونومر کا نام اور اس کا مالیکیولر فارمولا لکھیں۔
+- Describe the difference between a monomer and a repeating unit in polyethene.
+=u پولی ایتھین میں مونومر اور ریپیٹنگ یونٹ میں فرق بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain addition polymerisation using the conversion of ethene to polyethene. Show the repeating unit.
+=u ایتھین سے پولی ایتھین بننے کی مثال سے ایڈیشن پولیمرائزیشن کی وضاحت کریں۔ ریپیٹنگ یونٹ دکھائیں۔
+n- Construct a comprehensive comparison between Addition Polymerization and Condensation Polymerization based on five specific points.
+=u ایڈیشن پولیمرائزیشن اور کنڈینسیشن پولیمرائزیشن کے درمیان پانچ نمایاں فرق تفصیل سے بیان کریں۔

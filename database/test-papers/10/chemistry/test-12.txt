@@ -1,0 +1,54 @@
+@series chapter
+@sort 12
+@title Test 12 — Chapter 25
+@syllabus Chapter 25
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What is the recommended daily consumption of proteins for an adult? | 60 grams | 78 grams | 225 grams | 325 grams
+=u ایک بالغ انسان کے لیے روزانہ پروٹین کے استعمال کی کتنی مقدار درکار ہے؟
+=o 60 گرام | 78 گرام | 225 گرام | 325 گرام
+? Which carbohydrate is a disaccharide? | Cellulose | Sucrose | Glucose | Starch
+=u کون سا کاربوہائیڈریٹ ڈائی سیکرائیڈ ہے؟
+=o سیلولوز | سکروز | گلوکوز | سٹارچ
+? Which specific protein hormone controls the level of sugar in the bloodstream? | Insulin | Hemoglobin | Albumin | Glycine
+=u کون سا ہارمون خون میں شوگر کی مقدار کو قابو میں رکھتا ہے؟
+=o انسولین | ہیموگلوبن | البیومن | گلائسین
+? What is the name of the alcohol that reacts with fatty acids to produce fats? | Ethanol | Methanol | Glycerol | Propanol
+=u فیٹی ایسڈز کس الکوحل کے ساتھ مل کر چربی (Fats) بناتے ہیں؟
+=o ایتھانول | میتھانول | گلیسرول | پروپانول
+? What is the natural source of Oleic acid? | Palm oil | Coconut oil | Olive oil | Animal fats
+=u اولیک ایسڈ کا قدرتی ماخذ کون سا ہے؟
+=o پام آئل | ناریل کا تیل | زیتون کا تیل | حیوانی چربی
+? Which of the following is a monosaccharide? | Starch | Cellulose | Glucose | Sucrose
+=u مندرجہ ذیل میں سے کون سا مونو سیکرائیڈ ہے؟
+=o سٹارچ | سیلولوز | گلوکوز | سکروز
+? Which of the following is considered a nucleic acid? | Protein | Carbohydrate | RNA | Lipid
+=u مندرجہ ذیل میں سے نیوکلیک ایسڈ کون سا ہے؟
+=o پروٹین | کاربوہائیڈریٹ | آر این اے | لپڈ
+? What type of linkage joins amino acids in a protein? | Ionic bond | Hydrogen bond | Peptide linkage | Ester linkage
+=u پروٹین میں امینو ایسڈز کس لنکیج کے ذریعے جڑے ہوتے ہیں؟
+=o آئنک بانڈ | ہائیڈروجن بانڈ | پیپٹائیڈ لنکیج | ایسٹر لنکیج
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Name two monosaccharides.
+=u دو مونو سیکرائیڈز کے نام لکھیں۔
+- What is the primary function of carbohydrates in the human body?
+=u انسانی جسم میں کاربو ہائیڈریٹس کا بنیادی فعل کیا ہے؟
+- Name two sources of cellulose.
+=u سیلولوز کے دو ذرائع کے نام لکھیں۔
+- What function does hemoglobin perform in the human body?
+=u انسانی جسم میں ہیموگلوبن کیا کام سرانجام دیتا ہے؟
+- What is the primary role of lipids in the animal body?
+=u جانوروں کے جسم میں لپڈز کا بنیادی کام کیا ہے؟
+- What do the abbreviations DNA and RNA stand for?
+=u DNA اور RNA کے مکمل نام (انگریزی مخفف کے مطابق) کیا ہیں؟
+- Name the building blocks of proteins and state one function of proteins.
+=u پروٹینز کے بنیادی یونٹس کے نام اور پروٹینز کا ایک کام لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Draw the open-chain structures of glucose and fructose.
+=u گلوکوز اور فرکٹوز کی اوپن چین ساخت تشکیل دیں۔
+n- Compare and contrast the four simple fatty acids.
+=u چار سادہ فیٹی ایسڈز کا تفصیلی موازنہ کریں۔

@@ -1,0 +1,117 @@
+@series term
+@sort 23
+@title 1st Term Test — Chapters 14–19
+@syllabus Chapters 14–19
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? The freezing point of a substance occurs at the same temperature as its: | Boiling point | Melting point | Liquefaction point | Condensation point
+=u کسی شے کا فریزنگ پوائنٹ اس کے کس پوائنٹ کے برابر ٹمپریچر کو ظاہر کرتا ہے؟
+=o بوائلنگ پوائنٹ | میلٹنگ پوائنٹ | لیکویفیکشن پوائنٹ | کنڈینسیشن پوائنٹ
+? Where is the simple whole number ratio written to get the final empirical formula? | In brackets | As a superscript | As a prefix | As a subscript
+=u حتمی ایمپیریکل فارمولا حاصل کرنے کے لیے مکمل اعداد (Whole numbers) کو ایلیمنٹس کے سمبلز کے ساتھ کہاں لکھا جاتا ہے؟
+=o بریکٹ میں | اوپر (Superscript) | شروع میں (Prefix) | نیچے (Subscript)
+? During electroplating, the object to be coated is connected as the: | Salt bridge | Voltmeter | Cathode | Anode
+=u الیکٹروپلیٹنگ میں جس جسم پر تہہ چڑھانی ہو اسے کس الیکٹروڈ کے طور پر جوڑا جاتا ہے؟
+=o سالٹ برج | وولٹ میٹر | کیتھوڈ | اینوڈ
+? Which quantity states the amount of product formed per unit time? | Total volume | Rate of formation | Activation energy | Molar mass
+=u کون سی مقدار فی یونٹ وقت بننے والی پراڈکٹ کی مقدار ظاہر کرتی ہے؟
+=o کل حجم | بننے کی شرح | ایکٹیویشن انرجی | مولر ماس
+? When a dilute acid reacts with a reactive metal such as zinc, what gas is released? | Carbon dioxide | Hydrogen | Oxygen | Nitrogen
+=u ڈائیلوٹ ایسڈ زنک جیسی ری ایکٹو دھات سے ری ایکٹ کرے تو کون سی گیس خارج ہوتی ہے؟
+=o کاربن ڈائی آکسائیڈ | ہائیڈروجن | آکسیجن | نائٹروجن
+? Which gas reacts with hydrogen to form ammonia in the Haber process? | Sulphur dioxide | Nitrogen | Oxygen | Chlorine
+=u ہیبر پراسس میں کون سی گیس ہائیڈروجن سے ری ایکٹ کر کے امونیا بناتی ہے؟
+=o سلفر ڈائی آکسائیڈ | نائٹروجن | آکسیجن | کلورین
+? The inter-particle attractions are the strongest in: | Plasma | Gas | Solids | Liquids
+=u ذرات کے مابین کشش سب سے زیادہ کس میں ہوتی ہے:
+=o پلازمہ | گیس | ٹھوس | مائع
+? Volume occupied by 15 moles of ammonia gas at RTP: | 160 dm³ | 360 dm³ | 265 dm³ | 224 dm³
+=u RTP پر امونیا گیس کے 15 مولز کا والیوم:
+? Which part of a galvanic cell lets ions move between the two half-cells? | Salt bridge | Connecting wire | Voltmeter | Anode
+=u گیلوانک سیل کا کون سا حصہ آئنز کو دونوں ہاف سیلز کے درمیان حرکت کرنے دیتا ہے؟
+=o سالٹ برج | جوڑنے والی تار | وولٹ میٹر | اینوڈ
+? What is the term for the minimum energy needed for reactant particles to react? | Nuclear energy | Activation energy | Electrical energy | Kinetic energy
+=u ری ایکٹنٹ ذرات کے ری ایکشن کے لیے درکار کم سے کم انرجی کیا کہلاتی ہے؟
+=o نیوکلیئر انرجی | ایکٹیویشن انرجی | الیکٹریکل انرجی | کائنیٹک انرجی
+? The melting points of ionic compounds depend upon which two primary factors? | Color and density | Temperature and pressure | Mass and volume | The charges present on the ions and their sizes
+=u آئیونک کمپاؤنڈز کے میلٹنگ پوائنٹس کا انحصار بنیادی طور پر کن دو عوامل پر ہوتا ہے؟
+=o رنگ اور ڈینسٹی پر | درجہ حرارت اور دباؤ پر | ماس اور والیوم پر | آئنز پر موجود چارج اور ان کے سائز پر
+? Which of the following elements gives an acidic oxide? | Calcium | Sulfur | Zinc | Sodium
+=u مندرجہ ذیل میں سے کون سا ایلیمنٹ ایسڈک آکسائیڈ بناتا ہے؟
+=o کیلشیم | سلفر | زنک | سوڈیم
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Differentiate between evaporation and boiling.
+=u ایواپوریشن اور بوائلنگ میں فرق واضح کریں۔
+- Define the term "percentage composition by mass".
+=u "ماس کے لحاظ سے فیصد مقدار" کی تعریف کریں۔
+- Write down the reactions which occur in a Zn-Mg galvanic cell.
+=u Zn-Mg گیلوانک سیل میں وقوع پذیر ہونے والے ری ایکشنز کی نشاندہی کریں۔
+- Define the rate of a chemical reaction.
+=u کیمیکل ری ایکشن کی شرح کی تعریف کریں۔
+- Define a salt and give one example.
+=u سالٹ کی تعریف کریں اور ایک مثال دیں۔
+- Name the two gases fed into the Haber process and write their mole ratio.
+=u ہیبر پراسس میں داخل ہونے والی دو گیسوں کے نام اور ان کا مول تناسب لکھیں۔
+- How does the movement of particles in a solid differ from their movement in a gas?
+=u ٹھوس میں ذرات کی حرکت گیس میں ذرات کی حرکت سے کیسے مختلف ہے؟
+- 500 cm³ of hydrochloric acid contains 1.8 g of dissolved hydrogen chloride. Calculate the concentration of the acid in g/dm³. (Example 15.5)
+=u 1.8 گرام ہائیڈروجن کلورائیڈ گیس کو پانی میں حل کر کے 500 cm³ ہائیڈروکلورک ایسڈ بنایا گیا ہے۔ ہائیڈروکلورک ایسڈ کا ارتکاز g/dm³ میں معلوم کریں۔ (مثال 15.5)
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Find the oxidation number of sulphur in SO₄²⁻.
+=u SO₄²⁻ میں سلفر کا آکسیڈیشن نمبر معلوم کریں۔
+- A reaction forms 18 cm³ of product gas in 6 s. State the average rate of formation with its unit.
+=u ایک ری ایکشن 6 s میں 18 cm³ پراڈکٹ گیس بناتا ہے۔ بننے کی اوسط شرح اور اس کا یونٹ لکھیں۔
+- What is the purpose of an evaporating dish?
+=u تبخیری ڈش (Evaporating dish) کا کیا مقصد ہے؟
+- Write the balanced equation for the formation of ammonia from nitrogen and hydrogen.
+=u نائٹروجن اور ہائیڈروجن سے امونیا بننے کی متوازن مساوات لکھیں۔
+- State Boyle’s law and write its mathematical expression.
+=u بوائل کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- What is the mass of 0.50 mol of CO₂? Use C = 12 and O = 16.
+=u CO₂ کے 0.50 mol کا ماس کیا ہے؟ C = 12 اور O = 16 استعمال کریں۔
+- How do fuel cells produce electricity?
+=u فیول سیل کس طرح بجلی پیدا کرتا ہے؟
+- A reaction consumes 12 cm³ of gaseous reactant in 4 s. Find its average rate of consumption.
+=u ایک ری ایکشن 4 s میں 12 cm³ گیس ری ایکٹنٹ استعمال کرتا ہے۔ ری ایکٹنٹ کے استعمال کی اوسط شرح معلوم کریں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Give an example of an acid reacting with a carbonate and name the gas formed.
+=u ایسڈ اور کاربونیٹ کے ری ایکشن کی ایک مثال دیں اور بننے والی گیس کا نام لکھیں۔
+- Write the balanced chemical equation for the formation of sodium oxide.
+=u سوڈیم آکسائیڈ بننے کی متوازن کیمیائی مساوات لکھیں۔
+- Write the mathematical expression for Boyle’s Law.
+=u بوائل کے قانون کا ریاضیاتی ایکسپریشن لکھیں۔
+- Define molar concentration and state its unit.
+=u مولر کنسنٹریشن کی تعریف کریں اور اس کا یونٹ لکھیں۔
+- Name the reactants and the overall product of a hydrogen fuel cell.
+=u ہائیڈروجن فیول سیل کے ری ایکٹنٹس اور حتمی پراڈکٹ کے نام لکھیں۔
+- What is activation energy?
+=u ایکٹیویشن انرجی کیا ہے؟
+- Name the salt formed when potassium hydroxide reacts with hydrochloric acid.
+=u پوٹاشیم ہائیڈرو آکسائیڈ اور ہائیڈروکلورک ایسڈ کے ری ایکشن سے بننے والے سالٹ کا نام لکھیں۔
+- How is ammonia separated from the unreacted gases in the Haber process?
+=u ہیبر پراسس میں امونیا کو غیر ری ایکٹ شدہ گیسوں سے کیسے الگ کیا جاتا ہے؟
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- Explain the difference between evaporation and boiling in terms of where they occur in a liquid and the temperature at which they occur.
+=u ایواپوریشن اور بوائلنگ میں فرق بیان کریں کہ یہ مائع کے کس حصے اور کس ٹمپریچر پر ہوتے ہیں۔
+a- A sample contains 11 g of CO₂. Calculate its amount in moles and the volume it occupies at RTP. Use C = 12, O = 16 and a molar gas volume of 24 dm³ mol⁻¹.
+=u ایک سیمپل میں 11 g CO₂ ہے۔ اس کی مقدار مولز میں اور RTP پر حجم معلوم کریں۔ C = 12، O = 16 اور گیس کا مولر حجم 24 dm³ mol⁻¹ استعمال کریں۔
+## Q.6 |  | 
+a- Describe how a hydrogen fuel cell generates an electric current and state its overall reaction.
+=u بیان کریں کہ ہائیڈروجن فیول سیل الیکٹرک کرنٹ کیسے پیدا کرتا ہے اور اس کا مجموعی ری ایکشن لکھیں۔
+a- Use collision theory to explain why some collisions between reactant particles form products while others do not.
+=u کولیژن تھیوری کی مدد سے وضاحت کریں کہ ری ایکٹنٹ ذرات کے کچھ ٹکراؤ پراڈکٹس کیوں بناتے ہیں جبکہ دوسرے کیوں نہیں بناتے۔
+## Q.7 |  | 
+a- Explain how a sodium chloride crystal forms.
+=u سوڈیم کلورائیڈ کرسٹل کی تشکیل کی وضاحت کریں۔
+a- Compare and contrast the four types of oxides.
+=u آکسائیڈز کی چار اقسام کا موازنہ کریں۔

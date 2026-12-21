@@ -1,0 +1,49 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 15
+@syllabus Chapter 15
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What is the standard pressure at RTP in atmospheres? | 1 atm | 2 atm | 760 atm | 298 atm
+=u RTP پر معیاری پریشر ایٹموسفیئرز میں کتنا ہوتا ہے؟
+? Volume occupied by 15 moles of ammonia gas at RTP: | 224 dm³ | 160 dm³ | 360 dm³ | 265 dm³
+=u RTP پر امونیا گیس کے 15 مولز کا والیوم:
+? What is the molar mass of water, H₂O? Use H = 1 and O = 16. | 18 g mol⁻¹ | 16 g mol⁻¹ | 17 g mol⁻¹ | 20 g mol⁻¹
+=u پانی H₂O کا مولر ماس کیا ہے؟ H = 1 اور O = 16 استعمال کریں۔
+? The concept of percentage composition relies fundamentally on comparing which physical property of the constituents? | Density | Melting point | Mass | Volume
+=u ماس کے لحاظ سے فیصد مقدار کا تصور بنیادی طور پر اجزاء کی کس خصوصیت کے موازنے پر مبنی ہے؟
+=o کثافت | نقطہ پگھلاؤ | ماس | حجم
+? Where is the simple whole number ratio written to get the final empirical formula? | As a superscript | As a prefix | As a subscript | In brackets
+=u حتمی ایمپیریکل فارمولا حاصل کرنے کے لیے مکمل اعداد (Whole numbers) کو ایلیمنٹس کے سمبلز کے ساتھ کہاں لکھا جاتا ہے؟
+=o اوپر (Superscript) | شروع میں (Prefix) | نیچے (Subscript) | بریکٹ میں
+? What is the empirical formula of water (H₂O)? | HO | H₂O | H₂O₂ | H₃O
+=u پانی (H₂O) کا ایمپیریکل فارمولا کیا ہے؟
+? What is the empirical formula of C₂H₄? | C₂H₄ | CH₂ | CH₄ | C₂H₂
+=u C₂H₄ کا ایمپیریکل فارمولا کیا ہے؟
+? Which expression gives the amount of a substance in moles? | Mass × molar mass | Molar mass ÷ mass | Mass + molar mass | Mass ÷ molar mass
+=u کون سا اظہار کسی مادے کی مقدار مولز میں دیتا ہے؟
+=o ماس × مولر ماس | مولر ماس ÷ ماس | ماس + مولر ماس | ماس ÷ مولر ماس
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What is the mass of 0.50 mol of CO₂? Use C = 12 and O = 16.
+=u CO₂ کے 0.50 mol کا ماس کیا ہے؟ C = 12 اور O = 16 استعمال کریں۔
+- Calculate the volume of 0.5 mol of hydrogen at RTP. (Example 15.2)
+=u ہائیڈروجن گیس کے 0.5 مول کا RTP پر والیوم کیا ہوگا؟ (مثال 15.2)
+- 500 cm³ of hydrochloric acid contains 1.8 g of dissolved hydrogen chloride. Calculate the concentration of the acid in g/dm³. (Example 15.5)
+=u 1.8 گرام ہائیڈروجن کلورائیڈ گیس کو پانی میں حل کر کے 500 cm³ ہائیڈروکلورک ایسڈ بنایا گیا ہے۔ ہائیڈروکلورک ایسڈ کا ارتکاز g/dm³ میں معلوم کریں۔ (مثال 15.5)
+- Define molar concentration and state its unit.
+=u مولر کنسنٹریشن کی تعریف کریں اور اس کا یونٹ لکھیں۔
+- Define the term "percentage composition by mass".
+=u "ماس کے لحاظ سے فیصد مقدار" کی تعریف کریں۔
+- What are the first two steps in calculating an empirical formula?
+=u کسی کمپاؤنڈ کا ایمپیریکل فارمولا معلوم کرنے کے پہلے دو اقدامات کیا ہیں؟
+- Differentiate between an empirical formula and a molecular formula.
+=u ایمپیریکل فارمولے اور مالیکیولر فارمولے میں فرق بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- A solution contains 0.20 mol of solute in 500 cm³ of solution. Convert the volume to dm³ and calculate its molar concentration.
+=u محلول کے 500 cm³ میں 0.20 mol سولیوٹ موجود ہے۔ حجم کو dm³ میں تبدیل کریں اور مولر کنسنٹریشن معلوم کریں۔
+n- A sample contains 11 g of CO₂. Calculate its amount in moles and the volume it occupies at RTP. Use C = 12, O = 16 and a molar gas volume of 24 dm³ mol⁻¹.
+=u ایک سیمپل میں 11 g CO₂ ہے۔ اس کی مقدار مولز میں اور RTP پر حجم معلوم کریں۔ C = 12، O = 16 اور گیس کا مولر حجم 24 dm³ mol⁻¹ استعمال کریں۔

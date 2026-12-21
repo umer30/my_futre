@@ -1,0 +1,50 @@
+@series chapter
+@sort 11
+@title Test 11 — Chapter 24
+@syllabus Chapter 24
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The total number of carbon atoms in propanoic acid is: | 2 | 4 | 5 | 3
+=u پروپانوئک ایسڈ میں کاربن ایٹمز کی کل تعداد ہے:
+? Organic acids are generally considered to be: | Weak acids | Strong acids | Neutral | Strong bases
+=u منرل ایسڈز کے مقابلے میں آرگینک ایسڈز عموماً کیسے ہوتے ہیں؟
+=o کمزور ایسڈز | طاقتور ایسڈز | نیوٹرل | طاقتور بیسز
+? Which formula represents ethanoic acid? | CH₃COOH | C₂H₅OH | CH₄ | C₂H₄
+=u کون سا فارمولا ایتھانوئک ایسڈ کو ظاہر کرتا ہے؟
+? What salt is formed when ethanoic acid reacts with sodium hydroxide? | Magnesium ethanoate | Calcium ethanoate | Sodium ethanoate | Sodium carbonate
+=u ایتھانوئک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن سے کون سا نمک بنتا ہے؟
+=o میگنیشیم ایتھانوایٹ | کیلشیم ایتھانوایٹ | سوڈیم ایتھانوایٹ | سوڈیم کاربونیٹ
+? Which formula represents methanoic acid? | CH₃CHO | HCOOH | CH₃COOH | CH₃OH
+=u کون سا فارمولا میتھانوئک ایسڈ کو ظاہر کرتا ہے؟
+? Which formula represents calcium ethanoate? | CH₃COOK | CaCO₃ | Ca(CH₃COO)₂ | CH₃COONa
+=u کون سا فارمولا کیلشیم ایتھانوایٹ کو ظاہر کرتا ہے؟
+? What is the common name of ethanoic acid? | Citric acid | Acetic acid | Formic acid | Lactic acid
+=u ایتھانوئک ایسڈ کا عام نام کیا ہے؟
+=o سٹرک ایسڈ | ایسیٹک ایسڈ | فارمک ایسڈ | لیکٹک ایسڈ
+? Which is the simplest carboxylic acid? | Propanoic acid | Butanoic acid | Methanoic acid | Ethanoic acid
+=u سب سے سادہ کاربوکسلک ایسڈ کون سا ہے؟
+=o پروپانوئک ایسڈ | بیوٹانوئک ایسڈ | میتھانوئک ایسڈ | ایتھانوئک ایسڈ
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Write the molecular formula of ethanoic acid and state how many oxygen atoms are present in one molecule.
+=u ایتھانوئک ایسڈ کا مالیکیولر فارمولا اور اس کے ایک مالیکیول میں آکسیجن ایٹمز کی تعداد لکھیں۔
+- Write the condensed structural formulae of methanoic acid and ethanoic acid.
+=u میتھانوئک ایسڈ اور ایتھانوئک ایسڈ کے کنڈینسڈ سٹرکچرل فارمولے لکھیں۔
+- Write the overall chemical equation for the oxidative fermentation of ethanol.
+=u ایتھانول کی آکسیڈیٹو فرمنٹیشن کے عمل کی کیمیکل مساوات تحریر کریں۔
+- Write the chemical formula for calcium ethanoate.
+=u کیلشیم ایتھانوایٹ کا کیمیائی فارمولا تحریر کریں۔
+- Give the systematic names of formic acid and acetic acid.
+=u فارمک ایسڈ اور ایسیٹک ایسڈ کے سسٹیمیٹک نام لکھیں۔
+- Write a balanced equation for the reaction of ethanoic acid with sodium hydroxide.
+=u ایتھانوئک ایسڈ اور سوڈیم ہائیڈرو آکسائیڈ کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Name the salt and gas formed when ethanoic acid reacts with sodium carbonate.
+=u ایتھانوئک ایسڈ اور سوڈیم کاربونیٹ کے ری ایکشن سے بننے والے سالٹ اور خارج ہونے والی گیس کے نام لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe two chemical reactions of ethanoic acid, one with sodium hydroxide and one with sodium carbonate. Write balanced equations.
+=u ایتھانوئک ایسڈ کے سوڈیم ہائیڈرو آکسائیڈ اور سوڈیم کاربونیٹ کے ساتھ ری ایکشنز بیان کریں۔ متوازن مساوات لکھیں۔
+n- Describe the preparation of ethanoic acid by oxidation of ethanol. Write the equation and name the product.
+=u ایتھانول کی آکسیڈیشن سے ایتھانوئک ایسڈ کی تیاری بیان کریں۔ مساوات لکھیں اور پراڈکٹ کا نام بتائیں۔
