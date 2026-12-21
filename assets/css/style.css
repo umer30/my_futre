@@ -2517,3 +2517,19 @@ html[data-theme="dark"] .ss-make{background:var(--card);border-color:#1E3A5F}
   .ss-print-lock{display:block;text-align:center;padding:60mm 10mm;font-size:18px;color:#0B1F3A}
   .ss-print-lock b{display:block;font-size:30px;margin-bottom:10px}
 }
+/* Model Papers 2027 (model-papers.php): subject cards 2 column, search, admin checks */
+.mp-tools{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:4px 0 16px}
+.mp-search-label{font-weight:700;font-size:14px}
+.mp-tools .mp-search{flex:1 1 240px;max-width:420px}
+.mp-count{color:var(--muted);font-size:13.5px;font-weight:700}
+.mp-empty{color:var(--muted);margin:0 0 16px}
+.mp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mp-card-main{display:flex;align-items:center;gap:12px;flex:1 1 200px;min-width:0}
+.mp-card-main h3{margin:0 0 3px;font-size:16px}
+.mp-card[hidden],.mp-group[hidden],.mp-empty[hidden]{display:none}
+.mp-source{color:var(--muted);font-size:13.5px;margin:18px 0 8px}
+.mp-admin-notes{margin:0 0 10px;padding-left:20px}
+.mp-admin-notes li{margin:4px 0}
+.mp-admin-notes li.is-warn{color:#B45309}
+html[data-theme="dark"] .mp-admin-notes li.is-warn{color:#FDBA74}
+@media (max-width:860px){.mp-list{grid-template-columns:1fr}}

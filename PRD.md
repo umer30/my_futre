@@ -109,7 +109,8 @@ print ya Word mein.
 **Past papers / pairing:** `past-papers.php`, `past-paper-view.php`,
 `past-paper-preview.php`, `past-paper-download.php`, `past-paper-print.php`,
 `past-paper-word.php`, `pairing-scheme.php`, `smart-syllabus.php` + `smart-syllabus-pdf.php` (apni PDF, Pro par institute logo) + `smart-syllabus-file.php`
-(public Smart Syllabus 2027: class → subject → excluded chapters/topics, official PDF, share).
+(public Smart Syllabus 2027: class → subject → excluded chapters/topics, official PDF, share),
+`model-papers.php` + `model-paper-file.php` (Model Papers 2027: official PECTAA PDFs, folder-driven, free; admin read-only status `admin/model-papers.php`).
 **Tools:** `schedule.php`, `e-sheet.php`.
 **Plans / payment:** `plans.php`, `checkout.php`, `coupon-check.php` (AJAX),
 `institute.php`, `referral.php`.

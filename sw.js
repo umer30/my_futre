@@ -12,7 +12,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, support-chat, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v85';
+var CACHE_VERSION = 'v86';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 // Offline pages ka alag cache: SW update par nahi mitta (sirf logout par, ya PAGE_MAX se purane).
 var PAGE_CACHE = 'test-series-pages';
@@ -72,7 +72,7 @@ function isNeverCache(url) {
   var path = url.pathname;
   return (
     path.indexOf('/admin/') !== -1 ||
-    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|past-paper-download|past-paper-preview|past-paper-print|past-paper-word|support-poll|support-chat|support-image|google-auth)\.php$/.test(path) ||
+    /(^|\/)(login|logout|register|forgot-password|create-admin|checkout|download-word|past-paper-download|past-paper-preview|past-paper-print|past-paper-word|model-paper-file|support-poll|support-chat|support-image|google-auth)\.php$/.test(path) ||
     path.indexOf('/uploads/') !== -1
   );
 }

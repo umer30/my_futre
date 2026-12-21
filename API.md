@@ -26,6 +26,9 @@
 | `smart-syllabus.php` | GET `?class=<slug>&subject=<slug>` (dono optional) | Smart Syllabus: class cards → subjects → excluded chapters/topics + official PDF; ghalat slug 404 | Public (free) |
 | `smart-syllabus-pdf.php` | GET `?class=<slug>[&subject=<slug>][&dl=1]` | Smart Syllabus ki printable A4 sheet (poori class ya ek subject); free = site mark, Pro = institute naam/logo; ghalat slug 404 | Public (Pro branding server-side `has_active_subscription`) |
 | `smart-syllabus-file.php?id=` | GET (`&dl=1` = download) | Official Smart Syllabus PDF inline (CSP sandbox); sirf active file, warna 404 | Public (free) |
+| `model-papers.php` | GET `?class=9th-class\|10th-class\|1st-year\|2nd-year` (optional) | Model Papers 2027: class cards (count folder scan se) → subjects (View PDF / Download, search); ghalat class 404 | Public (free) |
+| `model-paper-file.php` | GET `?class=<slug>&file=<naam>.pdf` (`&dl=1` = download) | Official PECTAA model paper PDF, `uploads/Model-Paper-2027/` se; naam scan list mein + realpath guard + mime check, warna 404 | Public (free) |
+| `admin/model-papers.php` | GET | Model Papers folder ka read-only status (ginti, files, size, masle) | Admin only |
 | `test-paper-word.php?id=` | GET (`&medium=` jaisa upar) | Test paper ki .docx (koi quota nahi); 404 agar nahi, 500 agar ZipArchive nahi | Public (free) |
 
 ## Form POST endpoints (pages khud handle karte hain)

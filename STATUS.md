@@ -180,6 +180,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Test Papers — Phase 4f: Urdu 10th (22 Dec) — pending Umer test.** 11 papers poora RTL (Test 1–8 chapter 40 marks;
   Test 9–11 Full Book 75 marks, 2 hours 30 minutes, حصہ اول / حصہ دوم banners). **SQL:
   `database/update-test-papers-10-urdu.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v83).
+- **22 Dec — Model Papers 2027 (official PECTAA PDFs) — pending Umer test.** `model-papers.php` (4 class cards →
+  subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
+  **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
+  1st Year 9, 2nd Year 8 = **56**. `sw.js` **v86**. Tafseel neeche.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
@@ -213,6 +217,38 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `application/pdf`, chhupi file 404. Test data baad mein saaf.
 - **Umer ke steps:** `git pull` → phpMyAdmin `database/update-smart-syllabus-files.sql` → Admin > Smart Syllabus se
   PECTAA ki official PDFs upload (class-wise, subject ke page number ke saath) → `/smart-syllabus.php` dekho.
+
+## Model Papers 2027 (public, free) — verified 22 Dec (Umer ke XAMPP par Claude ne: `mp25.mjs` 22/22, regression 394/394 sab 17 suites (mt19 ka "wrong password" phir timing se ek dafa fail, akela dobara 38/38))
+- **Kya hai:** PECTAA ke official model papers (annual exam 2027) PDF jaisi hai waisi — koi OCR / parse / sawal
+  extract nahi, PDFs ka naam / jagah nahi badli. Flow waqasnawaz.org/model-paper jaisa, design + wording apna.
+- **Free:** guest bhi view + download kar sakta hai — login / Pro gate nahi (official papers).
+- **Folder-driven:** `includes/model-papers.php` har request par `uploads/Model-Paper-2027/` scan karta hai — nayi
+  PDF class folder mein daalo (maslan `9th-Class/Physics.pdf`) to khud list mein; sirf `.pdf`, baaki ignore.
+  Folder naam: `9th-Class`, `10th-Class`, `1st-Year`, `2nd-Year` (case server par farq kare to bhi mil jata hai).
+  Folder khaali / missing = "Model papers jald aa rahe hain"; ghalat `?class=` = asal 404 + wapas link.
+- **URLs:** `model-papers.php` (4 cards, asal count folder se), `?class=9th-class|10th-class|1st-year|2nd-year`
+  (breadcrumb, class tabs, subject search (client-side), groups Compulsory → Science → Tech & skills; har card par
+  naam, size, **View PDF** (`target=_blank`, inline) + **Download** (`download` attr + `attachment`)).
+  Naam filename se: `Physics-Tech` → Physics (Tech), `ICT` → ICT, `Communication-Skills` → Communication Skills
+  (chhota map + hyphen → space title-case fallback).
+- **PDF kaise milti hai:** `uploads/.htaccess` = `Require all denied`, is liye direct link kaam nahi karta →
+  `model-paper-file.php?class=<slug>&file=<naam>.pdf[&dl=1]`. Guard: naam scan ki list mein ho, `basename`, `/ \ NUL`
+  nahi, sirf `.pdf`, realpath class folder ke andar, `mime_content_type` = application/pdf; warna 404. Links sirf
+  relative (`$base` + rawurlencode) — localhost / domain / `C:\xampp` kahin nahi. CSP sandbox nahi (Chrome/Edge ka
+  PDF viewer sandbox mein nahi chalta); `nosniff`, `Cache-Control: public` 1 din, `Last-Modified` / 304. `sw.js` mein
+  never-cache.
+- **Admin > Papers > Model Papers:** read-only — kul + class-wise ginti, har class ki table (site wala naam, file,
+  group, size, tareekh, OK/Masla, View), checks: anjaan folder, non-PDF files, khaali / nakli PDF, 9th↔10th aur
+  1st↔2nd ka farq (maslan 10th mein Islamiat / Masihi Taleem nahi, Pakistan Studies hai). Koi form / POST nahi.
+- **Links:** header guest "More" menu + account menu, footer, dashboard tile, admin sidebar; `nav.js` NAV/PREFETCH +
+  header offline list.
+- **Checks (22 Dec, XAMPP):** `php -l` saari files; 4 cards 20/19/9/8 = folder; har class ke cards = PDFs, PHP warning
+  nahi; har class se ek View (inline) + Download (attachment) — exact bytes; 10 path-traversal / ghalat input = 404;
+  direct `uploads/` URL 403; page source mein koi absolute PDF link nahi; admin 200 (non-admin 403, guest → login);
+  headless Edge: search ("tech" = 5, "zzzz" = khaali message), nav.js se class kholne ke baad bhi search chalta hai,
+  Edge PDF viewer inline kholta hai, 390px overflow nahi (buttons 44px), dark mode, JS errors nahi.
+- **Live server par:** `uploads/` GitHub par nahi jata — website online karte waqt `uploads/Model-Paper-2027/` folder
+  server par **alag se upload** karna hoga (wahi folder naam).
 
 ## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology + 4e Computer + 4f Urdu 10th, verified 22 Dec (Urdu 10th: `tp22u10.mjs` 10/10, regression 372/372 sab 16 suites (tp22u10 naya); Computer 10th: `tp22s10.mjs` 21/21 (Physics + Chemistry + Biology + Computer), regression 362/362 sab 15 suites (mt19 ka "wrong password" phir ek dafa timing se fail, akela dobara 38/38); Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
 - **Phase 4f Urdu 10th (22 Dec):** 11 papers, PDF ki text layer tooti hui — page images (Edge PDF viewer screenshot,
