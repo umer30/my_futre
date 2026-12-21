@@ -2385,6 +2385,9 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
 .ss-hero-subject{display:flex;gap:16px;align-items:center}
 .ss-classes{margin:6px 0 26px}
 .ss-classes .class-tile sup{font-size:.5em;margin-left:1px}
+/* mobile: cp-item column banta hai, small nowrap 390px se bahar jata tha */
+.ss-classes .cp-text{max-width:100%}
+.ss-classes .cp-text small{white-space:normal}
 .ss-abbr{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ct,var(--pale));color:var(--cc,var(--blue));font-weight:900;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
 .ss-abbr-lg{width:60px;height:60px;border-radius:16px;font-size:22px;background:var(--cc,var(--blue));color:#fff}
 .ss-pdf{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 14px;box-shadow:var(--shadow-sm)}

@@ -165,6 +165,9 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **22 Dec — Smart Syllabus module (public page):** `smart-syllabus.php` (class → subject → excluded chapters/topics,
   official PECTAA PDF view/download, share), `smart-syllabus-file.php`, `admin/smart-syllabus.php`. **SQL:
   `database/update-smart-syllabus-files.sql`** (naya table, local import 2 dafa). `sw.js` **v82**. Tafseel neeche.
+- **22 Dec — Smart Syllabus mobile fix:** XAMPP par 390px class chooser 407px tak phailta tha (`.cp-item` column +
+  `.cp-text small` nowrap) → `.ss-classes .cp-text{max-width:100%}` + `small{white-space:normal}`. `sw.js` **v83**.
+  Koi SQL nahi. ss22 15/15 (XAMPP).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
