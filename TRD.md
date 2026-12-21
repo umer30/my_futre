@@ -42,7 +42,7 @@ XAMPP mein ye sab by default ON hain; live hosting par confirm karo.
 - **Database:** MariaDB, `utf8mb4_unicode_ci`. Schema/seed/update SQL files
   `database/` mein, idempotent (DATABASE.md mein import order).
 - **Frontend:** vanilla HTML/CSS/JS. Asal CSS `assets/css/style.css`
-  (+ `admin.css`), JS `assets/js/*.js` (`nav.js`, `paper-fit.js`, `print-flow.js`,
+  (admin bhi isi se), JS `assets/js/*.js` (`nav.js`, `paper-fit.js`, `print-flow.js`,
   `dashboard.js`, `admin-ajax.js`, `pwa.js`). Koi CDN nahi; fonts self-hosted
   `assets/fonts/` (Mona Sans, Noto Nastaliq Urdu, Kalam).
 - **PWA:** `manifest.webmanifest` + `sw.js` (`CACHE_VERSION` har CSS/JS change par barhao).

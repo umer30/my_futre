@@ -39,7 +39,7 @@ my_futre/
 │   ├── pairing-schemes.php# admin pairing scheme helpers
 │   ├── security.php       # rate limits + anti-bot (honeypot, form_ts, Turnstile)
 │   └── admin-nav.php      # admin sidebar
-├── assets/css/style.css   # poora design system (admin bhi; admin.css load nahi hota)
+├── assets/css/style.css   # poora design system (admin bhi)
 ├── assets/fonts/          # Mona Sans, Noto Nastaliq Urdu, Kalam (self-hosted)
 ├── assets/js/pwa.js       # service worker register + install prompt
 ├── assets/js/nav.js       # bina-refresh navigation (allowlist pages)

@@ -68,7 +68,7 @@ Urdu: Nastaliq font stack fallback, line-height ~2.1, `[dir=rtl]` support.
 - Inputs: hover border `#B9CDE6`, focus = outline (a11y) + 4px soft ring; placeholder `#66768C`.
 - Tables: `th` 13px/700; row hover sirf non-paper tables par (`tbody tr:not(.paper tr):hover`).
 - Nav: active link ke neeche 2px blue bar; dark mode mein nav/footer links light (`#E3ECF7`/`#DCE8F7`).
-- Ye sab `style.css` ke aakhir mein "Polish layer" block mein. `assets/css/admin.css` kahin load nahi hota (admin bhi `style.css` use karta hai).
+- Ye sab `style.css` ke aakhir mein "Polish layer" block mein. Admin bhi `style.css` use karta hai (purani `admin.css` 22 Dec ko hata di, kahin load nahi hoti thi).
 
 ## Navigation motion (nav.js)
 - Allowlist pages bina reload: purana `<main>` 0.12s fade-out, naya 0.24s fade + 10px upar (ease-out-expo).

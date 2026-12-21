@@ -183,6 +183,11 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
   **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
   1st Year 9, 2nd Year 8 = **56**. `sw.js` **v86**. Tafseel neeche.
+- **22 Dec — repo safai (Umer: bekaar files / tables / GitHub dekho).** Hata di: `assets/css/admin.css` (kahin load nahi
+  hoti thi), 3 khaali `.gitkeep` (folders mein asal files hain). GitHub: merge ho chuki branches `perf/gradual-modernization`
+  + `security/auth-hardening` delete (0 commit main se bahar). **Tables: koi delete nahi** — saari 36 code mein use
+  hoti hain (khaali wali = institutes / referrals / support / past papers, features zinda, data abhi nahi). History mein
+  `config.php` / `.env` / uploads kabhi commit nahi hue; secrets scan saaf. Koi SQL nahi, CSS change nahi (sw wahi v88).
 - **22 Dec — `WAQAX-GAP.md` + `WAQAX-FLOW.md` hata di** (Umer: zaroorat nahi). Bade pending kaam pehle se Stage 7 mein;
   chhote khule ideas IMPLEMENTATION-PLAN "Baqi ideas" mein. Code mein sirf comments badle. `sw.js` **v88**. Koi SQL nahi.
 - **22 Dec — Passing Tips 2027 (`PASSING-TIPS-MODULE.md` ke mutabiq) — pending Umer test.** `passing-tips.php`
@@ -1286,7 +1291,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   input hover/focus ring, placeholder contrast, table header + row hover (paper se bahar), nav active bar,
   dark mode mein nav/footer/brand/free-demo contrast fix.
 - `tabular-nums` hataya: Mona Sans ka tabular zero slashed (Ø) tha — prices/admin numbers ajeeb lagte the.
-- `admin.css` kahin load nahi hota — usay nahi chheda; admin polish `style.css` se.
+- Admin polish `style.css` se (purani `admin.css` kahin load nahi hoti thi — 22 Dec ko hata di).
 - `sw.js` CACHE_VERSION **v38**, Nastaliq font precache mein.
 - Check: 26 pages × 5 widths overflow 0; paper computed-style diff (screen+print, 1440/390, 3 mediums);
   home/dashboard/pricing/ready-test/admin light+dark screenshots. **Live test Umer ke XAMPP par.**
