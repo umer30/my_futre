@@ -1,0 +1,76 @@
+@series full
+@sort 13
+@title Test 13 — Full Book
+@syllabus Full Book (Units 4, 7 and 10 excluded)
+@marks 75
+@marks_note Objective: 19 + Subjective: 56
+@time Objective 20 minutes; Subjective 2 hours 10 minutes
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 5
+? I shall wait here until you ______ your work. | were finished | was finished | have finished | has finished
+? I ______ the paper then. | shall be reading | will reading | reads | reading
+? Aslam ______ for three hours. | swim | swims | had been swimming | will swimming
+? I ______ her in the plane. | has been meeting | met | meets | was meeting
+? She ______ him back. | has not sent | have not sent | has not send | have not send
+## Q.1 (B) | Choose the word with the correct spelling. | 4
+?  | flloods | flods | floods | fluds
+?  | emissions | emmissions | emisions | emitions
+?  | ganeration | generation | genaration | generashion
+?  | poarch | porche | paorch | porch
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 5
+? The word "__misery__" means: | great suffering | happiness | wealth | peace
+? Promoting the use of __renewable__ energy sources can help reduce damage. | limited | exhaustible | finite | replenishable
+? He not only protected orphans legally but also __elevated__ their status within the community. | lowered | raised to a higher level | ignored | destroyed
+? This has resulted in __hybrid__ dialects like "Taglish" and "Singlish". | pure | very old | made by combining two different elements | forgotten
+? Two roads __diverged__ in a yellow wood. | joined together | came to an end | disappeared | split or branched off
+## Q.1 (D) | Choose the correct option according to grammar. | 5
+? Whether it is turning off extra lights, picking up litter, or planting a ______, each step brings us closer to our goal. | saplinged | saplings | sapling | saplinging
+? Though as for that the passing there had worn them really about the same. Here "__passing__" is a/an ______. | verb | noun | adjective | adverb
+? Then he flew __gently__ round the bed. The underlined word is: | noun | adjective | adverb | verb
+? With skies so wide and rivers blue. Here "__blue__" is a/an ______. | adjective | noun | verb | adverb
+? __Trees__ absorb carbon dioxide and release oxygen. The underlined word is: | verb | noun | adjective | adverb
+== Subjective
+## Q.2 | Write short answers to any FIVE of the following questions. | 10
+- How did Hazrat Muhammad (PBUH) promote the emancipation of slaves?
+- What is code-switching, and how does it reflect the influence of digital globalization on the English language? (While-Reading)
+- Do you agree with the author's claim that English is becoming more flexible and creative due to digital globalization?
+- What do you think makes someone truly "happy"? Is it wealth, beauty, kindness or something else? Why? (Pre-Reading)
+- Why is the statue of the Happy Prince crying, even though he was known as "Happy Prince" during his life?
+- What are the common causes of drug abuse in Pakistan?
+- How can communities come together to protect the environment, and what are some activities they can organize?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 8
+> The fight against drug abuse cannot be won by the government alone. Families, teachers, and communities all have an important role to play. Parents should talk openly with their children about the dangers of drugs. They should create a safe and loving environment at home where children feel heard and supported. Teachers should keep an eye on signs of drug use in students and guide them with care and kindness. Religious leaders, social workers, and the youth groups should also play their role in spreading awareness and support those who are recovering from addiction.
+## Q.4 | Summary of the poem OR paraphrase of a stanza with reference to the context. | 5
+. Write the summary of the poem "The Road Not Taken" by Robert Frost.
+OR
+. Paraphrase the following lines into simple English with reference to the context:
+~ And both that morning equally lay
+~ In leaves no step had trodden black.
+~ Oh, I kept the first for another day!
+~ Yet knowing how way leads on to way,
+~ I doubted if I should ever come back.
+## Q.5 | Change any FIVE of the following sentences into indirect form. | 5
+- He said, "I am unwell."
+- He said, "I am watering the plants in the garden."
+- My brother said to me, "You have missed the point completely."
+- He said, "Are you not ashamed of yourself?"
+- The stranger said, "Which is the way to the Shalimar Garden?"
+- The teacher said to the pupil, "Read the paragraph and explain it in simple English."
+- He said, "May Allah help me do my duty."
+- The mother said to her son, "May you return successful!"
+## Q.6 | Write an essay of 150–200 words on any ONE of the following topics. | 15
+n- A Railway Journey
+n- An Accident
+n- A Rain Storm
+## Q.7 | Use any FIVE of the following pairs of words in sentences of your own. | 5
+- Necessity; Necessary
+- Populous; Popular
+- Quite; Quiet
+- Story; Storey
+- Sole; Soul
+- Urbane; Urban
+- Waste; Waist
+- Weak; Week
+## Q.8 | Translate the following passage into English. | 8
+> میں نے شیر کو دُور سے دیکھا۔ وہ جھاڑیوں میں بیٹھا تھا۔ شیر نے ہمیں نہیں دیکھا۔ میں نے اپنے ساتھی سے کہا تم یہاں خاموش بیٹھے رہو، میں شیر کے قریب جاتا ہوں۔ اس کے بعد میں نے آہستہ آہستہ شیر کی طرف بڑھنا شروع کر دیا۔ اگر میں ذرا سا شور کرتا تو وہ بھاگ جاتا۔ آخر میں اس کے قریب پہنچ گیا۔ وہ مجھے پتوں میں صاف دکھائی دے رہا تھا۔ اس نے ابھی تک مجھے نہیں دیکھا تھا۔ میں نے بڑی احتیاط سے بندوق اٹھائی۔

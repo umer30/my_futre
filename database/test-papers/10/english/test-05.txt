@@ -1,0 +1,45 @@
+@series combined
+@sort 5
+@title Test 5 — Units 6 & 9 (Poem)
+@syllabus Units 6 & 9 (Poem)
+@marks 40
+@marks_note Objective: 8 + Subjective: 32
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 2
+? The government ______ taken strict action. | has | have | are | were
+? The data ______ accurate. | is | are | am | were
+## Q.1 (B) | Choose the word with the correct spelling. | 2
+?  | hert | hart | heart | heartt
+?  | laungs | longs | langs | lungs
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 2
+? The phrase "__peer pressure__" means: | individual choice | teacher's order | parental advice | influence from friends
+? The word "__vulnerable__" means: | easily harmed | strong | protected | safe
+## Q.1 (D) | Choose the correct option according to grammar. | 2
+? Drug abuse is a growing problem in many countries. Here "__abuse__" is a/an ______. | adjective | verb | noun | adverb
+? It affects not only individuals but also families. Here "__affects__" is a/an ______. | noun | adjective | adverb | verb
+== Subjective
+## Q.2 | Write short answers to the following questions. | 6
+- What role do you think families, schools and the government can play in preventing drug abuse? (Pre-Reading)
+- What role can the government play in controlling drug abuse?
+- What are rehabilitation centers, and how do they help people suffering from drug addiction?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 3
+> Third, it affects both families and communities. When someone in a family becomes addicted to drugs, it causes stress and sadness for everyone else. Drug abuse also leads to crimes, accidents and violence in society. People may become involved in theft and robbery, or hurt others to get money for drugs. This creates fear and insecurity in communities.
+## Q.4 | Write the summary of the poem "The Road Not Taken" by Robert Frost. | 4
+OR
+. Paraphrase the following lines into simple English with reference to the context:
+~ I shall be telling this with a sigh
+~ Somewhere ages and ages hence:
+~ Two roads diverged in a wood, and I—
+~ I took the one less traveled by,
+~ And that has made all the difference.
+## Q.5 | Change the following sentences into indirect form. | 3
+- Afshan said, "They will wait for us for an hour only."
+- They said, "We shall never make a promise we cannot fulfill."
+- He said, "I shall explain this to you only if you listen to me with patience."
+## Q.6 | Write an essay of 150–200 words on the following topic. | 10
+. Topic: Life in a Big City
+## Q.7 | Use the following pairs of words in sentences of your own. | 3
+* Team; Teem | Urbane; Urban | Vain; Vein
+## Q.8 | Translate the following passage into English. | 3
+> جوہری توانائی کو انسان کے فائدے کے لیے استعمال کیا جاتا ہے۔ اسے دنیا کو تباہ کرنے کے لیے بھی استعمال کیا جا سکتا ہے۔ جوہری توانائی ہمارے لیے بجلی پیدا کر سکتی ہے۔ کراچی میں ایک بجلی گھر ہے۔ آج کل جوہری توانائی سے پیدا کی جانے والی بجلی سستی ہونے کے امکان موجود ہیں۔ ہمیں چاہیے کہ جوہری توانائی کو صرف پرامن مقاصد کے لیے استعمال کریں۔

@@ -1,0 +1,72 @@
+@series half
+@sort 11
+@title Test 11 — First Half
+@syllabus First Half: Units 1 to 5 (Unit 4 excluded)
+@marks 75
+@marks_note Objective: 19 + Subjective: 56
+@time Objective 20 minutes; Subjective 2 hours 10 minutes
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 5
+? She ______ since morning. | sleep | has sleep | have been sleeping | has been sleeping
+? He ______ twenty minutes ago. | leaves | left | is leaving | had left
+? They ______ all night. | travel | will travel | shall travel | shall be travelling
+? She ______ the door softly. | shut | shuts | was shutting | is shutting
+? He ______ me waiting. | not keep | not be keeping | does not keeping | does not keep
+## Q.1 (B) | Choose the word with the correct spelling. | 4
+?  | farewell | farewel | farewel | fairwell
+?  | brothar | brother | brather | brether
+?  | dream | dreem | dreme | dreame
+?  | evollves | evolvs | evolves | evolvess
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 5
+? Hazrat Muhammad (PBUH) __transformed__ a deeply tribal and unjust society into one based on values of justice. | destroyed | changed completely | kept the same | ignored
+? The word "__blooming__" means: | dying | producing flowers | withering | hiding
+? The phrase "__brightest dream__" means: | small wish | impossible hope | nightmare | highest aspiration
+? We'll work until the __brightest dream__ is won. | smallest wish | highest aspiration | dark nightmare | impossible hope
+? The word "__profound__" means: | very deep or great | superficial | shallow | slight
+## Q.1 (D) | Choose the correct option according to grammar. | 5
+? Women were given the __right__ to own property. The underlined word is: | adverb | verb | adjective | noun
+? Freeing slaves was a virtuous act. Here "__virtuous__" is a/an ______. | noun | verb | adverb | adjective
+? His reforms remain __relevant__ even today. The underlined word is: | noun | verb | adverb | adjective
+? Each grain of __soil__, each blooming tree. The underlined word is: | adverb | verb | adjective | noun
+? In every heart, your name belongs. Here "__belongs__" is a/an ______. | noun | adjective | adverb | verb
+== Subjective
+## Q.2 | Write short answers to any FIVE of the following questions. | 10
+- What does the word "patriotism" mean to you? (Pre-Reading)
+- How do emojis and memes function as a new kind of language?
+- What did Hazrat Muhammad (PBUH) say in his Last Sermon about equality?
+- How do emojis add meaning to messages?
+- Give an example of a word borrowed from another culture into English.
+- How did the Swallow first notice the Prince was crying?
+- What is the main lesson of the story?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 8
+> So, the Swallow flew over the great city, and saw the rich making merry in their beautiful houses, while the beggars were sitting at the gates. He flew into dark lanes, and saw the white faces of starving children looking out listlessly at the black streets. Then he flew back and told the Prince what he had seen. "I am covered with fine gold," said the Prince, "You must take it off, leaf by leaf, and give it to my poor, the living always think that gold can make them happy." Leaf after leaf of the fine gold the Swallow picked off, till the Happy Prince looked quite dull and grey. Leaf after leaf of the fine gold he brought to the poor, and the children's faces grew rosier, and they laughed and played games in the street. "We have bread now!" they cried.
+## Q.4 | Write the summary of the poem "My Beloved Pakistan" by Anonymous. OR Paraphrase the following lines into simple English with reference to the context: | 5
+~ Your flag of green and star so white,
+~ Shines like a beacon in the night.
+~ We hold it high, both proud and strong,
+~ In every heart, your name belongs.
+## Q.5 | Change any FIVE of the following sentences into indirect form. | 5
+- He said to her, "I live in this building."
+- She said, "I am helping my mother in the kitchen."
+- He said, "They are not doing their duty well."
+- The teacher said to us, "You have not completed your drawing."
+- My brother said to me, "You have missed the point completely."
+- He said, "She sang a beautiful ghazal at the concert last night."
+- He said, "I shall explain this to you only if you listen to me with patience."
+- She said, "Is this your book?"
+## Q.6 | Write an essay of 150–200 words on any ONE of the following topics. | 15
+n- My House
+n- Health
+n- A Hockey Match
+## Q.7 | Use any FIVE of the following pairs of words in sentences of your own. | 5
+- Altar; Alter
+- Bail; Bale
+- Break; Brake
+- Compare; Contrast
+- Dew; Due
+- Doze; Dose
+- Eligible; Illegible
+- Feet; Feat
+## Q.8 | Translate the following passage into English. | 8
+> میں دسویں جماعت میں پڑھتا ہوں۔ جس سکول میں، میں پڑھتا ہوں وہ شہر کا ایک مشہور سکول ہے۔ میری جماعت کو چار استاد پڑھاتے ہیں۔ وہ سب کے سب بہت قابل ہیں۔ لیکن مجھے سب سے زیادہ زید صاحب پسند ہیں۔ وہ ہمیں انگریزی اور حساب پڑھاتے ہیں۔ ان کے پڑھانے کا طریقہ اتنا اچھا ہے کہ جو کچھ وہ پڑھاتے ہیں فوراً یاد ہو جاتا ہے۔ اسی لیے ان کی جماعت کا نتیجہ سو فیصد ہوتا ہے۔

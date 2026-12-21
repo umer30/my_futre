@@ -1,0 +1,44 @@
+@series combined
+@sort 7
+@title Test 7 — Units 1 & 3
+@syllabus Units 1 & 3
+@marks 40
+@marks_note Objective: 8 + Subjective: 32
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 2
+? The criteria for selection ______ very clear. | are | is | am | was
+? Each of these answers ______ correct. | is | are | am | were
+## Q.1 (B) | Choose the word with the correct spelling. | 2
+?  | executed | executeed | executted | exicuted
+?  | physican | physitian | physician | physicien
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 2
+? The word "__deserts__" means: | forests | oceans | dry sandy regions | mountains
+? Your mountains __stand__ with pride so high, your spirit soars beyond the sky. | fall down | lie down | rise upright | hide
+## Q.1 (D) | Choose the correct option according to grammar. | 2
+? __Until__ the brightest dream is won. The underlined word is: | preposition | adverb | conjunction | noun
+? Accents are __slowly__ blending, and new speech patterns are emerging. The underlined word is: | adjective | adverb | verb | noun
+== Subjective
+## Q.2 | Write short answers to the following questions. | 6
+- What was the social condition of women, orphans and slaves in pre-Islamic Arabia?
+- What steps did Hazrat Muhammad (PBUH) take to ensure the humane treatment of slaves?
+- What concerns does the author raise about the dominance of English on digital platforms?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 3
+> Grammar, too, has not been left untouched. While traditional grammar rules still apply in formal writing, the rise of texting, tweeting, and chatting has created a more relaxed approach to sentence structure and punctuation.
+## Q.4 | Write the summary of the poem "My Beloved Pakistan" by Anonymous. | 4
+OR
+. Paraphrase the following lines into simple English with reference to the context:
+~ Your flag of green and star so white,
+~ Shines like a beacon in the night.
+~ We hold it high, both proud and strong,
+~ In every heart, your name belongs.
+## Q.5 | Change the following sentences into indirect form. | 3
+- He said, "Do you have any share in this firm?"
+- The mother said, "Shall we invite the Qureshis also?"
+- The stranger said, "Which is the way to the Shalimar Garden?"
+## Q.6 | Write an essay of 150–200 words on the following topic. | 10
+. Topic: Our School Canteen
+## Q.7 | Use the following pairs of words in sentences of your own. | 3
+* Team; Teem | Vale; Veil | Waste; Waist
+## Q.8 | Translate the following passage into English. | 3
+> اب مڈل تک تعلیم مفت ہو گئی ہے۔ اب غریبوں کے بچے بھی تعلیم حاصل کر سکیں گے۔ حکومت پاکستان نے کالج اور سکول اپنے کنٹرول میں لے لیے ہیں۔ ملک میں ہر شخص کو برابر کے حقوق ہوں گے۔ حکومت ذہین بچوں کو وظائف دے گی۔ وہ اعلیٰ تعلیمی اداروں میں تعلیم حاصل کر سکیں گے۔ ہم نیا اور مضبوط پاکستان بنائیں گے۔ ہمیں ملک کی ترقی کے لیے کوشش کرنی چاہیے۔

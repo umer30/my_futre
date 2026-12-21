@@ -244,7 +244,8 @@ Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phas
 **Phase 3 Tarjuma-tul-Quran (21 Dec):** 30 papers (surah-wise, do surah, half, full); ayat tasdeeq shuda Quran text se
 (waqax sirf PDF dikhata hai).
 **Phase 3 Islamiyat (21 Dec):** 13 papers (baab-wise, combined, half, full 100 marks), ahadith Naskh mein.
-Maths 9th aur 10th **PLANNED**.
+**Phase 4a English 10th (22 Dec):** 9 papers (combined 40, half/full 75 marks); list par 10th Class tab.
+Maths 9th aur 10th ke baqi subjects **PLANNED**.
 
 ## 23. E-Sheet builder
 

@@ -1,0 +1,45 @@
+@series combined
+@sort 10
+@title Test 10 — Units 6, 8 & 9
+@syllabus Units 6, 8 & 9
+@marks 40
+@marks_note Objective: 8 + Subjective: 32
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 2
+? If he ______ careful, he would not make mistakes. | were | was | is | are
+? If you tell ______, nobody will believe you. | lies | lie | lied | lying
+## Q.1 (B) | Choose the word with the correct spelling. | 2
+?  | technlogy | tecnology | technalogy | technology
+?  | documentry | documentary | docomentery | docmentary
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 2
+? Teenagers are especially __vulnerable__ to drug abuse. | easily harmed | strong | safe | protected
+? Drug use can __destroy__ a person's health and future. | build | save | completely damage | create
+## Q.1 (D) | Choose the correct option according to grammar. | 2
+? Rehabilitation centers provide medical care and counseling. Here "__medical__" is a/an ______. | adjective | verb | adverb | noun
+? Drug abuse is a __growing__ problem in many countries. The underlined word is: | noun | adjective | verb | adverb
+== Subjective
+## Q.2 | Write short answers to the following questions. | 6
+- What role do you think families, schools and the government can play in preventing drug abuse? (Pre-Reading)
+- How does industrial growth contribute to pollution?
+- How can the media motivate people to care for the environment?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 3
+> There are also rehabilitation centers where people can go to get help for drug addiction. These centers provide medical care and counseling to help people recover.
+## Q.4 | Write the summary of the poem "The Road Not Taken" by Robert Frost. | 4
+OR
+. Paraphrase the following lines into simple English with reference to the context:
+~ Then took the other, as just as fair,
+~ And having perhaps the better claim,
+~ Because it was grassy and wanted wear;
+~ Though as for that the passing there
+~ Had worn them really about the same,
+## Q.5 | Change the following sentences into indirect form. | 3
+- The master said to the servant, "Go and fetch me a glass of milk."
+- The father said to his son, "Do not leave this room without my permission."
+- She said to them, "Let us not deceive ourselves."
+## Q.6 | Write an essay of 150–200 words on the following topic. | 10
+. Topic: My Best Friend
+## Q.7 | Use the following pairs of words in sentences of your own. | 3
+* Populous; Popular | Piece; Peace | Pray; Prey
+## Q.8 | Translate the following passage into English. | 3
+> حضرت علی رضی اللہ تعالیٰ عنہ رسول اللہ خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم کے چچا کے بیٹے تھے۔ آپ خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم کے چچا کا نام ابو طالب تھا۔ ابو طالب امیر نہیں تھے۔ حضرت علی رضی اللہ تعالیٰ عنہ رسولِ اکرم خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم کے پاس رہتے تھے۔ وہ نو سال کی عمر میں مسلمان ہوئے۔ آپ رضی اللہ تعالیٰ عنہ نے کئی جنگوں میں حصہ لیا اور کئی کافروں کو قتل کیا۔ آپ رضی اللہ تعالیٰ عنہ حضرت عثمان رضی اللہ تعالیٰ عنہ کی وفات کے بعد خلیفہ بنے۔ آپ رضی اللہ تعالیٰ عنہ چوتھے خلیفہ تھے۔ رسولِ اکرم خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم نے اپنی بیٹی کی شادی آپ رضی اللہ تعالیٰ عنہ سے کر دی۔ حضرت علی رضی اللہ تعالیٰ عنہ بہادر اور عالم تھے۔ آپ رضی اللہ تعالیٰ عنہ کو رسولِ مقبول خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم سے بے حد پیار تھا۔

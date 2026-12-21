@@ -1,0 +1,70 @@
+@series half
+@sort 12
+@title Test 12 — Second Half
+@syllabus Second Half: Units 6 to 10 (Units 7 and 10 excluded)
+@marks 75
+@marks_note Objective: 19 + Subjective: 56
+@time Objective 20 minutes; Subjective 2 hours 10 minutes
+
+== Objective
+## Q.1 (A) | Choose the correct form of the verb. | 5
+? I ______ two books. | reads | is reading | have read | has been reading
+? They ______ to school when the storm broke. | is going | are going | am going | were going
+? I ______ the house before it started raining. | has left | have left | had left | left
+? I ______ him next Monday. | is seeing | shall see | see | has been seeing
+? You ______ the lesson very well. | is understand | not understand | understand | not understood
+## Q.1 (B) | Choose the word with the correct spelling. | 4
+?  | storm | storme | stoorm | strom
+?  | destrution | destruction | destrucsion | distruction
+?  | enviornment | enviroment | environment | envirnment
+?  | management | managment | managemant | managemint
+## Q.1 (C) | Choose the correct meaning of the underlined word(s). | 5
+? The word "__necessity__" means: | option | luxury | essential need | extra
+? The word "__sapling__" means: | large tree | dead wood | young tree | flower
+? The smoke from vehicles and factories __pollutes__ the air. | refreshes | cleans | purifies | contaminates
+? The word "__trodden__" means: | driven past | flown over | walked upon | ignored
+? Then took the other, as just as __fair__. | dark | ugly | rough | beautiful
+## Q.1 (D) | Choose the correct option according to grammar. | 5
+? His works continue to be __celebrated__. The underlined word is: | noun | verb | adverb | adjective
+? The smoke from vehicles and factories __pollutes__ the air. The underlined word is: | noun | adverb | adjective | verb
+? People should be encouraged to recycle, reuse and reduce waste. Here "__reuse__" is a/an ______. | noun | adjective | adverb | verb
+? Each step brings us __closer__ to our goal. The underlined word is: | noun | verb | adjective | adverb
+? Then took the other, as just as __fair__. The underlined word is: | noun | verb | adverb | adjective
+== Subjective
+## Q.2 | Write short answers to any FIVE of the following questions. | 10
+- What do you think the word "drug abuse" means, and why might it be a problem in society? (Pre-Reading)
+- What role do you think families, schools and the government can play in preventing drug abuse? (Pre-Reading)
+- What are the common causes of drug abuse in Pakistan?
+- What role can families and schools play in preventing drug abuse?
+- How can stress lead to drug abuse?
+- How does deforestation affect land and biodiversity?
+## Q.3 | Translate the following paragraph into Urdu OR rewrite it in simple English. | 8
+> On the other hand, greenery plays a vital role in reducing pollution and improving the quality of life. Trees absorb carbon dioxide and release oxygen, which is essential for human survival. Besides, they also trap dust, reduce heat, and support biodiversity. For example, parks and green belts in cities not only beautify the surroundings but also serve as peaceful places for people to relax and exercise. Therefore, planting more trees and protecting forests is one of the most effective ways to fight pollution.
+## Q.4 | Write the summary of the poem "The Road Not Taken" by Robert Frost. OR Paraphrase the following lines into simple English with reference to the context: | 5
+~ Two roads diverged in a yellow wood,
+~ And sorry I could not travel both
+~ And be one traveler, long I stood
+~ And looked down one as far as I could
+~ To where it bent in the undergrowth;
+## Q.5 | Change any FIVE of the following sentences into indirect form. | 5
+- They said, "Have you ever visited Murree Hills?"
+- The mother said, "Did I not ask you not to go there?"
+- He said, "What do you want me to do?"
+- The teacher said, "Who is the author of this book?"
+- The teacher said, "Who is next on the list?"
+- He said to her friends, "Please have dinner with me tomorrow at eight."
+- The teacher said to the pupil, "Read the paragraph and explain it in simple English."
+## Q.6 | Write an essay of 150–200 words on any ONE of the following topics. | 15
+n- A True Muslim
+n- A Visit to a Hill Station
+n- My Favourite Book
+## Q.7 | Use any FIVE of the following pairs of words in sentences of your own. | 5
+- Feet; Feat
+- Fair; Fare
+- Goal; Gaol
+- Idle; Idol
+- Lesson; Lessen
+- Medal; Meddle
+- Marry; Merry
+## Q.8 | Translate the following passage into English. | 8
+> انور میرا سب سے بہترین دوست ہے۔ اس کے والد ایک استاد ہیں۔ وہ بہت نیک اور ایماندار آدمی ہیں۔ انور ہمارے گھر کے قریب ہی رہتا ہے۔ اس کا مکان بہت اچھا اور خوبصورت ہے۔ ہم اکٹھے سکول جاتے ہیں۔ شام کو میں اس کے گھر جاتا ہوں۔ ہم اکٹھے پڑھتے ہیں۔ وہ امتحان میں ہمیشہ اوّل آتا ہے۔ وہ صاف ستھرے کپڑے پہنتا ہے۔

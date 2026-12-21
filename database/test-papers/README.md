@@ -11,6 +11,8 @@ C:\xampp\php\php.exe database\test-papers\build-sql.php 9 english English
 Ye `database/update-test-papers-9-english.sql` banata hai (idempotent, `(subject_id, slug)` par update).
 Pehle `database/update-test-papers.sql` (table), phir data file phpMyAdmin mein import.
 Generated `.sql` haath se edit na karo — `.txt` badlo aur dobara build karo.
+10th: `build-sql.php 10 english English` — subject `classes.name` + `subjects.name` dono se milta hai, is liye 10th
+ka English (class 10) hi lagta hai, 9th wala nahi.
 
 ## File format
 Upar `@meta` lines, phir **ek khali line**, phir body.

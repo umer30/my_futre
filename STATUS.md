@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **21 Dec 2026**
+> Last updated: **22 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam **PaperSetter.pk** — 20 Dec se, pehle "Test Series",
@@ -150,9 +150,19 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Test Papers — Phase 3 (teesra hissa): Islamiyat 9th (21 Dec) — pending Umer test.** 13 papers (6 baab-wise + 4
   combined 30 marks, 2 half + 1 full 100 marks). **SQL: `database/update-test-papers-9-islamiat.sql`** — local import
   2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v81). Phase 3 mukammal; Maths 9th aur 10th abhi **PLANNED**.
+- **Test Papers — Phase 4a: English 10th (22 Dec) — pending Umer test.** 9 papers (PECTAA ke apne number: Test 1, 4,
+  5, 7, 8, 10 combined 40 marks; 11 / 12 half + 13 full 75 marks). **SQL: `database/update-test-papers-10-english.sql`**
+  — local import 2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v81). List par ab **10th Class** tab bhi.
+  Baqi 10th subjects abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th, verified 21 Dec (Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, verified 22 Dec (English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4a English 10th (22 Dec):** 9 papers — PECTAA ne 10th English ke sirf yehi number diye (2, 3, 6, 9 nahi hain).
+  Test 1–10 combined (2–3 units, 40 marks: objective 8 + subjective 32), Test 11 First Half / 12 Second Half / 13 Full
+  Book (75 marks: 19 + 56, time 20 min + 2 hr 10 min). 9th English jaisa format (`u-` Urdu, `__underline__` tasveer se,
+  formula "(PBUH)"; Urdu passage mein 9th papers jaisa poora صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم / رضی اللہ تعالیٰ عنہ).
+  PDF ki ghaltiyan waise hi: test-11 spelling MCQ mein (B) aur (C) dono "farewel" — **teacher check kare**.
+  `tp22.mjs` ka class-tab check ab "9th Class,10th Class".
 - **Phase 3 Islamiyat (21 Dec):** 13 papers, poora RTL. Test 1–6 baab 1–6, Test 7 baab 1–6 mukhtalif jaiza, Test 8–10
   do do baab (combined), Test 11 نصف اول / 12 نصف دوم / 13 مکمل کتاب (100 marks, معروضی + انشائی). PECTAA ki PDFs ghalat
   jagah se kati hain (ek paper ka aakhri hissa agli PDF ke shuru mein) — har paper header se agle header tak joda gaya.
@@ -205,7 +215,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
+- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Physics, Chemistry, Biology, Computer, Urdu, Tarjuma,
+  Pakistan Studies, Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 
 ## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)
