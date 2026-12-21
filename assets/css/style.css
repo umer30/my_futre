@@ -1683,7 +1683,7 @@ main .fine{color:var(--muted)}
 main p a:not([class]){text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
 /* paper ke "Part I/II" h2 hain (heading order), look pehle wale h3 jaisa — print bhi */
 .paper h2.bp-part{font-weight:700;font-stretch:104%;letter-spacing:-.01em}
-/* Paper edit mode (paper-edit.php, WAQAX-GAP 4.7) — sirf screen; print par koi asar nahi */
+/* Paper edit mode (paper-edit.php) — sirf screen; print par koi asar nahi */
 .dash-recent-acts{display:flex;gap:8px;flex:none}
 .pe-cta{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:var(--card);border:1px dashed var(--blue);border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:14px;color:var(--muted)}
 .pe-cta b{color:var(--ink)}

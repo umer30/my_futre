@@ -1,5 +1,5 @@
 <?php
-// Paper edit mode (WAQAX-GAP 4.7): bana hua paper kholo, kisi sawal par tap karo →
+// Paper edit mode: bana hua paper kholo, kisi sawal par tap karo →
 // doosre chapter se sawal chuno, random badlo, text likho ya hatao. Sirf paper badalta hai,
 // question bank nahi. Har action server par check: paper ka malik, same subject, chapter
 // entitlement (Pro sawal free user ko kabhi nahi bheje jate), same type.

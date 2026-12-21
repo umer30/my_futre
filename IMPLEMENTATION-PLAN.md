@@ -23,7 +23,7 @@
 | [x] IP-0.4 | Site ka final naam — **PaperSetter.pk** (20 Dec) | IP-3.3 |
 | [ ] IP-0.5 | Live hosting kab aur kahan (PHP/MariaDB versions TRD.md se milane hain) | Stage 4 |
 | [ ] IP-0.6 | Email verification abhi chahiye ya live ke baad? (Turnstile code ban chuka, sirf keys) | Stage 5 |
-| [x] IP-0.7 | Mobile app-jaisa experience — **haan** (Umer, 19 Dec 2026): naya Stage 6 list. Paper edit (purana Phase C) Umer ne 20 Dec ko maanga — **ban gaya** (WAQAX-GAP 4.7, `paper-edit.php`) | Stage 6 |
+| [x] IP-0.7 | Mobile app-jaisa experience — **haan** (Umer, 19 Dec 2026): naya Stage 6 list. Paper edit (purana Phase C) Umer ne 20 Dec ko maanga — **ban gaya** (`paper-edit.php`) | Stage 6 |
 | [x] IP-0.8 | Half book ka pehla half Free? — **nahi**, half book poora Pro rahega (Umer, 19 Dec 2026) | koi kaam nahi |
 | [x] IP-0.9 | 9th/10th ke Tech + Arts subjects (~37) add karne hain? — **haan** (Umer, 19 Dec 2026) | Stage 7 |
 | [x] IP-0.10 | "Paper Desk" (chat se paper, AI kharcha) chahiye? — **nahi** (Umer, 19 Dec 2026) | koi kaam nahi |
@@ -123,7 +123,18 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [ ] **IP-7.3 Chapters** — har naye subject ke chapters board syllabus se (Umer/teacher list de ya
   verify kare).
 - [ ] **IP-7.4 Sawal + ready tests** — data wala kaam (Umer ne baad mein rakha).
-- Note: schedule ke groups (WAQAX-GAP 6.2/6.3) IP-7.1 ke baad.
+- Note: schedule ke groups (subjects group-wise tick + same din wale subjects) IP-7.1 ke baad.
+
+**Baqi ideas** (19 Dec ki waqax gap list se, 22 Dec ko file hatate waqt yahan laaye — PLANNED nahi, Umer ka
+faisla; shuru se pehle dobara check karo ke ban to nahi gaya):
+- Full book MCQ test (50 / 100 MCQs, har chapter se, har dafa naya set).
+- "Board paper · apni scheme": poora pairing paper khule, MCQ / short / long aur choice badlo.
+- Tarjuma-tul-Quran / Pak Studies: chapter-wise do sets.
+- Category-level "Complete file" (saare tests ek file) + category page par "syllabus of all tests".
+- Paper screen par zoom − / + aur page count.
+- Locked feature par signup popup (faide + "Sign up free").
+- Schedule ka Word (Pro).
+- Alag Service Policy page; footer mein apne social links (YouTube / Facebook / WhatsApp channel).
 
 ---|---|---|
 | [x] IP-6.1 | Phone par neeche tab bar: Home · Classes · Apna test · Dashboard | **done 19 Dec** (automated 21/21, sw v46) — Umer confirm pending |

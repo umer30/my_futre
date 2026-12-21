@@ -71,11 +71,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Go Pro preselect 5 jaghen (19 Dec) verified** — koi bug nahi, koi code change nahi.
 - **IP-3.1 (19 Dec) done:** PRD.md "PLANNED" aur "Functional requirements" STATUS ke mutabiq
   (email verify, asal email, nav B/C/D, live hosting; Stage 2 verified phases). Sirf docs.
-- **[WAQAX-GAP.md](WAQAX-GAP.md) (19 Dec):** waqax.com se features ka farq (sirf feature/flow, copy nahi).
-  "Hum" column code + DB se verify. Sab se bara farq: data (Physics 9th 186 vs 809 sawal), subjects
-  (36 vs 73, Tech/Arts groups), quarter/half/full tests ki ginti, board format (paper edit mode 20 Dec ko ban gaya).
-  Kis gap par kaam ho — faisla Umer ka (abhi koi kaam shuru nahi).
-- **WAQAX-GAP 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
+- **Waqax gap list (19 Dec):** waqax.com se features ka farq dekha tha (sirf feature/flow, copy nahi). Reference
+  files `WAQAX-GAP.md` / `WAQAX-FLOW.md` 22 Dec ko Umer ke kehne par hata di (list purani ho chuki thi); baqi khule
+  ideas IMPLEMENTATION-PLAN Stage 7 ke neeche "Baqi ideas" mein.
+- **waqax gap 1.7, 2.11, 4.4, 5.3 (19 Dec) done** — tafseel neeche "Gap chhote kaam" section. sw v45. Koi SQL nahi.
 - **IP-6.1 phone tab bar (19 Dec) done** — tafseel neeche "Phone tab bar" section. sw v46. Koi SQL nahi.
 - **IP-6.2 bina refresh baqi pages (19 Dec) done** — tafseel neeche "Bina refresh baqi pages" section. sw v47. Koi SQL nahi.
 - **IP-6.3 skeleton loading (19 Dec) done** — tafseel neeche "Skeleton loading" section. sw v48. Koi SQL nahi.
@@ -88,7 +87,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **IP-6.10 offline pichle public pages (19 Dec) done** — tafseel neeche "Offline pages" section. sw v57. Koi SQL nahi.
 - **IP-6.11 Lighthouse mobile 90+ (20 Dec) done** — tafseel neeche "Lighthouse" section. sw v59. Koi SQL nahi.
 - **IP-3.3 naam PaperSetter.pk (20 Dec) done** — tafseel neeche "Naam PaperSetter.pk" section. sw v60. Koi SQL nahi.
-- **Paper edit mode (WAQAX-GAP 4.7, 20 Dec) done** — tafseel neeche "Paper edit mode" section. sw v61. Koi SQL nahi.
+- **Paper edit mode (waqax gap 4.7, 20 Dec) done** — tafseel neeche "Paper edit mode" section. sw v61. Koi SQL nahi.
 - **Smart Syllabus 2027 + 10th official pairing schemes (20 Dec) done** — tafseel neeche "Smart Syllabus 2027" section.
   sw v62. **SQL: `database/update-smart-syllabus-2027.sql`** (local DB mein import ho chuki, 2 dafa, idempotent).
 - **Class 9 Computer naye book ke 9 units + Smart Syllabus/pairing 2027 (20 Dec) done** — tafseel neeche
@@ -184,6 +183,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
   **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
   1st Year 9, 2nd Year 8 = **56**. `sw.js` **v86**. Tafseel neeche.
+- **22 Dec — `WAQAX-GAP.md` + `WAQAX-FLOW.md` hata di** (Umer: zaroorat nahi). Bade pending kaam pehle se Stage 7 mein;
+  chhote khule ideas IMPLEMENTATION-PLAN "Baqi ideas" mein. Code mein sirf comments badle. `sw.js` **v88**. Koi SQL nahi.
 - **22 Dec — Passing Tips 2027 (`PASSING-TIPS-MODULE.md` ke mutabiq) — pending Umer test.** `passing-tips.php`
   (class → subjects → har subject ke 3 plan Weak / Average / Topper) + `passing-tips-pdf.php` (A4 sheet, sirf Pro).
   **SQL (isi tarteeb se): `database/update-passing-tips.sql` phir `database/update-passing-tips-seed.sql`.**
@@ -581,7 +582,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Admin > Support se jawab do — panel mein ~5 sec mein aana chahiye; phone par neeche kheench kar band karo.
 
 ## Waqax jaisa page transition + tab bar band (20 Dec 2026)
-- waqax.com live naapa (WAQAX-FLOW.md section 0): koi slide / View Transition nahi; naya content foran,
+- waqax.com live naapa: koi slide / View Transition nahi; naya content foran,
   scroll top, sirf `<main>` 0.55 → 1 opacity + 6px upar, 0.22s ease; header/patti nahi hilte.
   Purana hamara: daayen/baayen slide + View Transition jo header ke upar se neeche phisalti dikhti thi.
 - `assets/js/nav.js`: View Transition branch hata kar `apply()` + `main.ts-enter` (har dafa restart,
@@ -589,8 +590,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Waqax mobile par **neeche tab bar nahi** — `.tabbar,.tabbar-spacer{display:none!important}` (style.css
   aakhir; wapas chahiye to woh block hatao). `sw.js` **v64** (v63 smart/paper-edit commit mein lag chuka tha).
   **Koi SQL nahi.**
-- Naya doc **WAQAX-FLOW.md**: waqax ka page-by-page flow (home → dashboard → class → subjects → subject →
-  test list → paper → create test → schedule → popups → signup/login → plans → support → policies).
+- waqax ka page-by-page flow ek reference doc mein likha tha (22 Dec ko hata diya).
 - **Live test Umer ke XAMPP par** (Ctrl+F5): desktop + phone par page badlo — content foran, halka fade,
   header bilkul na hile; phone par neeche tab bar na ho.
 - **Follow-up fix (20 Dec):** tab bar hatne ke baad phone par support button, install banner aur toasts
@@ -827,7 +827,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   karni hai) → Ctrl+F5 → Syllabus > Class 10 English/Physics; Make Test > Class 10 English > "Smart Syllabus 2027" >
   Generate; Ready Tests > English full book > switch; Pairing Scheme > Class 10 Physics.
 
-## Paper edit mode (WAQAX-GAP 4.7) — verified 20 Dec (automated 50/50: free, Pro, 2 guests, 1280 + 390 touch, dark, print, Word)
+## Paper edit mode (waqax gap 4.7) — verified 20 Dec (automated 50/50: free, Pro, 2 guests, 1280 + 390 touch, dark, print, Word)
 - Naya page **`paper-edit.php?code=`** + `assets/js/paper-edit.js`. Ready test, apna test (make-test), MCQ bank ke
   paper ke upar patti "Koi sawal badalna hai? ✎ Paper edit karo"; dashboard par har paper ka "Kholo / edit".
 - Paper par kisi sawal par tap/click (keyboard: Tab + Enter) → popup (phone par bottom sheet, swipe/Back se band):
@@ -1074,7 +1074,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   par haan, dark mein active `#3B9CFF` baqi muted, 0 JS errors. Asal phone par check (IP-6.12) baqi.
 - **Umer ke steps:** phone (ya Chrome DevTools 390px) par Ctrl+F5 → neeche 4 tabs, har tab dabao.
 
-## Gap chhote kaam (WAQAX-GAP 1.7, 2.11, 4.4, 5.3) — verified 19 Dec (automated 22/22 + print + screenshots)
+## Gap chhote kaam (waqax gap 1.7, 2.11, 4.4, 5.3) — verified 19 Dec (automated 22/22 + print + screenshots)
 - **1.7 Subject card test types** (`class.php`): har card par sirf maujood ready test categories +
   MCQ bank ("Chapter · 2 chapters · Quarter · Half · Full book · MCQ bank"). CSS `.subject-types`.
 - **2.11 Pairing link** (`subject.php`): tabs mein "Pairing Scheme" aur side panel mein "Pairing
@@ -2002,7 +2002,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 2. Asal email bhejna (IP-5.1) — forgot-password code hai, email sirf live par (`mail_from`).
 3. Mobile app jaisa experience (Stage 6, IP-6.1 se 6.12) — Umer ne 19 Dec ko haan kaha; IP-6.1 aur
    IP-6.2 se IP-6.11 ban gaye, IP-6.12 (asli phone test, Umer) baqi.
-   (Paper edit mode 20 Dec ko ban gaya — WAQAX-GAP 4.7.)
+   (Paper edit mode 20 Dec ko ban gaya — waqax gap 4.7.)
 5. 9th/10th Tech + Arts subjects + groups (Stage 7, IP-0.9 haan 19 Dec) — abhi bana nahi.
 4. Live hosting (IP-0.5 → Stage 4) — Turnstile ka code ban chuka, sirf keys (IP-4.7).
 (PRD.md "PLANNED" isi list ke mutabiq — 19 Dec IP-3.1.)
