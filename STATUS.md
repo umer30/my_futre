@@ -145,7 +145,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   abhi **PLANNED**.
 - **Test Papers — Phase 3 (doosra hissa): Tarjuma-tul-Quran 9th (21 Dec) — pending Umer test.** 30 papers (18 surah-wise
   30 marks, 9 do-surah combined 30 marks, 2 half + 1 full 50 marks). **SQL: `database/update-test-papers-9-tarjama.sql`**
-  (Phase 1 ki table file ke baad) — local import 2 dafa, idempotent. `sw.js` **v80** (CSS). Islamiat, Maths 9th aur 10th
+  (Phase 1 ki table file ke baad) — local import 2 dafa, idempotent. `sw.js` **v81** (CSS; Boards commit bhi v80 par tha). Islamiat, Maths 9th aur 10th
   abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
