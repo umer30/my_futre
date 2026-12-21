@@ -147,9 +147,18 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   30 marks, 9 do-surah combined 30 marks, 2 half + 1 full 50 marks). **SQL: `database/update-test-papers-9-tarjama.sql`**
   (Phase 1 ki table file ke baad) — local import 2 dafa, idempotent. `sw.js` **v81** (CSS; Boards commit bhi v80 par tha). Islamiat, Maths 9th aur 10th
   abhi **PLANNED**.
+- **Test Papers — Phase 3 (teesra hissa): Islamiyat 9th (21 Dec) — pending Umer test.** 13 papers (6 baab-wise + 4
+  combined 30 marks, 2 half + 1 full 100 marks). **SQL: `database/update-test-papers-9-islamiat.sql`** — local import
+  2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v81). Phase 3 mukammal; Maths 9th aur 10th abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma 9th, verified 21 Dec (Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th, verified 21 Dec (Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 3 Islamiyat (21 Dec):** 13 papers, poora RTL. Test 1–6 baab 1–6, Test 7 baab 1–6 mukhtalif jaiza, Test 8–10
+  do do baab (combined), Test 11 نصف اول / 12 نصف دوم / 13 مکمل کتاب (100 marks, معروضی + انشائی). PECTAA ki PDFs ghalat
+  jagah se kati hain (ek paper ka aakhri hissa agli PDF ke shuru mein) — har paper header se agle header tak joda gaya.
+  Ahadith ka koi tasdeeq shuda source nahi: tasveer se airaab samet type, `[[h|…]]` (Naskh), aur har lafz PDF text layer
+  se check (20 `[[h|…]]` tukre: ahadith + 4 asma-ul-husna MCQ options + 1 kitab ka naam; 1 lafz text layer mein ulta tha, wahi hadith test 11 mein pass). Hawale (صحیح مسلم: 817) waise hi.
+  Ayat sirf 1 (البقرۃ 2:216, hawale se). **Umer / Islamiyat teacher ahadith ek nazar check kare.**
 - **Phase 3 Tarjuma-tul-Quran (21 Dec):** 30 papers, poora RTL (Urdu paper jaisa). **Quran ki ayat / alfaaz haath se type
   nahi** — source file mein hawala `{{q 19:31}}` likha, tool ne Tanzil ka tasdeeq shuda text (alquran.cloud, "quran-simple",
   poore airaab) daala: `[[19:31|…]]` (hawala chhupa rehta hai, page par sirf ayat, Naskh font `.tp-ar`). Har `[[ ]]` ka
@@ -196,8 +205,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); Phase 3 baqi: Islamiat (images se
-  type, Umer check); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
+- **PLANNED:** Maths 9th (formula support); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 
 ## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)

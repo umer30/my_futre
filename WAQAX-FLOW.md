@@ -242,7 +242,9 @@ subject chip + series sections; har card par View · PDF · Word (waqax par sirf
 Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phase 3 (Urdu, Tarjama, Islamiat) aur 10th **PLANNED**.
 **Phase 3 Urdu (21 Dec):** Urdu 9th ke 13 papers, poora RTL paper (Urdu option labels, یا, misre do column), Word bhi RTL.
 **Phase 3 Tarjuma-tul-Quran (21 Dec):** 30 papers (surah-wise, do surah, half, full); ayat tasdeeq shuda Quran text se
-(waqax sirf PDF dikhata hai). Islamiat, Maths 9th aur 10th **PLANNED**.
+(waqax sirf PDF dikhata hai).
+**Phase 3 Islamiyat (21 Dec):** 13 papers (baab-wise, combined, half, full 100 marks), ahadith Naskh mein.
+Maths 9th aur 10th **PLANNED**.
 
 ## 23. E-Sheet builder
 

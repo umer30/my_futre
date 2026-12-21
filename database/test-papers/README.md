@@ -66,3 +66,5 @@ Ayat kabhi haath se type nahi: `{{q 19:31}}` (poori ayat), `{{q 19:36 w7-9}}` (a
 hawale se harf ba harf mile. Page par sirf text dikhta hai (Naskh, `.tp-ar`), Word mein saada. `[[|lafz]]` = lughat ka
 1–3 alfaaz wala lafz jo usi shakal mein ayat mein nahi (PDF jaisa, haath se — check karwao). `[[…]]` MCQ / heading
 line mein bhi chal jata hai (andar ka `|` split nahi hota).
+Ahadith / dua (Quran ke ilawa Arabic): `[[h|…]]` — tasveer se airaab samet type (tasdeeq shuda source nahi), hawala
+`(صحیح مسلم: 817)` saada text mein. Inhein PDF text layer se check karo aur teacher se check karwao.
