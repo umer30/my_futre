@@ -66,6 +66,7 @@ function test_paper_medium(array $paper, ?string $want): string {
  *  =u text               pichli line (heading / MCQ stem / item / paragraph) ka Urdu tarjuma
  *  =o a | b | c | d      pichle MCQ ke options ka Urdu tarjuma
  *  __word__              underline (MCQ ya kisi bhi line mein)
+ *  [[19:31 w7|text]]     Quran ki ayat / lafz (tasdeeq shuda text, hawala sirf source ke liye; [[|lafz]] = bina hawala)
  */
 function test_paper_parse(string $body): array {
     $blocks = [];
@@ -77,6 +78,8 @@ function test_paper_parse(string $body): array {
     foreach (preg_split('/\R/u', $body) ?: [] as $line) {
         $line = rtrim($line);
         if (trim($line) === '') continue;
+        // [[ref|text]] ke andar wala | split na kare (MCQ / heading / words list)
+        if (str_contains($line, '[[')) $line = preg_replace_callback('/\[\[[^\]]*\]\]/u', static fn($m) => str_replace('|', "\x1F", $m[0]), $line) ?? $line;
         if (str_starts_with($line, '=u ') || str_starts_with($line, '=o ')) {
             $val = trim(substr($line, 3));
             $isOpts = $line[1] === 'o';
@@ -127,7 +130,9 @@ function test_paper_parse(string $body): array {
 
 /** Escape + __underline__. */
 function tp_inline(string $s): string {
-    return preg_replace('/__([^_][^_]*?)__/u', '<u>$1</u>', e($s)) ?? e($s);
+    $h = preg_replace('/__([^_][^_]*?)__/u', '<u>$1</u>', e($s)) ?? e($s);
+    // [[19:31 w7|ayat]] = Quran ka tasdeeq shuda text (hawala sirf source file ke liye, dikhta nahi)
+    return preg_replace('/\[\[[^|\x1F\]]*[|\x1F]([^\]]+)\]\]/u', '<span class="tp-ar" lang="ar" dir="rtl">$1</span>', $h) ?? $h;
 }
 
 /** Medium ke hisaab se English / Urdu / dono (HTML). $block = true par Urdu alag line mein. */
@@ -259,7 +264,7 @@ function test_paper_short_title(array $paper): string {
 function test_paper_docx(array $paper, ?array $user, string $medium = 'english'): ?string {
     require_once __DIR__ . '/docx.php';
     $blocks = test_paper_parse((string)$paper['body']);
-    $plain = static fn(string $s): string => preg_replace('/__([^_][^_]*?)__/u', '$1', $s) ?? $s;
+    $plain = static fn(string $s): string => preg_replace(['/__([^_][^_]*?)__/u', '/\[\[[^|\x1F\]]*[|\x1F]([^\]]+)\]\]/u'], '$1', $s) ?? $s;
     $roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
     $showEn = $medium !== 'urdu';
     $showUr = $medium !== 'english';

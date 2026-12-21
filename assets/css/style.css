@@ -2375,3 +2375,5 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
 /* Urdu (RTL) test paper: shair ke misre do column mein (jaise PDF), italic nahi */
 .tp-rtl .tp-verse{font-style:normal;padding-inline-start:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;text-align:center}
 .tp-rtl .tp-or{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif}
+/* Quran ki ayat / alfaaz ([[ ]]): Naskh font, Nastaliq nahi */
+.tp-ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Arabic Typesetting","Segoe UI","Times New Roman",serif;font-size:1.4em;line-height:2;direction:rtl;unicode-bidi:isolate;font-style:normal}

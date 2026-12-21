@@ -294,6 +294,9 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
 38. `database/update-test-papers-9-urdu.sql` — Phase 3: Urdu 9th ke 13 papers (Test 1–10 chapter 40/45 marks, 11–12
     half, 13 full, 75 marks), `direction = 'rtl'`, `body` poora Urdu (koi `=u` / `=o` nahi). 35 ke baad. Koi naya column
     nahi. Idempotent (`(subject_id, slug)` par update).
+39. `database/update-test-papers-9-tarjama.sql` — Phase 3: Tarjuma-tul-Quran 9th ke 30 papers (18 chapter + 9 combined
+    30 marks, 2 half + 1 full 50 marks), `direction = 'rtl'`. Quran ki ayat `body` mein `[[19:31|…]]` (tasdeeq shuda
+    text + hawala). 35 ke baad. Koi naya column nahi. Idempotent.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

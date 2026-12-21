@@ -59,3 +59,10 @@ Maths abhi nahi (fractions / roots / powers PDF se toot jate hain).
 number ke baad ۔, `OR` ki jagah یا, `~` misre do column mein (ek shair = do lagataar `~` lines), `a-` hisse (الف)/(ب).
 Heading: `## سوال نمبر 1: | text | 5`; marks khali chhod sakte ho (`| text |`) agar PDF par chhape na hon.
 Urdu 9th PDFs ka text layer toota hua hai — page images se type karo, ﷺ / ؒ poore likho.
+
+## Quran ki ayat (Tarjuma-tul-Quran)
+Ayat kabhi haath se type nahi: `{{q 19:31}}` (poori ayat), `{{q 19:36 w7-9}}` (alfaaz 7–9) likho, phir Quran tool
+(Tanzil "quran-simple" text) inhein `[[19:36 w7-9|هَٰذَا صِرَاطٌ مُسْتَقِيمٌ]]` bana deta hai aur check karta hai ke text
+hawale se harf ba harf mile. Page par sirf text dikhta hai (Naskh, `.tp-ar`), Word mein saada. `[[|lafz]]` = lughat ka
+1–3 alfaaz wala lafz jo usi shakal mein ayat mein nahi (PDF jaisa, haath se — check karwao). `[[…]]` MCQ / heading
+line mein bhi chal jata hai (andar ka `|` split nahi hota).
