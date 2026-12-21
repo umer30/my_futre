@@ -197,11 +197,13 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Share:** native share (phone), WhatsApp, Facebook, link copy.
 - **Apni PDF (22 Dec raat):** `smart-syllabus-pdf.php?class=…[&subject=…]` — poori class (saare subjects, Compulsory →
   Science → … tarteeb) ya ek subject ki A4 sheet, browser "Save as PDF" (Pairing Scheme jaisa colour / B&W popup,
-  `&dl=1` par popup khud khulta hai). **Free:** PaperSetter.pk header + watermark. **Pro** (us class ki subscription,
-  institute ya admin): upar institute ka naam, logo, address, koi mark nahi. Class page par "Complete 9th Class Smart
+  `&dl=1` par popup khud khulta hai). **Download sirf Pro** (us class ki subscription, institute ya admin — Umer ka
+  faisla 22 Dec): upar school / institute ka naam, logo, address, koi mark nahi. **Free / guest:** sirf online preview
+  (PaperSetter.pk mark), card aur page ka Download button = Go Pro, Ctrl+P / Save as PDF par sheet ki jagah "Pro par
+  milti hai" page (`.ss-sheet-locked`, `.ss-print-lock`). Class page par "Complete 9th Class Smart
   Syllabus 2027 — saare N subjects · ek PDF" card, subject page par subject ka card; admin wali official PECTAA PDFs
   ab "Official PECTAA notification" naam se alag card. Page dekhna free hi hai (SEO + students). Check: 9th class PDF
-  8 pages (free + Pro), Pro par naam dikha + watermark nahi, 390px overflow nahi, ghalat slug 404. `sw.js` **v84**.
+  8 pages (free + Pro), Pro par naam dikha + watermark nahi, 390px overflow nahi, ghalat slug 404; guest + free par Download = Go Pro aur print mein sheet nahi, Pro par popup + sheet. `sw.js` **v85**.
 - **Tarjuma-tul-Quran / Ethics:** PECTAA ne ALP jaari nahi kiya — row na ho to bhi "Poora syllabus exam mein".
 - **Links:** header (More menu + account menu), footer, home "Paper ke saath aur kya milta hai", dashboard tile,
   admin sidebar Papers > Smart Syllabus. `nav.js` NAV/PREFETCH list + header offline list mein shamil.

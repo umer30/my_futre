@@ -2510,3 +2510,10 @@ html[data-theme="dark"] .ss-make{background:var(--card);border-color:#1E3A5F}
   .ss-sheet .ss-sheet-table{break-inside:auto}
   .ss-sheet .pairing-watermark{position:fixed}
 }
+/* Free: Smart Syllabus PDF sirf preview — print / Save as PDF par sheet nahi, sirf "Pro chahiye" */
+.ss-print-lock{display:none}
+@media print{
+  .ss-sheet-locked{display:none!important}
+  .ss-print-lock{display:block;text-align:center;padding:60mm 10mm;font-size:18px;color:#0B1F3A}
+  .ss-print-lock b{display:block;font-size:30px;margin-bottom:10px}
+}

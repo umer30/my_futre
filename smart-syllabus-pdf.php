@@ -2,8 +2,8 @@
 // Smart Syllabus 2027 — printable A4 sheet (browser "Save as PDF").
 //   smart-syllabus-pdf.php?class=9th-class                  -> poori class, saare subjects
 //   smart-syllabus-pdf.php?class=9th-class&subject=physics  -> ek subject
-// Free = PaperSetter.pk mark (watermark); Pro (us class ki subscription / institute / admin) = institute ka naam,
-// logo aur address, koi mark nahi. Data: smart_syllabus table (PECTAA notifications, hamare alfaaz).
+// Download / print sirf Pro (us class ki subscription / institute / admin): upar school / institute ka naam, logo
+// aur address. Free = sirf online preview (PaperSetter.pk mark), print par "Pro chahiye" page, Download = Go Pro. Data: smart_syllabus table (PECTAA notifications, hamare alfaaz).
 require_once __DIR__ . '/includes/smart-syllabus.php';
 $base = '';
 $pdo = db(); $user = current_user();
@@ -64,11 +64,14 @@ include __DIR__ . '/includes/header.php';
   <?php if ($isPro): ?>
   <span><b>Pro:</b> PDF par <?= e($instName) ?> ka naam<?= !empty($user['logo_path']) ? ' aur logo' : '' ?>, koi site mark nahi.<?= empty($user['logo_path']) ? ' <a href="dashboard.php#acc-branding" data-acc-tab="branding">Logo lagao</a>' : '' ?></span>
   <?php else: ?>
-  <span><b>Free:</b> PDF par PaperSetter.pk ka mark aata hai. <a href="<?= e(go_pro_url((int)$class['id'])) ?>"><b>Go Pro</b></a> — upar aapke institute ka naam, logo aur address.</span>
+  <span><b>Preview:</b> PDF download sirf Pro par — upar aapke school / institute ka naam, logo aur address. <a href="<?= e(go_pro_url((int)$class['id'])) ?>"><b>Go Pro</b></a></span>
   <?php endif; ?>
 </div>
 
-<div class="paper pairing-paper pv-sheet ss-sheet" id="ss-sheet">
+<?php if (!$isPro): ?>
+<div class="ss-print-lock" aria-hidden="true"><b>PaperSetter.pk</b><p>Smart Syllabus PDF sirf Pro par download / print hoti hai — aapke school ke naam aur logo ke saath.</p></div>
+<?php endif; ?>
+<div class="paper pairing-paper pv-sheet ss-sheet<?= $isPro ? '' : ' ss-sheet-locked' ?>" id="ss-sheet">
   <?php if (!$isPro): ?><div class="pairing-watermark" aria-hidden="true">PaperSetter.pk</div><?php endif; ?>
   <div class="pairing-sheet-head">
     <?php if ($isPro && !empty($user['logo_path'])): ?>
@@ -127,8 +130,13 @@ include __DIR__ . '/includes/header.php';
 
 <div class="pv-bottom no-print">
   <a class="btn ghost" href="<?= e($backUrl) ?>">&lsaquo; Back</a>
+  <?php if ($isPro): ?>
   <button class="btn red" type="button" id="pairing-download-open">Download PDF</button>
+  <?php else: ?>
+  <a class="btn red" href="<?= e(go_pro_url((int)$class['id'])) ?>">&#128274; Download PDF — Go Pro</a>
+  <?php endif; ?>
 </div>
+<?php if ($isPro): ?>
 <div class="pairing-dl-backdrop no-print" id="pairing-dl-modal" hidden>
   <div class="pairing-dl-modal" role="dialog" aria-modal="true" aria-labelledby="pairing-dl-title">
     <button class="pairing-dl-close" type="button" id="pairing-dl-close" aria-label="Band karo">&times;</button>
@@ -147,6 +155,7 @@ include __DIR__ . '/includes/header.php';
     </div>
   </div>
 </div>
+<?php endif; ?>
 <script src="assets/js/print-flow.js"></script>
 <script>
 (function () {

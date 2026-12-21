@@ -109,14 +109,16 @@ function ss_pdf_card(array $file, string $heading, string $shareUrl, string $sha
 function ss_make_card(string $heading, string $meta, string $pdfUrl, bool $isPro, string $shareUrl, string $shareText, int $classId): string {
     $note = $isPro
         ? 'PDF ke upar aapke institute ka naam aur logo aayega.'
-        : 'Free PDF par PaperSetter.pk ka mark aata hai. <a href="' . e(go_pro_url($classId)) . '"><b>Go Pro</b></a> — upar aapke institute ka naam aur logo.';
+        : 'PDF download sirf Pro par — upar aapke school / institute ka naam aur logo ke saath. Online dekhna free hai.';
     return '<section class="ss-pdf ss-make">'
         . '<div class="ss-pdf-head"><span class="ss-pdf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg></span>'
         . '<div><h2>' . e($heading) . '</h2><p>' . e($meta) . '</p></div>'
         . ($isPro ? '<span class="badge pro ss-make-tag">Pro: aapka logo</span>' : '') . '</div>'
         . '<p class="ss-make-note">' . $note . '</p>'
         . '<div class="ss-pdf-actions">'
-        . '<a class="btn red" href="' . e($pdfUrl . '&dl=1') . '">Download PDF</a>'
+        . ($isPro
+            ? '<a class="btn red" href="' . e($pdfUrl . '&dl=1') . '">Download PDF</a>'
+            : '<a class="btn red" href="' . e(go_pro_url($classId)) . '">&#128274; Download PDF — Go Pro</a>')
         . '<a class="btn ghost" href="' . e($pdfUrl) . '">View Online</a>'
         . '</div>'
         . ss_share_html($shareUrl, $shareText)
