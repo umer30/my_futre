@@ -1,0 +1,53 @@
+@series chapter
+@sort 14
+@title Test 14 — Chapters 7, 8
+@syllabus Chapters 7, 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The allele that shows its effect and masks the other is called: | Co-dominant | Incomplete | Recessive | Dominant
+=u وہ ایلیل جو اپنا اثر دکھاتا ہے اور دوسرے کو چھپا لیتا ہے، کیا کہلاتا ہے؟
+=o کو-ڈومیننٹ | نامکمل | ریسیسو | ڈومیننٹ
+? Antibiotics like penicillin are produced through the fermentation of specific: | Yeasts | Molds | Viruses | Plant starches
+=u پینسلین جیسی اینٹی بائیوٹکس خاص طور پر کس چیز کی فرمنٹیشن سے تیار کی جاتی ہیں؟
+=o ییسٹس | مولڈز | وائرسز | پودوں کی سٹارچ
+? Which genotype is heterozygous for a gene with alleles T and t? | Tt | TT | tt | T
+=u T اور t ایلیلز والے جین کا ہیٹروزائیگس جینوٹائپ کون سا ہے؟
+? Which organism is commonly used in bread making to ferment sugars? | Fern | Yeast | Algae | Moss
+=u ڈبل روٹی بنانے میں شکر کی فرمنٹیشن کے لیے عام طور پر کون سا جاندار استعمال ہوتا ہے؟
+=o فرن | ییسٹ | الجی | ماس
+? Which word describes the observable characteristics of an organism? | Allele | Gamete | Phenotype | Genotype
+=u جاندار کی ظاہر ہونے والی خصوصیات کے لیے کون سی اصطلاح استعمال ہوتی ہے؟
+=o ایلیل | گیمیٹ | فینوٹائپ | جینوٹائپ
+? The process by which microorganisms break down sugars in bread dough is: | Filtration | Evaporation | Photosynthesis | Fermentation
+=u وہ عمل جس سے مائیکرو آرگنزمز ڈبل روٹی کے ڈو کی شکر کو توڑتے ہیں، کیا کہلاتا ہے؟
+=o فلٹریشن | ایواپوریشن | فوٹوسنتھیسس | فرمنٹیشن
+? How many strands make up a DNA double helix? | One | Two | Three | Four
+=u DNA کے ڈبل ہیلکس میں کتنے سٹرینڈز ہوتے ہیں؟
+=o ایک | دو | تین | چار
+? Which gas is produced by yeast during the fermentation of dough? | Carbon dioxide | Oxygen | Nitrogen | Hydrogen
+=u ڈو (dough) کی فرمنٹیشن کے دوران ییسٹ کون سی گیس پیدا کرتا ہے؟
+=o کاربن ڈائی آکسائیڈ | آکسیجن | نائٹروجن | ہائیڈروجن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Distinguish between genotype and phenotype.
+=u جینوٹائپ اور فینوٹائپ میں فرق بیان کریں۔
+- State one example of fermentation in food production and name the product made.
+=u خوراک کی تیاری میں فرمنٹیشن کی ایک مثال دیں اور بننے والی پراڈکٹ کا نام لکھیں۔
+- Define inheritance or heredity.
+=u وراثت کی تعریف کریں۔
+- What changes occur in milk as lactic acid accumulates during yoghurt production?
+=u دہی بننے کے دوران لیکٹک ایسڈ بڑھنے سے دودھ میں کیا تبدیلیاں آتی ہیں؟
+- Define a dihybrid cross.
+=u ڈائی ہائبرڈ کراس کی تعریف کریں۔
+- Define the term "bioremediation."
+=u "بائیو ریمیڈی ایشن" (Bioremediation) کی اصطلاح کی تعریف کریں۔
+- Define monohybrid cross and a dihybrid cross and give an example of each.
+=u مونو ہائبرڈ اور ڈائی ہائبرڈ کراس کی تعریف کریں۔ دونوں کی ایک ایک مثال دیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Use a Punnett square to show the offspring of a cross between Tt and Tt. State the expected genotypic ratio.
+=u Tt اور Tt کے کراس کی اولاد کو پنٹ سکوائر میں دکھائیں۔ متوقع جینوٹائپک تناسب لکھیں۔
+n- Explain with examples that food biotechnology has advanced agriculture.
+=u مثالوں کے ساتھ وضاحت کریں کہ فوڈ بائیو ٹیکنالوجی نے زراعت کو ترقی دی ہے۔

@@ -1,0 +1,118 @@
+@series half
+@sort 16
+@title Half Book Test 1 — Chapters 1–5
+@syllabus 1st Half (Chapters 1–5)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Where does most absorption of digested food take place? | Mouth | Small intestine | Oesophagus | Stomach
+=u ہضم شدہ خوراک کا زیادہ تر جذب کہاں ہوتا ہے؟
+=o منہ | چھوٹی آنت | ایسوفیگس | معدہ
+? Which gas is produced as a byproduct during cellular respiration? | Nitrogen | Hydrogen | Oxygen | Carbon dioxide
+=u سیلولر ریسپیریشن کے دوران بطور بائی پروڈکٹ کون سی گیس پیدا ہوتی ہے؟
+=o نائٹروجن | ہائیڈروجن | آکسیجن | کاربن ڈائی آکسائیڈ
+? The red protein responsible for transporting oxygen in RBCs is: | Albumin | Histamine | Haemoglobin | Fibrin
+=u ریڈ بلڈ سیلز میں آکسیجن ٹرانسپورٹ کرنے والا سرخ پروٹین کون سا ہے؟
+=o البیومن | ہسٹامین | ہیموگلوبن | فائبرن
+? What is the material filtered into the Bowman’s capsule called? | Urine | Blood plasma | Glomerular filtrate | Renal fluid
+=u بومین کیپسول میں فلٹر ہو کر آنے والے مواد کو کیا کہتے ہیں؟
+=o پیشاب | بلڈ پلازما | گلومیرولر فلٹریٹ | رینل فلوئیڈ
+? The two major components of the nervous system are the CNS and the: | Sympathetic NS | Autonomic NS | Somatic | Peripheral NS
+=u نروس سسٹم کے دو بڑے حصے سنٹرل نروس سسٹم اور ____ ہیں۔
+=o سمپیتھیٹک نروس سسٹم | آٹونومک نروس سسٹم | سومیٹک نروس سسٹم | پیریفرل نروس سسٹم
+? The function of mucus in the stomach is to: | Absorb water | Produce acid | Digest starch | Protect the stomach wall
+=u معدے میں میوکس (mucus) کا کام کیا ہے؟
+=o پانی جذب کرنا | تیزاب پیدا کرنا | سٹارچ ہضم کرنا | معدے کی دیوار کی حفاظت کرنا
+? Which airway divides into the right and left bronchi? | Pharynx | Oesophagus | Trachea | Larynx
+=u کون سی ہوا کی نالی دائیں اور بائیں برونکائی میں تقسیم ہوتی ہے؟
+=o فیرنکس | ایسوفیگس | ٹریکیا | لیرنکس
+? What do coronary arteries supply blood to? | Brain | Lungs | Heart muscle | Liver
+=u کورونری آرٹریز کس کو خون فراہم کرتی ہیں؟
+=o دماغ | پھیپھڑے | دل کے مسلز | جگر
+? Where does filtration of blood begin in a nephron? | Urinary bladder | Glomerulus | Collecting duct | Ureter
+=u نیفرون میں خون کی فلٹریشن کہاں شروع ہوتی ہے؟
+=o یورینری بلیڈر | گلومیرولس | کلیکٹنگ ڈکٹ | یوریٹر
+? Which part of a neuron carries impulses away from its cell body? | Nucleus | Cell body | Axon | Dendrite
+=u نیورون کا کون سا حصہ امپلسز کو اس کی سیل باڈی سے دور لے جاتا ہے؟
+=o نیوکلیئس | سیل باڈی | ایکسون | ڈینڈرائٹ
+? What protects the stomach lining from its acidic contents? | Bile | Saliva | Blood plasma | Mucus
+=u معدے کی اندرونی تہہ کو اس کے ایسڈک مواد سے کون بچاتا ہے؟
+=o بائل | سلائیوا | بلڈ پلازما | میوکس
+? The movement of air into and out of the lungs is called: | Respiration | Breathing | Oxidation | Circulation
+=u پھیپھڑوں میں ہوا کے اندر اور باہر جانے کا عمل کیا کہلاتا ہے؟
+=o ریسپیریشن | تنفس | آکسیڈیشن | سرکولیشن
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- State one function each of bile and pancreatic juice in digestion.
+=u ہاضمے میں بائل اور پینکریاٹک جوس کا ایک ایک کام بیان کریں۔
+- Give two features of alveoli that help gas exchange.
+=u ایلوولائی کی دو خصوصیات لکھیں جو گیسوں کے تبادلے میں مدد دیتی ہیں۔
+- Differentiate between the tricuspid valve and the bicuspid valve.
+=u ٹرائی کسپڈ والو اور بائی کسپڈ والو کے درمیان فرق واضح کریں۔
+- Differentiate between the renal corpuscle and the renal tubule.
+=u رینل کارپسل اور رینل ٹیوبول کے درمیان فرق کریں۔
+- What is the difference in the location of white matter and grey matter in the spinal cord?
+=u سپائنل کارڈ میں وائٹ میٹر اور گرے میٹر کے مقام میں کیا فرق ہے؟
+- Name the three accessory organs of the digestive system.
+=u ڈائجسٹو سسٹم کے تین ایکسیسری آرگنز کے نام لکھیں۔
+- Explain how a thin alveolar wall helps gas exchange.
+=u وضاحت کریں کہ ایلوولس کی پتلی دیوار گیسوں کے تبادلے میں کیسے مدد دیتی ہے۔
+- How do valves in the heart help maintain one-way blood flow?
+=u دل کے والوز خون کے ایک ہی سمت میں بہاؤ کو کیسے برقرار رکھتے ہیں؟
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Distinguish between a ureter and the urethra by function.
+=u یوریٹر اور یوریتھرا میں کام کی بنیاد پر فرق بیان کریں۔
+- Give one example of a reflex action and explain why it is useful.
+=u ریفلیکس ایکشن کی ایک مثال دیں اور وضاحت کریں کہ یہ کیوں مفید ہے۔
+- What is the function of saliva in the mouth?
+=u منہ میں سلائیوا کا کیا کام ہے؟
+- Name the three lobes of the right lung.
+=u دائیں پھیپھڑے کے تین لوبز کے نام بتائیں۔
+- What are capillaries composed of?
+=u کیپلریز کس چیز سے بنی ہوتی ہیں؟
+- Name the three steps of kidney functioning.
+=u گردے کے کام کرنے کے تین مراحل کے نام لکھیں۔
+- Differentiate between Cerebrum and Cerebellum.
+=u سیریبرم اور سیریبلم کے درمیان فرق کریں۔
+- How do villi help the small intestine absorb digested food?
+=u وِلائی چھوٹی آنت میں ہضم شدہ خوراک کے جذب میں کیسے مدد دیتی ہیں؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- State what happens to the diaphragm and chest volume during exhalation.
+=u ایکسہیلیشن کے دوران ڈایافرام اور سینے کے حجم میں کیا تبدیلی آتی ہے؟
+- Where are red blood cells formed in adults, and where are they destroyed?
+=u بالغ انسانوں میں ریڈ بلڈ سیلز کہاں بنتے ہیں اور کہاں تباہ ہوتے ہیں؟
+- What is the significance of the glomerulus being a network of capillaries?
+=u گلومیرولس کے کیپلریز کا ایک جال ہونے کی کیا اہمیت ہے؟
+- What are dendrites and what is their function?
+=u ڈینڈرائٹس کیا ہیں اور ان کا کام کیا ہے؟
+- What is the length of the Oesophagus and the Small Intestine?
+=u ایسوفیگس اور چھوٹی آنت کی لمبائی کتنی ہے؟
+- Define the process of Inhalation (inspiration).
+=u انسپائریشن کے عمل کی تعریف کریں۔
+- State one function each of red blood cells and platelets.
+=u ریڈ بلڈ سیلز اور پلیٹ لیٹس کا ایک ایک کام بیان کریں۔
+- Name the blood vessel that brings blood to the kidney and the blood vessel that takes it away.
+=u گردے میں خون لانے والی اور گردے سے خون لے جانے والی بلڈ ویسلز کے نام لکھیں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  |
+a- Describe the roles of the stomach and small intestine in digestion and absorption.
+=u ہاضمے اور جذب میں معدے اور چھوٹی آنت کے کردار بیان کریں۔
+a- Explain inhalation and exhalation in terms of movement of the diaphragm and changes in chest volume and pressure.
+=u ڈایافرام کی حرکت اور سینے کے حجم اور پریشر میں تبدیلی کی بنیاد پر انسپائریشن اور ایکسہیلیشن کی وضاحت کریں۔
+## Q.6 |  |
+a- Compare the structure and function of an artery, a vein and a capillary.
+=u آرٹری، وین اور کیپلری کی ساخت اور افعال کا موازنہ کریں۔
+a- Write a note on the structure of kidney.
+=u گردے کی ساخت پر نوٹ لکھیں۔
+## Q.7 |  |
+a- Trace the path of a nerve impulse in a reflex arc from receptor to effector.
+=u ریسیپٹر سے ایفیکٹر تک ریفلیکس آرک میں نرو امپلس کا راستہ بیان کریں۔
+a- Explain the structure and functions of stomach.
+=u معدہ کی ساخت اور افعال کی وضاحت کریں۔

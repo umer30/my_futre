@@ -1,0 +1,54 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 10
+@syllabus Chapter 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The survival and reproduction of individuals with advantageous traits is called: | Mutations | Gene flow | Natural selection | Asexual reproduction
+=u فائدہ مند خصوصیات والے جانداروں کا زندہ رہنا اور افزائش نسل کرنا کیا کہلاتا ہے؟
+=o میوٹیشنز | جینیاتی بہاؤ | نیچرل سلیکشن | اے سیکشوئل ری پروڈکشن
+? Preserved remains or traces of past organisms are called: | Fossils | Alleles | Gametes | Enzymes
+=u قدیم جانداروں کے محفوظ شدہ باقیات یا نشانات کیا کہلاتے ہیں؟
+=o فوسلز | ایلیلز | گیمیٹس | اینزائمز
+? In the context of natural selection, what does the term "Fittest" mean? | The strongest individual | The fastest individual | The best suited to the environment | The largest individual
+=u نیچرل سلیکشن کے تناظر میں، "فٹیسٹ" (Fittest) کا کیا مطلب ہے؟
+=o سب سے طاقتور جاندار | سب سے تیز رفتار جاندار | ماحول کے لیے سب سے موزوں جاندار | سب سے بڑا جاندار
+? Which process changes genetic material and can produce new variation? | Circulation | Mutation | Digestion | Excretion
+=u کون سا عمل جینیاتی میٹیریل کو بدل کر نئی ویری ایشن پیدا کر سکتا ہے؟
+=o سرکولیشن | میوٹیشن | ڈائجیشن | اخراج
+? A permanent change in the DNA of an organism that can pass on to the offspring is known as: | Migration | Mutation | Gene flow | Meiosis
+=u کسی جاندار کے ڈی این اے (DNA) میں ایسی مستقل تبدیلی جو اس کی اولاد میں منتقل ہو سکتی ہے، کیا کہلاتی ہے؟
+=o مائیگریشن | میوٹیشن | جینیاتی بہاؤ | میوسس
+? During sexual reproduction, the fusion of an egg and a sperm is: | Pre-determined | Random | Identical | Controlled by environment
+=u سیکشوئل ری پروڈکشن کے دوران، ایگ سیل (egg cell) اور سپرم کا ملاپ (فیوژن) کیسا ہوتا ہے؟
+=o پہلے سے طے شدہ | بے ترتیب | بالکل یکساں | ماحول کے زیر کنٹرول
+? The study involving similarities and differences in the structures of different organisms is called: | Fossil Record | Selective Breeding | Comparative Anatomy | Natural Selection
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o فوسلز کا ریکارڈ | سلیکٹو بریڈنگ | موازناتی اناٹومی | قدرتی چناؤ
+? Which of the following is an example of a vestigial structure in humans? | Heart | Appendix | Lungs | Eyes
+=u مندرجہ ذیل میں سے کون سا انسانوں میں ویسٹیجیئل ساخت کی ایک مثال ہے؟
+=o دل | اپینڈکس | پھیپھڑے | آنکھیں
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define a fossil and explain how fossils provide evidence of evolution.
+=u فوسل کی تعریف کریں اور وضاحت کریں کہ فوسلز ایوولوشن کا ثبوت کیسے دیتے ہیں۔
+- What is a mutation, and how can it contribute to variation?
+=u میوٹیشن کیا ہے اور یہ ویری ایشن میں کیسے اضافہ کر سکتی ہے؟
+- Explain why individuals of the same species may differ in their characteristics.
+=u وضاحت کریں کہ ایک ہی سپیشیز کے افراد کی خصوصیات میں فرق کیوں ہو سکتا ہے۔
+- Define gene flow (Migration).
+=u جینیاتی بہاؤ (مائیگریشن) کی تعریف کریں۔
+- What does Palaeontology study?
+=u پیلیئنٹولوجی میں کس چیز کا مطالعہ کیا جاتا ہے؟
+- Name two vestigial structures found in humans.
+=u انسانوں میں پائی جانے والی دو ویسٹیجیئل ساختوں کے نام بتائیں۔
+- Differentiate between Natural Selection (as a general concept) and Selective Breeding.
+=u قدرتی چناؤ (ایک عمومی تصور کے طور پر) اور سلیکٹو بریڈنگ کے درمیان فرق واضح کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the sources of variation.
+=u تغیرات (variation) کے ذرائع بیان کریں۔
+n- What are vestigial structures? Explain how they provide evidence of evolution.
+=u ویسٹیجیئل ساختیں (vestigial structures) کیا ہیں؟ وضاحت کریں کہ وہ کس طرح ارتقا کا ثبوت فراہم کرتی ہیں۔

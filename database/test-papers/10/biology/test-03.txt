@@ -1,0 +1,54 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which type of blood cells are colourless and have irregular shapes? | Erythrocytes | Thrombocytes | Leukocytes | Platelets
+=u کس قسم کے بلڈ سیلز بے رنگ ہوتے ہیں اور بے قاعدہ اشکال رکھتے ہیں؟
+=o ایریتھروسائٹس | تھرمبوسائٹس | لیوکوسائٹس | پلیٹ لیٹس
+? The red protein responsible for transporting oxygen in RBCs is: | Fibrin | Albumin | Histamine | Haemoglobin
+=u ریڈ بلڈ سیلز میں آکسیجن ٹرانسپورٹ کرنے والا سرخ پروٹین کون سا ہے؟
+=o فائبرن | البیومن | ہسٹامین | ہیموگلوبن
+? Superior and inferior vena cavae bring blood to the: | Right atrium | Left atrium | Right ventricle | Left ventricle
+=u سپیریئر اور انفیریئر وینا کیوا خون کو کہاں لاتی ہیں؟
+=o دایاں ایٹریم | بایاں ایٹریم | دایاں وینٹریکل | بایاں وینٹریکل
+? In an adult, which of these veins carries oxygenated blood? | Vena cava | Hepatic portal | Pulmonary | Renal
+=u بالغ انسان میں ان میں سے کون سی وین آکسیجینیٹڈ خون لے جاتی ہے؟
+=o وینا کیوا | ہیپاٹک پورٹل | پلمونری | رینل
+? Which arteries supply blood directly to the kidneys? | Hepatic arteries | Femoral arteries | Pulmonary arteries | Renal arteries
+=u کون سی آرٹریز براہ راست گردوں کو خون فراہم کرتی ہیں؟
+=o ہیپاٹک آرٹریز | فیمورل آرٹریز | پلمونری آرٹریز | رینل آرٹریز
+? Which blood component transports most dissolved nutrients? | Platelets | White blood cells | Plasma | Red blood cells
+=u خون کا کون سا حصہ زیادہ تر حل شدہ غذائی اجزا لے جاتا ہے؟
+=o پلیٹ لیٹس | وائٹ بلڈ سیلز | پلازما | ریڈ بلڈ سیلز
+? Which blood vessels carry blood away from the heart? | Lymph vessels | Arteries | Veins | Capillaries
+=u کون سی بلڈ ویسلز خون کو دل سے دور لے جاتی ہیں؟
+=o لمف ویسلز | آرٹریز | وینز | کیپلریز
+? What do coronary arteries supply blood to? | Brain | Lungs | Heart muscle | Liver
+=u کورونری آرٹریز کس کو خون فراہم کرتی ہیں؟
+=o دماغ | پھیپھڑے | دل کے مسلز | جگر
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Where are red blood cells formed in adults, and where are they destroyed?
+=u بالغ انسانوں میں ریڈ بلڈ سیلز کہاں بنتے ہیں اور کہاں تباہ ہوتے ہیں؟
+- Differentiate between the tricuspid valve and the bicuspid valve.
+=u ٹرائی کسپڈ والو اور بائی کسپڈ والو کے درمیان فرق واضح کریں۔
+- What is the function of the vena cavae?
+=u وینا کیوا (سپیریئر اور انفیریئر) کا کیا کام ہے؟
+- What are capillaries composed of?
+=u کیپلریز کس چیز سے بنی ہوتی ہیں؟
+- Which parts of the upper body are supplied by the arteries that branch off from the early part of the aorta?
+=u ایورٹا کے ابتدائی حصے سے نکلنے والی آرٹریز جسم کے کن بالائی حصوں کو خون فراہم کرتی ہیں؟
+- How do valves in the heart help maintain one-way blood flow?
+=u دل کے والوز خون کے ایک ہی سمت میں بہاؤ کو کیسے برقرار رکھتے ہیں؟
+- State one function each of red blood cells and platelets.
+=u ریڈ بلڈ سیلز اور پلیٹ لیٹس کا ایک ایک کام بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare the structure and function of an artery, a vein and a capillary.
+=u آرٹری، وین اور کیپلری کی ساخت اور افعال کا موازنہ کریں۔
+n- Trace the path of blood from the right atrium to the lungs and back to the left atrium.
+=u دائیں ایٹریم سے پھیپھڑوں تک اور وہاں سے بائیں ایٹریم تک خون کا راستہ بیان کریں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which gas produced during yeast fermentation makes bread dough rise? | Carbon dioxide | Oxygen | Nitrogen | Hydrogen
+=u ییسٹ فرمنٹیشن کے دوران پیدا ہونے والی کون سی گیس ڈبل روٹی کے ڈو کو پھلاتی ہے؟
+=o کاربن ڈائی آکسائیڈ | آکسیجن | نائٹروجن | ہائیڈروجن
+? Which organism is commonly used in bread making to ferment sugars? | Fern | Yeast | Algae | Moss
+=u ڈبل روٹی بنانے میں شکر کی فرمنٹیشن کے لیے عام طور پر کون سا جاندار استعمال ہوتا ہے؟
+=o فرن | ییسٹ | الجی | موس
+? Which gas is produced by yeast during the fermentation of dough? | Oxygen | Nitrogen | Hydrogen | Carbon dioxide
+=u ڈو (dough) کی فرمنٹیشن کے دوران ییسٹ کون سی گیس پیدا کرتا ہے؟
+=o آکسیجن | نائٹروجن | ہائیڈروجن | کاربن ڈائی آکسائیڈ
+? What are the small loops of DNA found inside bacteria called? | Chromosomes | Nucleus | Plasmids | Ribosomes
+=u بیکٹیریا کے اندر پائے جانے والے DNA کے چھوٹے گول ٹکڑوں کو کیا کہا جاتا ہے؟
+=o کروموسومز | نیوکلیئس | پلازمڈز | رائبوسومز
+? Which of these foods is commonly made by bacterial fermentation of milk? | Yoghurt | Bread | Butter | Cream
+=u دودھ کی بیکٹیریل فرمنٹیشن سے عام طور پر کون سی غذا بنتی ہے؟
+=o دہی | ڈبل روٹی | مکھن | کریم
+? The gas that expands bread dough during fermentation is released by: | Salt crystals | Water molecules | Yeast cells | Wheat fibres
+=u فرمنٹیشن کے دوران ڈبل روٹی کے ڈو کو پھلانے والی گیس کون خارج کرتا ہے؟
+=o نمک کے کرسٹلز | پانی کے مالیکیولز | ییسٹ سیلز | گندم کے فائبرز
+? Antibiotics like penicillin are produced through the fermentation of specific: | Plant starches | Yeasts | Molds | Viruses
+=u پینسلین جیسی اینٹی بائیوٹکس خاص طور پر کس چیز کی فرمنٹیشن سے تیار کی جاتی ہیں؟
+=o پودوں کی سٹارچ | ییسٹ | مولڈز | وائرسز
+? The process by which microorganisms break down sugars in bread dough is: | Filtration | Evaporation | Photosynthesis | Fermentation
+=u وہ عمل جس سے مائیکرو آرگینزمز ڈبل روٹی کے ڈو کی شکر کو توڑتے ہیں، کیا کہلاتا ہے؟
+=o فلٹریشن | ایواپوریشن | فوٹو سنتھیسس | فرمنٹیشن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- State one example of fermentation in food production and name the product made.
+=u خوراک کی تیاری میں فرمنٹیشن کی ایک مثال دیں اور بننے والی پراڈکٹ کا نام لکھیں۔
+- What is the role of bacteria in converting milk to yoghurt?
+=u دودھ کو دہی میں تبدیل کرنے میں بیکٹیریا کا کیا کردار ہے؟
+- What changes occur in milk as lactic acid accumulates during yoghurt production?
+=u دہی بننے کے دوران لیکٹک ایسڈ بڑھنے سے دودھ میں کیا تبدیلیاں آتی ہیں؟
+- Define the term "bioremediation."
+=u "بائیو ریمیڈی ایشن" (Bioremediation) کی اصطلاح کی تعریف کریں۔
+- Explain why bread dough rises during fermentation.
+=u وضاحت کریں کہ فرمنٹیشن کے دوران ڈبل روٹی کا ڈو کیوں پھولتا ہے۔
+- Name the microbes used to produce manure.
+=u کھاد (manure) تیار کرنے کے لیے استعمال ہونے والے مائیکروبز کے نام بتائیں۔
+- Name the organism used to make bread dough rise and the gas it releases.
+=u ڈبل روٹی کے ڈو کو پھلانے والے جاندار اور اس سے خارج ہونے والی گیس کے نام لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain with examples that food biotechnology has advanced agriculture.
+=u مثال کے ساتھ وضاحت کریں کہ فوڈ بائیو ٹیکنالوجی نے زراعت کو ترقی دی ہے۔
+n- Explain the role of yeast in bread making, including the source of the gas and its effect on the dough.
+=u ڈبل روٹی بنانے میں ییسٹ کا کردار بیان کریں۔ گیس کا ذریعہ اور ڈو پر اس کا اثر شامل کریں۔

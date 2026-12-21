@@ -1,0 +1,53 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The depression on the concave side of the kidney is known as: | Cortex | Hilus | Pyramid | Medulla
+=u گردے کی اندرونی مقعر جانب موجود گڑھے کو کیا کہتے ہیں؟
+=o کارٹیکس | ہائیلس | پائرامڈ | میڈولا
+? What is the material filtered into the Bowman’s capsule called? | Urine | Blood plasma | Glomerular filtrate | Renal fluid
+=u بومین کیپسول میں فلٹر ہو کر آنے والے مواد کو کیا کہتے ہیں؟
+=o پیشاب | بلڈ پلازما | گلومیرولر فلٹریٹ | رینل فلوئیڈ
+? The process of regulating the amount of water in body fluid is called: | Filtration | Reabsorption | Tubular secretion | Osmoregulation
+=u جسم کے فلوئڈز میں پانی کی مقدار کو کنٹرول کرنا کیا کہلاتا ہے؟
+=o فلٹریشن | ری ایبزارپشن | ٹیوبیولر سیکریشن | اوسموریگولیشن
+? Urine is carried from the bladder to the outside by the: | Ureter | Urethra | Renal vein | Collecting duct
+=u مثانے سے پیشاب جسم سے باہر کس کے ذریعے لے جایا جاتا ہے؟
+=o یوریٹر | یوریتھرا | رینل وین | کلیکٹنگ ڈکٹ
+? What percentage of blood plasma enters the glomerulus as filtrate? | 10% | 20% | 50% | 100%
+=u گلومیرولس میں داخل ہونے والے خون کے پلازما کا کتنا فیصد فلٹریٹ بنتا ہے؟
+? Where does filtration of blood begin in a nephron? | Urinary bladder | Glomerulus | Collecting duct | Ureter
+=u نیفرون میں خون کی فلٹریشن کہاں شروع ہوتی ہے؟
+=o یورینری بلیڈر | گلومیرولس | کلیکٹنگ ڈکٹ | یوریٹر
+? Which substance is excreted in urine as a nitrogenous waste? | Glycogen | Haemoglobin | Urea | Starch
+=u کون سا مادہ نائٹروجنی ویسٹ کے طور پر پیشاب میں خارج ہوتا ہے؟
+=o گلائیکوجن | ہیموگلوبن | یوریا | سٹارچ
+? Which tube takes urine from the kidney to the urinary bladder? | Ureter | Urethra | Renal artery | Renal vein
+=u کون سی نالی پیشاب کو گردے سے یورینری بلیڈر تک لے جاتی ہے؟
+=o یوریٹر | یوریتھرا | رینل آرٹری | رینل وین
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What is the significance of the glomerulus being a network of capillaries?
+=u گلومیرولس کے کیپلریز کا ایک جال ہونے کی کیا اہمیت ہے؟
+- Differentiate between the renal corpuscle and the renal tubule.
+=u رینل کارپسل اور رینل ٹیوبول کے درمیان فرق کریں۔
+- Differentiate between the glomerulus and Bowman’s capsule.
+=u گلومیرولس اور بومین کیپسول میں فرق واضح کریں۔
+- Name the three steps of kidney functioning.
+=u گردے کے کام کرنے کے تین مراحل کے نام لکھیں۔
+- Distinguish between a ureter and the urethra by function.
+=u یوریٹر اور یوریتھرا میں کام کی بنیاد پر فرق بیان کریں۔
+- Name the blood vessel that brings blood to the kidney and the blood vessel that takes it away.
+=u گردے میں خون لانے والی اور گردے سے خون لے جانے والی بلڈ ویسلز کے نام لکھیں۔
+- Name the functional unit of a kidney and state its function.
+=u گردے کے فنکشنل یونٹ کا نام اور کام بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Write a note on the structure of kidney.
+=u گردے کی ساخت پر نوٹ لکھیں۔
+n- Describe the three main steps of urine formation in the kidney.
+=u گردے میں پیشاب بننے کے تین اہم مراحل کی تفصیل بیان کریں۔

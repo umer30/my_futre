@@ -1,0 +1,52 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which genotype is heterozygous for a gene with alleles T and t? | Tt | TT | tt | T
+=u T اور t ایلیلز والے جین کا ہیٹروزائیگس جینوٹائپ کون سا ہے؟
+? In a cross between Tt and tt, what proportion of the offspring is expected to have genotype tt? | All | One half | One quarter | Three quarters
+=u Tt اور tt کے کراس میں اولاد کا متوقع کتنا حصہ tt جینوٹائپ رکھتا ہے؟
+=o تمام | آدھا | ایک چوتھائی | تین چوتھائی
+? When both alleles in a pair are the same, the genotype is called: | Heterozygous | Homozygous | Dominant | Recessive
+=u جب جوڑے میں دونوں ایلیل ایک جیسے ہوں تو جینوٹائپ کیا کہلاتی ہے؟
+=o ہیٹروزائیگس | ہوموزائیگس | ڈومیننٹ | ریسیسو
+? How many strands make up a DNA double helix? | One | Two | Three | Four
+=u DNA کے ڈبل ہیلکس میں کتنے سٹرینڈز ہوتے ہیں؟
+=o ایک | دو | تین | چار
+? In the F2 generation of a monohybrid cross, what percentage of plants receive both recessive alleles (tt)? | 25% | 50% | 75% | 100%
+=u مونوہائبرڈ کراس کی F2 نسل میں کتنے فیصد پودوں کو دونوں مغلوب (recessive) ایلیل (tt) ملتے ہیں؟
+? The allele that shows its effect and masks the other is called: | Recessive | Dominant | Co-dominant | Incomplete
+=u وہ ایلیل جو اپنا اثر دکھاتا ہے اور دوسرے کو چھپا لیتا ہے، کیا کہلاتا ہے؟
+=o ریسیسو | ڈومیننٹ | کو-ڈومیننٹ | نامکمل
+? Which word describes the observable characteristics of an organism? | Allele | Gamete | Phenotype | Genotype
+=u جاندار کی ظاہر ہونے والی خصوصیات کے لیے کون سی اصطلاح استعمال ہوتی ہے؟
+=o ایلیل | گیمیٹ | فینوٹائپ | جینوٹائپ
+? In peas, allele for purple flower (P) is dominant over the allele for white flower (p). If a white flower is crossed with a heterozygous purple flower (Pp), what will be the ratio of offspring? | 100% purple | 75% purple & 25% white | 50% purple & 50% white | 100% white
+=u مٹر میں جامنی (purple) پھول کا ایلیل (P)، سفید پھول کے ایلیل (p) پر ڈومیننٹ ہے۔ اگر ایک سفید پھول کا کراس ایک ہیٹروزائیگس جامنی پھول (Pp) سے کروایا جائے تو اولاد کا تناسب کیا ہوگا؟
+=o 100% جامنی | 75% جامنی اور 25% سفید | 50% جامنی اور 50% سفید | 100% سفید
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define inheritance or heredity.
+=u وراثت کی تعریف کریں۔
+- Define homozygous genotype.
+=u ہوموزائیگس جینوٹائپ کی تعریف کریں۔
+- Distinguish between genotype and phenotype.
+=u جینوٹائپ اور فینوٹائپ میں فرق بیان کریں۔
+- Define a dihybrid cross.
+=u ڈائی ہائبرڈ کراس کی تعریف کریں۔
+- Mention the duration (years) during which Mendel performed his experiments.
+=u ان سالوں کی نشاندہی کریں جن کے دوران مینڈل نے اپنے تجربات کیے۔
+- Define monohybrid cross and a dihybrid cross and give an example of each.
+=u مونوہائبرڈ اور ڈائی ہائبرڈ کراس کی تعریف کریں۔ دونوں کی ایک ایک مثال دیں۔
+- Explain the difference between homozygous and heterozygous genotypes, with one example of each.
+=u ہوموزائیگس اور ہیٹروزائیگس جینوٹائپس میں فرق بیان کریں اور ہر ایک کی ایک مثال دیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Use a Punnett square to show the offspring of a cross between Tt and Tt. State the expected genotypic ratio.
+=u Tt اور Tt کے کراس کی اولاد کو پنٹ سکوائر میں دکھائیں۔ متوقع جینوٹائپک تناسب لکھیں۔
+n- State Mendel’s law of segregation and give an example.
+=u مینڈل کا سیگریگیشن کا قانون بیان کریں۔ ایک مثال دیں۔

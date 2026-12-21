@@ -1,0 +1,54 @@
+@series chapter
+@sort 13
+@title Test 13 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The spinal cord is an extension of the brain starting from the: | Medulla oblongata | Cerebrum | Cerebellum | Midbrain
+=u سپائنل کارڈ دماغ کا ایک تسلسل ہے جو شروع ہوتا ہے:
+=o میڈولا اوبلونگاٹا سے | سیریبرم سے | سیریبیلم سے | مڈبرین سے
+? Which structure receives the oocyte after ovulation? | Fallopian tube | Uterine wall | Cervix | Placenta
+=u اوولیشن کے بعد کون سا اسٹرکچر اووسائٹ کو وصول کرتا ہے؟
+=o فیلوپین ٹیوب | یوٹرس کی دیوار | سروکس | پلیسنٹا
+? The two major components of the nervous system are the CNS and the: | Somatic | Peripheral NS | Sympathetic NS | Autonomic NS
+=u نروس سسٹم کے دو بڑے حصے سنٹرل نروس سسٹم اور ____ ہیں:
+=o سومیٹک نروس سسٹم | پیریفرل نروس سسٹم | سمپیتھیٹک نروس سسٹم | آٹونومک نروس سسٹم
+? Which of the following is an early symptom of AIDS? | Pneumonia | Swollen lymph nodes | Certain cancers | Chronic diarrhoea
+=u مندرجہ ذیل میں سے کون سی ایڈز کی ابتدائی علامت ہے؟
+=o نمونیا | سوجے ہوئے لمف نوڈز | مخصوص کینسر | دائمی ڈائریا
+? Which hormone lowers the blood glucose level? | Thyroxine | Glucagon | Insulin | Cortisol
+=u کون سا ہارمون خون میں گلوکوز کا لیول کم کرتا ہے؟
+=o تھائیراکسن | گلوکاگون | انسولین | کارٹیسول
+? What cell forms immediately after the fusion of the male and female gametes? | Ovum | Placenta | Zygote | Sperm
+=u نر اور مادہ گیمیٹس کے فیوژن کے فوراً بعد کون سا سیل بنتا ہے؟
+=o اووم | پلیسنٹا | زائیگوٹ | سپرم
+? The hormones stored in the posterior lobe of the pituitary gland are actually produced by the: | Thyroid | Hypothalamus | Adrenal gland | Anterior lobe
+=u پچوٹری کے پوسٹیریئر لوب میں ذخیرہ ہونے والے ہارمونز اصل میں کون بناتا ہے؟
+=o تھائیرائیڈ | ہائپوتھیلمس | ایڈرینل گلینڈ | انٹیریئر لوب
+? The fusion of male and female gametes to form a new cell is called: | Ovulation | Gametogenesis | Oogenesis | Fertilization
+=u نر اور مادہ گیمیٹس کا مل کر ایک نیا سیل بنانا کہلاتا ہے:
+=o اوولیشن | گیمیٹوجینیسس | اووجینیسس | فرٹیلائزیشن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What is the difference in the location of white matter and grey matter in the spinal cord?
+=u سپائنل کارڈ میں وائٹ میٹر اور گرے میٹر کے مقام میں کیا فرق ہے؟
+- Define Sexually Transmitted Diseases (STDs).
+=u سیکشولی ٹرانسمیٹڈ ڈیزیزز (STDs) کی تعریف کریں۔
+- Differentiate between Cerebrum and Cerebellum.
+=u سیریبرم اور سیریبیلم کے درمیان فرق کریں۔
+- Distinguish between fertilisation and implantation.
+=u فرٹیلائزیشن اور امپلانٹیشن میں فرق بیان کریں۔
+- Name the two main parts of the central nervous system.
+=u سنٹرل نروس سسٹم کے دو اہم حصوں کے نام لکھیں۔
+- What are spermatids?
+=u سپرمیٹڈز کیا ہیں؟
+- State the role of a receptor and an effector in a reflex action.
+=u ریفلیکس ایکشن میں ریسیپٹر اور ایفیکٹر کا کردار بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the overall structural divisions of the human nervous system.
+=u انسانی نروس سسٹم کی مجموعی ساختی تقسیم بیان کریں۔
+n- Detail the main parts of the female reproductive system. Specifically, explain the functions of the ovaries, Fallopian tubes, and uterus during the processes of egg production, fertilization, and pregnancy.
+=u مادہ ری پروڈکٹو سسٹم (Female Reproductive System) کے اہم حصوں کی تفصیل بیان کریں۔ خاص طور پر انڈے (egg) کی پیداوار، فرٹیلائزیشن اور حمل (pregnancy) کے عمل کے دوران اووریز (Ovaries)، فیلوپین ٹیوبز (Fallopian Tubes) اور یوٹرس (Uterus) کے افعال کی وضاحت کریں۔

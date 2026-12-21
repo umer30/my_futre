@@ -1,0 +1,117 @@
+@series term
+@sort 21
+@title 2nd Term Test — Chapters 6–10
+@syllabus Chapters 6–10
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which structure receives the oocyte after ovulation? | Uterine wall | Cervix | Placenta | Fallopian tube
+=u اوولیشن کے بعد کون سا سٹرکچر اووسائٹ کو وصول کرتا ہے؟
+=o یوٹرس کی دیوار | سروکس | پلیسنٹا | فیلوپین ٹیوب
+? The allele that shows its effect and masks the other is called: | Co-dominant | Incomplete | Recessive | Dominant
+=u وہ ایلیل جو اپنا اثر دکھاتا ہے اور دوسرے کو چھپا لیتا ہے، کیا کہلاتا ہے؟
+=o کو-ڈومیننٹ | نامکمل | ریسیسو | ڈومیننٹ
+? Antibiotics like penicillin are produced through the fermentation of specific: | Yeasts | Molds | Viruses | Plant starches
+=u پینسلین جیسی اینٹی بائیوٹکس خاص طور پر کس چیز کی فرمنٹیشن سے تیار کی جاتی ہیں؟
+=o ییسٹ | مولڈز | وائرسز | پودوں کی سٹارچ
+? Which structure acts as a physical barrier in the first line of defence? | Skin | Heart | Kidney | Bone
+=u دفاع کی پہلی لائن میں کون سا سٹرکچر فزیکل رکاوٹ کا کام کرتا ہے؟
+=o جلد | دل | گردہ | ہڈی
+? Which process changes genetic material and can produce new variation? | Circulation | Mutation | Digestion | Excretion
+=u کون سا عمل جینیاتی میٹیریل کو بدل کر نئی ویری ایشن پیدا کر سکتا ہے؟
+=o سرکولیشن | میوٹیشن | ڈائجیشن | اخراج
+? Where does the embryo implant in humans? | Cervix | Fallopian tube | Wall of the uterus | Ovary
+=u انسانوں میں ایمبریو کہاں امپلانٹ ہوتا ہے؟
+=o سروکس | فیلوپین ٹیوب | یوٹرس کی دیوار | اووری
+? When both alleles in a pair are the same, the genotype is called: | Homozygous | Dominant | Recessive | Heterozygous
+=u جب جوڑے میں دونوں ایلیل ایک جیسے ہوں تو جینوٹائپ کیا کہلاتی ہے؟
+=o ہوموزائیگس | ڈومیننٹ | ریسیسو | ہیٹروزائیگس
+? Which of these foods is commonly made by bacterial fermentation of milk? | Yoghurt | Bread | Butter | Cream
+=u دودھ کی بیکٹیریل فرمنٹیشن سے عام طور پر کون سی غذا بنتی ہے؟
+=o دہی | ڈبل روٹی | مکھن | کریم
+? Which of the following is a non-infectious disease? | Malaria | Flu | Measles | Diabetes
+=u مندرجہ ذیل میں سے کون سی غیر متعدی بیماری ہے؟
+=o ملیریا | فلو | خسرہ | ذیابیطس
+? The study involving similarities and differences in the structures of different organisms is called: | Comparative Anatomy | Natural Selection | Fossil Record | Selective Breeding
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o موازناتی اناٹومی | قدرتی چناؤ | فوسلز کا ریکارڈ | سلیکٹو بریڈنگ
+? Which almond-shaped glands produce eggs? | Ovaries | Cervix | Fallopian tubes | Uterus
+=u کون سے بادام کی شکل کے گلینڈز انڈے بناتے ہیں؟
+=o اووریز | سروکس | فیلوپین ٹیوبز | یوٹرس
+? Which genotype is heterozygous for a gene with alleles T and t? | Tt | TT | tt | T
+=u T اور t ایلیلز والے جین کا ہیٹروزائیگس جینوٹائپ کون سا ہے؟
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Where does fertilization occur in females?
+=u خواتین میں فرٹیلائزیشن کہاں ہوتی ہے؟
+- Define monohybrid cross and a dihybrid cross and give an example of each.
+=u مونو ہائبرڈ اور ڈائی ہائبرڈ کراس کی تعریف کریں۔ دونوں کی ایک ایک مثال دیں۔
+- Explain why bread dough rises during fermentation.
+=u وضاحت کریں کہ فرمنٹیشن کے دوران ڈبل روٹی کا ڈو کیوں پھولتا ہے۔
+- Differentiate between active and passive immunity.
+=u ایکٹیو اور پیسو امیونٹی میں فرق بیان کریں۔
+- Explain why individuals of the same species may differ in their characteristics.
+=u وضاحت کریں کہ ایک ہی سپیشیز کے افراد کی خصوصیات میں فرق کیوں ہو سکتا ہے۔
+- What are spermatids?
+=u سپرمیٹڈز کیا ہیں؟
+- Define a dihybrid cross.
+=u ڈائی ہائبرڈ کراس کی تعریف کریں۔
+- Define the term "bioremediation."
+=u "بائیو ریمیڈی ایشن" (Bioremediation) کی اصطلاح کی تعریف کریں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Differentiate between Active Immunity and Passive Immunity.
+=u ایکٹیو امیونٹی (Active Immunity) اور پیسو امیونٹی (Passive Immunity) کے درمیان فرق واضح کریں۔
+- Differentiate between Natural Selection (as a general concept) and Selective Breeding.
+=u قدرتی چناؤ اور سلیکٹو بریڈنگ کے درمیان فرق واضح کریں۔
+- Which organs of the human body do STDs typically affect?
+=u STDs عام طور پر انسانی جسم کے کن آرگنز کو متاثر کرتی ہیں؟
+- Explain the difference between homozygous and heterozygous genotypes, with one example of each.
+=u ہوموزائیگس اور ہیٹروزائیگس جینوٹائپس میں فرق بیان کریں اور ہر ایک کی ایک مثال دیں۔
+- What is the role of bacteria in converting milk to yoghurt?
+=u دودھ کو دہی میں تبدیل کرنے میں بیکٹیریا کا کیا کردار ہے؟
+- Differentiate between Infectious and Non-Infectious diseases.
+=u متعدی اور غیر متعدی بیماریوں میں فرق بیان کریں۔
+- What does Palaeontology study?
+=u پیلی اونٹولوجی میں کس چیز کا مطالعہ کیا جاتا ہے؟
+- What does sexual reproduction involve?
+=u سیکشوئل ری پروڈکشن میں کیا شامل ہوتا ہے؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Mention the duration (years) during which Mendel performed his experiments.
+=u ان سالوں کی نشاندہی کریں جن کے دوران مینڈل نے اپنے تجربات کیے۔
+- Name the microbes used to produce manure.
+=u کھاد (manure) تیار کرنے کے لیے استعمال ہونے والے مائیکروبز کے نام بتائیں۔
+- Define an allergy and name some common types.
+=u الرجی کی تعریف کریں اور اس کی چند عام اقسام کے نام لکھیں۔
+- What is a mutation, and how can it contribute to variation?
+=u میوٹیشن کیا ہے اور یہ ویری ایشن میں کیسے اضافہ کر سکتی ہے؟
+- State two functions of the placenta.
+=u پلیسنٹا کے دو کام لکھیں۔
+- Define homozygous genotype.
+=u ہوموزائیگس جینوٹائپ کی تعریف کریں۔
+- Name the organism used to make bread dough rise and the gas it releases.
+=u ڈبل روٹی کے ڈو کو پھلانے والے جاندار اور اس سے خارج ہونے والی گیس کے نام لکھیں۔
+- What are Infectious Diseases?
+=u متعدی (Infectious) بیماریاں کیا ہیں؟
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  |
+a- Explain AIDS as an example of sexually transmitted diseases.
+=u ایڈز (AIDS) کی وضاحت سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (Sexually transmitted diseases) کی ایک مثال کے طور پر کریں۔
+a- Use a Punnett square to show the offspring of a cross between Tt and Tt. State the expected genotypic ratio.
+=u Tt اور Tt کے کراس کی اولاد کو پنٹ سکوائر میں دکھائیں۔ متوقع جینوٹائپک تناسب لکھیں۔
+## Q.6 |  |
+a- Explain with examples that food biotechnology has advanced agriculture.
+=u مثال کے ساتھ وضاحت کریں کہ فوڈ بائیو ٹیکنالوجی نے زراعت کو ترقی دی ہے۔
+a- Compare and contrast the First, Second, and Third Lines of Defence in the human immune system. Discuss their specificity, components, and how they work together to protect the body against infection.
+=u انسانی امیون سسٹم میں دفاع کی پہلی، دوسری اور تیسری لائن کا موازنہ کریں۔ ان کے اجزا، مخصوصیت اور انفیکشن سے بچاؤ میں کردار بیان کریں۔
+## Q.7 |  |
+a- Explain how fossils and vestigial structures provide evidence of evolution. Give one example of each.
+=u وضاحت کریں کہ فوسلز اور ویسٹیجیئل سٹرکچرز ایوولوشن کا ثبوت کیسے دیتے ہیں۔ ہر ایک کی ایک مثال دیں۔
+a- Describe fertilisation and implantation in humans. State where each process occurs.
+=u انسانوں میں فرٹیلائزیشن اور امپلانٹیشن بیان کریں۔ ہر عمل کی جگہ بتائیں۔

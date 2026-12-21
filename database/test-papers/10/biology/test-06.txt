@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The fusion of male and female gametes to form a new cell is called: | Ovulation | Gametogenesis | Oogenesis | Fertilization
+=u نر اور مادہ گیمیٹس کا مل کر ایک نیا سیل بنانا کہلاتا ہے:
+=o اوولیشن | گیمیٹوجینیسس | اووجینیسس | فرٹیلائزیشن
+? Gonads in female animals are called: | Testes | Seminiferous tubules | Ovaries | Acrosomes
+=u مادہ جانوروں میں گونیڈز کو کہتے ہیں:
+=o ٹیسٹس | سیمینیفرس ٹیوبیولز | اووریز | ایکروسومز
+? Which structure connects the developing fetus to the placenta? | Fallopian tube | Cervix | Ovary | Umbilical cord
+=u کون سا سٹرکچر نشوونما پاتے فیٹس کو پلیسنٹا سے جوڑتا ہے؟
+=o فیلوپین ٹیوب | سروکس | اووری | امبیلیکل کورڈ
+? What cell forms immediately after the fusion of the male and female gametes? | Placenta | Zygote | Sperm | Ovum
+=u نر اور مادہ گیمیٹس کے فیوژن کے فوراً بعد کون سا سیل بنتا ہے؟
+=o پلیسنٹا | زائیگوٹ | سپرم | اووم
+? Which structure receives the oocyte after ovulation? | Fallopian tube | Uterine wall | Cervix | Placenta
+=u اوولیشن کے بعد کون سا سٹرکچر اووسائٹ کو وصول کرتا ہے؟
+=o فیلوپین ٹیوب | یوٹرس کی دیوار | سروکس | پلیسنٹا
+? Which almond-shaped glands produce eggs? | Uterus | Ovaries | Cervix | Fallopian tubes
+=u کون سے بادام کی شکل کے گلینڈز انڈے بناتے ہیں؟
+=o یوٹرس | اووریز | سروکس | فیلوپین ٹیوبز
+? Which of the following is an early symptom of AIDS? | Pneumonia | Swollen lymph nodes | Certain cancers | Chronic diarrhoea
+=u مندرجہ ذیل میں سے کون سی ایڈز کی ابتدائی علامت ہے؟
+=o نمونیا | سوجے ہوئے لمف نوڈز | مخصوص کینسر | دائمی ڈائریا
+? What therapy is used to control HIV? | Chemotherapy | Antibiotics | Antiretroviral Therapy (ART) | Physical Therapy
+=u HIV وائرس کو کنٹرول کرنے کے لیے کون سی تھیراپی استعمال کی جاتی ہے؟
+=o کیموتھیراپی | اینٹی بائیوٹکس | اینٹی ریٹرو وائرل تھیراپی (ART) | فزیکل تھیراپی
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What are spermatids?
+=u سپرمیٹڈز کیا ہیں؟
+- What causes sperms to move towards the egg?
+=u سپرمز ایگ کی طرف کیوں حرکت کرتے ہیں؟
+- What does sexual reproduction involve?
+=u سیکشوئل ری پروڈکشن میں کیا شامل ہوتا ہے؟
+- State two functions of the placenta.
+=u پلیسنٹا کے دو کام لکھیں۔
+- Where does fertilization occur in females?
+=u خواتین میں فرٹیلائزیشن کہاں ہوتی ہے؟
+- Define Sexually Transmitted Diseases (STDs).
+=u سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (STDs) کی تعریف کریں۔
+- Which organs of the human body do STDs typically affect?
+=u STDs عام طور پر انسانی جسم کے کن آرگنز کو متاثر کرتی ہیں؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain AIDS as an example of sexually transmitted diseases.
+=u ایڈز (AIDS) کی وضاحت سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (Sexually transmitted diseases) کی ایک مثال کے طور پر کریں۔
+n- Detail the main parts of the female reproductive system. Specifically, explain the functions of the ovaries, Fallopian tubes, and uterus during the processes of egg production, fertilization, and pregnancy.
+=u مادہ ری پروڈکٹو سسٹم (Female Reproductive System) کے اہم حصوں کی تفصیل بیان کریں۔ خاص طور پر انڈے (egg) کی پیداوار، فرٹیلائزیشن، اور حمل (pregnancy) کے عمل کے دوران اووریز (Ovaries)، فیلوپین ٹیوبز (Fallopian Tubes)، اور یوٹرس (Uterus) کے افعال کی وضاحت کریں۔

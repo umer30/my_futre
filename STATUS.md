@@ -168,6 +168,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **22 Dec — Smart Syllabus mobile fix:** XAMPP par 390px class chooser 407px tak phailta tha (`.cp-item` column +
   `.cp-text small` nowrap) → `.ss-classes .cp-text{max-width:100%}` + `small{white-space:normal}`. `sw.js` **v83**.
   Koi SQL nahi. ss22 15/15 (XAMPP).
+- **Test Papers — Phase 4d: Biology 10th (22 Dec) — pending Umer test.** 21 papers (Test 1–10 chapter 1–10,
+  11–15 combined 30 marks; Half 1/2, Full 1/2, Term 1/2 — 60 marks), English + Urdu medium switch.
+  **SQL: `database/update-test-papers-10-biology.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi
+  (sw wahi v83).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
@@ -193,7 +197,13 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Umer ke steps:** `git pull` → phpMyAdmin `database/update-smart-syllabus-files.sql` → Admin > Smart Syllabus se
   PECTAA ki official PDFs upload (class-wise, subject ke page number ke saath) → `/smart-syllabus.php` dekho.
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry 10th, verified 22 Dec (Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology 10th, verified 22 Dec (Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4d Biology 10th (22 Dec):** 21 papers (Complete.pdf chhoda — wo sab papers ka majmua hai). Header format
+  Chemistry jaisa; converter ka roman-label regex `[i]` order bhi pakadta hai (Q.2 ki Urdu ab khud aati hai). Section II
+  9th format (Note | 18 + Q.5–7 a-/b- parts); half-2 ka "Q5" alag line par tha — dump se bhara. Urdu terms ek hi
+  spelling (انسپائریشن، پلیٹ لیٹس، کیپلری، فرمنٹیشن، پلیسنٹا ...). **Teacher check kare:** PDF ka "انائریشن" (Inhalation)
+  → انسپائریشن parha; "ہا جیلس" → ہائیلس (Hilus); "اسفیکٹر" → سفنکٹر; PDF ki English typo "body so STDs" →
+  "body do STDs" (test-06, half-2, term-2); kuch Urdu stems mein English ke mutabiq lafz jode (سفید خون کے خلیے, پلازما).
 - **Phase 4c Chemistry 10th (22 Dec):** 24 papers. PDF header naya (`Test 01 • Chapter 14 • 30 marks`) — title/syllabus
   is se bhare; 60-marks papers mein Section II (Note do lines mein + Q.5–7 ke (a)/(b) heading mein jure) 9th format
   mein toda (jod 52 → 60). Q.2 ke items ki Urdu converter ne nahi pakdi thi — layout dump se bhari. Urdu ke extra tags
@@ -266,7 +276,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Biology, Computer, Urdu, Tarjuma,
+- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Computer, Urdu, Tarjuma,
   Pakistan Studies, Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 

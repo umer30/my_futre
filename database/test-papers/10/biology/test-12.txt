@@ -1,0 +1,53 @@
+@series chapter
+@sort 12
+@title Test 12 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The red protein responsible for transporting oxygen in RBCs is: | Fibrin | Albumin | Histamine | Haemoglobin
+=u ریڈ بلڈ سیلز میں آکسیجن ٹرانسپورٹ کرنے والا سرخ پروٹین کون سا ہے؟
+=o فائبرن | البیومن | ہسٹامین | ہیموگلوبن
+? The process of regulating the amount of water in body fluid is called: | Osmoregulation | Filtration | Reabsorption | Tubular secretion
+=u جسم کے فلوئڈز میں پانی کی مقدار کو کنٹرول کرنا کیا کہلاتا ہے؟
+=o اوسموریگولیشن | فلٹریشن | ری ایبزارپشن | ٹیوبیولر سیکریشن
+? In an adult, which of these veins carries oxygenated blood? | Pulmonary | Renal | Vena cava | Hepatic portal
+=u بالغ انسان میں ان میں سے کون سی وین آکسیجنیٹڈ خون لے جاتی ہے؟
+=o پلمونری | رینل | وینا کیوا | ہیپاٹک پورٹل
+? What percentage of blood plasma enters the glomerulus as filtrate? | 20% | 50% | 100% | 10%
+=u گلومیرولس میں داخل ہونے والے خون کے پلازما کا کتنا فیصد فلٹریٹ بنتا ہے؟
+? Which blood component transports most dissolved nutrients? | Platelets | White blood cells | Plasma | Red blood cells
+=u خون کا کون سا حصہ زیادہ تر حل شدہ غذائی اجزا لے جاتا ہے؟
+=o پلیٹ لیٹس | وائٹ بلڈ سیلز | پلازما | ریڈ بلڈ سیلز
+? Where does filtration of blood begin in a nephron? | Urinary bladder | Glomerulus | Collecting duct | Ureter
+=u نیفران میں خون کی فلٹریشن کہاں شروع ہوتی ہے؟
+=o یورینری بلیڈر | گلومیرولس | کلیکٹنگ ڈکٹ | یوریٹر
+? Which blood vessels carry blood away from the heart? | Capillaries | Lymph vessels | Arteries | Veins
+=u کون سی بلڈ ویسلز خون کو دل سے دور لے جاتی ہیں؟
+=o کیپلریز | لمف ویسلز | آرٹریز | وینز
+? The depression on the concave side of the kidney is known as: | Hilus | Pyramid | Medulla | Cortex
+=u گردے کی اندرونی مقعر جانب موجود گڑھے کو کیا کہتے ہیں؟
+=o ہائیلس | پائرامڈ | میڈولا | کارٹیکس
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What are capillaries composed of?
+=u کیپلریز کس چیز سے بنی ہوتی ہیں؟
+- Name the three steps of kidney functioning.
+=u گردے کے کام کرنے کے تین مراحل کے نام لکھیں۔
+- State one function each of red blood cells and platelets.
+=u ریڈ بلڈ سیلز اور پلیٹ لیٹس کا ایک ایک کام بیان کریں۔
+- Distinguish between a ureter and the urethra by function.
+=u یوریٹر اور یوریتھرا میں کام کی بنیاد پر فرق بیان کریں۔
+- Where are red blood cells formed in adults, and where are they destroyed?
+=u بالغ انسانوں میں ریڈ بلڈ سیلز کہاں بنتے ہیں اور کہاں تباہ ہوتے ہیں؟
+- What is the significance of the glomerulus being a network of capillaries?
+=u گلومیرولس کے کیپلریز کا ایک جال ہونے کی کیا اہمیت ہے؟
+- What is the function of the vena cavae?
+=u وینا کیوا (سپیریئر اور انفیریئر) کا کیا کام ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Trace the path of blood from the right atrium to the lungs and back to the left atrium.
+=u دائیں ایٹریم سے پھیپھڑوں تک اور وہاں سے بائیں ایٹریم تک خون کا راستہ بیان کریں۔
+n- Write a note on the structure of kidney.
+=u گردے کی ساخت پر نوٹ لکھیں۔

@@ -1,0 +1,116 @@
+@series half
+@sort 17
+@title Half Book Test 2 — Chapters 6–10
+@syllabus 2nd Half (Chapters 6–10)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? The fusion of male and female gametes to form a new cell is called: | Oogenesis | Fertilization | Ovulation | Gametogenesis
+=u نر اور مادہ گیمیٹس کا مل کر ایک نیا سیل بنانا کہلاتا ہے:
+=o اووجینیسس | فرٹیلائزیشن | اوولیشن | گیمیٹوجینیسس
+? When both alleles in a pair are the same, the genotype is called: | Homozygous | Dominant | Recessive | Heterozygous
+=u جب جوڑے میں دونوں ایلیل ایک جیسے ہوں تو جینوٹائپ کیا کہلاتی ہے؟
+=o ہوموزائیگس | ڈومیننٹ | ریسیسو | ہیٹروزائیگس
+? Which of these foods is commonly made by bacterial fermentation of milk? | Yoghurt | Bread | Butter | Cream
+=u دودھ کی بیکٹیریل فرمنٹیشن سے عام طور پر کون سی غذا بنتی ہے؟
+=o دہی | ڈبل روٹی | مکھن | کریم
+? Which of the following is a non-infectious disease? | Malaria | Flu | Measles | Diabetes
+=u مندرجہ ذیل میں سے کون سی غیر متعدی بیماری ہے؟
+=o ملیریا | فلو | خسرہ | ذیابیطس
+? The study involving similarities and differences in the structures of different organisms is called: | Comparative Anatomy | Natural Selection | Fossil Record | Selective Breeding
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o موازناتی اناٹومی | قدرتی چناؤ | فوسلز کا ریکارڈ | سلیکٹو بریڈنگ
+? Which of the following is an early symptom of AIDS? | Swollen lymph nodes | Certain cancers | Chronic diarrhoea | Pneumonia
+=u مندرجہ ذیل میں سے کون سی ایڈز کی ابتدائی علامت ہے؟
+=o سوجے ہوئے لمف نوڈز | مخصوص کینسر | دائمی ڈائریا | نمونیا
+? Which genotype is heterozygous for a gene with alleles T and t? | Tt | TT | tt | T
+=u T اور t ایلیل والے جین کا ہیٹروزائیگس جینوٹائپ کون سا ہے؟
+? Which organism is commonly used in bread making to ferment sugars? | Fern | Yeast | Algae | Moss
+=u ڈبل روٹی بنانے میں شکر کی فرمنٹیشن کے لیے عام طور پر کون سا جاندار استعمال ہوتا ہے؟
+=o فرن | ییسٹ | الجی | موس
+? Foreign substances that cause allergies are known as: | Antibodies | Vectors | Pathogens | Allergens
+=u الرجی کا سبب بننے والے بیرونی مادے کہلاتے ہیں:
+=o اینٹی باڈیز | ویکٹرز | پیتھوجنز | الرجنز
+? In the context of natural selection, what does the term "Fittest" mean? | The fastest individual | The best suited to the environment | The largest individual | The strongest individual
+=u نیچرل سلیکشن کے تناظر میں "فٹسٹ" (Fittest) کا کیا مطلب ہے؟
+=o سب سے تیز رفتار جاندار | ماحول کے لیے سب سے بہترین موزوں جاندار | سب سے بڑا جاندار | سب سے طاقتور جاندار
+? Gonads in female animals are called: | Testes | Seminiferous tubules | Ovaries | Acrosomes
+=u مادہ جانوروں میں گونیڈز کو کہتے ہیں:
+=o ٹیسٹیز | سیمینیفرس ٹیوبیولز | اووریز | ایکروسومز
+? In the F2 generation of a monohybrid cross, what percentage of plants receive both recessive alleles (tt)? | 100% | 25% | 50% | 75%
+=u مونوہائبرڈ کراس کی F2 نسل میں کتنے فیصد پودوں کو دونوں مغلوب (recessive) ایلیل (tt) ملتے ہیں؟
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What are spermatids?
+=u سپرمیٹڈز کیا ہیں؟
+- Define homozygous genotype.
+=u ہوموزائیگس جینوٹائپ کی تعریف کریں۔
+- Name the organism used to make bread dough rise and the gas it releases.
+=u ڈبل روٹی کے ڈو کو پھلانے والے جاندار اور اس سے خارج ہونے والی گیس کے نام لکھیں۔
+- Differentiate between Active Immunity and Passive Immunity.
+=u ایکٹیو امیونٹی (Active Immunity) اور پیسو امیونٹی (Passive Immunity) کے درمیان فرق واضح کریں۔
+- Differentiate between Natural Selection (as a general concept) and Selective Breeding.
+=u قدرتی چناؤ اور سلیکٹو بریڈنگ کے درمیان فرق واضح کریں۔
+- Which organs of the human body do STDs typically affect?
+=u STDs عام طور پر انسانی جسم کے کن آرگنز کو متاثر کرتی ہیں؟
+- Explain the difference between homozygous and heterozygous genotypes, with one example of each.
+=u ہوموزائیگس اور ہیٹروزائیگس جینوٹائپس میں فرق بیان کریں اور ہر ایک کی ایک مثال دیں۔
+- What is the role of bacteria in converting milk to yoghurt?
+=u دودھ کو دہی میں تبدیل کرنے میں بیکٹیریا کا کیا کردار ہے؟
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Differentiate between Infectious and Non-Infectious diseases.
+=u متعدی اور غیر متعدی بیماریوں میں فرق بیان کریں۔
+- Define gene flow (Migration).
+=u جینیاتی بہاؤ (مائیگریشن) کی تعریف کریں۔
+- What does sexual reproduction involve?
+=u سیکشوئل ری پروڈکشن میں کیا شامل ہوتا ہے؟
+- Mention the duration (years) during which Mendel performed his experiments.
+=u ان سالوں کی نشاندہی کریں جن کے دوران مینڈل نے اپنے تجربات کیے۔
+- Name the microbes used to produce manure.
+=u کھاد (manure) تیار کرنے کے لیے استعمال ہونے والے مائیکروبز کے نام بتائیں۔
+- Define an allergy and name some common types.
+=u الرجی کی تعریف کریں اور اس کی چند عام اقسام کے نام لکھیں۔
+- What is a mutation, and how can it contribute to variation?
+=u میوٹیشن کیا ہے اور یہ ویری ایشن میں کیسے اضافہ کر سکتی ہے؟
+- State two functions of the placenta.
+=u پلیسنٹا کے دو کام لکھیں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Define inheritance or heredity.
+=u وراثت کی تعریف کریں۔
+- What changes occur in milk as lactic acid accumulates during yoghurt production?
+=u دہی بننے کے دوران لیکٹک ایسڈ بڑھنے سے دودھ میں کیا تبدیلیاں آتی ہیں؟
+- What are Infectious Diseases?
+=u متعدی (Infectious) بیماریاں کیا ہیں؟
+- Name two vestigial structures found in humans.
+=u انسانوں میں پائی جانے والی دو ویسٹیجیئل ساختوں کے نام بتائیں۔
+- Define Sexually Transmitted Diseases (STDs).
+=u سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (STDs) کی تعریف کریں۔
+- Distinguish between genotype and phenotype.
+=u جینوٹائپ اور فینوٹائپ میں فرق بیان کریں۔
+- State one example of fermentation in food production and name the product made.
+=u خوراک کی تیاری میں فرمنٹیشن کی ایک مثال دیں اور بننے والی پراڈکٹ کا نام لکھیں۔
+- State one role of the skin and one role of mucus in the first line of defence.
+=u دفاع کی پہلی لائن میں جلد اور میوکس کا ایک ایک کردار بیان کریں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  |
+a- Explain AIDS as an example of sexually transmitted diseases.
+=u ایڈز (AIDS) کی وضاحت سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (Sexually transmitted diseases) کی ایک مثال کے طور پر کریں۔
+a- State Mendel’s law of segregation and give an example.
+=u مینڈل کا سیگریگیشن کا قانون بیان کریں۔ ایک مثال دیں۔
+## Q.6 |  |
+a- Explain the role of yeast in bread making, including the source of the gas and its effect on the dough.
+=u ڈبل روٹی بنانے میں ییسٹ کا کردار بیان کریں۔ گیس کا ذریعہ اور ڈو پر اس کا اثر شامل کریں۔
+a- Compare the three lines of defence in the human body. Give one example of each.
+=u انسانی جسم میں دفاع کی تین لائنوں کا موازنہ کریں۔ ہر لائن کی ایک مثال دیں۔
+## Q.7 |  |
+a- Explain how fossils and vestigial structures provide evidence of evolution. Give one example of each.
+=u وضاحت کریں کہ فوسلز اور ویسٹیجیئل سٹرکچرز ایوولوشن کا ثبوت کیسے دیتے ہیں۔ ہر ایک کی ایک مثال دیں۔
+a- Describe fertilisation and implantation in humans. State where each process occurs.
+=u انسانوں میں فرٹیلائزیشن اور امپلانٹیشن بیان کریں۔ ہر عمل کی جگہ بتائیں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 15
+@title Test 15 — Chapters 9, 10
+@syllabus Chapters 9, 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Macrophages develop from which type of white blood cells? | Lymphocytes | Monocytes | Platelets | Neutrophils
+=u میکروفیجز (Macrophages) کس قسم کے سفید خون کے خلیوں سے بنتے ہیں؟
+=o لمفوسائٹس | مونوسائٹس | پلیٹ لیٹس | نیوٹروفلز
+? Preserved remains or traces of past organisms are called: | Fossils | Alleles | Gametes | Enzymes
+=u قدیم جانداروں کے محفوظ شدہ باقیات یا نشانات کیا کہلاتے ہیں؟
+=o فوسلز | ایلیلز | گیمیٹس | اینزائمز
+? Which type of immunity results from the transfer of ready-made antibodies? | Blood clotting | Passive immunity | Active immunity | Cellular respiration
+=u تیار شدہ اینٹی باڈیز کی منتقلی سے کس قسم کی امیونٹی حاصل ہوتی ہے؟
+=o بلڈ کلاٹنگ | پیسو امیونٹی | ایکٹو امیونٹی | سیلولر ریسپیریشن
+? The survival and reproduction of individuals with advantageous traits is called: | Natural selection | Asexual reproduction | Mutations | Gene flow
+=u فائدہ مند خصوصیات والے جانداروں کا زندہ رہنا اور افزائش نسل کرنا کیا کہلاتا ہے؟
+=o نیچرل سلیکشن | اے سیکشوئل ری پروڈکشن | میوٹیشنز | جینیاتی بہاؤ
+? Which cells produce antibodies as part of the specific immune response? | Muscle cells | B lymphocytes | Red blood cells | Platelets
+=u سپیسیفک امیون ریسپانس میں کون سے سیلز اینٹی باڈیز بناتے ہیں؟
+=o مسل سیلز | بی لمفوسائٹس | ریڈ بلڈ سیلز | پلیٹ لیٹس
+? A permanent change in the DNA of an organism that can pass on to the offspring is known as: | Migration | Mutation | Gene flow | Meiosis
+=u کسی جاندار کے ڈی این اے (DNA) میں ایسی مستقل تبدیلی جو اس کی اولاد میں منتقل ہو سکتی ہے، کیا کہلاتی ہے؟
+=o مائیگریشن | میوٹیشن | جینیاتی بہاؤ | مائیوسس
+? Which of the following is a non-infectious disease? | Malaria | Flu | Measles | Diabetes
+=u مندرجہ ذیل میں سے کون سی غیر متعدی بیماری ہے؟
+=o ملیریا | فلو | خسرہ | ذیابیطس
+? The study involving similarities and differences in the structures of different organisms is called: | Comparative Anatomy | Natural Selection | Fossil Record | Selective Breeding
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o موازناتی اناٹومی | قدرتی چناؤ | فوسلز کا ریکارڈ | سلیکٹو بریڈنگ
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Define an allergy and name some common types.
+=u الرجی کی تعریف کریں اور اس کی چند عام اقسام کے نام لکھیں۔
+- Explain why individuals of the same species may differ in their characteristics.
+=u وضاحت کریں کہ ایک ہی سپیشیز کے افراد کی خصوصیات میں فرق کیوں ہو سکتا ہے۔
+- State one role of the skin and one role of mucus in the first line of defence.
+=u دفاع کی پہلی لائن میں جلد اور میوکس کا ایک ایک کردار بیان کریں۔
+- What does Palaeontology study?
+=u پیلی اونٹولوجی میں کس چیز کا مطالعہ کیا جاتا ہے؟
+- Define Non-Infectious Diseases.
+=u غیر متعدی (Non-Infectious) بیماریوں کی تعریف کریں۔
+- Differentiate between Natural Selection (as a general concept) and Selective Breeding.
+=u قدرتی چناؤ اور سلیکٹو بریڈنگ کے درمیان فرق واضح کریں۔
+- Differentiate between Active Immunity and Passive Immunity.
+=u ایکٹو امیونٹی (Active Immunity) اور پیسو امیونٹی (Passive Immunity) کے درمیان فرق واضح کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare and contrast the First, Second, and Third Lines of Defence in the human immune system. Discuss their specificity, components, and how they work together to protect the body against infection.
+=u انسانی امیون سسٹم میں دفاع کی پہلی، دوسری اور تیسری لائن کا موازنہ کریں۔ ان کے اجزا، مخصوصیت اور انفیکشن سے بچاؤ میں کردار بیان کریں۔
+n- Describe the sources of variation.
+=u تغیرات (variation) کے ذرائع بیان کریں۔

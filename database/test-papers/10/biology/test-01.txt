@@ -1,0 +1,54 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Where does most absorption of digested food take place? | Mouth | Small intestine | Oesophagus | Stomach
+=u ہضم شدہ خوراک کا زیادہ تر جذب کہاں ہوتا ہے؟
+=o منہ | چھوٹی آنت | ایسوفیگس | معدہ
+? The acid present in gastric juice is: | Sulphuric acid | Hydrochloric acid | Nitric acid | Citric acid
+=u گیسٹرک جوس میں موجود تیزاب کون سا ہے؟
+=o سلفیورک ایسڈ | ہائیڈروکلورک ایسڈ | نائٹرک ایسڈ | سٹرک ایسڈ
+? The function of mucus in the stomach is to: | Digest starch | Protect the stomach wall | Absorb water | Produce acid
+=u معدے میں میوکس (mucus) کا کام کیا ہے؟
+=o سٹارچ ہضم کرنا | معدے کی دیوار کی حفاظت کرنا | پانی جذب کرنا | تیزاب پیدا کرنا
+? What prevents the entry of food into the trachea (windpipe)? | Palate | Tongue | Epiglottis | Sphincter
+=u خوراک کو سانس کی نالی (trachea) میں جانے سے کیا روکتا ہے؟
+=o تالو | زبان | ایپی گلوٹس | سفنکٹر
+? Which muscular tube carries food from the pharynx to the stomach? | Oesophagus | Trachea | Ureter | Bronchus
+=u کون سی عضلاتی نالی خوراک کو فیرنکس سے معدے تک لے جاتی ہے؟
+=o ایسوفیگس | ٹریکیا | یوریٹر | برونکس
+? Which secretion emulsifies fats in the small intestine? | Gastric juice | Mucus | Bile | Saliva
+=u کون سی سیکریشن چھوٹی آنت میں فیٹس کی ایملسیفیکیشن کرتی ہے؟
+=o گیسٹرک جوس | میوکس | بائل | سلائیوا
+? What protects the stomach lining from its acidic contents? | Bile | Saliva | Blood plasma | Mucus
+=u معدے کی اندرونی تہہ کو اس کے ایسڈک مواد سے کون بچاتا ہے؟
+=o بائل | سلائیوا | بلڈ پلازما | میوکس
+? Which of the following is an accessory organ of digestion? | Liver | Oesophagus | Stomach | Small intestine
+=u مندرجہ ذیل میں سے کون سا ہاضمے کا ایکسیسری آرگن ہے؟
+=o جگر | ایسوفیگس | معدہ | چھوٹی آنت
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- State one function each of bile and pancreatic juice in digestion.
+=u ہاضمے میں بائل اور پینکریاٹک جوس کا ایک ایک کام بیان کریں۔
+- How do villi help the small intestine absorb digested food?
+=u وِلائی چھوٹی آنت میں ہضم شدہ خوراک کے جذب میں کیسے مدد دیتی ہیں؟
+- What is the length of the Oesophagus and the Small Intestine?
+=u ایسوفیگس اور چھوٹی آنت کی لمبائی کتنی ہے؟
+- Name the three accessory organs of the digestive system.
+=u ڈائجسٹو سسٹم کے تین ایکسیسری آرگنز کے نام لکھیں۔
+- What is peristalsis?
+=u پیریسٹالسس کیا ہے؟
+- What is the function of saliva in the mouth?
+=u منہ میں سلائیوا کا کیا کام ہے؟
+- State the role of teeth and the tongue in mechanical digestion.
+=u مکینیکل ڈائجیشن میں دانتوں اور زبان کا کردار بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain the structure and functions of stomach.
+=u معدے کی ساخت اور افعال کی وضاحت کریں۔
+n- Describe the roles of the stomach and small intestine in digestion and absorption.
+=u ہاضمے اور جذب میں معدے اور چھوٹی آنت کے کردار بیان کریں۔

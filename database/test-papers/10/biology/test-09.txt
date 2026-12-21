@@ -1,0 +1,54 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Foreign substances that cause allergies are known as: | Pathogens | Allergens | Antibodies | Vectors
+=u الرجی کا سبب بننے والے بیرونی مادے کہلاتے ہیں:
+=o پیتھوجنز | الرجنز | اینٹی باڈیز | ویکٹرز
+? Which cells produce antibodies as part of the specific immune response? | Muscle cells | B lymphocytes | Red blood cells | Platelets
+=u سپیسیفک امیون ریسپانس میں کون سے سیلز اینٹی باڈیز بناتے ہیں؟
+=o مسل سیلز | بی لمفوسائٹس | ریڈ بلڈ سیلز | پلیٹ لیٹس
+? Infectious diseases are caused by harmful organisms known as: | Vectors | Pathogens | Allergens | Antibodies
+=u متعدی بیماریاں کن نقصان دہ جانداروں کی وجہ سے پیدا ہوتی ہیں؟
+=o ویکٹرز | پیتھوجنز | الرجنز | اینٹی باڈیز
+? Which of the following is a non-infectious disease? | Flu | Measles | Diabetes | Malaria
+=u مندرجہ ذیل میں سے کون سی غیر متعدی بیماری ہے؟
+=o فلو | خسرہ | ذیابیطس | ملیریا
+? Which structure acts as a physical barrier in the first line of defence? | Skin | Heart | Kidney | Bone
+=u دفاع کی پہلی لائن میں کون سا اسٹرکچر فزیکل رکاوٹ کا کام کرتا ہے؟
+=o جلد | دل | گردہ | ہڈی
+? Which plasma protein is converted into thrombin during blood clotting? | Fibrinogen | Fibrin | Prothrombin | Collagen
+=u خون جمنے کے عمل میں کون سا پلازما پروٹین تھرومبن (thrombin) میں تبدیل ہو جاتا ہے؟
+=o فائبرینوجن | فائبرن | پروتھرومبن | کولاجن
+? Macrophages develop from which type of white blood cells? | Neutrophils | Lymphocytes | Monocytes | Platelets
+=u میکروفیجز (Macrophages) خون کے کس قسم کے سفید خلیوں سے بنتے ہیں؟
+=o نیوٹروفلز | لمفوسائٹس | مونوسائٹس | پلیٹ لیٹس
+? Which type of immunity results from the transfer of ready-made antibodies? | Blood clotting | Passive immunity | Active immunity | Cellular respiration
+=u تیار شدہ اینٹی باڈیز کی منتقلی سے کس قسم کی امیونٹی حاصل ہوتی ہے؟
+=o بلڈ کلاٹنگ | پیسو امیونٹی | ایکٹیو امیونٹی | سیلولر ریسپیریشن
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Differentiate between Infectious and Non-Infectious diseases.
+=u متعدی اور غیر متعدی بیماریوں میں فرق بیان کریں۔
+- Define Non-Infectious Diseases.
+=u غیر متعدی (Non-Infectious) بیماریوں کی تعریف کریں۔
+- What are Infectious Diseases?
+=u متعدی (Infectious) بیماریاں کیا ہیں؟
+- Differentiate between active and passive immunity.
+=u ایکٹیو اور پیسو امیونٹی میں فرق بیان کریں۔
+- Differentiate between Active Immunity and Passive Immunity.
+=u ایکٹیو امیونٹی (Active Immunity) اور پیسو امیونٹی (Passive Immunity) کے درمیان فرق واضح کریں۔
+- What are pyrogens?
+=u پائروجنز (Pyrogens) کیا ہیں؟
+- Define an allergy and name some common types.
+=u الرجی کی تعریف کریں اور اس کی چند عام اقسام کے نام لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Compare the three lines of defence in the human body. Give one example of each.
+=u انسانی جسم میں دفاع کی تین لائنوں کا موازنہ کریں۔ ہر لائن کی ایک مثال دیں۔
+n- Compare and contrast the First, Second, and Third Lines of Defence in the human immune system. Discuss their specificity, components, and how they work together to protect the body against infection.
+=u انسانی امیون سسٹم میں دفاع کی پہلی، دوسری اور تیسری لائن کا موازنہ کریں۔ ان کے اجزا، مخصوصیت اور انفیکشن سے بچاؤ میں کردار بیان کریں۔

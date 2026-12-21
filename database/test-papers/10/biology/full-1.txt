@@ -1,0 +1,116 @@
+@series full
+@sort 18
+@title Full Book Test 1
+@syllabus Full Book (Chapters 1–10)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? What protects the stomach lining from its acidic contents? | Bile | Saliva | Blood plasma | Mucus
+=u معدے کی اندرونی تہہ کو اس کے ایسڈک مواد سے کون بچاتا ہے؟
+=o بائل | سلائیوا | بلڈ پلازما | میوکس
+? What is the percentage of Oxygen in the inspired air? | 16% | 21% | 79% | 0.04%
+=u اندر لے جانے والی ہوا میں آکسیجن کی کتنی مقدار ہوتی ہے؟
+? In an adult, which of these veins carries oxygenated blood? | Renal | Vena cava | Hepatic portal | Pulmonary
+=u بالغ انسان میں ان میں سے کون سی وین آکسیجنیٹڈ خون لے جاتی ہے؟
+=o رینل | وینا کیوا | ہیپاٹک پورٹل | پلمونری
+? Urine is carried from the bladder to the outside by the: | Renal vein | Collecting duct | Ureter | Urethra
+=u مثانے سے پیشاب جسم سے باہر کس کے ذریعے لے جایا جاتا ہے؟
+=o رینل وین | کلیکٹنگ ڈکٹ | یوریٹر | یوریتھرا
+? What percentage of blood plasma enters the glomerulus as filtrate? | 20% | 50% | 100% | 10%
+=u گلومیرولس میں داخل ہونے والے خون کے پلازما کا کتنا فیصد فلٹریٹ بنتا ہے؟
+? Hormones are secreted directly into the: | Tissues | Lymph | Blood | Ducts
+=u ہارمونز براہ راست کس میں خارج کیے جاتے ہیں؟
+=o ٹشوز | لمف | خون | نالیوں
+? What cell forms immediately after the fusion of the male and female gametes? | Placenta | Zygote | Sperm | Ovum
+=u نر اور مادہ گیمیٹس کے فیوژن کے فوراً بعد کون سا سیل بنتا ہے؟
+=o پلیسنٹا | زائیگوٹ | سپرم | اووم
+? Which word describes the observable characteristics of an organism? | Allele | Gamete | Phenotype | Genotype
+=u جاندار کی ظاہر ہونے والی خصوصیات کے لیے کون سی اصطلاح استعمال ہوتی ہے؟
+=o ایلیل | گیمیٹ | فینوٹائپ | جینوٹائپ
+? The process by which microorganisms break down sugars in bread dough is: | Filtration | Evaporation | Photosynthesis | Fermentation
+=u وہ عمل جس سے مائیکرو آرگینزم ڈبل روٹی کے ڈو کی شکر کو توڑتے ہیں، کیا کہلاتا ہے؟
+=o فلٹریشن | ایواپوریشن | فوٹو سنتھیسس | فرمنٹیشن
+? Infectious diseases are caused by harmful organisms known as: | Vectors | Pathogens | Allergens | Antibodies
+=u متعدی بیماریاں کن نقصان دہ جانداروں کی وجہ سے پیدا ہوتی ہیں؟
+=o ویکٹرز | پیتھوجنز | الرجنز | اینٹی باڈیز
+? During sexual reproduction, the fusion of an egg and a sperm is: | Controlled by environment | Pre-determined | Random | Identical
+=u سیکشوئل ری پروڈکشن کے دوران ایگ سیل (egg cell) اور سپرم کا ملاپ (فیوژن) کیسا ہوتا ہے؟
+=o ماحول کے زیر کنٹرول | پہلے سے طے شدہ | بے ترتیب | بالکل یکساں
+? The study involving similarities and differences in the structures of different organisms is called: | Comparative Anatomy | Natural Selection | Fossil Record | Selective Breeding
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o موازناتی اناٹومی | قدرتی چناؤ | فوسلز کا ریکارڈ | سلیکٹو بریڈنگ
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What is the function of saliva in the mouth?
+=u منہ میں سلائیوا کا کیا کام ہے؟
+- State the role of teeth and the tongue in mechanical digestion.
+=u مکینیکل ڈائجیشن میں دانتوں اور زبان کا کردار بیان کریں۔
+- What is the function of the epiglottis during swallowing?
+=u خوراک نگلتے وقت ایپی گلاٹس کا کیا کام ہوتا ہے؟
+- Define the process of Inhalation (inspiration).
+=u انسپائریشن کے عمل کی تعریف کریں۔
+- Explain how a thin alveolar wall helps gas exchange.
+=u وضاحت کریں کہ ایلوولس کی پتلی دیوار گیسوں کے تبادلے میں کیسے مدد دیتی ہے۔
+- State what happens to the diaphragm and chest volume during exhalation.
+=u ایکسہیلیشن کے دوران ڈایافرام اور سینے کے حجم میں کیا تبدیلی آتی ہے؟
+- Name the two main parts of the central nervous system.
+=u سینٹرل نروس سسٹم کے دو اہم حصوں کے نام لکھیں۔
+- Give one example of a reflex action and explain why it is useful.
+=u ریفلیکس ایکشن کی ایک مثال دیں اور وضاحت کریں کہ یہ کیوں مفید ہے۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Differentiate between the tricuspid valve and the bicuspid valve.
+=u ٹرائی کسپڈ والو اور بائی کسپڈ والو کے درمیان فرق واضح کریں۔
+- What is the function of the vena cavae?
+=u وینا کیوا (سپیریئر اور انفیریئر) کا کیا کام ہے؟
+- Differentiate between the glomerulus and Bowman’s capsule.
+=u گلومیرولس اور بومین کیپسول میں فرق واضح کریں۔
+- Name the three steps of kidney functioning.
+=u گردے کے کام کرنے کے تین مراحل کے نام لکھیں۔
+- Name the functional unit of a kidney and state its function.
+=u گردے کے فنکشنل یونٹ کا نام اور کام بیان کریں۔
+- Distinguish between fertilisation and implantation.
+=u فرٹیلائزیشن اور امپلانٹیشن میں فرق بیان کریں۔
+- Define inheritance or heredity.
+=u وراثت کی تعریف کریں۔
+- Define homozygous genotype.
+=u ہوموزائیگس جینوٹائپ کی تعریف کریں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What changes occur in milk as lactic acid accumulates during yoghurt production?
+=u دہی بننے کے دوران لیکٹک ایسڈ بڑھنے سے دودھ میں کیا تبدیلیاں آتی ہیں؟
+- Name the organism used to make bread dough rise and the gas it releases.
+=u ڈبل روٹی کے ڈو کو پھلانے والے جاندار اور اس سے خارج ہونے والی گیس کے نام لکھیں۔
+- Differentiate between Active Immunity and Passive Immunity.
+=u ایکٹیو امیونٹی (Active Immunity) اور پیسو امیونٹی (Passive Immunity) کے درمیان فرق واضح کریں۔
+- What are pyrogens?
+=u پائروجنز (Pyrogens) کیا ہیں؟
+- Define a fossil and explain how fossils provide evidence of evolution.
+=u فوسل کی تعریف کریں اور وضاحت کریں کہ فوسلز ایوولوشن کا ثبوت کیسے دیتے ہیں۔
+- What is a mutation, and how can it contribute to variation?
+=u میوٹیشن کیا ہے اور یہ ویری ایشن میں کیسے اضافہ کر سکتی ہے؟
+- Explain why individuals of the same species may differ in their characteristics.
+=u وضاحت کریں کہ ایک ہی سپیشیز کے افراد کی خصوصیات میں فرق کیوں ہو سکتا ہے۔
+- Define gene flow (Migration).
+=u جینیاتی بہاؤ کی تعریف کریں۔
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- Describe the roles of the stomach and small intestine in digestion and absorption.
+=u ہاضمے اور جذب میں معدے اور چھوٹی آنت کے کردار بیان کریں۔
+a- Trace the path of blood from the right atrium to the lungs and back to the left atrium.
+=u دائیں ایٹریم سے پھیپھڑوں تک اور وہاں سے بائیں ایٹریم تک خون کا راستہ بیان کریں۔
+## Q.6 |  | 
+a- Describe fertilisation and implantation in humans. State where each process occurs.
+=u انسانوں میں فرٹیلائزیشن اور امپلانٹیشن بیان کریں۔ ہر عمل کی جگہ بتائیں۔
+a- Describe the overall structural divisions of the human nervous system.
+=u انسانی نروس سسٹم کی مجموعی ساختی تقسیم بیان کریں۔
+## Q.7 |  | 
+a- Compare the three lines of defence in the human body. Give one example of each.
+=u انسانی جسم میں دفاع کی تین لائنوں کا موازنہ کریں۔ ہر لائن کی ایک مثال دیں۔
+a- Explain the role of yeast in bread making, including the source of the gas and its effect on the dough.
+=u ڈبل روٹی بنانے میں ییسٹ کا کردار بیان کریں۔ گیس کا ذریعہ اور ڈو پر اس کا اثر شامل کریں۔

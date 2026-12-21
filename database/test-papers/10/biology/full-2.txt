@@ -1,0 +1,117 @@
+@series full
+@sort 19
+@title Full Book Test 2
+@syllabus Full Book (Chapters 1–10)
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is an accessory organ of digestion? | Liver | Oesophagus | Stomach | Small intestine
+=u مندرجہ ذیل میں سے کون سا ہاضمے کا ایکسیسری آرگن ہے؟
+=o جگر | ایسوفیگس | معدہ | چھوٹی آنت
+? Which factor controls the breathing rate? | Oxygen in muscles | Carbon dioxide in blood | Oxygen in blood | Carbon dioxide in muscles
+=u مندرجہ ذیل میں سے کون سا عنصر انسان میں تنفس کی رفتار کو کنٹرول کرتا ہے؟
+=o مسلز میں آکسیجن | خون میں کاربن ڈائی آکسائیڈ | خون میں آکسیجن | مسلز میں کاربن ڈائی آکسائیڈ
+? Which arteries supply blood directly to the kidneys? | Pulmonary arteries | Renal arteries | Hepatic arteries | Femoral arteries
+=u کون سی آرٹریز براہ راست گردوں کو خون فراہم کرتی ہیں؟
+=o پلمونری آرٹریز | رینل آرٹریز | ہیپاٹک آرٹریز | فیمورل آرٹریز
+? What percentage of blood plasma enters the glomerulus as filtrate? | 20% | 50% | 100% | 10%
+=u گلومیرولس میں داخل ہونے والے خون کے پلازما کا کتنا فیصد فلٹریٹ بنتا ہے؟
+? Which tube takes urine from the kidney to the urinary bladder? | Ureter | Urethra | Renal artery | Renal vein
+=u کون سی نالی پیشاب کو گردے سے یورینری بلیڈر تک لے جاتی ہے؟
+=o یوریٹر | یوریتھرا | رینل آرٹری | رینل وین
+? The hormones stored in the posterior lobe of the pituitary gland are actually produced by the: | Adrenal gland | Anterior lobe | Thyroid | Hypothalamus
+=u پچوٹری کے پوسٹیریئر لوب میں ذخیرہ ہونے والے ہارمونز اصل میں کون بناتا ہے؟
+=o ایڈرینل گلینڈ | انٹیریئر لوب | تھائیرائیڈ | ہائپوتھیلمس
+? Where does the embryo implant in humans? | Cervix | Fallopian tube | Wall of the uterus | Ovary
+=u انسانوں میں ایمبریو کہاں امپلانٹ ہوتا ہے؟
+=o سروکس | فیلوپین ٹیوب | یوٹرس کی دیوار | اووری
+? When both alleles in a pair are the same, the genotype is called: | Homozygous | Dominant | Recessive | Heterozygous
+=u جب جوڑے میں دونوں الیل ایک جیسے ہوں تو جینوٹائپ کیا کہلاتی ہے؟
+=o ہوموزائیگس | ڈومیننٹ | ریسیسو | ہیٹروزائیگس
+? Which of these foods is commonly made by bacterial fermentation of milk? | Yoghurt | Bread | Butter | Cream
+=u دودھ کی بیکٹیریل فرمنٹیشن سے عام طور پر کون سی غذا بنتی ہے؟
+=o دہی | ڈبل روٹی | مکھن | کریم
+? Which of the following is a non-infectious disease? | Malaria | Flu | Measles | Diabetes
+=u مندرجہ ذیل میں سے کون سی غیر متعدی بیماری ہے؟
+=o ملیریا | فلو | خسرہ | ذیابیطس
+? The study involving similarities and differences in the structures of different organisms is called: | Comparative Anatomy | Natural Selection | Fossil Record | Selective Breeding
+=u مختلف جانداروں کی ساختوں میں مماثلتوں اور اختلافات کے مطالعے کو کیا کہتے ہیں؟
+=o موازناتی اناٹومی | قدرتی چناؤ | فوسلز کا ریکارڈ | سلیکٹو بریڈنگ
+? Which of the following is an example of a vestigial structure in humans? | Appendix | Lungs | Eyes | Heart
+=u مندرجہ ذیل میں سے کون سا انسانوں میں ویسٹیجیئل ساخت کی ایک مثال ہے؟
+=o اپینڈکس | پھیپھڑے | آنکھیں | دل
+== Subjective Part I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- State the role of teeth and the tongue in mechanical digestion.
+=u مکینیکل ڈائجیشن میں دانتوں اور زبان کا کردار بیان کریں۔
+- What is the length of the Oesophagus and the Small Intestine?
+=u ایسوفیگس اور چھوٹی آنت کی لمبائی کتنی ہے؟
+- Define the process of Inhalation (inspiration).
+=u انسپائریشن کے عمل کی تعریف کریں۔
+- Explain how a thin alveolar wall helps gas exchange.
+=u وضاحت کریں کہ ایلوولس کی پتلی دیوار گیسوں کے تبادلے میں کیسے مدد دیتی ہے۔
+- State what happens to the diaphragm and chest volume during exhalation.
+=u ایکسہیلیشن کے دوران ڈایافرام اور سینے کے حجم میں کیا تبدیلی آتی ہے؟
+- Give two features of alveoli that help gas exchange.
+=u ایلوولائی کی دو خصوصیات لکھیں جو گیسوں کے تبادلے میں مدد دیتی ہیں۔
+- Give one example of a reflex action and explain why it is useful.
+=u ریفلیکس ایکشن کی ایک مثال دیں اور وضاحت کریں کہ یہ کیوں مفید ہے۔
+- State the role of a receptor and an effector in a reflex action.
+=u ریفلیکس ایکشن میں ریسیپٹر اور ایفیکٹر کا کردار بیان کریں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- What is the function of the vena cavae?
+=u وینا کیوا (سپیریئر اور انفیریئر) کا کیا کام ہے؟
+- What are capillaries composed of?
+=u کیپلریز کس چیز سے بنی ہوتی ہیں؟
+- Name the three steps of kidney functioning.
+=u گردے کے کام کرنے کے تین مراحل کے نام لکھیں۔
+- Name the functional unit of a kidney and state its function.
+=u گردے کے فنکشنل یونٹ کا نام اور کام بیان کریں۔
+- Distinguish between a ureter and the urethra by function.
+=u یوریٹر اور یوریتھرا میں کام کی بنیاد پر فرق بیان کریں۔
+- State two functions of the placenta.
+=u پلیسنٹا کے دو کام لکھیں۔
+- Define homozygous genotype.
+=u ہوموزائیگس جینوٹائپ کی تعریف کریں۔
+- Define a dihybrid cross.
+=u ڈائی ہائبرڈ کراس کی تعریف کریں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات دیں۔
+- Name the organism used to make bread dough rise and the gas it releases.
+=u ڈبل روٹی کے ڈو کو پھلانے والے جاندار اور اس سے خارج ہونے والی گیس کے نام لکھیں۔
+- Define the term "bioremediation."
+=u "بائیو ریمیڈی ایشن" (Bioremediation) کی اصطلاح کی تعریف کریں۔
+- What are pyrogens?
+=u پائروجنز (Pyrogens) کیا ہیں؟
+- Define an allergy and name some common types.
+=u الرجی کی تعریف کریں اور اس کی چند عام اقسام کے نام لکھیں۔
+- What is a mutation, and how can it contribute to variation?
+=u میوٹیشن کیا ہے اور یہ ویری ایشن میں کیسے اضافہ کر سکتی ہے؟
+- Explain why individuals of the same species may differ in their characteristics.
+=u وضاحت کریں کہ ایک ہی سپیشیز کے افراد کی خصوصیات میں فرق کیوں ہو سکتا ہے۔
+- Define gene flow (Migration).
+=u جینیاتی بہاؤ کی تعریف کریں۔
+- What does Palaeontology study?
+=u پیلی اونٹولوجی میں کس چیز کا مطالعہ کیا جاتا ہے؟
+== Subjective Part II
+## Note | Answer any two questions. Part (a) carries 5 marks and part (b) carries 4 marks. | 18
+=u کوئی سے دو سوالات کے تفصیلی جوابات دیں۔ حصہ (الف) کے 5 نمبر اور حصہ (ب) کے 4 نمبر ہیں۔
+## Q.5 |  | 
+a- Explain the structure and functions of stomach.
+=u معدہ کی ساخت اور افعال کی وضاحت کریں۔
+a- Compare the structure and function of an artery, a vein and a capillary.
+=u آرٹری، وین اور کیپلری کی ساخت اور افعال کا موازنہ کریں۔
+## Q.6 |  | 
+a- Explain AIDS as an example of sexually transmitted diseases.
+=u ایڈز (AIDS) کی وضاحت سیکشوئلی ٹرانسمیٹڈ ڈیزیزز (Sexually transmitted diseases) کی ایک مثال کے طور پر کریں۔
+a- Trace the path of a nerve impulse in a reflex arc from receptor to effector.
+=u ریسیپٹر سے ایفیکٹر تک ریفلیکس آرک میں نرو امپلس کا راستہ بیان کریں۔
+## Q.7 |  | 
+a- Compare and contrast the First, Second, and Third Lines of Defence in the human immune system. Discuss their specificity, components, and how they work together to protect the body against infection.
+=u انسانی امیون سسٹم میں دفاع کی پہلی، دوسری اور تیسری لائن کا موازنہ کریں۔ ان کے اجزا، مخصوصیت اور انفیکشن سے بچاؤ میں کردار بیان کریں۔
+a- Explain with examples that food biotechnology has advanced agriculture.
+=u مثال کے ساتھ وضاحت کریں کہ فوڈ بائیو ٹیکنالوجی نے زراعت کو ترقی دی ہے۔

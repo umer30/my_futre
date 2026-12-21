@@ -1,0 +1,53 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which gas is produced as a byproduct during cellular respiration? | Oxygen | Carbon dioxide | Nitrogen | Hydrogen
+=u سیلولر ریسپیریشن کے دوران بطور بائی پروڈکٹ کون سی گیس پیدا ہوتی ہے؟
+=o آکسیجن | کاربن ڈائی آکسائیڈ | نائٹروجن | ہائیڈروجن
+? The movement of air into and out of the lungs is called: | Respiration | Breathing | Oxidation | Circulation
+=u پھیپھڑوں میں ہوا کے اندر اور باہر جانے کا عمل کیا کہلاتا ہے؟
+=o ریسپیریشن | تنفس | آکسیڈیشن | سرکولیشن
+? What is the percentage of Oxygen in the inspired air? | 16% | 21% | 79% | 0.04%
+=u اندر لے جانے والی ہوا میں آکسیجن کی کتنی مقدار ہوتی ہے؟
+? Which factor controls the breathing rate? | Carbon dioxide in blood | Oxygen in blood | Carbon dioxide in muscles | Oxygen in muscles
+=u مندرجہ ذیل میں سے کون سا عنصر انسان میں تنفس کی رفتار کو کنٹرول کرتا ہے؟
+=o خون میں کاربن ڈائی آکسائیڈ | خون میں آکسیجن | مسلز میں کاربن ڈائی آکسائیڈ | مسلز میں آکسیجن
+? During inhalation, the diaphragm moves: | Up | Down | Inwards | Remains stationary
+=u انسپائریشن کے دوران ڈایافرام کس طرف حرکت کرتا ہے؟
+=o اوپر کی طرف | نیچے کی طرف | اندر کی طرف | ساکن رہتا ہے
+? Which airway divides into the right and left bronchi? | Larynx | Pharynx | Oesophagus | Trachea
+=u کون سی ہوا کی نالی دائیں اور بائیں برونکائی میں تقسیم ہوتی ہے؟
+=o لیرنکس | فیرنکس | ایسوفیگس | ٹریکیا
+? Where does gas exchange take place in human lungs? | Pharynx | Alveoli | Trachea | Larynx
+=u انسانی پھیپھڑوں میں گیسوں کا تبادلہ کہاں ہوتا ہے؟
+=o فیرنکس | ایلوولائی | ٹریکیا | لیرنکس
+? What happens to air pressure inside the lungs at the start of inhalation? | It increases | It stays the same | It becomes zero | It decreases
+=u انسپائریشن کے آغاز پر پھیپھڑوں کے اندر ہوا کے پریشر میں کیا تبدیلی آتی ہے؟
+=o بڑھتا ہے | برقرار رہتا ہے | صفر ہو جاتا ہے | کم ہوتا ہے
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- Name the three lobes of the right lung.
+=u دائیں پھیپھڑے کے تین لوبز کے نام بتائیں۔
+- What is the function of the epiglottis during swallowing?
+=u خوراک نگلتے وقت ایپی گلوٹس کا کیا کام ہوتا ہے؟
+- Define the process of Inhalation (inspiration).
+=u انسپائریشن کے عمل کی تعریف کریں۔
+- Explain how a thin alveolar wall helps gas exchange.
+=u وضاحت کریں کہ ایلوولس کی پتلی دیوار گیسوں کے تبادلے میں کیسے مدد دیتی ہے۔
+- State what happens to the diaphragm and chest volume during exhalation.
+=u ایکسہیلیشن کے دوران ڈایافرام اور سینے کے حجم میں کیا تبدیلی آتی ہے؟
+- Give two features of alveoli that help gas exchange.
+=u ایلوولائی کی دو خصوصیات لکھیں جو گیسوں کے تبادلے میں مدد دیتی ہیں۔
+- Trace the path of air from the trachea to the alveoli.
+=u ٹریکیا سے ایلوولائی تک ہوا کا راستہ لکھیں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Write a short note on the major parts of the human air passageway.
+=u انسان میں ہوا کے راستے کے مختلف حصوں پر مختصر نوٹ لکھیں۔
+n- Explain inhalation and exhalation in terms of movement of the diaphragm and changes in chest volume and pressure.
+=u ڈایافرام کی حرکت اور سینے کے حجم اور پریشر میں تبدیلی کی بنیاد پر انسپائریشن اور ایکسہیلیشن کی وضاحت کریں۔

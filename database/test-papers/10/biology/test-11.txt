@@ -1,0 +1,54 @@
+@series chapter
+@sort 11
+@title Test 11 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What protects the stomach lining from its acidic contents? | Bile | Saliva | Blood plasma | Mucus
+=u معدے کی اندرونی تہہ کو اس کے ایسڈک مواد سے کون بچاتا ہے؟
+=o بائل | سلائیوا | بلڈ پلازما | میوکس
+? The movement of air into and out of the lungs is called: | Respiration | Breathing | Oxidation | Circulation
+=u پھیپھڑوں میں ہوا کے اندر اور باہر جانے کا عمل کیا کہلاتا ہے؟
+=o ریسپیریشن | تنفس | آکسیڈیشن | سرکولیشن
+? The acid present in gastric juice is: | Citric acid | Sulphuric acid | Hydrochloric acid | Nitric acid
+=u گیسٹرک جوس میں موجود تیزاب کون سا ہے؟
+=o سٹرک ایسڈ | سلفیورک ایسڈ | ہائیڈروکلورک ایسڈ | نائٹرک ایسڈ
+? Which factor controls the breathing rate? | Carbon dioxide in muscles | Oxygen in muscles | Carbon dioxide in blood | Oxygen in blood
+=u مندرجہ ذیل میں سے کون سا عنصر انسان میں تنفس کی رفتار کو کنٹرول کرتا ہے؟
+=o مسلز میں کاربن ڈائی آکسائیڈ | مسلز میں آکسیجن | خون میں کاربن ڈائی آکسائیڈ | خون میں آکسیجن
+? What prevents the entry of food into the trachea (windpipe)? | Tongue | Epiglottis | Sphincter | Palate
+=u خوراک کو سانس کی نالی (trachea) میں جانے سے کیا روکتا ہے؟
+=o زبان | ایپی گلوٹس | سفنکٹر | تالو
+? Which airway divides into the right and left bronchi? | Pharynx | Oesophagus | Trachea | Larynx
+=u کون سی ہوا کی نالی دائیں اور بائیں برونکائی میں تقسیم ہوتی ہے؟
+=o فیرنکس | ایسوفیگس | ٹریکیا | لیرنکس
+? Where does most absorption of digested food take place? | Mouth | Small intestine | Oesophagus | Stomach
+=u ہضم شدہ خوراک کا زیادہ تر جذب کہاں ہوتا ہے؟
+=o منہ | چھوٹی آنت | ایسوفیگس | معدہ
+? Where does gas exchange take place in human lungs? | Larynx | Pharynx | Alveoli | Trachea
+=u انسانی پھیپھڑوں میں گیسوں کا تبادلہ کہاں ہوتا ہے؟
+=o لیرنکس | فیرنکس | ایلوولائی | ٹریکیا
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- State the role of teeth and the tongue in mechanical digestion.
+=u مکینیکل ڈائجیشن میں دانتوں اور زبان کا کردار بیان کریں۔
+- What is the function of the epiglottis during swallowing?
+=u خوراک نگلتے وقت ایپی گلوٹس کا کیا کام ہوتا ہے؟
+- Name the three accessory organs of the digestive system.
+=u ڈائجسٹو سسٹم کے تین ایکسیسری آرگنز کے نام لکھیں۔
+- Explain how a thin alveolar wall helps gas exchange.
+=u وضاحت کریں کہ ایلوولس کی پتلی دیوار گیسوں کے تبادلے میں کیسے مدد دیتی ہے۔
+- State one function each of bile and pancreatic juice in digestion.
+=u ہاضمے میں بائل اور پینکریاٹک جوس کا ایک ایک کام بیان کریں۔
+- Give two features of alveoli that help gas exchange.
+=u ایلوولائی کی دو خصوصیات لکھیں جو گیسوں کے تبادلے میں مدد دیتی ہیں۔
+- What is the function of saliva in the mouth?
+=u منہ میں سلائیوا کا کیا کام ہے؟
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Explain the structure and functions of stomach.
+=u معدے کی ساخت اور افعال کی وضاحت کریں۔
+n- Explain inhalation and exhalation in terms of movement of the diaphragm and changes in chest volume and pressure.
+=u ڈایافرام کی حرکت اور سینے کے حجم اور پریشر میں تبدیلی کی بنیاد پر انسپائریشن اور ایکسہیلیشن کی وضاحت کریں۔

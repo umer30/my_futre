@@ -1,0 +1,54 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The action performed by effectors on receiving a message from the coordinator is called: | Stimulus | Impulse | Coordination | Response
+=u کوآرڈینیٹر سے پیغامات ملنے پر ایفیکٹرز جو عمل سرانجام دیتے ہیں، اسے کہتے ہیں:
+=o سٹیمولس | امپلس | کوآرڈینیشن | ریسپانس
+? The spinal cord is an extension of the brain starting from the: | Cerebrum | Cerebellum | Midbrain | Medulla oblongata
+=u سپائنل کارڈ دماغ کا ایک تسلسل ہے جو شروع ہوتا ہے:
+=o سیریبرم سے | سیریبیلم سے | مڈبرین سے | میڈولا اوبلونگاٹا سے
+? Which structural component contains cell bodies in the peripheral nervous system? | Ventricle | Ganglion | Central canal | White matter
+=u پیریفرل نروس سسٹم میں سیل باڈیز کے گروہ کو کیا کہتے ہیں؟
+=o وینٹریکل | گینگلیان | سینٹرل کینال | وائٹ میٹر
+? The two major components of the nervous system are the CNS and the: | Autonomic NS | Somatic | Peripheral NS | Sympathetic NS
+=u نروس سسٹم کے دو بڑے حصے سینٹرل نروس سسٹم اور ____ ہیں:
+=o آٹونومک نروس سسٹم | سومیٹک نروس سسٹم | پیریفرل نروس سسٹم | سمپیتھیٹک نروس سسٹم
+? Which hormone stimulates enzymes of cellular metabolism (glucose oxidation)? | Calcitonin | Thyroxine | Insulin | Glucagon
+=u کون سا ہارمون سیلولر میٹابولزم (گلوکوز کی آکسیڈیشن) کے انزائمز کو متحرک کرتا ہے؟
+=o کیلسیٹونن | تھائی راکسن | انسولین | گلوکاگون
+? Which hormone lowers the blood glucose level? | Glucagon | Insulin | Cortisol | Thyroxine
+=u کون سا ہارمون خون میں گلوکوز کا لیول کم کرتا ہے؟
+=o گلوکاگون | انسولین | کارٹیسول | تھائی راکسن
+? Hormones are secreted directly into the: | Tissues | Lymph | Blood | Ducts
+=u ہارمونز براہ راست کس میں خارج کیے جاتے ہیں؟
+=o ٹشوز | لمف | خون | نالیوں
+? The hormones stored in the posterior lobe of the pituitary gland are actually produced by the: | Anterior lobe | Thyroid | Hypothalamus | Adrenal gland
+=u پچوٹری کے پوسٹیریئر لوب میں ذخیرہ ہونے والے ہارمونز اصل میں کون بناتا ہے؟
+=o انٹیریئر لوب | تھائی رائیڈ | ہائپوتھیلمس | ایڈرینل گلینڈ
+## Q.2 | Write short answers. | 14
+=u مختصر جوابات لکھیں۔
+- What are dendrites and what is their function?
+=u ڈینڈرائٹس کیا ہیں اور ان کا کام کیا ہے؟
+- What is the difference in the location of white matter and grey matter in the spinal cord?
+=u سپائنل کارڈ میں وائٹ میٹر اور گرے میٹر کے مقام میں کیا فرق ہے؟
+- Differentiate between the somatic nervous system and the autonomic nervous system.
+=u سومیٹک نروس سسٹم اور آٹونومک نروس سسٹم کے درمیان فرق بیان کریں۔
+- Differentiate between Cerebrum and Cerebellum.
+=u سیریبرم اور سیریبیلم کے درمیان فرق کریں۔
+- Name the two main parts of the central nervous system.
+=u سینٹرل نروس سسٹم کے دو اہم حصوں کے نام لکھیں۔
+- Give one example of a reflex action and explain why it is useful.
+=u ریفلیکس ایکشن کی ایک مثال دیں اور وضاحت کریں کہ یہ کیوں مفید ہے۔
+- State the role of a receptor and an effector in a reflex action.
+=u ریفلیکس ایکشن میں ریسیپٹر اور ایفیکٹر کا کردار بیان کریں۔
+## Q.3 | Write detailed answers. | 8
+=u تفصیلی جوابات لکھیں۔
+n- Describe the overall structural divisions of the human nervous system.
+=u انسانی نروس سسٹم کی مجموعی ساختی تقسیم بیان کریں۔
+n- Trace the path of a nerve impulse in a reflex arc from receptor to effector.
+=u ریسیپٹر سے ایفیکٹر تک ریفلیکس آرک میں نرو امپلس کا راستہ بیان کریں۔
