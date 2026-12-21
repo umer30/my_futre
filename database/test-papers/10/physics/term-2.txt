@@ -1,0 +1,118 @@
+@series term
+@sort 24
+@title 2nd Term Test — Chapters 10–16
+@syllabus Chapters 10–16 (75%)
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? The heat absorbed while a solid melts at constant temperature is used to: | Decrease the mass | Change the state | Increase the temperature | Increase the mass
+=u میلٹنگ کے دوران یکساں ٹمپریچر پر جذب ہونے والی حرارت کس مقصد کے لیے استعمال ہوتی ہے؟
+=o ماس کم کرنے کے لیے | حالت بدلنے کے لیے | ٹمپریچر بڑھانے کے لیے | ماس بڑھانے کے لیے
+? Which of these is a good conductor of heat? | Rubber | Copper | Wood | Plastic
+=u ان میں سے کون سا حرارت کا اچھا کنڈکٹر ہے؟
+=o ربڑ | کاپر | لکڑی | پلاسٹک
+? The maximum displacement of a vibrating particle from its mean position is called: | Frequency | Amplitude | Wavelength | Time period
+=u وائبریٹ کرتے ہوئے ذرے کا اپنی اوسط پوزیشن سے زیادہ سے زیادہ ڈسپلیسمنٹ کیا کہلاتا ہے؟
+=o فریکوئنسی | ایمپلی ٹیوڈ | ویولینگتھ | ٹائم پیریڈ
+? Sound is produced by an object that is: | Condensing | Vibrating | Melting | Expanding
+=u ساؤنڈ پیدا کرنے والی شے کیا کر رہی ہوتی ہے؟
+=o کنڈینس ہو رہی ہوتی ہے | وائبریٹ کر رہی ہوتی ہے | پگھل رہی ہوتی ہے | پھیل رہی ہوتی ہے
+? The angle of reflection is equal to the angle of: | Deviation | Dispersion | Incidence | Refraction
+=u اینگل آف ریفلیکشن کس اینگل کے برابر ہوتا ہے؟
+=o ڈیوی ایشن | ڈسپرشن | انسیڈنس | ریفریکشن
+? Like electric charges: | Neutralise each other | Exert no force | Repel | Attract
+=u ہم قسم الیکٹرک چارجز ایک دوسرے کو:
+=o نیوٹرل کر دیتے ہیں | ایک دوسرے پر فورس نہیں لگاتے | دفع کرتے ہیں | جذب کرتے ہیں
+? The SI unit of electric current is the: | Ohm | Watt | Ampere | Volt
+=u الیکٹرک کرنٹ کا SI یونٹ کیا ہے؟
+=o اوہم | واٹ | ایمپیئر | وولٹ
+? What happens to the length of a metal rod when it cools? | It remains unchanged | It becomes zero | It decreases | It increases
+=u ٹھنڈا ہونے پر دھاتی چھڑی کی لمبائی میں کیا تبدیلی آتی ہے؟
+=o برقرار رہتی ہے | صفر ہو جاتی ہے | کم ہوتی ہے | زیادہ ہوتی ہے
+? Convection can take place in: | Liquids only | Gases only | Liquids and gases | Solids only
+=u کنویکشن کن حالتوں میں ہو سکتی ہے؟
+=o صرف مائعات | صرف گیسیں | مائعات اور گیسیں | صرف ٹھوس
+? Frequency is the number of complete oscillations in one: | Hour | Day | Second | Minute
+=u فریکوئنسی کس ایک دورانیے میں مکمل اوسیلیشنز کی تعداد ہے؟
+=o گھنٹہ | دن | سیکنڈ | منٹ
+? Sound generally travels fastest through: | Gases | Vacuum | Solids | Liquids
+=u ساؤنڈ عام طور پر سب سے تیز کس میں سفر کرتی ہے؟
+=o گیسیں | ویکیوم | ٹھوس | مائعات
+? A concave lens makes parallel incident light rays: | Converge | Stop | Remain parallel | Diverge
+=u کنکیو لینز متوازی آنے والی روشنی کی شعاعوں کو کیا کرتا ہے؟
+=o اکٹھا کرتا ہے | روک دیتا ہے | متوازی رکھتا ہے | پھیلاتا ہے
+== Subjective Part-I
+## Q.2 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- What normally happens to the volume of a gas when it is heated at constant pressure?
+=u مستقل پریشر پر گیس کو گرم کرنے سے اس کے حجم پر عام طور پر کیا اثر پڑتا ہے؟
+- State the two factors involving the rod itself that affect its increase in length for a fixed rise in temperature.
+=u ٹمپریچر میں ایک مقررہ اضافے پر چھڑی کی لمبائی میں اضافے کو متاثر کرنے والی خود چھڑی کی دو خصوصیات لکھیں۔
+- Explain why a metal spoon heats up when its bowl is placed in hot soup.
+=u وضاحت کریں کہ دھاتی چمچ کا پیالہ گرم سوپ میں رکھنے پر چمچ کیوں گرم ہو جاتا ہے۔
+- Why does the land cool more quickly than the sea at night?
+=u رات کے وقت خشکی سمندر کی نسبت زیادہ تیزی سے کیوں ٹھنڈی ہوتی ہے؟
+- What are compressions and rarefactions in a longitudinal wave?
+=u لونگیٹیوڈنل ویو میں کمپریشنز اور ریئرفیکشنز کیا ہوتی ہیں؟
+- Give one example each of a mechanical wave and an electromagnetic wave.
+=u مکینیکل ویو اور الیکٹرو میگنیٹک ویو کی ایک ایک مثال دیں۔
+- Distinguish between pitch and loudness.
+=u پچ اور لاؤڈنیس میں فرق بیان کریں۔
+- How does a tuning fork produce sound?
+=u ٹیوننگ فورک ساؤنڈ کیسے پیدا کرتا ہے؟
+## Q.3 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define amplitude and wavelength.
+=u ایمپلی ٹیوڈ اور ویولینگتھ کی تعریف کریں۔
+- Distinguish between transverse and longitudinal waves.
+=u ٹرانسورس اور لونگیٹیوڈنل ویوز میں فرق بیان کریں۔
+- Why does sound require a material medium to travel?
+=u ساؤنڈ کو سفر کے لیے مادی میڈیم کی ضرورت کیوں ہوتی ہے؟
+- State the approximate audible frequency range for a healthy young human.
+=u ایک صحت مند نوجوان انسان کے لیے قابلِ سماعت فریکوئنسی کی تقریباً حد لکھیں۔
+- State what happens to the speed and direction of light entering glass obliquely from air.
+=u ہوا سے گلاس میں ترچھے زاویے پر داخل ہونے والی روشنی کی سپیڈ اور سمت میں تبدیلی بیان کریں۔
+- Define the optical centre and principal axis of a lens.
+=u لینز کے آپٹیکل سینٹر اور پرنسپل ایکسز کی تعریف کریں۔
+- How does the electrostatic force change if the distance between two point charges is tripled?
+=u اگر دو پوائنٹ چارجز کا درمیانی فاصلہ تین گنا ہو جائے تو الیکٹروسٹیٹک فورس کیسے بدلتی ہے؟
+- Draw the electric field lines around an isolated positive point charge.
+=u ایک الگ تھلگ مثبت پوائنٹ چارج کے گرد الیکٹرک فیلڈ لائنز بنائیں۔
+## Q.4 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- What happens to the pitch of a sound when its frequency increases?
+=u فریکوئنسی بڑھنے سے ساؤنڈ کی پچ پر کیا اثر پڑتا ہے؟
+- Define ultrasound and state one medical use.
+=u الٹراساؤنڈ کی تعریف کریں اور اس کا ایک طبی استعمال لکھیں۔
+- State the two laws of reflection of light.
+=u روشنی کی ریفلیکشن کے دو قوانین بیان کریں۔
+- Define the principal focus and focal length of a convex lens.
+=u کنویکس لینز کے پرنسپل فوکس اور فوکل لینگتھ کی تعریف کریں۔
+- State Coulomb’s law and write its mathematical form.
+=u کولمب کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- Define electric field strength and state its SI unit.
+=u الیکٹرک فیلڈ کی شدت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- What does a potential difference of one volt mean?
+=u ایک وولٹ پوٹینشل ڈفرینس سے کیا مراد ہے؟
+- How much charge passes through a wire carrying a current of 2 A for 5 s?
+=u 2 A کرنٹ والی تار سے 5 s میں کتنا چارج گزرتا ہے؟
+== Subjective Part-II
+## Note | Attempt any TWO questions. Each question carries equal marks. (4+5 = 9) | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔ (4+5 = 9)
+## Q.5 |  | 
+a- Explain how a sea breeze forms during the day and a land breeze forms at night.
+=u وضاحت کریں کہ دن کے وقت سمندری ہوا اور رات کے وقت زمینی ہوا کیسے بنتی ہے۔
+a- A wave has a frequency of 260 Hz and a wavelength of 0.4 m. Calculate its speed and time period.
+=u ایک ویو کی فریکوئنسی 260 Hz اور ویولینگتھ 0.4 m ہے۔ اس کی سپیڈ اور ٹائم پیریڈ معلوم کریں۔
+## Q.6 |  | 
+a- A convex lens has a focal length of 20 cm. Convert its focal length to metres and calculate its power in dioptres.
+=u ایک کنویکس لینز کی فوکل لینگتھ 20 cm ہے۔ فوکل لینگتھ کو میٹر میں تبدیل کریں اور اس کی پاور ڈائی آپٹر میں معلوم کریں۔
+a- Two positive point charges of 8 μC and 4 μC are 0.30 m apart. Calculate the force between them and state its nature. Use k = 9.0 × 10⁹ N m² C⁻².
+=u 8 μC اور 4 μC کے دو مثبت پوائنٹ چارجز 0.30 m کے فاصلے پر ہیں۔ ان کے درمیان فورس معلوم کریں اور اس کی نوعیت بتائیں۔ k = 9.0 × 10⁹ N m² C⁻² استعمال کریں۔
+## Q.7 |  | 
+a- A sound wave in air travels at 340 m s⁻¹ and has a frequency of 260 Hz. Calculate its wavelength and time period.
+=u ہوا میں ایک ساؤنڈ ویو کی سپیڈ 340 m s⁻¹ اور فریکوئنسی 260 Hz ہے۔ اس کی ویولینگتھ اور ٹائم پیریڈ معلوم کریں۔
+a- A potential difference of 12 V is applied across a 6 Ω resistor. Calculate the current through the resistor and the electrical power it dissipates.
+=u 6 Ω کے رزسٹر کے دونوں سروں پر 12 V کا پوٹینشل ڈفرینس لگایا جاتا ہے۔ رزسٹر سے گزرنے والا کرنٹ اور اس میں خرچ ہونے والی الیکٹریکل پاور معلوم کریں۔

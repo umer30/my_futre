@@ -1,0 +1,53 @@
+@series combined
+@sort 14
+@title Test 14 — Chapters 12, 13
+@syllabus Chapters 12, 13
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Sound waves are an example of: | Transverse waves | Electromagnetic waves | Longitudinal waves | Surface waves
+=u ساؤنڈ ویوز اس کی مثال ہیں:
+=o ٹرانسورس ویوز | الیکٹرومیگنیٹک ویوز | لونگیٹیوڈنل ویوز | سرفیس ویوز
+? The parts of longitudinal wave where loops of spring are far apart from each other: | Compressions | Rarefactions | Crest | Troughs
+=u لونگیٹیوڈنل ویو کے وہ حصے جہاں سپرنگ کے لوپ ایک دوسرے سے بہت دور ہوتے ہیں:
+=o کمپریشنز | ریفریکشنز | کرسٹ | ٹرفس
+? Frequency is the number of complete oscillations in one: | Second | Minute | Hour | Day
+=u فریکوئنسی ایک کس دورانیے میں مکمل اوسیلیشنز کی تعداد ہے؟
+=o سیکنڈ | منٹ | گھنٹہ | دن
+? A wave has a frequency of 10 Hz and a wavelength of 2 m. Its speed is: | 2 m s⁻¹ | 20 m s⁻¹ | 5 m s⁻¹ | 10 m s⁻¹
+=u ایک ویو کی فریکوئنسی 10 Hz اور ویولینگتھ 2 m ہے۔ اس کی سپیڈ کیا ہے؟
+? In which medium does sound travel the fastest? | Gases | Liquids | Solids | Vacuum
+=u ساؤنڈ کس میڈیم میں سب سے تیز سفر کرتی ہے؟
+=o گیسز | مائع | ٹھوس | خلاء
+? In general, the speed of sound is greater in: | Solids | Liquids | Gases | None of these
+=u عام طور پر آواز کی سپیڈ ان میں زیادہ ہوتی ہے:
+=o ٹھوس | مائعات | گیسوں | ان میں سے کوئی بھی نہیں
+? Which SI unit is used for the frequency of sound? | Metre | Hertz | Second | Watt
+=u ساؤنڈ کی فریکوئنسی کے لیے کون سا SI یونٹ استعمال ہوتا ہے؟
+=o میٹر | ہرٹز | سیکنڈ | واٹ
+? Sound is produced by an object that is: | Melting | Expanding | Condensing | Vibrating
+=u ساؤنڈ پیدا کرنے والی شے کیا کر رہی ہوتی ہے؟
+=o پگھل رہی ہوتی ہے | پھیل رہی ہوتی ہے | کنڈینس ہو رہی ہوتی ہے | وائبریٹ کر رہی ہوتی ہے
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What happens when a twig is dropped into still water?
+=u جب ایک ٹہنی ساکن پانی میں گرائی جائے تو کیا ہوتا ہے؟
+- Do the mechanical waves pass through a space?
+=u کیا مکینیکل لہریں کسی خلا سے گزرتی ہیں؟
+- Does the time period tell about the rhythm of the heart beat?
+=u کیا ٹائم پیریڈ دل کی دھڑکن کی تال کے بارے میں بتاتا ہے؟
+- Write the relation between wave speed, frequency and wavelength.
+=u ویو کی سپیڈ، فریکوئنسی اور ویولینگتھ کا تعلق لکھیں۔
+- What is a tuning fork?
+=u ٹیوننگ فورک کسے کہتے ہیں؟
+- What happens to the pitch of a sound when its frequency increases?
+=u فریکوئنسی بڑھنے سے ساؤنڈ کی پچ پر کیا اثر پڑتا ہے؟
+- Define ultrasound and state one medical use.
+=u الٹراساؤنڈ کی تعریف کریں اور اس کا ایک طبی استعمال لکھیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What are infrasound and ultrasound, and how are they used in different applications?
+=u انفراساؤنڈ اور الٹراساؤنڈ کیا ہیں اور ان کے مختلف استعمالات کیا ہیں؟
+n- A sound wave in air travels at 340 m s⁻¹ and has a frequency of 120 Hz. Calculate its wavelength and time period.
+=u ہوا میں ایک ساؤنڈ ویو کی سپیڈ 340 m s⁻¹ اور فریکوئنسی 120 Hz ہے۔ اس کی ویولینگتھ اور ٹائم پیریڈ معلوم کریں۔

@@ -1,0 +1,53 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 17
+@syllabus Chapter 17
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? ............... is a study of magnetic effects of current. | Electrostatics | Electricity | Electromagnetism | Electronics
+=u ۔۔۔۔۔۔۔۔۔۔ کرنٹ کے مقناطیسی اثرات کا مطالعہ ہے۔
+=o الیکٹروسٹیٹکس | بجلی | الیکٹرومیگنیٹزم | الیکٹرونکس
+? Shape of magnetic lines of force in straight conductor are: | Straight | Elliptical | Circular | All of them
+=u سیدھے کنڈکٹر میں فورس کی مقناطیسی لکیروں کی شکلیں ہیں:
+=o سیدھی | الپٹیکل | دائروی | یہ تمام
+? Hold down the end of the current carrying solenoid in front of you, if the direction of current flow through this end is anticlockwise it would be: | North Pole | South Pole | Any of them | None of these
+=u اپنے سامنے کرنٹ لے جانے والے سولینائیڈ کے سرے کو دبا کر رکھیں، اگر اس سرے سے کرنٹ کے بہاؤ کی سمت گھڑی مخالف ہے تو یہ ہوگا:
+=o نارتھ پول | ساؤتھ پول | ان میں سے کوئی ایک | ان میں سے کوئی بھی نہیں
+? The formula for the force on a current-carrying conductor in a magnetic field is: | F = ILB sinθ | F = ILB cosθ | F = ILB tanθ | F = ILB cotθ
+=u مقناطیسی فیلڈ میں کرنٹ لے جانے والے کنڈکٹر پر فورس کا فارمولا یہ ہے:
+? The magnetic field lines around a long straight current-carrying wire form: | Concentric circles | Straight parallel lines | Squares | Triangles
+=u کرنٹ والی لمبی سیدھی تار کے گرد میگنیٹک فیلڈ لائنز کی شکل کیا ہوتی ہے؟
+=o ہم مرکز دائرے | سیدھی متوازی لائنیں | مربع | مثلث
+? Reversing the current in a straight wire reverses the: | Resistance of the wire | Magnetic field around the wire | Length of the wire | Mass of the wire
+=u سیدھی تار میں کرنٹ کی سمت بدلنے سے کس کی سمت الٹ جاتی ہے؟
+=o تار کی رزسٹینس | تار کے گرد میگنیٹک فیلڈ | تار کی لمبائی | تار کا ماس
+? A current-carrying wire experiences maximum magnetic force when it is placed: | At 30° to the field | At 45° to the field | Perpendicular to the field | Parallel to the field
+=u کرنٹ والی تار پر میگنیٹک فورس کب زیادہ سے زیادہ ہوتی ہے؟
+=o فیلڈ کے ساتھ 30° پر | فیلڈ کے ساتھ 45° پر | فیلڈ کے عموداً | فیلڈ کے متوازی
+? Animals like migratory birds and sea turtles use Earth’s magnetic field for: | Communication | Navigation | Finding food | Reproduction
+=u ہجرت کرنے والے پرندے اور سمندری کچھوے جیسے جانور زمین کے مقناطیسی فیلڈ کا استعمال کرتے ہیں:
+=o کمیونیکیشن کے لیے | نیویگیشن کے لیے | خوراک ڈھونڈنے کے لیے | ریپروڈکشن کے لیے
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State the right-hand grip rule for a straight current-carrying wire.
+=u کرنٹ والی سیدھی تار کے لیے دائیں ہاتھ کی گرفت کا اصول بیان کریں۔
+- How does increasing the current affect the magnetic field around a straight wire?
+=u کرنٹ بڑھانے سے سیدھی تار کے گرد میگنیٹک فیلڈ پر کیا اثر پڑتا ہے؟
+- Why does a current-carrying conductor experience a force in a magnetic field?
+=u کرنٹ لے جانے والا کنڈکٹر مقناطیسی فیلڈ میں فورس کا تجربہ کیوں کرتا ہے؟
+- At what angle to a magnetic field does a current-carrying wire experience maximum magnetic force?
+=u میگنیٹک فیلڈ سے کس زاویے پر کرنٹ والی تار پر زیادہ سے زیادہ میگنیٹک فورس لگتی ہے؟
+- When is the magnetic force on a current-carrying wire in an external magnetic field zero?
+=u بیرونی میگنیٹک فیلڈ میں کرنٹ والی تار پر میگنیٹک فورس کب صفر ہوتی ہے؟
+- State the right-hand grip rule for a straight current-carrying wire.
+=u کرنٹ والی سیدھی تار کے لیے دائیں ہاتھ کی گرفت کا اصول بیان کریں۔
+- Why is Earth’s magnetic field compared to a bar magnet?
+=u زمین کے مقناطیسی فیلڈ کا بار میگنیٹ کے ساتھ موازنہ کیوں کیا جاتا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What is solenoid? Explain magnetic field produced in current carrying solenoid.
+=u سولینائیڈ کیا ہے؟ کرنٹ لے جانے والے سولینائیڈ میں میگنیٹک فیلڈ کیسے پیدا ہوتا ہے؟ وضاحت کریں۔
+n- Write a note on Earth’s Magnetic Field. Also discuss the Origin of Earth’s Magnetic Field.
+=u زمین کے مقناطیسی فیلڈ پر ایک نوٹ لکھیں۔ زمین کے مقناطیسی فیلڈ کی ابتدا بھی بیان کریں۔

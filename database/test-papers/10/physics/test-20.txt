@@ -1,0 +1,114 @@
+@series half
+@sort 20
+@title Test 20 — 2nd Half (Chapters 16–21)
+@syllabus 2nd Half (Chapters 16–21)
+@marks 60
+
+== Objective
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? In order to detect the current, galvanometer is connected: | In parallel | In series | May be parallel or in series | Any where in the circuit
+=u کرنٹ کا پتہ لگانے کے لیے گیلوانومیٹر کو اس طرح جوڑا جاتا ہے:
+=o متوازی | سیریز | متوازی یا سیریز | سرکٹ میں کسی بھی جگہ پر
+? One ampere is equal to one: | Coulomb per second | Joule per coulomb | Watt per second | Ohm per volt
+=u ایک ایمپیئر کس کے برابر ہے؟
+=o کولمب فی سیکنڈ | جول فی کولمب | واٹ فی سیکنڈ | اوہم فی وولٹ
+? When current I is flowing through a resistance R the electrical power that generates heat in the resistance is given by: | IR | I/R | I²R | IR²
+=u جب کرنٹ I ایک رزسٹینس R سے بہہ رہا ہے تو الیکٹرک پاور جو رزسٹینس میں حرارت پیدا کرتی ہے، اس کے ذریعے دی جاتی ہے:
+? Direction of magnetic lines of force in straight conductor is found by: | Right-hand grip rule | Left hand rule | Both A and B | None of these
+=u سیدھے کنڈکٹر میں فورس کی مقناطیسی لکیروں کی سمت اس کے ذریعے معلوم کی جاتی ہے:
+=o دائیں ہاتھ کا اصول | بائیں ہاتھ کا اصول | A اور B دونوں | ان میں سے کوئی بھی نہیں
+? Earth’s magnetic field is similar to the field of: | A bar magnet | A horseshoe magnet | An electromagnet | A solenoid
+=u زمین کا مقناطیسی فیلڈ اس کے فیلڈ سے ملتا جلتا ہے:
+=o ایک بار میگنیٹ | ایک ہارس شو میگنیٹ | ایک الیکٹرو میگنیٹ | ایک سولینائیڈ
+? Type of transformer which is used to increase the value of alternating voltage: | Step up | Step down | Step forward | Step back
+=u آلٹرنیٹنگ وولٹیج کی قیمت کو بڑھانے کے لیے جو ٹرانسفارمر استعمال کیا جاتا ہے، اُسے کہتے ہیں:
+=o سٹیپ اپ | سٹیپ ڈاؤن | سٹیپ فارورڈ | سٹیپ بیک
+? The output of a NOT gate is 1 when its input is: | 0 | 1 | 2 | 3
+=u NOT گیٹ کا آؤٹ پٹ 1 کب ہوتا ہے؟
+? Under normal operation, a semiconductor diode conducts mainly when it is: | Unbiased | Forward biased | Reverse biased | Disconnected
+=u عام حالت میں سیمی کنڈکٹر ڈائیوڈ کب بنیادی طور پر کرنٹ گزارتا ہے؟
+=o بغیر بائس کے | فارورڈ بائس میں | ریورس بائس میں | سرکٹ سے الگ ہو
+? Which type of nuclear radiation has the greatest ionising power? | Beta | Gamma | All are equal | Alpha
+=u کس قسم کی نیوکلیئر ریڈی ایشن کی آئنائزنگ پاور سب سے زیادہ ہوتی ہے؟
+=o بیٹا | گیما | سب برابر ہیں | الفا
+? In E = mc², c represents the: | Speed of light in vacuum | Electric charge | Specific latent heat | Speed of sound in air
+=u E = mc² میں c کیا ظاہر کرتا ہے؟
+=o ویکیوم میں روشنی کی سپیڈ | الیکٹرک چارج | مخصوص مخفی حرارت | ہوا میں ساؤنڈ کی سپیڈ
+? Einstein’s equation that relates matter and energy is: | E = mc | E = m²c | E = mc² | E = mc³
+=u آئن سٹائن کی مساوات جو مادے اور انرجی سے متعلق ہے:
+? Cosmic rays come from: | The Earth’s core | Nuclear power plants | X-ray machines | Space
+=u کاسمک ریز یہاں سے آتی ہیں:
+=o زمینی کور سے | نیوکلیئر پاور پلانٹس سے | ایکس رے مشینز سے | خلا سے
+== Subjective
+## Q.2 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- In electrolyte which charge are responsible for the flow of current?
+=u الیکٹرولائٹ میں کون سے چارج کرنٹ کے بہاؤ کے ذمہ دار ہیں؟
+- Why resistance of the ammeter is kept low?
+=u ایمیٹر کی رزسٹینس کو کم کیوں رکھا جاتا ہے؟
+- How much charge passes through a wire carrying a current of 2 A for 5 s?
+=u 2 A کرنٹ والی تار سے 5 s میں کتنا چارج گزرتا ہے؟
+- State Ohm’s law and give the condition under which it applies.
+=u اوہم کا قانون بیان کریں اور اس کے اطلاق کی شرط لکھیں۔
+- Describe the easy method to remember the power formula with help of a figure.
+=u اعداد و شمار کی مدد سے پاور فارمولے کو یاد رکھنے کا آسان طریقہ بیان کریں۔
+- Define electric current and write its relation to charge and time.
+=u الیکٹرک کرنٹ کی تعریف کریں اور چارج اور ٹائم کے ساتھ اس کا تعلق لکھیں۔
+- What happens when a current-carrying conductor is placed in a magnetic field?
+=u جب کرنٹ لے جانے والے کنڈکٹر کو مقناطیسی فیلڈ میں رکھا جاتا ہے تو کیا ہوتا ہے؟
+- State the right-hand grip rule for a straight current-carrying wire.
+=u کرنٹ والی سیدھی تار کے لیے دائیں ہاتھ کی گرفت کا اصول بیان کریں۔
+## Q.3 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How does increasing the current affect the magnetic field around a straight wire?
+=u کرنٹ بڑھانے سے سیدھی تار کے گرد میگنیٹک فیلڈ پر کیا اثر پڑتا ہے؟
+- State Lenz’s law and explain what it tells us about the direction of induced current.
+=u لینز کا قانون بیان کریں اور وضاحت کریں کہ اس سے انڈیوسڈ کرنٹ کی سمت کے بارے میں کیا معلوم ہوتا ہے۔
+- What are uses of transformer?
+=u ٹرانسفارمر کے استعمالات کیا ہیں؟
+- What does the particle nature of light state?
+=u روشنی کی پارٹیکل نیچر کیا بیان کرتی ہے؟
+- In an LED, electrons meet holes and produce something surprising. What is released during this encounter heat, light, or sound? (Brain Teaser)
+=u LED میں الیکٹرونز ہولز کے ساتھ ملتے ہیں اور کچھ حیرت انگیز چیز پیدا کرتے ہیں۔ اس ملاپ کے دوران کیا خارج ہوتا ہے: حرارت، روشنی یا آواز؟ (ذہنی آزمائش)
+- What is the function of a semiconductor diode in a circuit?
+=u سرکٹ میں سیمی کنڈکٹر ڈائیوڈ کا کیا کام ہے؟
+- Write down Truth table of OR gate.
+=u OR گیٹ کا ٹروتھ ٹیبل لکھیں۔
+- What is the difference between nuclear fission and nuclear fusion in terms of process and energy release?
+=u نیوکلیئر فشن اور نیوکلیئر فیوژن میں عمل اور انرجی کے اخراج کے لحاظ سے کیا فرق ہے؟
+## Q.4 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Compare the penetrating powers of alpha, beta and gamma radiations.
+=u الفا، بیٹا اور گیما ریڈی ایشنز کی پینیٹریٹنگ پاورز کا موازنہ کریں۔
+- What is a nuclear fission chain reaction?
+=u نیوکلیئر فشن چین ری ایکشن کیا ہے؟
+- Write a note on nature of radiations.
+=u ریڈی ایشن کی نیچر پر ایک نوٹ لکھیں۔
+- What is mass defect?
+=u ماس ڈیفیکٹ سے کیا مراد ہے؟
+- Differentiate between nuclear fission and nuclear fusion.
+=u نیوکلیئر فشن اور نیوکلیئر فیوژن میں فرق بیان کریں۔
+- Explain how global warming increases the intensity of hurricanes.
+=u وضاحت کریں کہ گلوبل وارمنگ سمندری طوفانوں کی شدت میں کس طرح اضافہ کرتی ہے۔
+- Give one natural and one artificial source of background radiation.
+=u بیک گراؤنڈ ریڈی ایشن کا ایک قدرتی اور ایک مصنوعی ذریعہ بتائیں۔
+- What are cosmic rays and how do they contribute to background radiation on Earth?
+=u کاسمک ریز کیا ہیں اور وہ زمین پر بیک گراؤنڈ ریڈی ایشن میں کیسے حصہ ڈالتی ہیں؟
+## Note | Attempt any Two Questions | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔
+## Q.5 |  |
+a- Explain the concept of electric current. How is it related to the movement of charges, and how is it measured in a circuit?
+=u الیکٹرک کرنٹ کے تصور کو بیان کریں۔ اس کا چارجز کی حرکت سے کیا تعلق ہے، اور سرکٹ میں اس کی پیمائش کیسے کی جاتی ہے؟
+a- A charge of 25 coulombs passes through a circuit in 10 seconds. Calculate the current flowing through the circuit. (Numerical Problem)
+=u 25 C چارج 10 s میں سرکٹ سے گزرتا ہے۔ سرکٹ میں بہنے والا کرنٹ معلوم کریں۔ (حسابی سوال)
+## Q.6 |  |
+a- An ideal transformer has 500 primary turns and 100 secondary turns. The primary voltage is 18 V AC. Calculate the secondary voltage and identify the type of transformer.
+=u ایک آئیڈیل ٹرانسفارمر کی پرائمری کوائل کے 500 اور سیکنڈری کوائل کے 100 ٹرنز ہیں۔ پرائمری وولٹیج 18 V AC ہے۔ سیکنڈری وولٹیج معلوم کریں اور ٹرانسفارمر کی قسم بتائیں۔
+a- A coil consisting of 50 tightly wound turns experiences a change in magnetic flux from 0.3 Wb to 0.8 over a time interval of 0.4 s. Determine the average induced electromotive force (e.m.f.) generated in the coil during this time. (Numerical Problem)
+=u ایک کوائل جس میں 50 مضبوطی سے لپٹے ہوئے ٹرنز ہیں، اس میں میگنیٹک فلکس 0.3 Wb سے بڑھ کر 0.8 Wb ہو جاتی ہے، جبکہ وقت 0.4 s ہے۔ کوائل میں پیدا ہونے والی اوسط انڈیوسڈ ای۔ایم۔ایف معلوم کریں۔ (حسابی سوال)
+## Q.7 |  |
+a- How does a NOR gate work, and how can it be used to build other basic logic gates?
+=u NOR گیٹ کیسے کام کرتا ہے، اور اسے دیگر بنیادی لاجک گیٹس بنانے کے لیے کیسے استعمال کیا جا سکتا ہے؟
+a- In a nuclear reaction, 4 μg of mass is converted into energy. Find the energy. (Numerical Problem)
+=u ایک نیوکلیئر ری ایکشن میں 4 μg ماس انرجی میں تبدیل ہو جاتا ہے۔ انرجی معلوم کریں۔ (حسابی سوال)

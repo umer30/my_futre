@@ -154,9 +154,20 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   5, 7, 8, 10 combined 40 marks; 11 / 12 half + 13 full 75 marks). **SQL: `database/update-test-papers-10-english.sql`**
   — local import 2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v81). List par ab **10th Class** tab bhi.
   Baqi 10th subjects abhi **PLANNED**.
+- **Test Papers — Phase 4b: Physics 10th (22 Dec) — pending Umer test.** 24 papers (Test 1–12 chapter 10–21, 13–18
+  combined 30 marks; 19/20 half, 21 + Full Paper full, Term 1/2 — 60 marks), English + Urdu medium switch.
+  **SQL: `database/update-test-papers-10-physics.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi
+  (sw wahi v81).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, verified 22 Dec (English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics 10th, verified 22 Dec (Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4b Physics 10th (22 Dec):** 24 papers, 9th science wala pipeline (converter + Urdu proofread). 10th PDFs mein
+  Q.2/Q.3 ke marks `7x2 = 14` alag jagah thay (layout se bhare), har page ka footer "(PECTAA)" option ke aakhir mein
+  chipka tha (hataya), Term/Full papers mein Urdu converter ne nahi pakdi thi (layout dump se poori bhari). Urdu mein
+  "SI unit" → "SI یونٹ". PDF ki ghaltiyan waise hi: test-06/19 MCQ option "Three half" (Urdu تین گنا), test-05 MCQ 4/8
+  aur test-08 Q2 (i)/(vi) aur test-10 Q.3 dono sawal dohraye hue — **teacher check kare**. Test 20 Section II ke
+  sawal PDF mein 1–3 thay, baqi papers jaise Q.5–7 kiye. `tp22e10.mjs` ab `subject_id=15` se, `tp22s.mjs` Biology
+  query class 9 tak mehdood.
 - **Phase 4a English 10th (22 Dec):** 9 papers — PECTAA ne 10th English ke sirf yehi number diye (2, 3, 6, 9 nahi hain).
   Test 1–10 combined (2–3 units, 40 marks: objective 8 + subjective 32), Test 11 First Half / 12 Second Half / 13 Full
   Book (75 marks: 19 + 56, time 20 min + 2 hr 10 min). 9th English jaisa format (`u-` Urdu, `__underline__` tasveer se,
@@ -215,7 +226,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Physics, Chemistry, Biology, Computer, Urdu, Tarjuma,
+- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Chemistry, Biology, Computer, Urdu, Tarjuma,
   Pakistan Studies, Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 

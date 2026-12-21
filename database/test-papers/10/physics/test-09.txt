@@ -1,0 +1,54 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 18
+@syllabus Chapter 18
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The SI unit of magnetic flux is: | Tesla | Weber | Henry | Coulomb
+=u میگنیٹک فلکس کا SI یونٹ ہے:
+=o ٹیسلا | ویبر | ہینری | کولمب
+? Light can be considered as massless particles called: | Electrons | Protons | Photons | Neutrons
+=u روشنی کو بغیر ماس کے جن پارٹیکلز پر مشتمل سمجھا جاتا ہے، انہیں کہتے ہیں:
+=o الیکٹرونز | پروٹونز | فوٹونز | نیوٹرونز
+? A transformer works on the principle of: | Mutual induction | Electrostatic attraction | Thermal expansion | Nuclear fusion
+=u ٹرانسفارمر کس اصول پر کام کرتا ہے؟
+=o میوچل انڈکشن | الیکٹروسٹیٹک کشش | تھرمل ایکسپینشن | نیوکلیئر فیوژن
+? The coil of transformer in which change in current produces induced current in another coil is known as: | Primary | Secondary | Solenoid | All of these
+=u ٹرانسفارمر کی وہ کوائل جس میں کرنٹ کی تبدیلی کسی اور کوائل میں کرنٹ پیدا کرتی ہے، اسے کہا جاتا ہے:
+=o پرائمری | سیکنڈری | سولینائیڈ | یہ تمام
+? A practical application of mutual induction is: | Transformer | Electrical motor | Generator | Diode
+=u میوچل انڈکشن کا عملی اطلاق ہے:
+=o ٹرانسفارمر | الیکٹریکل موٹر | جنریٹر | ڈائی اوڈ
+? The coil of transformer in which alternating voltage is induced is known as: | Primary coil | Secondary coil | Solenoid | All of these
+=u ٹرانسفارمر کی وہ کوائل جس میں آلٹرنیٹنگ وولٹیج کو انڈیوس کیا جاتا ہے، اسے کہا جاتا ہے:
+=o پرائمری کوائل | سیکنڈری کوائل | سولینائیڈ | یہ تمام
+? The SI unit of magnetic flux is the: | Watt | Weber | Tesla | Henry
+=u میگنیٹک فلکس کا SI یونٹ ہے:
+=o واٹ | ویبر | ٹیسلا | ہینری
+? The electrons ejected from a metal surface in the photoelectric effect are called: | Photons | Protons | Neutrons | Photoelectrons
+=u فوٹو الیکٹرک اثر میں دھات کی سطح سے خارج ہونے والے الیکٹرونز کہلاتے ہیں:
+=o فوٹونز | پروٹونز | نیوٹرونز | فوٹو الیکٹرونز
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Have you ever wondered how electricity can be created without a battery?
+=u کیا آپ نے کبھی سوچا ہے کہ بیٹری کے بغیر بجلی کیسے بنائی جا سکتی ہے؟
+- What is a transformer and on what principle does it work?
+=u ٹرانسفارمر کیا ہے اور یہ کس اصول پر کام کرتا ہے؟
+- Define electromagnetic induction.
+=u الیکٹرو میگنیٹک انڈکشن کی تعریف کریں۔
+- How are voltages stepped down?
+=u وولٹیج کیسے کم ہوتے ہیں؟
+- State Lenz’s law.
+=u لینز کا قانون بیان کریں۔
+- Why does a transformer require a changing current in its primary coil?
+=u ٹرانسفارمر کی پرائمری کوائل میں بدلتا ہوا کرنٹ کیوں ضروری ہے؟
+- Why is the photoelectric effect important evidence for the particle nature of light?
+=u فوٹو الیکٹرک اثر روشنی کی پارٹیکل نیچر کا اہم ثبوت کیوں ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- An ideal transformer has 500 primary turns and 100 secondary turns. The primary voltage is 12 V AC. Calculate the secondary voltage and identify the type of transformer.
+=u ایک آئیڈیل ٹرانسفارمر کی پرائمری کوائل کے 500 اور سیکنڈری کوائل کے 100 ٹرنز ہیں۔ پرائمری وولٹیج 12 V AC ہے۔ سیکنڈری وولٹیج معلوم کریں اور ٹرانسفارمر کی قسم بتائیں۔
+n- A step-up transformer has a turns ratio of 2:100. If an alternating voltage of 25 V is applied to the primary coil, what will be the secondary voltage? (Numerical Problem)
+=u ایک سٹیپ اپ ٹرانسفارمر میں ٹرنز کا تناسب 2:100 ہے۔ اگر پرائمری کوائل پر 25 V آلٹرنیٹنگ وولٹیج لگائی جائے تو سیکنڈری وولٹیج کیا ہوگی؟ (عددی مسئلہ)

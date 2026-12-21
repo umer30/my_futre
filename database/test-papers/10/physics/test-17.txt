@@ -1,0 +1,53 @@
+@series combined
+@sort 17
+@title Test 17 — Chapters 18, 19
+@syllabus Chapters 18, 19
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In an ideal step-down transformer, the secondary coil has: | The same turns as the primary | No turns | Fewer turns than the primary | More turns than the primary
+=u ایک آئیڈیل سٹیپ ڈاؤن ٹرانسفارمر کی سیکنڈری کوائل میں کتنے ٹرنز ہوتے ہیں؟
+=o پرائمری کوائل کے برابر | کوئی ٹرن نہیں | پرائمری کوائل سے کم | پرائمری کوائل سے زیادہ
+? Number of turns on the primary coil is represented as: | Ns | Np | Nd | Na
+=u پرائمری کوائل پر ٹرنز کی تعداد کو اس سے ظاہر کیا جاتا ہے:
+? A transformer works on the principle of: | Electrostatic attraction | Thermal expansion | Nuclear fusion | Mutual induction
+=u ٹرانسفارمر کس اصول پر کام کرتا ہے؟
+=o الیکٹروسٹیٹک کشش | تھرمل ایکسپینشن | نیوکلیئر فیوژن | میوچل انڈکشن
+? In an ideal transformer, which ratio equals the secondary voltage divided by the primary voltage? | Primary turns to secondary turns | Secondary turns to primary turns | Primary turns to total turns | Secondary turns to total turns
+=u ایک آئیڈیل ٹرانسفارمر میں سیکنڈری وولٹیج کو پرائمری وولٹیج پر تقسیم کرنے سے حاصل ہونے والی قدر کس تناسب کے برابر ہے؟
+=o پرائمری ٹرنز کا سیکنڈری ٹرنز سے تناسب | سیکنڈری ٹرنز کا پرائمری ٹرنز سے تناسب | پرائمری ٹرنز کا کل ٹرنز سے تناسب | سیکنڈری ٹرنز کا کل ٹرنز سے تناسب
+? Under normal operation, a semiconductor diode conducts mainly when it is: | Disconnected | Unbiased | Forward biased | Reverse biased
+=u عام حالت میں سیمی کنڈکٹر ڈائیوڈ کب بنیادی طور پر کرنٹ گزارتا ہے؟
+=o سرکٹ سے الگ ہو | بغیر بائس کے | فارورڈ بائس میں | ریورس بائس میں
+? A light-emitting diode converts electrical energy mainly into: | Sound | Motion | Chemical energy | Light
+=u لائٹ ایمٹنگ ڈائیوڈ الیکٹریکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o ساؤنڈ | موشن | کیمیکل انرجی | روشنی
+? An AND gate gives an output of 1 when: | Both inputs are 0 | Only the first input is 1 | Only the second input is 1 | Both inputs are 1
+=u اینڈ گیٹ کا آؤٹ پٹ 1 کب ہوتا ہے؟
+=o دونوں اِن پٹس 0 ہوں | صرف پہلا اِن پٹ 1 ہو | صرف دوسرا اِن پٹ 1 ہو | دونوں اِن پٹس 1 ہوں
+? The circuit which is used to implement NOT operation: | AND gate | NOT gate | OR gate | Both A & B
+=u سرکٹ جو NOT آپریشن کو لاگو کرنے کے لیے استعمال کیا جاتا ہے:
+=o AND گیٹ | NOT گیٹ | OR گیٹ | A اور B دونوں
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is a transformer and on what principle does it work?
+=u ٹرانسفارمر کیا ہے اور یہ کس اصول پر کام کرتا ہے؟
+- Define electromagnetic induction.
+=u الیکٹرو میگنیٹک انڈکشن کی تعریف کریں۔
+- State Lenz’s law.
+=u لینز کا قانون بیان کریں۔
+- Write the importance of Diode.
+=u ڈائیوڈ کی اہمیت بیان کریں۔
+- Why is a semiconductor diode normally connected in forward bias when a current is required?
+=u کرنٹ درکار ہو تو سیمی کنڈکٹر ڈائیوڈ کو عموماً فارورڈ بائس میں کیوں جوڑا جاتا ہے؟
+- What is an LED? State one use.
+=u LED کیا ہے؟ اس کا ایک استعمال لکھیں۔
+- Draw the symbol of a NOT gate and write its truth table.
+=u NOT گیٹ کی علامت بنائیں اور اس کا ٹروتھ ٹیبل لکھیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A transformer has 500 primary turns and 100 secondary turns. If the primary voltage is 220 V, find: (a) Secondary voltage (b) is this a step-up or step-down transformer? (Numerical Problem)
+=u ایک ٹرانسفارمر میں پرائمری ٹرنز کی تعداد 500 اور سیکنڈری ٹرنز کی تعداد 100 ہے۔ اگر پرائمری وولٹیج 220V ہو تو معلوم کریں: (الف) سیکنڈری وولٹیج (ب) یہ ٹرانسفارمر سٹیپ اَپ ہے یا سٹیپ ڈاؤن؟ (حسابی سوال)
+n- Draw the symbols and truth tables of AND and OR gates. Explain how the outputs differ when one input is 1 and the other is 0.
+=u AND اور OR گیٹس کی علامات اور ٹروتھ ٹیبل بنائیں۔ وضاحت کریں کہ ایک اِن پٹ 1 اور دوسرا 0 ہونے پر آؤٹ پٹس میں کیا فرق ہوتا ہے۔

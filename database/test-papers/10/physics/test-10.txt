@@ -1,0 +1,50 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 19
+@syllabus Chapter 19
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Under normal operation, a semiconductor diode conducts mainly when it is: | Forward biased | Reverse biased | Disconnected | Unbiased
+=u عام حالت میں سیمی کنڈکٹر ڈائیوڈ کب بنیادی طور پر کرنٹ گزارتا ہے؟
+=o فارورڈ بائس میں | ریورس بائس میں | سرکٹ سے الگ ہو | بغیر بائس کے
+? A light-emitting diode converts electrical energy mainly into: | Chemical energy | Light | Sound | Motion
+=u لائٹ ایمٹنگ ڈائیوڈ الیکٹریکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o کیمیکل انرجی | روشنی | ساؤنڈ | موشن
+? The output of a NOT gate is 1 when its input is: | 2 | 3 | 0 | 1
+=u NOT گیٹ کا آؤٹ پٹ 1 کب ہوتا ہے؟
+? A semiconductor diode is formed by joining which two types of semiconductors? | p-type and n-type | Two p-type regions | Two n-type regions | Two insulators
+=u سیمی کنڈکٹر ڈائیوڈ بنانے کے لیے کن دو اقسام کے سیمی کنڈکٹر جوڑے جاتے ہیں؟
+=o پی ٹائپ اور این ٹائپ | دو پی ٹائپ حصے | دو این ٹائپ حصے | دو انسولیٹرز
+? What is a material called if its electrical conductivity lies between that of a conductor and an insulator? | Conductor | Insulator | Semiconductor | Electrolyte
+=u جس میٹریل کی الیکٹریکل کنڈکٹیوٹی کنڈکٹر اور انسولیٹر کے درمیان ہو، وہ کیا کہلاتا ہے؟
+=o کنڈکٹر | انسولیٹر | سیمی کنڈکٹر | الیکٹرولائٹ
+? The output of NAND gate is 0 when: | A = 0, B = 0 | A = 1, B = 1 | A = 0, B = 1 | A = 1, B = 0
+=u NAND گیٹ کی آؤٹ پٹ صفر ہوگی اگر:
+? A and B are the two inputs of NOR gate. Its output would be 1 when: | A = 0, B = 0 | A = 1, B = 0 | A = 0, B = 1 | A = 1, B = 1
+=u NOR گیٹ کی دو ان پٹس A اور B ہیں۔ اس کی آؤٹ پٹ 1 ہوگی جب:
+? Which two-input gate gives an output of 0 only when both inputs are 0? | AND | NOR | OR | NAND
+=u کس دو اِن پٹ والے گیٹ کا آؤٹ پٹ صرف اس وقت 0 ہوتا ہے جب دونوں اِن پٹس 0 ہوں؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the function of an LED?
+=u ایل ای ڈی کا کیا کام ہے؟
+- What is the function of a semiconductor diode in a circuit?
+=u سرکٹ میں سیمی کنڈکٹر ڈائیوڈ کا کیا کام ہے؟
+- What is an LED? State one use.
+=u LED کیا ہے؟ اس کا ایک استعمال لکھیں۔
+- Define Electronics.
+=u الیکٹرونکس کی تعریف کریں۔
+- Draw the symbol of a NOT gate and write its truth table.
+=u NOT گیٹ کی علامت بنائیں اور اس کا ٹروتھ ٹیبل لکھیں۔
+- Define Truth table.
+=u ٹروتھ ٹیبل کی تعریف کریں۔
+- What is the function of a semiconductor diode in a circuit?
+=u سرکٹ میں سیمی کنڈکٹر ڈائیوڈ کا کیا کام ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Draw the symbols and truth tables of AND and OR gates. Explain how the outputs differ when one input is 1 and the other is 0.
+=u AND اور OR گیٹس کی علامات اور ٹروتھ ٹیبل بنائیں۔ وضاحت کریں کہ ایک اِن پٹ 1 اور دوسرا 0 ہونے پر آؤٹ پٹس میں کیا فرق ہوتا ہے۔
+n- Draw the symbols and truth tables of AND and OR gates. Explain how the outputs differ when one input is 1 and the other is 0.
+=u AND اور OR گیٹس کی علامات اور ٹروتھ ٹیبل بنائیں۔ وضاحت کریں کہ ایک اِن پٹ 1 اور دوسرا 0 ہونے پر آؤٹ پٹس میں کیا فرق ہوتا ہے۔

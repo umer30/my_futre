@@ -1,0 +1,53 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 16
+@syllabus Chapter 16
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The SI unit of electric current is: | Volt | Farad | Capacitance | Ampere
+=u الیکٹرک کرنٹ کا SI یونٹ ہے:
+=o وولٹ | فیرڈ | کپیسیٹینس | ایمپیئر
+? Which instrument detects very small electric currents? | Voltmeter | Ammeter | Galvanometer | Ohm meter
+=u کون سا آلہ بہت کم الیکٹرک کرنٹ کا پتا لگاتا ہے؟
+=o وولٹ میٹر | ایمیٹر | گیلوانومیٹر | اوہم میٹر
+? A galvanometer has been named after: | Luigi Galvano | Ampere | Ohm | None of these
+=u گیلوانومیٹر کا نام اس کے نام پر رکھا گیا ہے:
+=o لوئیجی گیلوانو | ایمپیئر | اوہم | ان میں سے کوئی بھی نہیں
+? What is the current when 12 C of charge flows in 4 s? | 3 A | 4 A | 12 A | 48 A
+=u 4 s میں 12 C چارج گزرے تو کرنٹ کتنا ہوگا؟
+=o 3 ایمپیئر | 4 ایمپیئر | 12 ایمپیئر | 48 ایمپیئر
+? If we increase the cross-sectional area of wire to double of its original area, its resistance will become: | The same | Halved | One fourth | Doubled
+=u اگر ہم تار کے کراس سیکشنل ایریا کو اس کے اصل ایریا سے دوگنا کر دیں تو اس کی رزسٹینس بن جائے گی:
+=o برابر | آدھی | ایک چوتھائی | دوگنی
+? An ammeter is connected in which way to measure current through a component? | Outside the circuit | In series with the component | In parallel with the component | Across the battery
+=u کسی کمپوننٹ سے گزرنے والا کرنٹ معلوم کرنے کے لیے ایمیٹر کیسے جوڑا جاتا ہے؟
+=o سرکٹ سے باہر | کمپوننٹ کے ساتھ سیریز میں | کمپوننٹ کے ساتھ پیرالل میں | بیٹری کے دونوں سروں پر
+? The SI unit of electrical power is: | Watt | Joule | Ampere | Volt
+=u الیکٹریکل پاور کا SI یونٹ ہے:
+=o واٹ | جول | ایمپیئر | وولٹ
+? Which symbol represents the SI unit of resistance? | V | W | Ω | A
+=u کون سی علامت رزسٹینس کا SI یونٹ ظاہر کرتی ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define electromotive force (e.m.f).
+=u الیکٹروموٹیو فورس (e.m.f) کی تعریف کریں۔
+- Draw diagram of open circuit and closed circuit.
+=u اوپن سرکٹ اور کلوز سرکٹ کی ڈایاگرام بنائیں۔
+- What happens to the current in a conductor when the potential difference across its ends is increased?
+=u کنڈکٹر میں کرنٹ کا کیا ہوتا ہے جب اس کے سروں پر پوٹینشل ڈفرینس بڑھ جاتا ہے؟
+- State Ohm’s law and give the condition under which it applies.
+=u اوہم کا قانون بیان کریں اور اس کے اطلاق کی شرط لکھیں۔
+- Define electric current and write its relation to charge and time.
+=u الیکٹرک کرنٹ کی تعریف کریں اور چارج اور ٹائم کے ساتھ اس کا تعلق لکھیں۔
+- What would be the unit of time and power to work out the energy?
+=u انرجی معلوم کرنے کے لیے وقت اور پاور کا یونٹ کیا ہوگا؟
+- Why should an ammeter have very low resistance?
+=u ایمیٹر کی رزسٹینس بہت کم کیوں ہونی چاہیے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A potential difference of 12 V is applied across a 6 Ω resistor. Calculate the current through the resistor and the electrical power it dissipates.
+=u 6 Ω کے رزسٹر کے دونوں سروں پر 12 V کا پوٹینشل ڈفرینس لگایا جاتا ہے۔ رزسٹر سے گزرنے والا کرنٹ اور اس میں خرچ ہونے والی الیکٹریکل پاور معلوم کریں۔
+n- A potential difference of 18 V is applied across a 6 Ω resistor. Calculate the current through the resistor and the electrical power it dissipates.
+=u 6 Ω کے رزسٹر کے دونوں سروں پر 18 V کا پوٹینشل ڈفرینس لگایا جاتا ہے۔ رزسٹر سے گزرنے والا کرنٹ اور اس میں خرچ ہونے والی الیکٹریکل پاور معلوم کریں۔

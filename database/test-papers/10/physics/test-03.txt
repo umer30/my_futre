@@ -1,0 +1,54 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 12
+@syllabus Chapter 12
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The property of a wave which indicates how much energy it carries is: | Crest | Amplitude | Wavelength | Speed
+=u ویو کی کون سی خاصیت اس کی انرجی کی مقدار ظاہر کرتی ہے؟
+=o کرسٹ | ایمپلی ٹیوڈ | ویولینگتھ | سپیڈ
+? A travelling disturbance is called: | Wave | Power | Frequency | Time
+=u سفری خلل کہلاتا ہے:
+=o لہر | طاقت | فریکوئنسی | وقت
+? The SI unit of frequency is: | Hertz | Metre | Second | Joule
+=u فریکوئنسی کا SI یونٹ ہے:
+=o ہرٹز | میٹر | سیکنڈ | جول
+? In a transverse wave, particles vibrate in a direction that is: | Always horizontal | Perpendicular to wave travel | Parallel to wave travel | Always vertical
+=u ٹرانسورس ویو میں ذرات کس سمت میں وائبریٹ کرتے ہیں؟
+=o ہمیشہ افقی | ویو کے سفر کی سمت کے عموداً | ویو کے سفر کی سمت کے متوازی | ہمیشہ عمودی
+? Wave equation is true for: | Transverse waves | Longitudinal waves | Both A and B | None of these
+=u ویو کی مساوات اس کے لیے درست ہے:
+=o ٹرانسورس ویوز | لونگیٹیوڈنل ویوز | A اور B دونوں | ان میں سے کوئی بھی نہیں
+? Which wave can travel through a vacuum? | Water wave | Wave on a rope | Light wave | Sound wave
+=u کون سی ویو ویکیوم میں سفر کر سکتی ہے؟
+=o پانی کی ویو | رسی میں پیدا ہونے والی ویو | روشنی کی ویو | ساؤنڈ ویو
+? The regions in a spring where coils are close together are called: | Rarefactions | Crests | Compressions | Troughs
+=u سپرنگ کے وہ حصے جہاں کوائلز ایک دوسرے کے قریب ہوتی ہیں، کہلاتے ہیں:
+=o ریرفیکشنز | کرسٹس | کمپریشنز | ٹرفس
+? The maximum displacement of a vibrating particle from its mean position is called: | Wavelength | Time period | Frequency | Amplitude
+=u وائبریٹ کرتے ہوئے ذرے کا اپنی اوسط پوزیشن سے زیادہ سے زیادہ ڈسپلیسمنٹ کیا کہلاتا ہے؟
+=o ویولینگتھ | ٹائم پیریڈ | فریکوئنسی | ایمپلی ٹیوڈ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What are mechanical waves?
+=u مکینیکل ویوز کیا ہیں؟
+- What do waves transfer from one place to another?
+=u ویوز ایک جگہ سے دوسری جگہ کیا منتقل کرتی ہیں؟
+- How does the amplitude of a wave relate to the energy it carries? Give an example to support your answer.
+=u ایمپلی ٹیوڈ اور ویو کی انرجی میں کیا تعلق ہے؟ مثال کے ساتھ وضاحت کریں۔
+- How does sound travel from the vibrating body to the listener’s ear?
+=u آواز کس طرح ہلتے ہوئے جسم سے سننے والے کے کان تک جاتی ہے؟
+- Define Wavelength.
+=u ویولینگتھ کی تعریف کریں۔
+- Define amplitude and wavelength.
+=u ایمپلی ٹیوڈ اور ویولینگتھ کی تعریف کریں۔
+- Distinguish between transverse and longitudinal waves.
+=u ٹرانسورس اور لونگیٹیوڈنل ویوز میں فرق بیان کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A source makes 120 complete oscillations in 4.0 s. The wave speed is 15 m s⁻¹. Calculate the frequency and wavelength.
+=u ایک سورس 4.0 s میں 120 مکمل اوسیلیشنز کرتا ہے۔ ویو کی سپیڈ 15 m s⁻¹ ہے۔ فریکوئنسی اور ویولینگتھ معلوم کریں۔
+n- State and explain types of waves.
+=u لہروں کی اقسام بیان کریں اور ان کی وضاحت کریں۔

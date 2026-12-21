@@ -1,0 +1,53 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 15
+@syllabus Chapter 15
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The number of electrons in one coulomb charge is equal to: | 6.25×10¹⁸ | 1.6×10⁻¹⁹ | Zero | 6.2×10²¹
+=u ایک کولمب چارج میں الیکٹران کی تعداد برابر ہے:
+=o 6.25×10¹⁸ | 1.6×10⁻¹⁹ | صفر | 6.2×10²¹
+? When two unlike electric charges are brought near each other, they: | Repel each other | Attract each other | Lose all their charge | Exert no force
+=u دو مختلف قسم کے الیکٹرک چارجز ایک دوسرے کے قریب لائے جائیں تو وہ:
+=o ایک دوسرے کو دفع کرتے ہیں | ایک دوسرے کو جذب کرتے ہیں | اپنا سارا چارج کھو دیتے ہیں | کوئی فورس نہیں لگاتے
+? Like electric charges: | Repel | Attract | Neutralise each other | Exert no force
+=u ہم قسم الیکٹرک چارجز ایک دوسرے کو:
+=o دفع کرتے ہیں | جذب کرتے ہیں | نیوٹرل کر دیتے ہیں | ایک دوسرے پر فورس نہیں لگاتے
+? If the distance between the two charged bodies is halved, the force between them becomes: | Doubled | Half | Four times | Three half
+=u اگر دو چارج شدہ اجسام کے درمیان فاصلہ آدھا رہ جائے تو ان کے درمیان فورس بن جاتی ہے:
+=o دوگنی | آدھی | چار گنا | تین گنا
+? Electric field experienced by an electron of hydrogen atom from the nucleus is of the order of: | 10¹¹NC⁻¹ | 10¹⁰NC⁻¹ | 10⁹NC⁻¹ | None of these
+=u نیوکلیس سے ہائیڈروجن ایٹم کے الیکٹران کے ذریعے تجربہ کیا جانے والا الیکٹرک فیلڈ اس ترتیب کا ہے:
+=o 10¹¹NC⁻¹ | 10¹⁰NC⁻¹ | 10⁹NC⁻¹ | ان میں سے کوئی بھی نہیں
+? SI unit of electric intensity is: | Nm⁻¹ | NC⁻¹ | Nm⁻² | Nm
+=u الیکٹرک انٹینسٹی کا SI یونٹ ہے:
+? Electric field lines around an isolated negative charge point: | Away from the charge | Around the charge | Towards the charge | Parallel to each other
+=u ایک الگ تھلگ منفی چارج کے گرد الیکٹرک فیلڈ لائنز کی سمت ہوتی ہے:
+=o چارج سے دور | چارج کے گرد | چارج کی طرف | ایک دوسرے کے متوازی
+? The SI unit of electric charge is the: | Ohm | Coulomb | Ampere | Volt
+=u الیکٹرک چارج کا SI یونٹ ہے:
+=o اوہم | کولمب | ایمپیئر | وولٹ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State Coulomb’s law and write its mathematical form.
+=u کولمب کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- How is electric charge produced in bodies by friction?
+=u جسم میں رگڑ سے الیکٹرک چارج کیسے پیدا ہوتا ہے؟
+- Define electric field strength and state its SI unit.
+=u الیکٹرک فیلڈ کی شدت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Write Characteristics of Electric Field lines.
+=u الیکٹرک فیلڈ لائنز کی خصوصیات لکھیں۔
+- Why do electric field lines never cross?
+=u الیکٹرک فیلڈ لائنز ایک دوسرے کو کبھی کراس کیوں نہیں کرتیں؟
+- How can excess electrons make a body negatively charged?
+=u اضافی الیکٹرونز کسی جسم کو منفی چارج کیسے دیتے ہیں؟
+- How does the electrostatic force change if the distance between two point charges is tripled?
+=u اگر دو پوائنٹ چارجز کا درمیانی فاصلہ تین گنا ہو جائے تو الیکٹروسٹیٹک فورس کیسے بدلتی ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- How does Coulomb’s law help in understanding the interaction between charged particles? What factors affect the force between them?
+=u کولمب کا قانون چارجڈ پارٹیکلز کے درمیان باہمی عمل کو سمجھنے میں کیسے مدد دیتا ہے؟ فورس کا انحصار کن عوامل پر ہوتا ہے؟
+n- Two positive point charges of 2 μC and 4 μC are 0.30 m apart. Calculate the force between them and state its nature. Use k = 9.0 × 10⁹ N m² C⁻².
+=u 2 μC اور 4 μC کے دو مثبت پوائنٹ چارجز 0.30 m کے فاصلے پر ہیں۔ ان کے درمیان فورس معلوم کریں اور اس کی نوعیت بتائیں۔ k = 9.0 × 10⁹ N m² C⁻² استعمال کریں۔

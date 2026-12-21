@@ -245,6 +245,7 @@ Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phas
 (waqax sirf PDF dikhata hai).
 **Phase 3 Islamiyat (21 Dec):** 13 papers (baab-wise, combined, half, full 100 marks), ahadith Naskh mein.
 **Phase 4a English 10th (22 Dec):** 9 papers (combined 40, half/full 75 marks); list par 10th Class tab.
+**Phase 4b Physics 10th (22 Dec):** 24 papers (chapter, combined, half, full, term), English + Urdu medium.
 Maths 9th aur 10th ke baqi subjects **PLANNED**.
 
 ## 23. E-Sheet builder

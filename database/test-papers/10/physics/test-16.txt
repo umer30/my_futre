@@ -1,0 +1,52 @@
+@series combined
+@sort 16
+@title Test 16 — Chapters 16, 17
+@syllabus Chapters 16, 17
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? One coulomb per second is equal to: | One volt | One Ampere | One watt | One Ohm
+=u ایک کولمب فی سیکنڈ برابر ہے:
+=o ایک وولٹ | ایک ایمپئر | ایک واٹ | ایک اوہم
+? The unit of potential difference is named after: | Alessandro Volta | Christian Volta | Ohms | None of these
+=u پوٹینشل ڈفرینس کے یونٹ کا نام کس کے نام پر رکھا گیا؟
+=o الیسانڈرو وولٹا | کرسچن وولٹا | اوہم | ان میں سے کوئی بھی نہیں
+? A wire carries 3 A for 4 s. How much charge passes through it? | 7 C | 12 C | 0.75 C | 1.33 C
+=u ایک تار میں 4 s تک 3 A کرنٹ گزرتا ہے۔ اس سے کتنا چارج گزرتا ہے؟
+? One kilowatt-hour is equal to: | 13.6 MJ | 13.6 kJ | 3.6 kJ | 3.6 MJ
+=u ایک کلوواٹ آور برابر ہے:
+? Shape of magnetic lines of force in straight conductor are: | Straight | Elliptical | Circular | All of them
+=u سیدھے کنڈکٹر میں فورس کی مقناطیسی لکیروں کی شکلیں ہیں:
+=o سیدھی | الپٹیکل | دائروی | یہ تمام
+? The magnetic field lines around a long straight current-carrying wire form: | Straight parallel lines | Squares | Triangles | Concentric circles
+=u کرنٹ والی لمبی سیدھی تار کے گرد میگنیٹک فیلڈ لائنز کی شکل کیا ہوتی ہے؟
+=o سیدھی متوازی لائنیں | مربع | مثلث | ہم مرکز دائرے
+? Which instrument measures potential difference? | Ammeter | Thermometer | Barometer | Voltmeter
+=u پوٹینشل ڈفرینس ناپنے کے لیے کون سا آلہ استعمال ہوتا ہے؟
+=o ایمیٹر | تھرمامیٹر | بیرومیٹر | وولٹ میٹر
+? Reversing the current in a straight wire reverses the: | Magnetic field around the wire | Length of the wire | Mass of the wire | Resistance of the wire
+=u سیدھی تار میں کرنٹ کی سمت بدلنے سے کس کی سمت الٹ جاتی ہے؟
+=o تار کے گرد میگنیٹک فیلڈ | تار کی لمبائی | تار کا ماس | تار کی رزسٹینس
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define electrical resistance and give its SI unit.
+=u الیکٹریکل رزسٹینس کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- What is the mathematical relationship given by Ohm’s Law?
+=u اوہم کے قانون کے ذریعہ دیا گیا ریاضیاتی تعلق کیا ہے؟
+- What does a potential difference of one volt mean?
+=u ایک وولٹ پوٹینشل ڈفرینس سے کیا مراد ہے؟
+- State the SI unit of electrical power and the SI unit of electrical energy.
+=u الیکٹریکل پاور اور الیکٹریکل انرجی کے SI یونٹس لکھیں۔
+- How does increasing the current affect the magnetic field around a straight wire?
+=u کرنٹ بڑھانے سے سیدھی تار کے گرد میگنیٹک فیلڈ پر کیا اثر پڑتا ہے؟
+- When is the magnetic force on a current-carrying wire in an external magnetic field zero?
+=u بیرونی میگنیٹک فیلڈ میں کرنٹ والی تار پر میگنیٹک فورس کب صفر ہوتی ہے؟
+- Why is Earth’s magnetic field compared to a bar magnet?
+=u زمین کے مقناطیسی فیلڈ کا بار میگنیٹ کے ساتھ موازنہ کیوں کیا جاتا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A charge of 25 coulombs passes through a circuit in 10 seconds. Calculate the current flowing through the circuit. (Numerical Problem)
+=u 25 C چارج 10 s میں سرکٹ سے گزرتا ہے۔ سرکٹ میں بہنے والا کرنٹ معلوم کریں۔ (حسابی سوال)
+n- A potential difference of 24 V is applied across a 6 Ω resistor. Calculate the current through the resistor and the electrical power it dissipates.
+=u 6 Ω کے رزسٹر کے دونوں سروں پر 24 V کا پوٹینشل ڈفرینس لگایا جاتا ہے۔ رزسٹر سے گزرنے والا کرنٹ اور اس میں خرچ ہونے والی الیکٹریکل پاور معلوم کریں۔

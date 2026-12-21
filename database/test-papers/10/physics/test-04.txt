@@ -1,0 +1,52 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 13
+@syllabus Chapter 13
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Sound is produced by: | Propagation | Vibration | Both of these | None of these
+=u آواز اس سے پیدا ہوتی ہے:
+=o پروپیگیشن | وائبریشن | یہ دونوں | ان میں سے کوئی بھی نہیں
+? Sound waves are: | Electromagnetic | Transverse | Longitudinal | None of these
+=u آواز کی ویوز ہیں:
+=o الیکٹرومیگنیٹک | ٹرانسورس | لونگیٹیوڈنل | ان میں سے کوئی بھی نہیں
+? The speed of sound in air was first accurately measured in: | 1838 | 1738 | 1638 | 1938
+=u ہوا میں آواز کی رفتار کو سب سے پہلے درست طریقے سے ماپا گیا تھا:
+? The intensity of sound depends on: | Time period | Frequency | Amplitude | None of these
+=u آواز کی انٹینسٹی اس پر منحصر ہوتی ہے:
+=o ٹائم پیریڈ | فریکوئنسی | ایمپلی ٹیوڈ | ان میں سے کوئی بھی نہیں
+? Which term describes how high or low a sound is? | Pitch | Intensity | Wavelength | Speed
+=u ساؤنڈ کے اونچا یا نیچا ہونے کو کیا کہتے ہیں؟
+=o پچ | انٹینسٹی | ویولینگتھ | سپیڈ
+? The pitch of a sound depends mainly on its: | Frequency | Amplitude | Intensity | Loudness
+=u ساؤنڈ کی پچ کا انحصار بنیادی طور پر کس پر ہوتا ہے؟
+=o فریکوئنسی | ایمپلی ٹیوڈ | انٹینسٹی | لاؤڈنیس
+? Which of these frequencies is ultrasonic? | 40 Hz | 24,000 Hz | 4,000 Hz | 400 Hz
+=u ان میں سے کون سی فریکوئنسی الٹراساؤنڈ کی ہے؟
+? Sound in air is a: | Radio wave | Light wave | Longitudinal wave | Transverse wave
+=u ہوا میں ساؤنڈ کس قسم کی ویو ہے؟
+=o ریڈیو ویو | روشنی کی ویو | لونگیٹیوڈنل ویو | ٹرانسورس ویو
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why are sound waves called mechanical waves?
+=u ساؤنڈ ویوز کو مکینیکل ویوز کیوں کہا جاتا ہے؟
+- Sound is a form of wave. List at least three reasons to support the idea that sound is a wave.
+=u ساؤنڈ ویو کی ایک شکل ہے۔ اس آئیڈیا کی حمایت کرنے کے لیے کم از کم تین وجوہات درج کریں کہ آواز ایک لہر ہے۔
+- What is ultrasound, how is it used in medicine?
+=u الٹراساؤنڈ کیا ہے؟ میڈیکل میں یہ کس طرح استعمال ہوتا ہے؟
+- Explain the speed of sound by relating the speed of sound in different media. Write down the speed of sound in air. How can we calculate the speed of sound?
+=u مختلف میڈیمز میں آواز کی رفتار کو دیکھتے ہوئے آواز کی رفتار کی وضاحت کریں۔ ہوا میں آواز کی رفتار لکھیں۔ ہم آواز کی رفتار کو کیسے معلوم کر سکتے ہیں؟
+- How are opera singers able to break a thin glass goblet?
+=u اوپیرا گلوکار شیشے کے پتلے گوبلٹ کو کیسے توڑ سکتے ہیں؟
+- Why does sound require a material medium to travel?
+=u ساؤنڈ کو سفر کے لیے مادی میڈیم کی ضرورت کیوں ہوتی ہے؟
+- State the approximate audible frequency range for a healthy young human.
+=u ایک صحت مند نوجوان انسان کے لیے قابلِ سماعت فریکوئنسی کی تقریباً حد لکھیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A sound wave in air travels at 340 m s⁻¹ and has a frequency of 100 Hz. Calculate its wavelength and time period.
+=u ہوا میں ایک ساؤنڈ ویو کی سپیڈ 340 m s⁻¹ اور فریکوئنسی 100 Hz ہے۔ اس کی ویولینگتھ اور ٹائم پیریڈ معلوم کریں۔
+n- Calculate the frequency of a sound wave of speed 340ms⁻¹ and wavelength 2.0m. (Example 13.1)
+=u ایک ساؤنڈ کی ویو کی فریکوئنسی معلوم کریں جس کی سپیڈ 340ms⁻¹ ہو اور ویولینگتھ 2.0m ہو۔ (مثال 13.1)

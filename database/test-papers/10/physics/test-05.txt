@@ -1,0 +1,51 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 14
+@syllabus Chapter 14
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How many laws of reflection are there? | 2 | 3 | 4 | 5
+=u ریفلیکشن کے کتنے قوانین ہیں؟
+? Which is the refractive index of diamond? | 1000 | 1.003 | 1.33 | 2.42
+=u ہیرے کا ریفریکٹو انڈیکس کون سا ہے؟
+? Speed of light in air is approximately: | 3.0×10⁸ms⁻¹ | 4×10⁹ms⁻¹ | 4×10¹⁴ms⁻¹ | 3×10⁷ms⁻¹
+=u ہوا میں روشنی کی رفتار تقریباً ہے:
+? The commonly used unit of lens power is the: | Meter | Diopter | Centimeter | Millimeter
+=u لینز کی پاور کا عام طور پر استعمال ہونے والا یونٹ کیا ہے؟
+=o میٹر | ڈائی آپٹر | سینٹی میٹر | ملی میٹر
+? The angle of reflection is equal to the angle of: | Incidence | Refraction | Deviation | Dispersion
+=u اینگل آف ریفلیکشن کس اینگل کے برابر ہوتا ہے؟
+=o انسیڈنس | ریفریکشن | ڈیوی ایشن | ڈسپرشن
+? Parallel rays of light incident on a concave mirror meet at its: | Pole | Principal focus | Centre of curvature | Every point on the principal axis
+=u کنکیو مرر پر پڑنے والی روشنی کی متوازی شعاعیں اس کے کس مقام پر ملتی ہیں؟
+=o پول | پرنسپل فوکس | سینٹر آف کرویچر | پرنسپل ایکسز کے ہر مقام پر
+? A concave lens makes parallel incident light rays: | Remain parallel | Diverge | Converge | Stop
+=u کنکیو لینز متوازی آنے والی روشنی کی شعاعوں کو کیا کرتا ہے؟
+=o متوازی رکھتا ہے | پھیلاتا ہے | اکٹھا کرتا ہے | روک دیتا ہے
+? The commonly used unit of lens power is the: | Watt | Degree | Dioptre | Metre
+=u لینز کی پاور کا عام طور پر استعمال ہونے والا یونٹ کیا ہے؟
+=o واٹ | ڈگری | ڈائی آپٹر | میٹر
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State the two laws of reflection of light.
+=u روشنی کی ریفلیکشن کے دو قوانین بیان کریں۔
+- Discuss sign conventions of concave and convex mirror.
+=u کنکیو اور کنویکس مرر کی سائن کنوینشنز کے بارے میں بیان کریں۔
+- Can a convex lens flip our image?
+=u کیا کنویکس لینز ہماری تصویر کو پلٹ سکتا ہے؟
+- Define the principal focus and focal length of a convex lens.
+=u کنویکس لینز کے پرنسپل فوکس اور فوکل لینگتھ کی تعریف کریں۔
+- What happens to the speed and direction of light when it enters glass obliquely from air?
+=u ہوا سے گلاس میں ترچھے زاویے پر داخل ہونے والی روشنی کی سپیڈ اور سمت میں کیا تبدیلی آتی ہے؟
+- Differentiate between a convex lens and a concave lens by their effect on parallel rays.
+=u متوازی شعاعوں پر اثر کے لحاظ سے کنویکس لینز اور کنکیو لینز میں فرق بیان کریں۔
+- What type of image is formed by a plane mirror? Give two characteristics.
+=u پلین مرر میں بننے والے امیج کی قسم اور دو خصوصیات بیان کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What is long-sightedness? Discuss its causes.
+=u بعید نظری کیا ہے؟ اس کی وجوہات بیان کریں۔
+n- The refractive index of water is 1.33. What is the speed of light in water? (Example 14.2)
+=u پانی کا ریفریکٹو انڈیکس 1.33 ہے۔ پانی میں روشنی کی سپیڈ معلوم کریں۔ (مثال 14.2)

@@ -1,0 +1,53 @@
+@series combined
+@sort 15
+@title Test 15 — Chapters 14, 15
+@syllabus Chapters 14, 15
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Speed of light in air is approximately: | 3.0×10⁸ms⁻¹ | 4×10⁹ms⁻¹ | 4×10¹⁴ms⁻¹ | 3×10⁷ms⁻¹
+=u ہوا میں روشنی کی رفتار تقریباً ہے:
+? A ray through the optical centre of a thin lens emerges: | Without changing direction | Parallel to the lens surface | Back along its path | At right angles to its original direction
+=u تھن لینز کے آپٹیکل سینٹر سے گزرنے والی شعاع کس طرح باہر نکلتی ہے؟
+=o سمت بدلے بغیر | لینز کی سطح کے متوازی | اپنے راستے پر واپس | اپنی ابتدائی سمت کے عموداً
+? Farsightedness can be corrected by using: | Converging lens | Diverging lens | Concave mirror | Convex mirror
+=u بعید نظری کو اس کا استعمال کرتے ہوئے درست کیا جا سکتا ہے:
+=o کنورجنگ لینز | ڈائیورجنگ لینز | کنکیو مرر | کنویکس مرر
+? When the distance between two point charges doubles, the electrostatic force becomes: | Double | Four times | One-quarter | One-half
+=u دو پوائنٹ چارجز کے درمیان فاصلہ دوگنا ہونے سے الیکٹروسٹیٹک فورس رہ جاتی ہے:
+=o دوگنا | چار گنا | ایک چوتھائی | آدھی
+? If a neutral object gains electrons, its net charge becomes: | Positive | Zero in every case | Alternating | Negative
+=u اگر کوئی نیوٹرل شے الیکٹرونز حاصل کرے تو اس کا نیٹ چارج کیا ہوتا ہے؟
+=o مثبت | ہر صورت میں صفر | باری باری مثبت اور منفی | منفی
+? Force of attraction or repulsion acts between: | Two charged bodies | Neutral bodies | Non charged bodies | All of these
+=u کشش یا دفع کی فورس ان کے درمیان عمل میں آتی ہے:
+=o دو چارج شدہ اجسام | نیوٹرل اجسام | بغیر چارج کے اجسام | یہ تمام
+? An electron in a hydrogen atom experiences an electric intensity in the order of: | 10⁹NC⁻¹ | 10¹¹NC⁻¹ | 10¹⁰NC⁻¹ | None of these
+=u ہائیڈروجن ایٹم میں ایک الیکٹران اس ترتیب میں الیکٹرک انٹینسٹی کا تجربہ کرتا ہے:
+=o 10⁹NC⁻¹ | 10¹¹NC⁻¹ | 10¹⁰NC⁻¹ | ان میں سے کوئی بھی نہیں
+? Electric field lines point away from an isolated: | Positive charge | Negative charge | Neutral object | Uncharged particle
+=u الیکٹرک فیلڈ لائنز کس الگ تھلگ چارج سے باہر کی طرف ہوتی ہیں؟
+=o مثبت چارج | منفی چارج | نیوٹرل شے | بغیر چارج کا پارٹیکل
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Discuss focus of concave and convex mirror.
+=u کنکیو اور کنویکس مرر کے فوکس کو بیان کریں۔
+- State what happens to the speed and direction of light entering glass obliquely from air.
+=u ہوا سے گلاس میں ترچھے زاویے پر داخل ہونے والی روشنی کی سپیڈ اور سمت میں تبدیلی بیان کریں۔
+- Define the optical centre and principal axis of a lens.
+=u لینز کے آپٹیکل سینٹر اور پرنسپل ایکسز کی تعریف کریں۔
+- Draw the electric field lines around an isolated positive point charge.
+=u ایک الگ تھلگ مثبت پوائنٹ چارج کے گرد الیکٹرک فیلڈ لائنز بنائیں۔
+- Do you think amount of positive charge on the glass rod after rubbing it with silk cloth will be equal to the amount of negative charge on the silk? Explain.
+=u کیا آپ کو لگتا ہے کہ شیشے کی سلاخ کو ریشم کے کپڑے سے رگڑنے کے بعد اس پر مثبت چارج کی مقدار ریشم پر منفی چارج کی مقدار کے برابر ہوگی؟ وضاحت کریں۔
+- State Coulomb’s law and write its mathematical form.
+=u کولمب کا قانون بیان کریں اور اس کی مساوات لکھیں۔
+- Define the electric field around a charged body.
+=u چارجڈ جسم کے گرد الیکٹرک فیلڈ کی تعریف کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A concave lens has a focal length of -25 cm. Find its power. (Example 14.4)
+=u ایک کنکیو لینز کی فوکل لینگتھ -25 cm ہے۔ اس کی پاور معلوم کریں۔ (مثال 14.4)
+n- Explain Coulomb’s law of electrostatic and write its mathematical form.
+=u کولمب کے الیکٹروسٹیٹک کے قانون کی وضاحت کریں اور اس کی ریاضیاتی شکل لکھیں۔

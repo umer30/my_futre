@@ -1,0 +1,54 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 11
+@syllabus Chapter 11
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? ............... is how hot or cold an object is. | Heat | Temperature | Conduction | Convection
+=u ............... یہ ہے کہ کوئی چیز کتنی گرم یا ٹھنڈی ہے۔
+=o حرارت | ٹمپریچر | کنڈکشن | کنویکشن
+? Bird feathers act as thermal: | Conductor | Semiconductor | Insulators | None of them
+=u پرندوں کے پنکھ حرارت کی منتقلی کے لحاظ سے کیا ہیں؟
+=o کنڈکٹر | سیمی کنڈکٹر | انسولیٹرز | ان میں سے کوئی بھی نہیں
+? Which material is a good conductor of heat? | Glass | Copper | Wood | Rubber
+=u کون سا میٹیریل حرارت کا اچھا کنڈکٹر ہے؟
+=o شیشہ | کاپر | لکڑی | ربڑ
+? Which method of heat transfer requires direct contact between particles? | Convection | Radiation | Conduction | Evaporation
+=u انتقالِ تھرمل انرجی کے کون سے طریقے میں پارٹیکلز براہِ راست جڑے ہوتے ہیں؟
+=o کنویکشن | ریڈی ایشن | کنڈکشن | اویپوریشن
+? Transfer of heat by the actual movement of molecules: | Conduction | Convection | Radiation | All of the above
+=u مالیکیولز کی اصل حرکت سے حرارت کی منتقلی کہلاتی ہے:
+=o کنڈکشن | کنویکشن | ریڈی ایشن | مندرجہ بالا تمام
+? What causes warm air to rise during convection? | Its density decreases | Its density increases | Its temperature drops immediately | It becomes a solid
+=u کنویکشن کے دوران گرم ہوا کیوں اوپر اٹھتی ہے؟
+=o اس کی ڈینسٹی کم ہو جاتی ہے | اس کی ڈینسٹی بڑھ جاتی ہے | اس کا ٹمپریچر فوراً کم ہو جاتا ہے | یہ ٹھوس بن جاتی ہے
+? Heat is transferred along a solid metal rod mainly by: | Conduction | Convection | Boiling | Condensation
+=u ٹھوس دھاتی چھڑی کے ساتھ حرارت بنیادی طور پر کس طریقے سے منتقل ہوتی ہے؟
+=o کنڈکشن | کنویکشن | بوائلنگ | کنڈینسیشن
+? A sea breeze during the day generally blows from: | Sea to sea | Sea to land | Land to sea | Land to land
+=u دن کے وقت سمندری ہوا عام طور پر کہاں سے کہاں کی طرف چلتی ہے؟
+=o سمندر سے سمندر کی طرف | سمندر سے خشکی کی طرف | خشکی سے سمندر کی طرف | خشکی سے خشکی کی طرف
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why does heat travel more quickly in metals than in non-metals?
+=u غیر دھاتوں کی نسبت حرارت دھاتوں میں زیادہ تیزی سے سفر کیوں کرتی ہے؟
+- Name the two methods of heat transfer that require a material medium.
+=u حرارت کی منتقلی کے وہ دو طریقے لکھیں جن کے لیے مادی میڈیم ضروری ہے۔
+- Why are cooking pan handles made of poor thermal conductors?
+=u کوکنگ پین کے ہینڈل حرارت کے ناقص کنڈکٹرز سے کیوں بنائے جاتے ہیں؟
+- Explain hot water system.
+=u گرم پانی کے نظام کی وضاحت کریں۔
+- Why do we feel a nice breeze coming from the sea during the day time at the beach? (Brain Teaser)
+=u ہمیں ساحلِ سمندر پر دن کے وقت سمندر کی طرف سے ٹھنڈی ہوا کیوں محسوس ہوتی ہے؟ (ذہنی آزمائش)
+- Why handles of cooking pans stay cool?
+=u کوکنگ پین کے ہینڈل ٹھنڈے کیوں رہتے ہیں؟
+- Why does warm water rise when water is heated from below?
+=u پانی کو نیچے سے گرم کرنے پر گرم پانی اوپر کیوں اٹھتا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What is Conduction? Explain thermal conduction in solids.
+=u کنڈکشن کسے کہتے ہیں؟ ٹھوس میں تھرمل کنڈکشن کی وضاحت کریں۔
+n- Explain how a sea breeze forms during the day and a land breeze forms at night.
+=u وضاحت کریں کہ دن کے وقت سمندری ہوا اور رات کے وقت زمینی ہوا کیسے بنتی ہے۔

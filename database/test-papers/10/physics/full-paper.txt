@@ -1,0 +1,118 @@
+@series full
+@sort 22
+@title Full Book Paper
+@syllabus Full Book (Chapters 10–21)
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? The heat absorbed while a solid melts at constant temperature is used to: | Increase the temperature | Increase the mass | Decrease the mass | Change the state
+=u میلٹنگ کے دوران یکساں ٹمپریچر پر جذب ہونے والی حرارت کس مقصد کے لیے استعمال ہوتی ہے؟
+=o ٹمپریچر بڑھانے کے لیے | ماس بڑھانے کے لیے | ماس کم کرنے کے لیے | حالت بدلنے کے لیے
+? Which of these is a good conductor of heat? | Wood | Plastic | Rubber | Copper
+=u ان میں سے کون سا حرارت کا اچھا کنڈکٹر ہے؟
+=o لکڑی | پلاسٹک | ربڑ | کاپر
+? The maximum displacement of a vibrating particle from its mean position is called: | Wavelength | Time period | Frequency | Amplitude
+=u وائبریٹ کرتے ہوئے ذرے کا اپنی اوسط پوزیشن سے زیادہ سے زیادہ ڈسپلیسمنٹ کیا کہلاتا ہے؟
+=o ویولینگتھ | ٹائم پیریڈ | فریکوئنسی | ایمپلی ٹیوڈ
+? Sound is produced by an object that is: | Melting | Expanding | Condensing | Vibrating
+=u ساؤنڈ پیدا کرنے والی شے کیا کر رہی ہوتی ہے؟
+=o پگھل رہی ہوتی ہے | پھیل رہی ہوتی ہے | کنڈینس ہو رہی ہوتی ہے | وائبریٹ کر رہی ہوتی ہے
+? A beam travelling from air into glass at an oblique angle usually bends: | Away from the normal | Along the surface | Back into the air | Towards the normal
+=u ہوا سے گلاس میں ترچھے زاویے پر داخل ہونے والی روشنی کی شعاع عام طور پر کس طرف مڑتی ہے؟
+=o نارمل سے دور | سطح کے ساتھ | واپس ہوا میں | نارمل کی طرف
+? If a neutral object gains electrons, its net charge becomes: | Positive | Zero in every case | Alternating | Negative
+=u اگر کوئی نیوٹرل شے الیکٹرونز حاصل کرے تو اس کا نیٹ چارج کیا ہوتا ہے؟
+=o مثبت | ہر صورت میں صفر | باری باری مثبت اور منفی | منفی
+? Which instrument measures potential difference? | Ammeter | Thermometer | Barometer | Voltmeter
+=u پوٹینشل ڈفرینس ناپنے کے لیے کون سا آلہ استعمال ہوتا ہے؟
+=o ایمیٹر | تھرمامیٹر | بیرومیٹر | وولٹ میٹر
+? The magnetic field lines around a long straight current-carrying wire form: | Straight parallel lines | Squares | Triangles | Concentric circles
+=u کرنٹ والی لمبی سیدھی تار کے گرد میگنیٹک فیلڈ لائنز کی شکل کیا ہوتی ہے؟
+=o سیدھی متوازی لائنیں | مربع | مثلث | ہم مرکز دائرے
+? A transformer works on the principle of: | Electrostatic attraction | Thermal expansion | Nuclear fusion | Mutual induction
+=u ٹرانسفارمر کس اصول پر کام کرتا ہے؟
+=o الیکٹروسٹیٹک کشش | تھرمل ایکسپینشن | نیوکلیئر فیوژن | میوچل انڈکشن
+? Under normal operation, a semiconductor diode conducts mainly when it is: | Reverse biased | Disconnected | Unbiased | Forward biased
+=u عام حالت میں سیمی کنڈکٹر ڈائیوڈ کب بنیادی طور پر کرنٹ گزارتا ہے؟
+=o ریورس بائس میں | سرکٹ سے الگ ہو | بغیر بائس کے | فارورڈ بائس میں
+? The joining of light nuclei to form a heavier nucleus is called: | Nuclear fission | Ionisation | Condensation | Nuclear fusion
+=u ہلکے نیوکلیائی کے مل کر بھاری نیوکلیئس بنانے کے عمل کو کیا کہتے ہیں؟
+=o نیوکلیئر فشن | آئنائزیشن | کنڈینسیشن | نیوکلیئر فیوژن
+? Which of the following is a natural source of background radiation? | Medical X-ray equipment | Radiotherapy equipment | Industrial radiography equipment | Cosmic rays
+=u ان میں سے کون سا بیک گراؤنڈ ریڈی ایشن کا قدرتی ذریعہ ہے؟
+=o طبی ایکس رے کا آلہ | ریڈیوتھیراپی کا آلہ | صنعتی ریڈیوگرافی کا آلہ | کاسمک ریز
+== Subjective Part-I
+## Q.2 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why does the temperature of pure ice remain constant while it melts?
+=u خالص برف پگھلتے وقت اس کا ٹمپریچر یکساں کیوں رہتا ہے؟
+- Define thermal contraction and give one example.
+=u تھرمل کنٹریکشن کی تعریف کریں اور ایک مثال دیں۔
+- State two differences between conduction and convection.
+=u کنڈکشن اور کنویکشن میں دو فرق لکھیں۔
+- Why are metals generally better thermal conductors than wood?
+=u دھاتیں عام طور پر لکڑی سے بہتر تھرمل کنڈکٹرز کیوں ہوتی ہیں؟
+- Write the relation between wave speed, frequency and wavelength.
+=u ویو کی سپیڈ، فریکوئنسی اور ویولینگتھ کا تعلق لکھیں۔
+- Write the relationship between frequency and time period.
+=u فریکوئنسی اور ٹائم پیریڈ کا تعلق لکھیں۔
+- What happens to the pitch of a sound when its frequency increases?
+=u فریکوئنسی بڑھنے سے ساؤنڈ کی پچ پر کیا اثر پڑتا ہے؟
+- Define ultrasound and state one medical use.
+=u الٹراساؤنڈ کی تعریف کریں اور اس کا ایک طبی استعمال لکھیں۔
+## Q.3 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Differentiate between a convex lens and a concave lens by their effect on parallel rays.
+=u متوازی شعاعوں پر اثر کے لحاظ سے کنویکس لینز اور کنکیو لینز میں فرق بیان کریں۔
+- What type of image is formed by a plane mirror? Give two characteristics.
+=u پلین مرر میں بننے والے امیج کی قسم اور دو خصوصیات بیان کریں۔
+- Why do electric field lines never cross?
+=u الیکٹرک فیلڈ لائنز ایک دوسرے کو کبھی کراس کیوں نہیں کرتیں؟
+- How can excess electrons make a body negatively charged?
+=u اضافی الیکٹرونز کسی جسم کو منفی چارج کیسے دیتے ہیں؟
+- Why should an ammeter have very low resistance?
+=u ایمیٹر کی رزسٹنس بہت کم کیوں ہونی چاہیے؟
+- Define electrical resistance and give its SI unit.
+=u الیکٹریکل رزسٹنس کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- When is the magnetic force on a current-carrying wire in an external magnetic field zero?
+=u بیرونی میگنیٹک فیلڈ میں کرنٹ والی تار پر میگنیٹک فورس کب صفر ہوتی ہے؟
+- State the right-hand grip rule for a straight current-carrying wire.
+=u کرنٹ والی سیدھی تار کے لیے دائیں ہاتھ کی گرفت کا اصول بیان کریں۔
+## Q.4 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why does a transformer require a changing current in its primary coil?
+=u ٹرانسفارمر کی پرائمری کوائل میں بدلتا ہوا کرنٹ کیوں ضروری ہے؟
+- Define electromagnetic induction.
+=u الیکٹرو میگنیٹک انڈکشن کی تعریف کریں۔
+- Draw the symbol of a NOT gate and write its truth table.
+=u NOT گیٹ کی علامت بنائیں اور اس کا ٹروتھ ٹیبل لکھیں۔
+- What is the function of a semiconductor diode in a circuit?
+=u سرکٹ میں سیمی کنڈکٹر ڈائیوڈ کا کیا کام ہے؟
+- What is a nuclear fission chain reaction?
+=u نیوکلیئر فشن چین ری ایکشن کیا ہے؟
+- Differentiate between nuclear fission and nuclear fusion.
+=u نیوکلیئر فشن اور نیوکلیئر فیوژن میں فرق بیان کریں۔
+- Give one natural and one artificial source of background radiation.
+=u بیک گراؤنڈ ریڈی ایشن کا ایک قدرتی اور ایک مصنوعی ذریعہ بتائیں۔
+- What is background radiation? Name one natural source.
+=u بیک گراؤنڈ ریڈی ایشن کیا ہے؟ اس کا ایک قدرتی ذریعہ بتائیں۔
+== Subjective Part-II
+## Note | Attempt any TWO questions. Each question carries equal marks. (4+5 = 9) | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔ (4+5 = 9)
+## Q.5 |  |
+a- Explain how a sea breeze forms during the day and a land breeze forms at night.
+=u وضاحت کریں کہ دن کے وقت سمندری ہوا اور رات کے وقت زمینی ہوا کیسے بنتی ہے۔
+a- A wave has a frequency of 160 Hz and a wavelength of 0.4 m. Calculate its speed and time period.
+=u ایک ویو کی فریکوئنسی 160 Hz اور ویولینگتھ 0.4 m ہے۔ اس کی سپیڈ اور ٹائم پیریڈ معلوم کریں۔
+## Q.6 |  |
+a- A convex lens has a focal length of 40 cm. Convert its focal length to metres and calculate its power in dioptres.
+=u ایک کنویکس لینز کی فوکل لینگتھ 40 cm ہے۔ فوکل لینگتھ کو میٹر میں تبدیل کریں اور اس کی پاور ڈائی آپٹر میں معلوم کریں۔
+a- A potential difference of 42 V is applied across a 6 Ω resistor. Calculate the current through the resistor and the electrical power it dissipates.
+=u 6 Ω کے رزسٹر کے دونوں سروں پر 42 V کا پوٹینشل ڈفرینس لگایا جاتا ہے۔ رزسٹر سے گزرنے والا کرنٹ اور اس میں خرچ ہونے والی الیکٹریکل پاور معلوم کریں۔
+## Q.7 |  |
+a- Explain what background radiation is. Describe two natural sources and one artificial source.
+=u بیک گراؤنڈ ریڈی ایشن کی وضاحت کریں۔ اس کے دو قدرتی ذرائع اور ایک مصنوعی ذریعہ بیان کریں۔
+a- An ideal transformer has 500 primary turns and 100 secondary turns. The primary voltage is 36 V AC. Calculate the secondary voltage and identify the type of transformer.
+=u ایک آئیڈیل ٹرانسفارمر کی پرائمری کوائل کے 500 اور سیکنڈری کوائل کے 100 ٹرنز ہیں۔ پرائمری وولٹیج 36 V AC ہے۔ سیکنڈری وولٹیج معلوم کریں اور ٹرانسفارمر کی قسم بتائیں۔

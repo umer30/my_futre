@@ -1,0 +1,116 @@
+@series term
+@sort 23
+@title 1st Term Test — Chapters 10–13
+@syllabus Chapters 10–13 (50%)
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? Which change of state occurs when liquid water becomes ice? | Sublimation | Solidification | Melting | Boiling
+=u مائع پانی کے برف بننے پر حالت کی کون سی تبدیلی ہوتی ہے؟
+=o سبلیمیشن | سالڈیفیکیشن | میلٹنگ | بوائلنگ
+? The land breeze generally blows at night from: | Land to land | Land to sea | Sea to land | Sea to sea
+=u رات کو زمینی ہوا عام طور پر کہاں سے کہاں کی طرف چلتی ہے؟
+=o خشکی سے خشکی کی طرف | خشکی سے سمندر کی طرف | سمندر سے خشکی کی طرف | سمندر سے سمندر کی طرف
+? A wave has a frequency of 10 Hz and a wavelength of 2 m. Its speed is: | 2 m s⁻¹ | 20 m s⁻¹ | 5 m s⁻¹ | 10 m s⁻¹
+=u ایک ویو کی فریکوئنسی 10 Hz اور ویولینگتھ 2 m ہے۔ اس کی سپیڈ کیا ہے؟
+? Two sounds of different pitches differ in: | Type of wave in air | Frequency | Direction | Speed in the same medium
+=u مختلف پچ والی دو ساؤنڈز میں کون سی مقدار مختلف ہوتی ہے؟
+=o ہوا میں ویو کی قسم | فریکوئنسی | سمت | ایک ہی میڈیم میں سپیڈ
+? At thermal equilibrium, two objects have the same: | Volume | Density | Temperature | Mass
+=u تھرمل ایکویلبریم میں دو اشیا کی کون سی مقدار برابر ہوتی ہے؟
+=o حجم | ڈینسٹی | ٹمپریچر | ماس
+? Heat is transferred along a solid metal rod mainly by: | Boiling | Condensation | Conduction | Convection
+=u ٹھوس دھاتی چھڑی کے ساتھ حرارت بنیادی طور پر کس طریقے سے منتقل ہوتی ہے؟
+=o بوائلنگ | کنڈینسیشن | کنڈکشن | کنویکشن
+? The SI unit of frequency is: | Second | Joule | Hertz | Metre
+=u فریکوئنسی کا SI یونٹ ہے:
+=o سیکنڈ | جول | ہرٹز | میٹر
+? The pitch of a sound depends mainly on its: | Intensity | Loudness | Frequency | Amplitude
+=u ساؤنڈ کی پچ کا انحصار بنیادی طور پر کس پر ہوتا ہے؟
+=o انٹینسٹی | لاؤڈنیس | فریکوئنسی | ایمپلی ٹیوڈ
+? During melting, a pure solid at its melting point changes into a: | Gas | Plasma | Solid | Liquid
+=u میلٹنگ پوائنٹ پر ایک خالص ٹھوس میلٹنگ کے دوران کس حالت میں تبدیل ہوتا ہے؟
+=o گیس | پلازما | ٹھوس | مائع
+? A sea breeze during the day generally blows from: | Land to sea | Land to land | Sea to sea | Sea to land
+=u دن کے وقت سمندری ہوا عام طور پر کہاں سے کہاں کی طرف چلتی ہے؟
+=o خشکی سے سمندر کی طرف | خشکی سے خشکی کی طرف | سمندر سے سمندر کی طرف | سمندر سے خشکی کی طرف
+? In a transverse wave, particles vibrate in a direction that is: | Parallel to wave travel | Always vertical | Always horizontal | Perpendicular to wave travel
+=u ٹرانسورس ویو میں ذرات کس سمت میں وائبریٹ کرتے ہیں؟
+=o ویو کے سفر کی سمت کے متوازی | ہمیشہ عمودی | ہمیشہ افقی | ویو کے سفر کی سمت کے عموداً
+? Which of these frequencies is ultrasonic? | 4,000 Hz | 400 Hz | 40 Hz | 24,000 Hz
+=u ان میں سے کون سی فریکوئنسی الٹراساؤنڈ کی ہے؟
+== Subjective Part-I
+## Q.2 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define thermal contraction and give one example.
+=u تھرمل کنٹریکشن کی تعریف کریں اور ایک مثال دیں۔
+- What normally happens to the volume of a gas when it is heated at constant pressure?
+=u مستقل پریشر پر گیس کو گرم کرنے سے اس کے حجم پر عام طور پر کیا اثر پڑتا ہے؟
+- Why are metals generally better thermal conductors than wood?
+=u دھاتیں عام طور پر لکڑی سے بہتر تھرمل کنڈکٹرز کیوں ہوتی ہیں؟
+- Explain why a metal spoon heats up when its bowl is placed in hot soup.
+=u وضاحت کریں کہ دھاتی چمچ کا پیالہ گرم سوپ میں رکھنے پر چمچ کیوں گرم ہو جاتا ہے۔
+- Write the relationship between frequency and time period.
+=u فریکوئنسی اور ٹائم پیریڈ کا تعلق لکھیں۔
+- What are compressions and rarefactions in a longitudinal wave?
+=u لونگی ٹیوڈنل ویو میں کمپریشنز اور ریئرفیکشنز کیا ہوتی ہیں؟
+- Define ultrasound and state one medical use.
+=u الٹراساؤنڈ کی تعریف کریں اور اس کا ایک طبی استعمال لکھیں۔
+- Distinguish between pitch and loudness.
+=u پچ اور لاؤڈنیس میں فرق بیان کریں۔
+## Q.3 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Give one example each of a mechanical wave and an electromagnetic wave.
+=u مکینیکل ویو اور الیکٹرو میگنیٹک ویو کی ایک ایک مثال دیں۔
+- Define amplitude and wavelength.
+=u ایمپلی ٹیوڈ اور ویولینگتھ کی تعریف کریں۔
+- How does a tuning fork produce sound?
+=u ٹیوننگ فورک ساؤنڈ کیسے پیدا کرتا ہے؟
+- Why does sound require a material medium to travel?
+=u ساؤنڈ کو سفر کے لیے مادی میڈیم کی ضرورت کیوں ہوتی ہے؟
+- State the two factors involving the rod itself that affect its increase in length for a fixed rise in temperature.
+=u ٹمپریچر میں ایک مقررہ اضافے پر چھڑی کی لمبائی میں اضافے کو متاثر کرنے والی خود چھڑی کی دو خصوصیات لکھیں۔
+- Explain why gaps are left between sections of a metal bridge.
+=u وضاحت کریں کہ دھاتی پل کے حصوں کے درمیان خلا کیوں چھوڑا جاتا ہے۔
+- Why does the land cool more quickly than the sea at night?
+=u رات کے وقت خشکی سمندر کی نسبت زیادہ تیزی سے کیوں ٹھنڈی ہوتی ہے؟
+- Why are cooking pan handles made of poor thermal conductors?
+=u کوکنگ پین کے ہینڈل حرارت کے ناقص کنڈکٹرز سے کیوں بنائے جاتے ہیں؟
+## Q.4 | Write short answers to the following questions (any FIVE). | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- State the approximate audible frequency range for a healthy young human.
+=u ایک صحت مند نوجوان انسان کے لیے قابلِ سماعت فریکوئنسی کی تقریبی حد لکھیں۔
+- What happens to the pitch of a sound when its frequency increases?
+=u فریکوئنسی بڑھنے سے ساؤنڈ کی پچ پر کیا اثر پڑتا ہے؟
+- Define the specific latent heat of fusion and state its SI unit.
+=u پگھلاؤ کی مخصوص مخفی حرارت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why does the temperature of pure ice remain constant while it melts?
+=u خالص برف پگھلتے وقت اس کا ٹمپریچر یکساں کیوں رہتا ہے؟
+- Why does warm water rise when water is heated from below?
+=u پانی کو نیچے سے گرم کرنے پر گرم پانی اوپر کیوں اٹھتا ہے؟
+- State two differences between conduction and convection.
+=u کنڈکشن اور کنویکشن میں دو فرق لکھیں۔
+- Distinguish between transverse and longitudinal waves.
+=u ٹرانسورس اور لونگی ٹیوڈنل ویوز میں فرق بیان کریں۔
+- Write the relation between wave speed, frequency and wavelength.
+=u ویو کی سپیڈ، فریکوئنسی اور ویولینگتھ کا تعلق لکھیں۔
+== Subjective Part-II
+## Note | Attempt any TWO questions. Each question carries equal marks. (4+5 = 9) | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔ (4+5 = 9)
+## Q.5 |  |
+a- Explain how a sea breeze forms during the day and a land breeze forms at night.
+=u وضاحت کریں کہ دن کے وقت سمندری ہوا اور رات کے وقت زمینی ہوا کیسے بنتی ہے۔
+a- Calculate the energy needed to melt 0.75 kg of ice at 0 °C. Use a specific latent heat of fusion of 3.34 × 10⁵ J kg⁻¹.
+=u 0 °C پر 0.75 kg برف کو پگھلانے کے لیے درکار انرجی معلوم کریں۔ پگھلاؤ کی مخصوص مخفی حرارت 3.34 × 10⁵ J kg⁻¹ استعمال کریں۔
+## Q.6 |  |
+a- A wave has a frequency of 200 Hz and a wavelength of 0.4 m. Calculate its speed and time period.
+=u ایک ویو کی فریکوئنسی 200 Hz اور ویولینگتھ 0.4 m ہے۔ اس کی سپیڈ اور ٹائم پیریڈ معلوم کریں۔
+a- A sound wave in air travels at 340 m s⁻¹ and has a frequency of 220 Hz. Calculate its wavelength and time period.
+=u ہوا میں ایک ساؤنڈ ویو کی سپیڈ 340 m s⁻¹ اور فریکوئنسی 220 Hz ہے۔ اس کی ویولینگتھ اور ٹائم پیریڈ معلوم کریں۔
+## Q.7 |  |
+a- Calculate the energy needed to melt 0.2 kg of ice at 0 °C. Use a specific latent heat of fusion of 3.34 × 10⁵ J kg⁻¹.
+=u 0 °C پر 0.2 kg برف کو پگھلانے کے لیے درکار انرجی معلوم کریں۔ پگھلاؤ کی مخصوص مخفی حرارت 3.34 × 10⁵ J kg⁻¹ استعمال کریں۔
+a- A wave has a frequency of 220 Hz and a wavelength of 0.4 m. Calculate its speed and time period.
+=u ایک ویو کی فریکوئنسی 220 Hz اور ویولینگتھ 0.4 m ہے۔ اس کی سپیڈ اور ٹائم پیریڈ معلوم کریں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 12
+@title Test 12 — Chapter 21
+@syllabus Chapter 21
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a natural source of background radiation? | Cosmic rays | Medical X-ray equipment | Radiotherapy equipment | Industrial radiography equipment
+=u ان میں سے کون سا بیک گراؤنڈ ریڈی ایشن کا قدرتی ذریعہ ہے؟
+=o کاسمک ریز | طبی ایکس رے کا آلہ | ریڈیو تھیراپی کا آلہ | صنعتی ریڈیو گرافی کا آلہ
+? Which of the following gases contributes the most to global warming? | Oxygen | Carbon dioxide | Nitrogen | Argon
+=u درج ذیل میں سے کون سی گیس گلوبل وارمنگ کا سب سے زیادہ سبب بنتی ہے؟
+=o آکسیجن | کاربن ڈائی آکسائیڈ | نائٹروجن | آرگون
+? Which of these is a greenhouse gas? | Argon | Carbon dioxide | Nitrogen | Oxygen
+=u ان میں سے کون سی گرین ہاؤس گیس ہے؟
+=o آرگون | کاربن ڈائی آکسائیڈ | نائٹروجن | آکسیجن
+? Which source contributes to background radiation from the ground? | Radioactive minerals | Rainwater | Sound waves | Ocean tides
+=u کون سا ذریعہ زمین سے آنے والی بیک گراؤنڈ ریڈی ایشن میں حصہ ڈالتا ہے؟
+=o ریڈیو ایکٹیو منرلز | بارش کا پانی | ساؤنڈ ویوز | سمندری مدوجزر
+? Man-made sources of radiation include: | The Sun | Cosmic rays | X-ray machines | Radon gas
+=u ریڈی ایشن کے انسانی ساختہ ذرائع میں شامل ہیں:
+=o سورج | کاسمک ریز | ایکس رے مشینیں | ریڈون گیس
+? How does warmer seawater contribute to rising sea levels? | Its volume increases | Its volume decreases | Its mass decreases | Its salinity becomes zero
+=u سمندری پانی گرم ہونے سے سمندر کی سطح کیسے بلند ہوتی ہے؟
+=o اس کا حجم بڑھ جاتا ہے | اس کا حجم کم ہو جاتا ہے | اس کا ماس کم ہو جاتا ہے | اس میں نمکیات کی مقدار صفر ہو جاتی ہے
+? Heavy radioactive elements like uranium and thorium occur naturally in: | Only water | Rocks in the ground | Only air | Only food
+=u یورینیم اور تھوریم جیسے بھاری ریڈیو ایکٹیو عناصر قدرتی طور پر پائے جاتے ہیں:
+=o صرف پانی میں | زمینی چٹانوں میں | صرف ہوا میں | صرف خوراک میں
+? Which gas is a natural source of background radiation? | Nitrogen | Oxygen | Radon | Hydrogen
+=u کون سی گیس بیک گراؤنڈ ریڈی ایشن کا قدرتی ذریعہ ہے؟
+=o نائٹروجن | آکسیجن | ریڈون | ہائیڈروجن
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is background radiation? Name one natural source.
+=u بیک گراؤنڈ ریڈی ایشن کیا ہے؟ اس کا ایک قدرتی ذریعہ بتائیں۔
+- How do greenhouse gases contribute to global warming?
+=u گرین ہاؤس گیسیں گلوبل وارمنگ میں کیسے اضافہ کرتی ہیں؟
+- Name three natural sources of background radiation.
+=u بیک گراؤنڈ ریڈی ایشن کے تین قدرتی ذرائع کے نام لکھیں۔
+- Why does the amount of background radiation vary from place to place?
+=u بیک گراؤنڈ ریڈی ایشن کی مقدار مختلف مقامات پر کیوں مختلف ہوتی ہے؟
+- Why is Earth’s outer core still molten?
+=u زمین کا بیرونی کور اب بھی کیوں پگھلا ہوا ہے؟
+- Give one natural and one artificial source of background radiation.
+=u بیک گراؤنڈ ریڈی ایشن کا ایک قدرتی اور ایک مصنوعی ذریعہ بتائیں۔
+- What is background radiation? Name one natural source.
+=u بیک گراؤنڈ ریڈی ایشن کیا ہے؟ اس کا ایک قدرتی ذریعہ بتائیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Describe how thermal expansion of seawater and melting land ice contribute to sea-level rise.
+=u بیان کریں کہ سمندری پانی کی تھرمل ایکسپینشن اور خشکی پر برف کا پگھلنا سمندر کی سطح میں اضافے کا سبب کیسے بنتے ہیں۔
+n- Explain how greenhouse gases contribute to global warming. Give two examples of greenhouse gases.
+=u وضاحت کریں کہ گرین ہاؤس گیسیں گلوبل وارمنگ میں کیسے اضافہ کرتی ہیں۔ گرین ہاؤس گیسوں کی دو مثالیں دیں۔

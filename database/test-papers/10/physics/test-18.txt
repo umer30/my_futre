@@ -1,0 +1,53 @@
+@series combined
+@sort 18
+@title Test 18 — Chapters 20, 21
+@syllabus Chapters 20, 21
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In nuclear fission, a heavy nucleus splits into: | Two lighter nuclei | A heavier nucleus | Two atoms of hydrogen only | A single electron
+=u نیوکلیئر فشن میں ایک بھاری نیوکلیئس کس میں تقسیم ہوتا ہے؟
+=o دو ہلکے نیوکلیائی | ایک بھاری نیوکلیئس | صرف ہائیڈروجن کے دو ایٹمز | ایک الیکٹرون
+? Which type of nuclear radiation has the greatest ionising power? | Alpha | Beta | Gamma | All are equal
+=u کس قسم کی نیوکلیئر ریڈی ایشن کی آئنائزنگ پاور سب سے زیادہ ہوتی ہے؟
+=o الفا | بیٹا | گیما | سب برابر ہیں
+? In E = mc², c represents the: | Speed of sound in air | Speed of light in vacuum | Electric charge | Specific latent heat
+=u E = mc² میں c کیا ظاہر کرتا ہے؟
+=o ہوا میں ساؤنڈ کی سپیڈ | ویکیوم میں روشنی کی سپیڈ | الیکٹرک چارج | مخصوص مخفی حرارت
+? The joining of light nuclei to form a heavier nucleus is called: | Ionisation | Condensation | Nuclear fusion | Nuclear fission
+=u ہلکے نیوکلیائی کے مل کر بھاری نیوکلیئس بنانے کے عمل کو کیا کہتے ہیں؟
+=o آئنائزیشن | کنڈنسیشن | نیوکلیئر فیوژن | نیوکلیئر فشن
+? Which have the greatest power of ionization as compared to others | β-particles | α-particles | γ-particles | X-rays
+=u دوسروں کے مقابلے میں کس کی آئیونائزیشن کی طاقت سب سے زیادہ ہے؟
+? In E = mc², which unit is used for mass in the SI system? | Joule | Kilogram | Newton | Watt
+=u E = mc² میں ماس کے لیے کون سا SI یونٹ استعمال ہوتا ہے؟
+=o جول | کلوگرام | نیوٹن | واٹ
+? In the equation E = mc², the SI unit of E is: | Watt | Joule | Newton | Coulomb
+=u مساوات E = mc² میں E کا SI یونٹ ہے:
+=o واٹ | جول | نیوٹن | کولمب
+? Which of these gases absorbs outgoing infrared radiation from Earth? | Oxygen | Nitrogen | Argon | Carbon dioxide
+=u ان میں سے کون سی گیس زمین سے خارج ہونے والی انفراریڈ ریڈی ایشن جذب کرتی ہے؟
+=o آکسیجن | نائٹروجن | آرگون | کاربن ڈائی آکسائیڈ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Name the equation proposed by Einstein that relates energy and mass.
+=u آئن سٹائن کی ماس-انرجی مساوات لکھیں۔
+- What is a nuclear fission chain reaction?
+=u نیوکلیئر فشن چین ری ایکشن کیا ہے؟
+- Define ionization.
+=u آئیونائزیشن کی تعریف کریں۔
+- Differentiate between nuclear fission and nuclear fusion.
+=u نیوکلیئر فشن اور نیوکلیئر فیوژن میں فرق بیان کریں۔
+- Name two natural sources of background radiation other than cosmic rays.
+=u کاسمک ریز کے علاوہ بیک گراؤنڈ ریڈی ایشن کے دو قدرتی ذرائع کے نام لکھیں۔
+- How do greenhouse gases contribute to global warming?
+=u گرین ہاؤس گیسیں گلوبل وارمنگ میں کیسے اضافہ کرتی ہیں؟
+- What are cosmic rays and how do they contribute to background radiation on Earth?
+=u کاسمک ریز کیا ہیں اور وہ زمین پر بیک گراؤنڈ ریڈی ایشن میں کیسے حصہ ڈالتی ہیں؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A mass of 2 μg is completely converted into energy. Calculate the energy released. Use c = 3.0 × 10⁸ m s⁻¹.
+=u 2 μg ماس مکمل طور پر انرجی میں تبدیل ہوتا ہے۔ خارج ہونے والی انرجی معلوم کریں۔ c = 3.0 × 10⁸ m s⁻¹ استعمال کریں۔
+n- Define Background Radiation and write its sources.
+=u بیک گراؤنڈ ریڈی ایشن کی تعریف کریں اور اس کے سورسز لکھیں۔

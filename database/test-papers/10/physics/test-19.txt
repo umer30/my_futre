@@ -1,0 +1,113 @@
+@series half
+@sort 19
+@title Test 19 — 1st Half (Chapters 10–15)
+@syllabus 1st Half (Chapters 10–15)
+@marks 60
+
+== Objective
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? The heat absorbed while a solid melts at constant temperature is used to: | Decrease the mass | Change the state | Increase the temperature | Increase the mass
+=u میلٹنگ کے دوران یکساں ٹمپریچر پر جذب ہونے والی حرارت کس مقصد کے لیے استعمال ہوتی ہے؟
+=o ماس کم کرنے کے لیے | حالت بدلنے کے لیے | ٹمپریچر بڑھانے کے لیے | ماس بڑھانے کے لیے
+? What happens to the length of a metal rod when it cools? | It remains unchanged | It becomes zero | It decreases | It increases
+=u ٹھنڈا ہونے پر دھاتی چھڑی کی لمبائی میں کیا تبدیلی آتی ہے؟
+=o برقرار رہتی ہے | صفر ہو جاتی ہے | کم ہوتی ہے | زیادہ ہوتی ہے
+? Which of these is a good conductor of heat? | Wood | Plastic | Rubber | Copper
+=u ان میں سے کون سا حرارت کا اچھا کنڈکٹر ہے؟
+=o لکڑی | پلاسٹک | ربڑ | کاپر
+? The regions in a spring where coils are close together are called: | Rarefactions | Crests | Compressions | Troughs
+=u سپرنگ کے وہ حصے جہاں کوائلز ایک دوسرے کے قریب ہوتی ہیں، کہلاتے ہیں:
+=o ریرفیکشنز | کرسٹس | کمپریشنز | ٹرفس
+? The SI unit of frequency is: | Second | Joule | Hertz | Metre
+=u فریکوئنسی کا SI یونٹ ہے:
+=o سیکنڈ | جول | ہرٹز | میٹر
+? The speed of sound in air was first accurately measured in: | 1838 | 1738 | 1638 | 1938
+=u ہوا میں آواز کی رفتار کو سب سے پہلے درست طریقے سے ماپا گیا تھا:
+? Ultrasound is the frequency of sound higher than: | 20Hz | 20KHz | 15,000Hz | 25,000Hz
+=u الٹراساؤنڈ آواز کی فریکوئنسی اس سے زیادہ ہے:
+? Which is the refractive index of diamond? | 1000 | 1.003 | 1.33 | 2.42
+=u ہیرے کا ریفریکٹو انڈیکس کون سا ہے:
+? Near point of a normal human being is: | 25 cm | 50 cm | 100 cm | Infinity
+=u ایک عام انسان کا قریبی نقطہ یہ ہے:
+=o 25 cm | 50 cm | 100 cm | لامحدود
+? How many types of electric charge exist? | 1 | 2 | 3 | 4
+=u صرف کتنی قسم کے چارجز موجود ہیں؟
+? If the distance between the two charged bodies is halved, the force between them becomes: | Doubled | Half | Four times | Three half
+=u اگر دو چارج شدہ اجسام کے درمیان فاصلہ آدھا رہ جائے تو ان کے درمیان فورس بن جاتی ہے:
+=o دوگنی | آدھی | چار گنا | تین گنا
+? When the distance between two point charges triples, their electric force becomes: | One-third | One-ninth | Three times | Nine times
+=u دو پوائنٹ چارجز کے درمیان فاصلہ تین گنا ہو جائے تو الیکٹرک فورس رہ جاتی ہے:
+=o ایک تہائی | ایک نواں حصہ | تین گنا | نو گنا
+== Subjective
+## Q.2 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How does a material expand on heating?
+=u ایک میٹریل گرم کرنے پر کس طرح پھیلتا ہے؟
+- What are Sun Kinks?
+=u Sun Kinks کیا ہیں؟
+- Define solidification.
+=u سالڈیفیکیشن کی تعریف کریں۔
+- State the two factors involving the rod itself that affect its increase in length for a fixed rise in temperature.
+=u ٹمپریچر میں ایک مقررہ اضافے پر چھڑی کی لمبائی میں اضافے کو متاثر کرنے والی خود چھڑی کی دو خصوصیات لکھیں۔
+- Explain why gaps are left between sections of a metal bridge.
+=u وضاحت کریں کہ دھاتی پل کے حصوں کے درمیان خلا کیوں چھوڑا جاتا ہے۔
+- Define heat transfer.
+=u حرارت کی منتقلی کی تعریف کریں۔
+- How do land and sea breezes help to keep the temperature moderate in coastal areas?
+=u زمینی اور سمندری ہوائیں ساحلی علاقوں میں درجہ حرارت کو معتدل رکھنے میں کس طرح مدد کرتی ہیں؟
+- Why are metals generally better thermal conductors than wood?
+=u دھاتیں عام طور پر لکڑی سے بہتر تھرمل کنڈکٹرز کیوں ہوتی ہیں؟
+## Q.3 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Which type of wave can travel through vacuum?
+=u کون سی ویوز خلاء میں سفر کر سکتی ہیں؟
+- In a transverse wave, how do particles vibrate?
+=u ایک ٹرانسورس ویو میں ذرات کیسے وائبریٹ کرتے ہیں؟
+- How waves carry energy?
+=u ویوز انرجی کیسے لے جاتی ہیں؟
+- What does it mean when we say that FM station is 88MHz?
+=u جب ہم کہتے ہیں کہ FM سٹیشن 88MHz ہے تو اس کا کیا مطلب ہے؟
+- What factors influence the loudness of sound?
+=u ساؤنڈ کی لاؤڈنیس پر کون سے عوامل اثر انداز ہوتے ہیں؟
+- Distinguish between pitch and loudness.
+=u پچ اور لاؤڈنیس میں فرق بیان کریں۔
+- What is a tuning fork?
+=u ٹیوننگ فورک کسے کہتے ہیں؟
+- State how the speed of sound generally differs in solids and gases.
+=u بیان کریں کہ ٹھوس اور گیسوں میں ساؤنڈ کی سپیڈ عام طور پر کیسے مختلف ہوتی ہے۔
+## Q.4 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State the two laws of reflection of light.
+=u روشنی کی ریفلیکشن کے دو قوانین بیان کریں۔
+- Define the principal focus and focal length of a convex lens.
+=u کنویکس لینز کے پرنسپل فوکس اور فوکل لینگتھ کی تعریف کریں۔
+- Differentiate between a convex lens and a concave lens by their effect on parallel rays.
+=u متوازی شعاعوں پر اثر کے لحاظ سے کنویکس لینز اور کنکیو لینز میں فرق بیان کریں۔
+- What type of image is formed by a plane mirror? Give two characteristics.
+=u پلین مرر میں بننے والے امیج کی قسم اور دو خصوصیات بیان کریں۔
+- Define electric field strength and state its SI unit.
+=u الیکٹرک فیلڈ کی شدت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why do electric field lines never cross?
+=u الیکٹرک فیلڈ لائنز ایک دوسرے کو کبھی کراس کیوں نہیں کرتیں؟
+- Show variation of magnitude of Coulomb force between two opposite charges of different magnitude.
+=u مختلف میگنیٹیوڈز کے دو مخالف چارجز کے درمیان کولمب فورس کی شدت کا فرق دکھائیں۔
+- How can excess electrons make a body negatively charged?
+=u اضافی الیکٹرونز کسی جسم کو منفی چارج کیسے دیتے ہیں؟
+## Note | Attempt any Two Questions | 18
+=u کوئی سے دو سوالات حل کریں۔
+## Q.5 |  |
+a- Why do solids, liquids, and gases expand when heated? Explain with examples.
+=u ٹھوس، مائع اور گیس گرم ہونے پر کیوں پھیلتے ہیں؟ مثالوں کے ساتھ وجہ بیان کریں۔
+a- A convex lens has a focal length of 10 cm. Convert its focal length to metres and calculate its power in dioptres.
+=u ایک کنویکس لینز کی فوکل لینگتھ 10 cm ہے۔ فوکل لینگتھ کو میٹر میں تبدیل کریں اور اس کی پاور ڈائی آپٹر میں معلوم کریں۔
+## Q.6 |  |
+a- Why does sound travel faster in solids than in liquids and gases? Explain.
+=u ساؤنڈ ٹھوس میں مائع اور گیسوں کے مقابلے میں تیز کیوں سفر کرتی ہے؟ وضاحت کریں۔
+a- A wave has a frequency of 100 Hz and a wavelength of 0.4 m. Calculate its speed and time period.
+=u ایک ویو کی فریکوئنسی 100 Hz اور ویولینگتھ 0.4 m ہے۔ اس کی سپیڈ اور ٹائم پیریڈ معلوم کریں۔
+## Q.7 |  |
+a- How does Coulomb’s law help in understanding the interaction between charged particles? What factors affect the force between them?
+=u کولمب کا قانون چارجڈ پارٹیکلز کے درمیان باہمی عمل کو سمجھنے میں کیسے مدد دیتا ہے؟ فورس کا انحصار کن عوامل پر ہوتا ہے؟
+a- Two small equally charged metal spheres repel each other with a force of 0.5 N when placed 3 cm apart in the air. Calculate the charge on each sphere. (Numerical Problem)
+=u اگر دو چھوٹے ایک جتنے چارج کیے گئے میٹل سفیرز 3 cm فاصلے پر ہوا میں موجود ہوں تو وہ ایک دوسرے کو 0.5 N فورس سے دور دھکیلتے ہیں۔ ہر سفیر پر چارج معلوم کریں۔ (حسابی سوال)

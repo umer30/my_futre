@@ -1,0 +1,116 @@
+@series full
+@sort 21
+@title Test 21 — Full Book
+@syllabus Full Book (Chapters 10–21)
+@marks 60
+
+== Objective
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? During melting, a pure solid at its melting point changes into a: | Solid | Liquid | Gas | Plasma
+=u میلٹنگ پوائنٹ پر ایک خالص ٹھوس میلٹنگ کے دوران کس حالت میں تبدیل ہوتا ہے؟
+=o ٹھوس | مائع | گیس | پلازما
+? A sea breeze during the day generally blows from: | Sea to sea | Sea to land | Land to sea | Land to land
+=u دن کے وقت سمندری ہوا عام طور پر کہاں سے کہاں کی طرف چلتی ہے؟
+=o سمندر سے سمندر کی طرف | سمندر سے خشکی کی طرف | خشکی سے سمندر کی طرف | خشکی سے خشکی کی طرف
+? In a transverse wave, particles vibrate in a direction that is: | Always horizontal | Perpendicular to wave travel | Parallel to wave travel | Always vertical
+=u ٹرانسورس ویو میں ذرات کس سمت میں وائبریٹ کرتے ہیں؟
+=o ہمیشہ افقی | ویو کے سفر کی سمت کے عموداً | ویو کے سفر کی سمت کے متوازی | ہمیشہ عمودی
+? Which of these frequencies is ultrasonic? | 40 Hz | 24,000 Hz | 4,000 Hz | 400 Hz
+=u ان میں سے کون سی فریکوئنسی الٹراساؤنڈ کی ہے؟
+? A concave lens makes parallel incident light rays: | Remain parallel | Diverge | Converge | Stop
+=u کنکیو لینز متوازی آنے والی روشنی کی شعاعوں کو کیا کرتا ہے؟
+=o متوازی رکھتا ہے | پھیلاتا ہے | اکٹھا کرتا ہے | روک دیتا ہے
+? The SI unit of electric charge is the: | Ohm | Coulomb | Ampere | Volt
+=u الیکٹرک چارج کا SI یونٹ ہے:
+=o اوہم | کولمب | ایمپیئر | وولٹ
+? An ammeter is connected in which way to measure current through a component? | Outside the circuit | In series with the component | In parallel with the component | Across the battery
+=u کسی کمپوننٹ سے گزرنے والا کرنٹ معلوم کرنے کے لیے ایمیٹر کیسے جوڑا جاتا ہے؟
+=o سرکٹ سے باہر | کمپوننٹ کے ساتھ سیریز میں | کمپوننٹ کے ساتھ پیرالل | بیٹری کے دونوں سروں پر
+? Reversing the current in a straight wire reverses the: | Resistance of the wire | Magnetic field around the wire | Length of the wire | Mass of the wire
+=u سیدھی تار میں کرنٹ کی سمت بدلنے سے کس کی سمت الٹ جاتی ہے؟
+=o تار کی رزسٹینس | تار کے گرد میگنیٹک فیلڈ | تار کی لمبائی | تار کا ماس
+? The SI unit of magnetic flux is the: | Watt | Weber | Tesla | Henry
+=u میگنیٹک فلکس کا SI یونٹ ہے:
+=o واٹ | ویبر | ٹیسلا | ہینری
+? A light-emitting diode converts electrical energy mainly into: | Chemical energy | Light | Sound | Motion
+=u لائٹ ایمٹنگ ڈائیوڈ الیکٹریکل انرجی کو بنیادی طور پر کس میں تبدیل کرتا ہے؟
+=o کیمیکل انرجی | روشنی | ساؤنڈ | موشن
+? Which type of nuclear radiation has the greatest ionising power? | All are equal | Alpha | Beta | Gamma
+=u کس قسم کی نیوکلیئر ریڈی ایشن کی آئنائزنگ پاور سب سے زیادہ ہوتی ہے؟
+=o سب برابر ہیں | الفا | بیٹا | گیما
+? Which of these is a greenhouse gas? | Argon | Carbon dioxide | Nitrogen | Oxygen
+=u ان میں سے کون سی گرین ہاؤس گیس ہے؟
+=o آرگون | کاربن ڈائی آکسائیڈ | نائٹروجن | آکسیجن
+== Subjective
+## Q.2 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define the specific latent heat of fusion and state its SI unit.
+=u پگھلاؤ کی مخصوص مخفی حرارت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why does the temperature of pure ice remain constant while it melts?
+=u خالص برف پگھلتے وقت اس کا ٹمپریچر یکساں کیوں رہتا ہے؟
+- Why does warm water rise when water is heated from below?
+=u پانی کو نیچے سے گرم کرنے پر گرم پانی اوپر کیوں اٹھتا ہے؟
+- State two differences between conduction and convection.
+=u کنڈکشن اور کنویکشن میں دو فرق لکھیں۔
+- Distinguish between transverse and longitudinal waves.
+=u ٹرانسورس اور لونگیٹیوڈنل ویوز میں فرق بیان کریں۔
+- Write the relation between wave speed, frequency and wavelength.
+=u ویو کی سپیڈ، فریکوئنسی اور ویولینگتھ کا تعلق لکھیں۔
+- State the approximate audible frequency range for a healthy young human.
+=u ایک صحت مند نوجوان انسان کے لیے قابلِ سماعت فریکوئنسی کی تقریبی حد لکھیں۔
+- What happens to the pitch of a sound when its frequency increases?
+=u فریکوئنسی بڑھنے سے ساؤنڈ کی پچ پر کیا اثر پڑتا ہے؟
+## Q.3 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define the principal focus and focal length of a convex lens.
+=u کنویکس لینز کے پرنسپل فوکس اور فوکل لینگتھ کی تعریف کریں۔
+- Differentiate between a convex lens and a concave lens by their effect on parallel rays.
+=u متوازی شعاعوں پر اثر کے لحاظ سے کنویکس لینز اور کنکیو لینز میں فرق بیان کریں۔
+- Define electric field strength and state its SI unit.
+=u الیکٹرک فیلڈ کی شدت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why do electric field lines never cross?
+=u الیکٹرک فیلڈ لائنز ایک دوسرے کو کبھی کراس کیوں نہیں کرتیں؟
+- Define electric current and write its relation to charge and time.
+=u الیکٹرک کرنٹ کی تعریف کریں اور چارج اور ٹائم کے ساتھ اس کا تعلق لکھیں۔
+- Why should an ammeter have very low resistance?
+=u ایمیٹر کی رزسٹینس بہت کم کیوں ہونی چاہیے؟
+- How does increasing the current affect the magnetic field around a straight wire?
+=u کرنٹ بڑھانے سے سیدھی تار کے گرد میگنیٹک فیلڈ پر کیا اثر پڑتا ہے؟
+- When is the magnetic force on a current-carrying wire in an external magnetic field zero?
+=u بیرونی میگنیٹک فیلڈ میں کرنٹ والی تار پر میگنیٹک فورس کب صفر ہوتی ہے؟
+## Q.4 | Write short answers any Five | 10
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State Lenz’s law.
+=u لینز کا قانون بیان کریں۔
+- Why does a transformer require a changing current in its primary coil?
+=u ٹرانسفارمر کی پرائمری کوائل میں بدلتا ہوا کرنٹ کیوں ضروری ہے؟
+- What is an LED? State one use.
+=u LED کیا ہے؟ اس کا ایک استعمال لکھیں۔
+- Draw the symbol of a NOT gate and write its truth table.
+=u NOT گیٹ کی علامت بنائیں اور اس کا ٹروتھ ٹیبل لکھیں۔
+- Compare the penetrating powers of alpha, beta and gamma radiations.
+=u الفا، بیٹا اور گیما ریڈی ایشنز کی پینیٹریٹنگ پاورز کا موازنہ کریں۔
+- What is a nuclear fission chain reaction?
+=u نیوکلیئر فشن چین ری ایکشن کیا ہے؟
+- How do greenhouse gases contribute to global warming?
+=u گرین ہاؤس گیسیں گلوبل وارمنگ میں کیسے اضافہ کرتی ہیں؟
+- Give one natural and one artificial source of background radiation.
+=u بیک گراؤنڈ ریڈی ایشن کا ایک قدرتی اور ایک مصنوعی ذریعہ بتائیں۔
+## Note | Attempt any Two Questions | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔
+## Q.5 |  |
+a- Calculate the energy needed to melt 0.3 kg of ice at 0 °C. Use a specific latent heat of fusion of 3.34 × 10⁵ J kg⁻¹.
+=u 0 °C پر 0.3 kg برف کو پگھلانے کے لیے درکار انرجی معلوم کریں۔ پگھلاؤ کی مخصوص مخفی حرارت 3.34 × 10⁵ J kg⁻¹ استعمال کریں۔
+a- A sound wave in air travels at 340 m s⁻¹ and has a frequency of 160 Hz. Calculate its wavelength and time period.
+=u ہوا میں ایک ساؤنڈ ویو کی سپیڈ 340 m s⁻¹ اور فریکوئنسی 160 Hz ہے۔ اس کی ویولینگتھ اور ٹائم پیریڈ معلوم کریں۔
+## Q.6 |  |
+a- Describe the magnetic field of a current-carrying solenoid. Draw the field lines and explain what happens when the current is reversed.
+=u کرنٹ والے سولینائیڈ کی میگنیٹک فیلڈ بیان کریں۔ فیلڈ لائنز بنائیں اور وضاحت کریں کہ کرنٹ کی سمت الٹنے سے کیا ہوتا ہے۔
+a- Two positive point charges of 4 μC and 4 μC are 0.30 m apart. Calculate the force between them and state its nature. Use k = 9.0 × 10⁹ N m² C⁻².
+=u 4 μC اور 4 μC کے دو مثبت پوائنٹ چارجز 0.30 m کے فاصلے پر ہیں۔ ان کے درمیان فورس معلوم کریں اور اس کی نوعیت بتائیں۔ k = 9.0 × 10⁹ N m² C⁻² استعمال کریں۔
+## Q.7 |  |
+a- Draw the symbols and truth tables of AND and OR gates. Explain how the outputs differ when one input is 1 and the other is 0.
+=u AND اور OR گیٹس کی علامات اور ٹروتھ ٹیبل بنائیں۔ وضاحت کریں کہ ایک اِنپٹ 1 اور دوسرا 0 ہونے پر آؤٹ پٹس میں کیا فرق ہوتا ہے۔
+a- A mass of 4 μg is completely converted into energy. Calculate the energy released. Use c = 3.0 × 10⁸ m s⁻¹.
+=u 4 μg ماس مکمل طور پر انرجی میں تبدیل ہوتا ہے۔ خارج ہونے والی انرجی معلوم کریں۔ c = 3.0 × 10⁸ m s⁻¹ استعمال کریں۔

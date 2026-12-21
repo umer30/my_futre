@@ -1,0 +1,52 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 10
+@syllabus Chapter 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The coefficient of linear expansion of gold, in K⁻¹, is: | 1.93×10⁻⁵ | 1.3×10⁻⁵ | 8.6×10⁻⁵ | 0.4×10⁻⁵
+=u سونے کا کوایفیشینٹ آف لینیئر ایکسپینشن (K⁻¹ میں) ہے:
+? The kinetic energy of molecules of an object depends on: | Position | Temperature | Area | All of the above
+=u کسی چیز کے مالیکیولز کی کائنیٹک انرجی کا انحصار اس پر ہوتا ہے:
+=o پوزیشن | ٹمپریچر | ایریا | مندرجہ بالا تمام
+? At thermal equilibrium, two objects have the same: | Temperature | Mass | Volume | Density
+=u تھرمل ایکویلبریم میں دو اشیا کی کون سی مقدار برابر ہوتی ہے؟
+=o ٹمپریچر | ماس | حجم | ڈینسٹی
+? During melting, a pure solid at its melting point changes into a: | Solid | Liquid | Gas | Plasma
+=u میلٹنگ پوائنٹ پر ایک خالص ٹھوس میلٹنگ کے دوران کس حالت میں تبدیل ہوتا ہے؟
+=o ٹھوس | مائع | گیس | پلازما
+? A liquid generally expands when its temperature: | Remains constant | Reaches absolute zero | Increases | Decreases
+=u عام طور پر مائع کب پھیلتا ہے؟
+=o جب ٹمپریچر یکساں رہتا ہے | جب ٹمپریچر ایبسولیوٹ زیرو پر پہنچتا ہے | جب ٹمپریچر بڑھتا ہے | جب ٹمپریچر کم ہوتا ہے
+? The heat absorbed while a solid melts at constant temperature is used to: | Increase the temperature | Increase the mass | Decrease the mass | Change the state
+=u میلٹنگ کے دوران یکساں ٹمپریچر پر جذب ہونے والی حرارت کس مقصد کے لیے استعمال ہوتی ہے؟
+=o ٹمپریچر بڑھانے کے لیے | ماس بڑھانے کے لیے | ماس کم کرنے کے لیے | حالت بدلنے کے لیے
+? The formula for the heat required to melt a mass m at its melting point is: | Q = mLv | Q = mLf | Q = mcΔT | Q = m × c
+=u میلٹنگ پوائنٹ پر ماس m کو پگھلانے کے لیے درکار حرارت کا فارمولا ہے:
+? What happens to the length of a metal rod when it cools? | It decreases | It increases | It remains unchanged | It becomes zero
+=u ٹھنڈا ہونے پر دھاتی چھڑی کی لمبائی میں کیا تبدیلی آتی ہے؟
+=o کم ہوتی ہے | زیادہ ہوتی ہے | برقرار رہتی ہے | صفر ہو جاتی ہے
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is thermal contraction?
+=u تھرمل کنٹریکشن کیا ہوتی ہے؟
+- How do different materials exhibit varying thermal expansion behaviours?
+=u مختلف مٹیریلز حرارتی پھیلاؤ کے مختلف رویّے کیوں دکھاتے ہیں؟
+- How does a material expand on heating?
+=u ایک میٹیریل گرم کرنے پر کس طرح پھیلتا ہے؟
+- Define boiling.
+=u بوائلنگ کی تعریف کریں۔
+- Explain why gaps are left between sections of a metal bridge.
+=u وضاحت کریں کہ دھاتی پل کے حصوں کے درمیان خلا کیوں چھوڑا جاتا ہے۔
+- Define the specific latent heat of fusion and state its SI unit.
+=u پگھلاؤ کی مخصوص مخفی حرارت کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why does the temperature of pure ice remain constant while it melts?
+=u خالص برف پگھلتے وقت اس کا ٹمپریچر یکساں کیوں رہتا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Why do solids, liquids, and gases expand when heated? Explain with examples.
+=u ٹھوس، مائع اور گیس گرم ہونے پر کیوں پھیلتے ہیں؟ مثالوں کے ساتھ وجہ بیان کریں۔
+n- An aluminium rod is 2.0 m long. Its temperature rises by 50 °C. Calculate the increase in length. Use α = 2.4 × 10⁻⁵ K⁻¹.
+=u ایلومینیم کی ایک چھڑی 2.0 m لمبی ہے۔ اس کا ٹمپریچر 50 °C بڑھتا ہے۔ لمبائی میں اضافہ معلوم کریں۔ α = 2.4 × 10⁻⁵ K⁻¹ استعمال کریں۔

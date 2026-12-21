@@ -1,0 +1,53 @@
+@series chapter
+@sort 11
+@title Test 11 — Chapter 20
+@syllabus Chapter 20
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The joining of light nuclei to form a heavier nucleus is called: | Nuclear fusion | Nuclear fission | Ionisation | Condensation
+=u ہلکے نیوکلیائی کے مل کر بھاری نیوکلیئس بنانے کے عمل کو کیا کہتے ہیں؟
+=o نیوکلیئر فیوژن | نیوکلیئر فشن | آئنائزیشن | کنڈینسیشن
+? Which type of nuclear radiation has the greatest ionising power? | All are equal | Alpha | Beta | Gamma
+=u کس قسم کی نیوکلیئر ریڈی ایشن کی آئنائزنگ پاور سب سے زیادہ ہوتی ہے؟
+=o سب برابر ہیں | الفا | بیٹا | گیما
+? In E = mc², c represents the: | Specific latent heat | Speed of sound in air | Speed of light in vacuum | Electric charge
+=u E = mc² میں c کیا ظاہر کرتا ہے؟
+=o مخصوص مخفی حرارت | ہوا میں ساؤنڈ کی سپیڈ | ویکیوم میں روشنی کی سپیڈ | الیکٹرک چارج
+? In the equation E = mc², what happens to E if m is doubled? | It doubles | It halves | It quadruples | It stays the same
+=u مساوات E = mc² میں m کو دوگنا کرنے سے E پر کیا اثر پڑتا ہے؟
+=o دوگنا ہو جاتی ہے | آدھی ہو جاتی ہے | چار گنا ہو جاتی ہے | برقرار رہتی ہے
+? Which material is most effective at stopping alpha particles? | A sheet of paper | A vacuum gap | A beam of light | A radio wave
+=u الفا پارٹیکلز کو روکنے کے لیے درج ذیل میں سے کون سا میٹریل کافی ہے؟
+=o کاغذ کی ایک شیٹ | ویکیوم کا خلا | روشنی کی شعاع | ریڈیو ویو
+? Which rays have the greatest penetrating power? | Alpha rays | Beta rays | Gamma rays | All three are equal
+=u کن ریز کی پینیٹریٹنگ پاور سب سے زیادہ ہوتی ہے؟
+=o الفا ریز | بیٹا ریز | گیما ریز | تینوں برابر ہیں
+? Einstein’s equation that relates matter and energy is: | E = mc | E = m²c | E = mc² | E = mc³
+=u آئن سٹائن کی مساوات جو مادے اور انرجی سے متعلق ہے:
+? The joining of light nuclei to form a heavier nucleus is called: | Nuclear fission | Ionisation | Condensation | Nuclear fusion
+=u ہلکے نیوکلیائی کے مل کر بھاری نیوکلیئس بنانے کے عمل کو کیا کہتے ہیں؟
+=o نیوکلیئر فشن | آئنائزیشن | کنڈینسیشن | نیوکلیئر فیوژن
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define nuclear fusion with an example.
+=u نیوکلیئر فیوژن کی تعریف ایک مثال کے ساتھ کریں۔
+- Define Nuclear Physics.
+=u نیوکلیئر فزکس کی تعریف کریں۔
+- Differentiate between nuclear fission and nuclear fusion.
+=u نیوکلیئر فشن اور نیوکلیئر فیوژن میں فرق بیان کریں۔
+- Compare the penetrating powers of alpha, beta and gamma radiations.
+=u الفا، بیٹا اور گیما ریڈی ایشنز کی پینیٹریٹنگ پاورز کا موازنہ کریں۔
+- Define Nuclear Reaction and give its type.
+=u نیوکلیئر ری ایکشن کی تعریف کریں اور اس کی اقسام بیان کریں۔
+- How is carbon-14 formed in Earth’s atmosphere?
+=u زمین کے ماحول میں کاربن 14 کیسے بنتا ہے؟
+- What does the law of conservation of energy state?
+=u انرجی کی کنزرویشن کا قانون کیا بیان کرتا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Explain Einstein’s equation E=mc² and its significance. How does this equation relate to nuclear reactions?
+=u آئن سٹائن کی مساوات E=mc² کی وضاحت کریں اور اس کی اہمیت بیان کریں۔ یہ مساوات نیوکلیئر ری ایکشنز سے کس طرح متعلق ہے؟
+n- In a nuclear reaction, 4 μg of mass is converted into energy. Find the energy. (Numerical Problem)
+=u ایک نیوکلیئر ری ایکشن میں 4 μg ماس انرجی میں تبدیل ہو جاتا ہے۔ انرجی معلوم کریں۔ (عددی مسئلہ)
