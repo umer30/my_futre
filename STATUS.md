@@ -256,6 +256,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Umer ke steps:** `git pull` → phpMyAdmin: `database/update-passing-tips.sql` phir
   `database/update-passing-tips-seed.sql` → `localhost/my_futre/passing-tips.php` phone + laptop. 2nd Year →
   Computer Science par 32 / 59 / 75 aane chahiyen.
+- **Spec:** `PASSING-TIPS-MODULE.md` (repo root) — flow, data, hisaab, checks; module isi ke mutabiq bana.
 - **Phase 2 (optional, nahi bana):** `admin/passing-tips.php` (groups / items edit).
 
 ## Model Papers 2027 (public, free) — verified 22 Dec (Umer ke XAMPP par Claude ne: `mp25.mjs` 22/22, regression 394/394 sab 17 suites (mt19 ka "wrong password" phir timing se ek dafa fail, akela dobara 38/38))
