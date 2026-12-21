@@ -53,3 +53,9 @@ Jis paper mein `=u` / `=o` lines hon us ke page par **English / اردو / Dual*
 default dual); Word download bhi usi medium mein. English subject ke papers (koi `=u` nahi) hamesha English.
 Physics / Chemistry / Biology / Computer 9th: PDFs se convert + Urdu proofread (spacing, toote glyphs, brackets).
 Maths abhi nahi (fractions / roots / powers PDF se toot jate hain).
+
+## Urdu (RTL) papers (Phase 3)
+`@dir rtl` wala paper poora Urdu hai: `=u` / `=o` nahi likhte, medium switch nahi aata. Render: options (الف)–(د),
+number ke baad ۔, `OR` ki jagah یا, `~` misre do column mein (ek shair = do lagataar `~` lines), `a-` hisse (الف)/(ب).
+Heading: `## سوال نمبر 1: | text | 5`; marks khali chhod sakte ho (`| text |`) agar PDF par chhape na hon.
+Urdu 9th PDFs ka text layer toota hua hai — page images se type karo, ﷺ / ؒ poore likho.

@@ -93,7 +93,7 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 |---|---|---|
 | 7.1 | **Past Papers 2026** (ALP / Smart Syllabus): 9th + 1st Year, 9 boards, Group I & II, popup flow; free view, free account 5 PDF naam/logo ke saath, Pro unlimited PDF + Word (5/din) | ✅ code hai (IP-2.7 verified) — **data 0** |
 | 7.2 | **Pairing Scheme 2027**: har class/subject, PDF institute naam/logo ke saath | ✅ code hai (IP-2.7 verified) — **data 0** (estimated fallback) |
-| 7.3 | **PECTAA Test Papers 2027**: 9th + 10th, chapter-wise, half, full — view/download PDF | 🟡 9th English + Physics, Chemistry, Biology, Computer done (21 Dec, science English + Urdu medium); Maths 9th, Urdu/Tarjama/Islamiat + 10th planned |
+| 7.3 | **PECTAA Test Papers 2027**: 9th + 10th, chapter-wise, half, full — view/download PDF | 🟡 9th English + Physics, Chemistry, Biology, Computer + Urdu done (21 Dec, science English + Urdu medium, Urdu poora RTL); Maths 9th, Tarjama/Islamiat + 10th planned |
 | 7.4 | **E-Sheet**: Maths (34 pages) + Science (Physics/Chemistry/Biology/Computer), board pattern, MCQ bubble + answer pages + rough work; signup zaroori, Pro par apna naam | ⚠️ hamara ek generic 30-MCQ sheet, login zaroori nahi |
 | 7.5 | **Paper Desk**: chat se test banao ("chapters aur marks batao, paper tayyar") — AI | ❌ — **IP-0.10: nahi chahiye** |
 

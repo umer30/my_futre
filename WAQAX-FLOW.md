@@ -240,6 +240,8 @@ PECTAA logo aur waqasnawaz footer nahi; free; answer key nahi; edit nahi. Farq: 
 subject chip + series sections; har card par View · PDF · Word (waqax par sirf View + Download PDF).
 **Phase 2 (21 Dec):** Physics, Chemistry, Biology, Computer 9th — English + Urdu, page par Medium switch (English / اردو /
 Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phase 3 (Urdu, Tarjama, Islamiat) aur 10th **PLANNED**.
+**Phase 3 Urdu (21 Dec):** Urdu 9th ke 13 papers, poora RTL paper (Urdu option labels, یا, misre do column), Word bhi RTL.
+Tarjama, Islamiat, Maths 9th aur 10th **PLANNED**.
 
 ## 23. E-Sheet builder
 

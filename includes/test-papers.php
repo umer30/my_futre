@@ -193,18 +193,18 @@ function test_paper_html(array $paper, ?array $user, string $medium = 'english')
             case 'mcq':
                 $ou = $it['opts_ur'] ?? []; ?>
       <div class="tp-mcq">
-        <div class="tp-mcq-stem"><span class="tp-n"><?= (int)$it['no'] ?>.</span> <span class="tp-bi"><?= tp_bi($it['stem'], $ur, $medium) ?></span></div>
-        <div class="tp-opts"><?php foreach ($it['opts'] as $oi => $o): ?><span class="tp-opt"><b>(<?= chr(65 + $oi) ?>)</b> <span class="tp-bi"><?= tp_bi($o, (string)($ou[$oi] ?? ''), $medium) ?></span></span><?php endforeach; ?></div>
+        <div class="tp-mcq-stem"><span class="tp-n"><?= (int)$it['no'] ?><?= $rtl ? '۔' : '.' ?></span> <span class="tp-bi"><?= tp_bi($it['stem'], $ur, $medium) ?></span></div>
+        <div class="tp-opts"><?php foreach ($it['opts'] as $oi => $o): ?><span class="tp-opt"><b>(<?= e(tp_opt_label($oi, $rtl)) ?>)</b> <span class="tp-bi"><?= tp_bi($o, (string)($ou[$oi] ?? ''), $medium) ?></span></span><?php endforeach; ?></div>
       </div>
 <?php           break;
             case 'roman': ?>
       <div class="tp-item"><span class="tp-n">(<?= e($roman[$ri++] ?? (string)$ri) ?>)</span> <span class="tp-bi"><?= tp_bi($it['text'], $ur, $medium) ?></span></div>
 <?php           break;
             case 'num': ?>
-      <div class="tp-item"><span class="tp-n"><?= ++$ni ?>.</span> <span class="tp-bi"><?= tp_bi($it['text'], $ur, $medium) ?></span></div>
+      <div class="tp-item"><span class="tp-n"><?= ++$ni ?><?= $rtl ? '۔' : '.' ?></span> <span class="tp-bi"><?= tp_bi($it['text'], $ur, $medium) ?></span></div>
 <?php           break;
             case 'alpha': ?>
-      <div class="tp-item"><span class="tp-n">(<?= e(tp_alpha_label($ai++, $medium === 'urdu' && $ur !== '')) ?>)</span> <span class="tp-bi"><?= tp_bi($it['text'], $ur, $medium) ?></span></div>
+      <div class="tp-item"><span class="tp-n">(<?= e(tp_alpha_label($ai++, $rtl || ($medium === 'urdu' && $ur !== ''))) ?>)</span> <span class="tp-bi"><?= tp_bi($it['text'], $ur, $medium) ?></span></div>
 <?php           break;
             case 'urdu': ?>
       <div class="tp-item tp-urdu urdu" dir="rtl" lang="ur"><span class="tp-n">(<?= ++$ui ?>)</span> <span><?= e($it['text']) ?></span></div>
@@ -220,7 +220,7 @@ function test_paper_html(array $paper, ?array $user, string $medium = 'english')
       <p class="tp-words"><?= implode(' <span aria-hidden="true">&bull;</span> ', array_map('tp_inline', $it['list'])) ?></p>
 <?php           break;
             case 'or': ?>
-      <div class="tp-or">OR</div>
+      <div class="tp-or"><?= $rtl ? 'یا' : 'OR' ?></div>
 <?php           break;
             default: ?>
       <p class="tp-plain"><?= tp_bi((string)($it['text'] ?? ''), $ur, $medium) ?></p>
@@ -234,6 +234,12 @@ function test_paper_html(array $paper, ?array $user, string $medium = 'english')
 </div>
 <?php
     return (string)ob_get_clean();
+}
+
+/** MCQ option ka label: A–D, Urdu (RTL) paper / medium mein الف، ب، ج، د. */
+function tp_opt_label(int $i, bool $urdu): string {
+    $ur = ['الف', 'ب', 'ج', 'د'];
+    return $urdu ? ($ur[$i] ?? (string)($i + 1)) : chr(65 + min($i, 25));
 }
 
 /** Lambe sawal ke hisse: a, b, c ... (Urdu: الف، ب، ج ...). */
@@ -257,11 +263,14 @@ function test_paper_docx(array $paper, ?array $user, string $medium = 'english')
     $roman = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
     $showEn = $medium !== 'urdu';
     $showUr = $medium !== 'english';
+    // Poora Urdu paper (@dir rtl): har paragraph RTL, dayen taraf (center wale waise hi)
+    $rtlDoc = ($paper['direction'] ?? 'ltr') === 'rtl';
+    $para = static fn(string $t, array $o = []): string => docx_para($t, $rtlDoc ? (['rtl' => true] + $o + ['align' => 'right']) : $o);
     // Ek line: English (agar medium mein) + Urdu (agar ho aur medium mein); Urdu-only medium mein Urdu na ho to English.
-    $bi = static function (string $prefix, string $en, string $ur, array $o = []) use ($plain, $showEn, $showUr): string {
+    $bi = static function (string $prefix, string $en, string $ur, array $o = []) use ($plain, $showEn, $showUr, $para): string {
         $x = '';
         $useEn = $showEn || $ur === '';
-        if ($useEn) $x .= docx_para($prefix . $plain($en), $o);
+        if ($useEn) $x .= $para($prefix . $plain($en), $o);
         if ($showUr && $ur !== '') {
             $x .= docx_para(($useEn ? '' : $prefix) . $plain($ur), ['rtl' => true, 'align' => 'right', 'size' => (int)($o['size'] ?? 21) + 3, 'after' => (int)($o['after'] ?? 60)]);
         }
@@ -276,7 +285,7 @@ function test_paper_docx(array $paper, ?array $user, string $medium = 'english')
     if (trim((string)$paper['syllabus']) !== '') $x .= docx_para('Syllabus: ' . $paper['syllabus'], ['align' => 'center', 'size' => 18]);
     $x .= docx_para('Name: ____________________    Roll No: __________', ['size' => 20, 'after' => 200]);
     foreach ($blocks as $b) {
-        if ($b['type'] === 'banner') { $x .= docx_para(mb_strtoupper($b['text']), ['bold' => true, 'align' => 'center', 'size' => 22]); continue; }
+        if ($b['type'] === 'banner') { $x .= $para(mb_strtoupper($b['text']), ['bold' => true, 'align' => 'center', 'size' => 22]); continue; }
         if ($b['type'] === 'note') { $x .= $bi('', (string)($b['text'] ?? ''), (string)($b['ur'] ?? ''), ['size' => 19]); continue; }
         $marks = $b['marks'] !== '' ? '  (' . $b['marks'] . ')' : '';
         $x .= $bi($b['label'] . ' ', $b['text'] . $marks, (string)($b['ur'] ?? ''), ['bold' => true, 'size' => 22, 'after' => 80]);
@@ -285,26 +294,26 @@ function test_paper_docx(array $paper, ?array $user, string $medium = 'english')
             $ur = (string)($it['ur'] ?? '');
             switch ($it['kind']) {
                 case 'mcq':
-                    $x .= $bi($it['no'] . '. ', $it['stem'], $ur, ['size' => 21, 'after' => 20]);
+                    $x .= $bi($it['no'] . ($rtlDoc ? '۔ ' : '. '), $it['stem'], $ur, ['size' => 21, 'after' => 20]);
                     $en = []; $uo = [];
                     foreach ($it['opts'] as $oi => $o) {
-                        $en[] = '(' . chr(65 + $oi) . ') ' . $plain($o);
+                        $en[] = '(' . tp_opt_label($oi, $rtlDoc) . ') ' . $plain($o);
                         $u = (string)($it['opts_ur'][$oi] ?? '');
-                        $uo[] = '(' . chr(65 + $oi) . ') ' . ($u !== '' ? $u : $plain($o));
+                        $uo[] = '(' . tp_opt_label($oi, true) . ') ' . ($u !== '' ? $u : $plain($o));
                     }
                     $hasUo = !empty($it['opts_ur']);
-                    if ($showEn || !$hasUo) $x .= docx_para(implode('      ', $en), ['size' => 20, 'after' => ($showUr && $hasUo) ? 20 : 100]);
-                    if ($showUr && $hasUo) $x .= docx_para(implode('      ', $uo), ['rtl' => true, 'align' => 'right', 'size' => 22, 'after' => 100]);
+                    if ($showEn || !$hasUo) $x .= $para(implode('      ', $en), ['size' => 20, 'after' => ($showUr && $hasUo) ? 20 : 100]);
+                    if ($showUr && $hasUo) $x .= $para(implode('      ', $uo), ['rtl' => true, 'align' => 'right', 'size' => 22, 'after' => 100]);
                     break;
                 case 'roman': $x .= $bi('(' . ($roman[$ri++] ?? $ri) . ') ', $it['text'], $ur, ['size' => 21, 'after' => 60]); break;
-                case 'num': $x .= $bi((++$ni) . '. ', $it['text'], $ur, ['size' => 21, 'after' => 60]); break;
+                case 'num': $x .= $bi((++$ni) . ($rtlDoc ? '۔ ' : '. '), $it['text'], $ur, ['size' => 21, 'after' => 60]); break;
                 case 'alpha':
-                    $lab = tp_alpha_label($ai, !$showEn && $ur !== ''); $ai++;
+                    $lab = tp_alpha_label($ai, $rtlDoc || (!$showEn && $ur !== '')); $ai++;
                     $x .= $bi('(' . $lab . ') ', $it['text'], $ur, ['size' => 21, 'after' => 60]); break;
-                case 'urdu': $x .= docx_para('(' . (++$ui) . ') ' . $it['text'], ['rtl' => true, 'align' => 'right', 'size' => 24, 'after' => 60]); break;
-                case 'verse': $x .= docx_para($plain($it['text']), ['size' => 21, 'after' => 0]); break;
-                case 'words': $x .= docx_para(implode('  •  ', array_map($plain, $it['list'])), ['size' => 21]); break;
-                case 'or': $x .= docx_para('OR', ['bold' => true, 'align' => 'center', 'size' => 21]); break;
+                case 'urdu': $x .= $para('(' . (++$ui) . ') ' . $it['text'], ['rtl' => true, 'align' => 'right', 'size' => 24, 'after' => 60]); break;
+                case 'verse': $x .= $para($plain($it['text']), ['size' => 21, 'after' => 0]); break;
+                case 'words': $x .= $para(implode('  •  ', array_map($plain, $it['list'])), ['size' => 21]); break;
+                case 'or': $x .= $para($rtlDoc ? 'یا' : 'OR', ['bold' => true, 'align' => 'center', 'size' => 21]); break;
                 default: $x .= $bi('', (string)($it['text'] ?? ''), $ur, ['size' => 21]);
             }
         }

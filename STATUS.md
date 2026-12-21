@@ -120,9 +120,24 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   Umer test.** 82 papers (Physics 19, Chemistry 22, Biology 24, Computer 17). **SQL (Phase 1 ki 2 files ke baad):
   `database/update-test-papers-9-physics.sql`, `…-chemistry.sql`, `…-biology.sql`, `…-computer.sql`** — local import
   2 dafa, idempotent. `sw.js` **v78** (CSS). Maths 9th, Phase 3 (Urdu, Tarjama, Islamiat) aur 10th abhi **PLANNED**.
+- **Test Papers — Phase 3 (pehla hissa): Urdu 9th, poora RTL (21 Dec) — pending Umer test.** 13 papers. **SQL (Phase 1
+  ki table file ke baad): `database/update-test-papers-9-urdu.sql`** — local import 2 dafa, idempotent. `sw.js` **v79**
+  (CSS). **Umer ka faisla chahiye:** Test 2–7 ke marks 45 ya 40 (tafseel neeche). Tarjama, Islamiat, Maths 9th aur 10th
+  abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th, verified 21 Dec (Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu 9th, verified 21 Dec (Phase 3: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 3 Urdu (21 Dec):** Urdu 9th ke 13 papers, poore Urdu mein (`@dir rtl`): Test 1–10 chapter (40 marks), Test 11
+  نصف اول aur Test 12 نصف دوم (half, 75), Test 13 مکمل کتاب (full, 75). PDF ka Urdu text layer toota hua tha, is liye har
+  paper PDF page images se type hua — **Umer / koi Urdu teacher ek nazar check kare**. Paper RTL: options (الف)–(د),
+  number ke baad ۔, OR ki jagah یا, shair ke misre do column (italic nahi), iqtibas ke hisse (الف)/(ب); medium switch nahi;
+  Word bhi RTL (`Urdu-9-Test-N.docx`). ﷺ / ؒ ki jagah poora likha (خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم،
+  رحمۃ اللہ علیہ). PDF ki saaf typing ghaltiyan theek kin (پورش→یورش، عاضے→عارضے، تعویز→تعویذ waghera); "jumlon ki
+  durusti" wale ghalat jumle jaan boojh kar waise hi. **Marks (Umer ka faisla):** Test 2–7 ke PDF header mein "Marks: 40"
+  hai magar sawalon par 5+5+4+6+5+5+10+5 = 45 chhapa hai (Q5 sabaq ka khulasa aur Q6 nazm ka markazi khayal dono alag,
+  beech mein یا nahi) — abhi total **45** rakha (jo sawalon par chhapa). Test 8–10 mein Q6 par marks chhape hi nahi (baqi
+  ka jod 40), wahan Q6 bina marks. Fix: `includes/test-papers.php` Urdu paper mein `a-` hisse (a)/(b) ki jagah (الف)/(ب)
+  (page + Word).
 - **Phase 2 (21 Dec):** Physics, Chemistry, Biology, Computer 9th — PECTAA PDFs bilingual hain, is liye har heading, MCQ,
   option aur sawal ke saath Urdu (`=u` / `=o` lines, format `database/test-papers/README.md`). Paper page par **Medium:
   English / اردو / Dual** switch (`?medium=`, default dual, `.no-print`); Urdu medium mein poora paper RTL, lambe sawal ke
@@ -150,7 +165,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); Phase 3 Urdu, Tarjama-tul-Quran, Islamiat (images se
+- **PLANNED:** Maths 9th (formula support); Phase 3 baqi: Tarjama-tul-Quran, Islamiat (images se
   type, Umer check); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 

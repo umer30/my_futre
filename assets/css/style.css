@@ -2372,3 +2372,6 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
 .tp-q-head-bi>.tp-ur{flex:1 1 220px;margin:0;font-weight:400}
 .tp-med-urdu .tp-q-text .tp-ur{font-weight:700}
 @media print{.tp-ur{font-size:14.5px;line-height:1.8}.tp-med-dual .tp-opt .tp-ur{font-size:13.5px}}
+/* Urdu (RTL) test paper: shair ke misre do column mein (jaise PDF), italic nahi */
+.tp-rtl .tp-verse{font-style:normal;padding-inline-start:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 28px;text-align:center}
+.tp-rtl .tp-or{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif}
