@@ -23,6 +23,25 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   import toot jata hai). SQL idempotent rakho (dobara import safe).
 - Push confirm honay ke baad hi Umer ko `git pull` ka kaho.
 
+## Boards — 9 BISE boards poori site par (21 Dec 2026, Umer ki request)
+- Nayi `boards` table: Bahawalpur, D.G. Khan, Faisalabad, Gujranwala, Lahore, Multan,
+  Rawalpindi, Sahiwal, Sargodha (`name`/`slug`/`code` BISE xxx/`sort_order`/`is_active`).
+  Ek hi helper `includes/boards.php`; Past Papers ki purani hardcoded list khatam.
+- **SQL import lazmi:** `database/update-boards-2026-12-21.sql` (idempotent, dobara safe).
+  Import se pehle site default 9 boards par chalti hai, profile/register board save nahi hota.
+  SQL puranay `past_papers.board` naam saaf karta hai (`DG Khan`/`BISE Lahore`/`Lahore Board`
+  -> asal naam), unknown naam mehfooz. `users.board_id` naya column (NULL = select nahi).
+- **Admin > Boards** (Papers group): list past-paper/user counts ke saath, add/edit/delete
+  (delete guard jab papers/users hon), active/inactive, naam badalne par past papers bhi
+  naye naam par. Admin Past Papers board dropdown + list board filter boards table se.
+- **User:** Dashboard profile (Branding tab) mein Board select, hero mein city ke saath board;
+  register par optional Board select; Admin > Users mein Board column.
+- **Past Papers:** filter/popup/board code boards table se, purana `?board=DG+Khan` link
+  chalta hai, profile board set ho to "Sirf mera board" shortcut. Pairing scheme page par
+  board select nahi tha (sab boards ke liye ek scheme) — waisa hi rakha.
+- sw.js v80. PHP parse + SQL simulation check hua; asal MariaDB import aur admin-login
+  visual check Umer ke PC par baqi hai.
+
 ## Current state — 19 Dec 2026
 - PC aur GitHub `main` barabar hain (`git log -1` dekho). Stage 1 done; **Stage 2 done** siwaye
   IP-2.2 (payment numbers — Umer baad mein dega).

@@ -1,12 +1,12 @@
 <?php
 declare(strict_types=1);
-require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/boards.php';
 
 /** Past Papers helpers: boards list, entitlement, private PDF upload/serve. */
 
 function past_paper_boards(): array {
-    return ['Lahore', 'Gujranwala', 'Rawalpindi', 'Faisalabad', 'Multan',
-            'Bahawalpur', 'Sargodha', 'Sahiwal', 'DG Khan'];
+    // Boards table (Admin > Boards) se; SQL import se pehle default 9 boards.
+    return board_names(db());
 }
 
 function past_paper_groups(): array {
@@ -79,9 +79,7 @@ function past_paper_preview_state(?array $user, array $paper): string {
 }
 
 function past_paper_board_code(string $board): string {
-    $map = ['Lahore'=>'BISE LHR','Gujranwala'=>'BISE GRW','Rawalpindi'=>'BISE RWP','Faisalabad'=>'BISE FSD',
-            'Multan'=>'BISE MUL','Bahawalpur'=>'BISE BWP','Sargodha'=>'BISE SGD','Sahiwal'=>'BISE SWL','DG Khan'=>'BISE DGK'];
-    return $map[$board] ?? $board;
+    return board_code_for($board, db());
 }
 
 /**

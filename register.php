@@ -2,6 +2,7 @@
 require_once __DIR__ . '/includes/institute.php';
 require_once __DIR__ . '/includes/referral.php';
 require_once __DIR__ . '/includes/google.php';
+require_once __DIR__ . '/includes/boards.php';
 $base = ''; $pageTitle = 'Sign up';
 $pdo = db(); $error = null; $codeErr = null;
 $nextUrl = safe_go_pro_next($_POST['next'] ?? ($_GET['next'] ?? ''));
@@ -44,8 +45,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         else {
             try {
-                $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)');
-                $st->execute([
+                $boardId = user_board_column_ready($pdo) ? board_valid_id($_POST['board_id'] ?? 0, $pdo) : null;
+                $st = $pdo->prepare('INSERT INTO users (role,name,institute_name,contact_person,subject_taught,class_id,city,email,mobile,password_hash,address,phone'
+                    . ($boardId !== null || user_board_column_ready($pdo) ? ',board_id' : '')
+                    . ') VALUES (?,?,?,?,?,?,?,?,?,?,?,?' . (user_board_column_ready($pdo) ? ',?' : '') . ')');
+                $st->execute(array_merge([
                     $role, $name,
                     trim($_POST['institute_name'] ?? '') ?: null,
                     trim($_POST['contact_person'] ?? '') ?: null,
@@ -57,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     password_hash($pass, PASSWORD_DEFAULT),
                     trim($_POST['address'] ?? '') ?: null,
                     trim($_POST['mobile'] ?? '') ?: null,
-                ]);
+                ], user_board_column_ready($pdo) ? [$boardId] : []));
                 $newUserId = (int)$pdo->lastInsertId();
                 rate_limit_hit('register_ok', $ipKeys);
                 referral_ensure_code($pdo, ['id' => $newUserId]);
@@ -120,6 +124,13 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
 </div>
 <label for="f-institute-code">Institute join code (agar academy ne diya hai, warna khaali chhodo)</label><input id="f-institute-code" name="institute_code" maxlength="16" placeholder="Maslan AB3K9XYZ" style="text-transform:uppercase" value="<?= e($_POST['institute_code'] ?? ($_GET['code'] ?? '')) ?>">
 <label for="f-city">City</label><input id="f-city" name="city" value="<?= e($_POST['city'] ?? '') ?>">
+<label for="f-board">Board (optional)</label>
+<select id="f-board" name="board_id">
+  <option value="0">— Board select nahi kiya —</option>
+  <?php foreach (boards_list($pdo) as $b): ?>
+  <option value="<?= (int)$b['id'] ?>" <?= (int)($_POST['board_id'] ?? 0) === (int)$b['id'] && (int)$b['id'] > 0 ? 'selected' : '' ?>><?= e($b['name']) ?> Board</option>
+  <?php endforeach; ?>
+</select>
 <label for="f-email">Email *</label><input id="f-email" type="email" name="email" required value="<?= e($_POST['email'] ?? '') ?>">
 <label for="f-mobile">Mobile / WhatsApp</label><input id="f-mobile" name="mobile" value="<?= e($_POST['mobile'] ?? '') ?>">
 <label for="f-password">Password * (min 8)</label><input id="f-password" type="password" name="password" required>

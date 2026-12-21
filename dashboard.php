@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/includes/institute.php';
+require_once __DIR__ . '/includes/boards.php';
 require_once __DIR__ . '/includes/referral.php';
 $base = ''; $pageTitle = 'Dashboard';
 $user = require_login('');
@@ -50,6 +51,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $pdo) {
             $logoPath,
         ];
         $counted = false;
+        if (user_board_column_ready($pdo)) {
+            $sets .= ', board_id=?';
+            $vals[] = board_valid_id($_POST['board_id'] ?? 0, $pdo);
+        }
         if ($profileExtra) {
             $footer = trim((string)preg_replace('/\s+/u', ' ', is_string($_POST['paper_footer'] ?? null) ? $_POST['paper_footer'] : ''));
             $sets .= ', paper_footer=?';
@@ -113,7 +118,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
       <div>
         <p class="dash-greet"><?= e($greeting) ?>, <b><?= e($user['name']) ?></b></p>
         <h1 class="dash-inst"><?= e(trim($user['institute_name'] ?? '') ?: $user['name']) ?></h1>
-        <?php if (!empty($user['city'])): ?><p class="dash-city">&#128205; <?= e($user['city']) ?></p><?php endif; ?>
+        <?php $myBoard = user_board_name($user, $pdo); ?>
+        <?php if (!empty($user['city']) || $myBoard !== ''): ?><p class="dash-city">&#128205; <?= e(trim(($user['city'] ?? '') . ($myBoard !== '' ? ' · ' . $myBoard . ' Board' : ''), ' ·')) ?></p><?php endif; ?>
       </div>
     </div>
     <div class="dash-plan">
@@ -225,6 +231,14 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
     <?php endif; ?>
     <div><label for="pf-inst">Institute name</label><input id="pf-inst" name="institute_name" value="<?= e($user['institute_name'] ?? '') ?>" data-preview="inst"<?= $brandLocked ? ' readonly aria-describedby="pf-lock"' : '' ?>><?php if ($brandLocked): ?><small class="dash-brand-lock" id="pf-lock">Had poori &mdash; naam ab nahi badlega</small><?php endif; ?></div>
     <div><label for="pf-city">City</label><input id="pf-city" name="city" value="<?= e($user['city'] ?? '') ?>" data-preview="city"></div>
+    <div><label for="pf-board">Board</label>
+      <select id="pf-board" name="board_id">
+        <option value="0">— Board select nahi kiya —</option>
+        <?php foreach (boards_list($pdo) as $b): ?>
+        <option value="<?= (int)$b['id'] ?>" <?= (int)($user['board_id'] ?? 0) === (int)$b['id'] && (int)$b['id'] > 0 ? 'selected' : '' ?>><?= e($b['name']) ?> Board</option>
+        <?php endforeach; ?>
+      </select>
+    </div>
     <div><label for="pf-mobile">Mobile / WhatsApp</label><input id="pf-mobile" name="mobile" value="<?= e($user['mobile'] ?? '') ?>"></div>
     <div><label for="pf-address">Address</label><input id="pf-address" name="address" value="<?= e($user['address'] ?? '') ?>" data-preview="address"></div>
     <div><label for="pf-phone">Phone (paper par)</label><input id="pf-phone" name="phone" value="<?= e($user['phone'] ?? '') ?>" data-preview="phone"></div>

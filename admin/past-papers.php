@@ -24,7 +24,7 @@ function pp_parse_input(PDO $pdo): array {
     return [
         'class_id' => $classId,
         'subject_id' => $subjectId,
-        'board' => in_array($_POST['board'] ?? '', past_paper_boards(), true) ? $_POST['board'] : '',
+        'board' => board_canonical_name($_POST['board'] ?? '', $pdo),
         'year' => (int)($_POST['year'] ?? 0),
         'group_name' => in_array($_POST['group_name'] ?? '', past_paper_groups(), true) ? $_POST['group_name'] : '',
         'title' => trim(is_string($_POST['title'] ?? null) ? $_POST['title'] : ''),
@@ -388,13 +388,27 @@ data aate hi user ko PDF ke saath Word bhi milega.</p>
 <?php endif; ?>
 <?php endif; ?>
 
-<h2>Added papers (<?= count($papers) ?>)</h2>
-<?php if (!$papers): ?>
-<p>Abhi koi past paper add nahi hua. Upar form se pehla paper add karo — tab tak user page par "jald aa rahe hain" dikhega.</p>
+<?php $boardFilter = board_canonical_name($_GET['board'] ?? '', $pdo);
+$listPapers = $boardFilter === '' ? $papers
+    : array_values(array_filter($papers, static fn($p) => (string)$p['board'] === $boardFilter)); ?>
+<h2>Added papers (<?= count($listPapers) ?><?= $boardFilter !== '' ? ' — ' . e($boardFilter) . ' Board' : '' ?>)</h2>
+<form method="get" class="no-print">
+  <label for="f-board-filter">Board filter</label>
+  <select id="f-board-filter" name="board">
+    <option value="">— Saaray boards —</option>
+    <?php foreach (past_paper_boards() as $b): ?>
+    <option value="<?= e($b) ?>" <?= $b === $boardFilter ? 'selected' : '' ?>><?= e($b) ?> Board</option>
+    <?php endforeach; ?>
+  </select>
+  <button class="btn small" type="submit">Filter</button>
+  <?php if ($boardFilter !== ''): ?><a class="btn small ghost" href="past-papers.php">Filter saaf karo</a><?php endif; ?>
+</form>
+<?php if (!$listPapers): ?>
+<p><?= $boardFilter !== '' ? 'Is board ka abhi koi past paper add nahi hua.' : 'Abhi koi past paper add nahi hua.' ?> Upar form se pehla paper add karo — tab tak user page par "jald aa rahe hain" dikhega.</p>
 <?php else: ?>
 <table>
 <tr><th>Paper</th><th>Class</th><th>Subject</th><th>Board</th><th>Saal</th><th>Group</th><th>Source</th><th>Access</th><th></th></tr>
-<?php foreach ($papers as $p): ?>
+<?php foreach ($listPapers as $p): ?>
 <tr>
   <td><b><?= e($p['title']) ?></b></td>
   <td><?= e($p['class_label']) ?></td>

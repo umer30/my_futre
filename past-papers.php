@@ -8,7 +8,7 @@ $freeUsed = past_paper_free_used($pdo, $user);
 
 $classId   = (int)($_GET['class_id'] ?? 0);
 $subjectId = (int)($_GET['subject_id'] ?? 0);
-$board     = in_array($_GET['board'] ?? '', past_paper_boards(), true) ? $_GET['board'] : '';
+$board     = board_canonical_name($_GET['board'] ?? '', $pdo); // purana ?board=DG+Khan link bhi chalta hai
 $group     = in_array($_GET['group'] ?? '', past_paper_groups(), true) ? $_GET['group'] : '';
 $year      = (int)($_GET['year'] ?? 0);
 $q         = trim(is_string($_GET['q'] ?? null) ? $_GET['q'] : '');
@@ -86,9 +86,7 @@ function pp_subject_meta(array $s): array {
     return [$abbr, 's-grey'];
 }
 function pp_board_code(string $board): string {
-    $map = ['Lahore'=>'BISE LHR','Gujranwala'=>'BISE GRW','Rawalpindi'=>'BISE RWP','Faisalabad'=>'BISE FSD',
-            'Multan'=>'BISE MUL','Bahawalpur'=>'BISE BWP','Sargodha'=>'BISE SGD','Sahiwal'=>'BISE SWL','DG Khan'=>'BISE DGK'];
-    return $map[$board] ?? $board;
+    return past_paper_board_code($board);
 }
 $initialStep = $subjectId > 0 ? 3 : ($classId > 0 ? 2 : 1);
 include __DIR__ . '/includes/header.php';
@@ -317,6 +315,12 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
 </script>
 
 <h2>Saaray papers (filter se dhoondo)</h2>
+<?php $myBoard = user_board_name($user, $pdo); ?>
+<?php if ($myBoard !== '' && $board !== $myBoard): ?>
+<p><a class="btn small ghost" href="past-papers.php?board=<?= e(urlencode($myBoard)) ?>">Sirf mera board: <?= e($myBoard) ?> Board ke papers</a></p>
+<?php elseif ($myBoard !== '' && $board === $myBoard): ?>
+<p><a class="btn small ghost" href="past-papers.php">Saaray boards ke papers dekho</a></p>
+<?php endif; ?>
 <form method="get" class="no-print">
   <label for="f-class-id">Class</label>
   <select id="f-class-id" name="class_id">
