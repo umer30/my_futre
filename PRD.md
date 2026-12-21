@@ -108,7 +108,7 @@ print ya Word mein.
 (Complete Files), `download-word.php`.
 **Past papers / pairing:** `past-papers.php`, `past-paper-view.php`,
 `past-paper-preview.php`, `past-paper-download.php`, `past-paper-print.php`,
-`past-paper-word.php`, `pairing-scheme.php`, `smart-syllabus.php` + `smart-syllabus-file.php`
+`past-paper-word.php`, `pairing-scheme.php`, `smart-syllabus.php` + `smart-syllabus-pdf.php` (apni PDF, Pro par institute logo) + `smart-syllabus-file.php`
 (public Smart Syllabus 2027: class → subject → excluded chapters/topics, official PDF, share).
 **Tools:** `schedule.php`, `e-sheet.php`.
 **Plans / payment:** `plans.php`, `checkout.php`, `coupon-check.php` (AJAX),

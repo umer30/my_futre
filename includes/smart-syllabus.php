@@ -229,3 +229,29 @@ function ss_url(?array $class = null, ?array $subject = null): string {
 function ss_no_alp_slugs(): array {
     return ['tarjuma-tul-quran', 'ethics'];
 }
+
+/**
+ * Ek subject ka poora Smart Syllabus haal (public page aur PDF dono yahi use karte hain).
+ * Returns ['smart' => smart_syllabus()|null, 'chapters' => [...], 'full' => [chapter numbers poore exam mein]].
+ */
+function ss_subject_detail(PDO $pdo, array $subject, int $year): array {
+    $smart = smart_syllabus($pdo, (int)$subject['id']);
+    if (!$smart && in_array((string)$subject['slug'], ss_no_alp_slugs(), true)) {
+        $smart = ['year' => $year, 'notes' => ['PECTAA ne is subject ka Smart Syllabus / ALP jaari nahi kiya — koi chapter ya topic nahi nikala gaya.'], 'excluded' => [], 'partial' => [], 'details' => []];
+    }
+    $st = $pdo->prepare('SELECT id, number, title_en, title_ur FROM chapters WHERE subject_id = ? ORDER BY number, id');
+    $st->execute([(int)$subject['id']]);
+    $chapters = $st->fetchAll();
+    $full = [];
+    foreach ($chapters as $ch) {
+        $cid = (int)$ch['id'];
+        if ($smart && !isset($smart['excluded'][$cid]) && !isset($smart['partial'][$cid])) $full[] = (int)$ch['number'];
+    }
+    return ['smart' => $smart, 'chapters' => $chapters, 'full' => $full];
+}
+
+/** Printable PDF page ka link (class ya ek subject). */
+function ss_pdf_url(array $class, ?array $subject = null): string {
+    return 'smart-syllabus-pdf.php?class=' . rawurlencode(ss_class_slug($class))
+        . ($subject ? '&subject=' . rawurlencode(strtolower((string)$subject['slug'])) : '');
+}

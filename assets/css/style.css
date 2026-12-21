@@ -2472,3 +2472,41 @@ html[data-theme="dark"] .ss-sum-in,html[data-theme="dark"] .ss-allin{background:
   .ss-share,.ss-pdf-actions,.ss-related,.ss-more,.ss-viewer,.ss-faq{display:none!important}
   .ss-ch{break-inside:avoid;box-shadow:none}
 }
+/* Smart Syllabus: banai hui PDF ka card + A4 sheet (smart-syllabus-pdf.php) */
+.ss-make{border-color:#BFDBFE;background:linear-gradient(180deg,#F5F9FF,var(--card) 60%)}
+.ss-make .ss-pdf-head > div{flex:1;min-width:0}
+.ss-make-tag{flex:none;align-self:flex-start}
+.ss-make-note{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
+html[data-theme="dark"] .ss-make{background:var(--card);border-color:#1E3A5F}
+.ss-sheet-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:10px 0 4px;font-size:12px;font-weight:700;position:relative;z-index:1}
+.ss-lg::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ss-lg-out::before{background:#7E22CE}.ss-lg-part::before{background:#0284C7}.ss-lg-in::before{background:#16A34A}
+.ss-sheet-sub{position:relative;z-index:1;margin:16px 0 0}
+.ss-sheet-sub-h{font-size:16px;margin:0 0 6px;padding:6px 10px;border-radius:8px;background:#E8F0FE;color:#0B1F3A;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ss-sheet-table{border-collapse:collapse;width:100%;font-size:12.5px;line-height:1.45}
+.ss-sheet-table th,.ss-sheet-table td{border:1px solid #C9D6E6;padding:5px 8px;vertical-align:top;text-align:left;color:#0B1F3A}
+.ss-sheet-table th{font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ss-sheet-no{width:34px;text-align:center!important;font-weight:900}
+.ss-sheet-ch{width:30%}
+.ss-sheet-ch b{display:block}
+.ss-sheet-ch small{font-weight:800;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+.ss-sheet-table tr.is-out td:first-child{box-shadow:inset 4px 0 #7E22CE}
+.ss-sheet-table tr.is-part td:first-child{box-shadow:inset 4px 0 #0284C7}
+.ss-sheet-table tr.is-out .ss-sheet-ch small{color:#7E22CE}
+.ss-sheet-table tr.is-part .ss-sheet-ch small{color:#0284C7}
+.pairing-paper .ss-sheet-table tr:nth-child(even) td{background:#F8FAFC}
+.ss-sheet-full,.ss-sheet-all,.ss-sheet-noteline,.ss-sheet-empty{margin:6px 0 0;font-size:12.5px;color:#0B1F3A}
+.ss-sheet-full b{color:#166534}
+.ss-sheet-all{color:#166534;font-weight:700}
+.ss-sheet-noteline{color:#475569}
+@media(max-width:560px){.ss-sheet-table{font-size:12px}.ss-sheet-ch{width:auto}}
+@media print{
+  .ss-sheet-table tr{break-inside:avoid}
+  .ss-sheet-sub-h{break-after:avoid}
+  body.print-bw .ss-sheet-sub-h{background:#fff!important;border:1.5px solid #000}
+  body.print-bw .ss-sheet-table tr td:first-child{box-shadow:none}
+}
+@media print{
+  .ss-sheet .ss-sheet-table{break-inside:auto}
+  .ss-sheet .pairing-watermark{position:fixed}
+}

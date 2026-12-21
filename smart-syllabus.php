@@ -105,6 +105,24 @@ function ss_pdf_card(array $file, string $heading, string $shareUrl, string $sha
         . '</section>';
 }
 
+/** Hamari banai hui PDF (A4, browser se Save as PDF): Pro par institute ka naam aur logo. */
+function ss_make_card(string $heading, string $meta, string $pdfUrl, bool $isPro, string $shareUrl, string $shareText, int $classId): string {
+    $note = $isPro
+        ? 'PDF ke upar aapke institute ka naam aur logo aayega.'
+        : 'Free PDF par PaperSetter.pk ka mark aata hai. <a href="' . e(go_pro_url($classId)) . '"><b>Go Pro</b></a> — upar aapke institute ka naam aur logo.';
+    return '<section class="ss-pdf ss-make">'
+        . '<div class="ss-pdf-head"><span class="ss-pdf-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M15 3.5V7h3.5M12 10v6M9.5 13.5 12 16l2.5-2.5"/></svg></span>'
+        . '<div><h2>' . e($heading) . '</h2><p>' . e($meta) . '</p></div>'
+        . ($isPro ? '<span class="badge pro ss-make-tag">Pro: aapka logo</span>' : '') . '</div>'
+        . '<p class="ss-make-note">' . $note . '</p>'
+        . '<div class="ss-pdf-actions">'
+        . '<a class="btn red" href="' . e($pdfUrl . '&dl=1') . '">Download PDF</a>'
+        . '<a class="btn ghost" href="' . e($pdfUrl) . '">View Online</a>'
+        . '</div>'
+        . ss_share_html($shareUrl, $shareText)
+        . '</section>';
+}
+
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -153,9 +171,16 @@ $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 <div class="ss-hero <?= e($cc) ?>">
   <p class="eyebrow">Smart Syllabus <?= $year ?></p>
   <h1><?= e($classTitle) ?></h1>
-  <p>Subject chuno — us ke excluded chapters aur topics khul jayenge<?= $classFiles ? ', ya poori class ki official PDF neeche se lo' : '' ?>.</p>
+  <p>Subject chuno — us ke excluded chapters aur topics khul jayenge — ya poori class ek PDF mein download karo.</p>
 </div>
-<?php foreach ($classFiles as $f) echo ss_pdf_card($f, 'Complete ' . $classTitle . ' Smart Syllabus ' . $year, ss_abs_url(ss_url($class)), $classTitle . ' Smart Syllabus ' . $year . ' (PECTAA):'); ?>
+<?php
+    $withData = count(array_filter($subjects, fn($s) => isset($counts[(int)$s['id']])));
+    $isProClass = has_active_subscription($user, (int)$class['id']);
+    echo ss_make_card('Complete ' . $classTitle . ' Smart Syllabus ' . $year,
+        'Saare ' . $withData . ' subjects · ek PDF · A4 print-ready',
+        ss_pdf_url($class), $isProClass, ss_abs_url(ss_url($class)), $classTitle . ' Smart Syllabus ' . $year . ' — saare subjects:', (int)$class['id']);
+    foreach ($classFiles as $f) echo ss_pdf_card($f, 'Official PECTAA notification — ' . $classTitle, ss_abs_url(ss_url($class)), $classTitle . ' Smart Syllabus ' . $year . ' (PECTAA):');
+?>
 <?php if (count($groupOrder) > 1): ?>
 <nav class="ss-chips" aria-label="Subject groups">
   <?php foreach ($groupOrder as $g): ?><a class="tp-chip" href="#grp-<?= e($g) ?>"><?= e(ss_group_labels()[$g]) ?> <small><?= count($groups[$g]) ?></small></a><?php endforeach; ?>
@@ -178,20 +203,9 @@ $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 
 <?php else: // ===================== 3. Subject ===================== ?>
 <?php
-    $smart = smart_syllabus($pdo, (int)$subject['id']);
-    if (!$smart && in_array((string)$subject['slug'], ss_no_alp_slugs(), true)) {
-        $smart = ['year' => $year, 'notes' => ['PECTAA ne is subject ka Smart Syllabus / ALP jaari nahi kiya — koi chapter ya topic nahi nikala gaya.'], 'excluded' => [], 'partial' => [], 'details' => []];
-    }
-    $st = $pdo->prepare('SELECT id, number, title_en, title_ur FROM chapters WHERE subject_id = ? ORDER BY number, id');
-    $st->execute([(int)$subject['id']]);
-    $chapters = $st->fetchAll();
+    ['smart' => $smart, 'chapters' => $chapters, 'full' => $fullChapters] = ss_subject_detail($pdo, $subject, $year);
     $subjectFiles = ss_files($pdo, (int)$class['id'], (int)$subject['id']);
     $classFiles = $subjectFiles ? [] : ss_files($pdo, (int)$class['id']);
-    $fullChapters = [];
-    foreach ($chapters as $ch) {
-        $cid = (int)$ch['id'];
-        if ($smart && !isset($smart['excluded'][$cid]) && !isset($smart['partial'][$cid])) $fullChapters[] = (int)$ch['number'];
-    }
     $hasTestPapers = false;
     try {
         $tq = $pdo->prepare('SELECT COUNT(*) FROM test_papers WHERE subject_id = ? AND is_active = 1');
@@ -219,9 +233,13 @@ $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 </div>
 
 <?php
-foreach ($subjectFiles as $f) echo ss_pdf_card($f, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year, $shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':');
-foreach ($classFiles as $f) echo ss_pdf_card($f, 'Official PDF — ' . $classTitle . ' (saare subjects)', $shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':');
-if (!$subjectFiles && !$classFiles) echo '<div class="ss-share-only">' . ss_share_html($shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':') . '</div>';
+if ($smart) echo ss_make_card($classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year,
+    count($chapters) . ' chapters · PDF · A4 print-ready', ss_pdf_url($class, $subject),
+    has_active_subscription($user, (int)$class['id'], (int)$subject['id']), $shareUrl,
+    $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':', (int)$class['id']);
+foreach ($subjectFiles as $f) echo ss_pdf_card($f, 'Official PECTAA notification — ' . $classTitle . ' ' . $subject['name'], $shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':');
+foreach ($classFiles as $f) echo ss_pdf_card($f, 'Official PECTAA notification — ' . $classTitle . ' (saare subjects)', $shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':');
+if (!$smart && !$subjectFiles && !$classFiles) echo '<div class="ss-share-only">' . ss_share_html($shareUrl, $classTitle . ' ' . $subject['name'] . ' Smart Syllabus ' . $year . ':') . '</div>';
 ?>
 
 <div class="ss-related">
