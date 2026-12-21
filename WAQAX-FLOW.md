@@ -249,6 +249,7 @@ Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phas
 **Phase 4c Chemistry 10th (22 Dec):** 24 papers (chapter, combined, half, full, term), English + Urdu medium.
 **Phase 4d Biology 10th (22 Dec):** 21 papers (chapter, combined, half, full, term), English + Urdu medium.
 **Phase 4e Computer 10th (22 Dec):** 14 papers (chapter, combined, half, full), English + Urdu medium.
+**Phase 4f Urdu 10th (22 Dec):** 11 papers (chapter, full), poora RTL.
 Maths 9th aur 10th ke baqi subjects **PLANNED**.
 
 ## 23. E-Sheet builder

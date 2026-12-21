@@ -177,6 +177,9 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   nahi (Complete.pdf mein bhi nahi). Full-Paper / Term-1 / Term-2 PDFs purane C-programming syllabus ki — Umer ke
   faisle se **nahi** lagayin. **SQL: `database/update-test-papers-10-computer.sql`** — local import 2 dafa, idempotent.
   Koi code/CSS change nahi (sw wahi v83).
+- **Test Papers — Phase 4f: Urdu 10th (22 Dec) — pending Umer test.** 11 papers poora RTL (Test 1–8 chapter 40 marks;
+  Test 9–11 Full Book 75 marks, 2 hours 30 minutes, حصہ اول / حصہ دوم banners). **SQL:
+  `database/update-test-papers-10-urdu.sql`** — local import 2 dafa, idempotent. Koi code/CSS change nahi (sw wahi v83).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
@@ -202,7 +205,14 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Umer ke steps:** `git pull` → phpMyAdmin `database/update-smart-syllabus-files.sql` → Admin > Smart Syllabus se
   PECTAA ki official PDFs upload (class-wise, subject ke page number ke saath) → `/smart-syllabus.php` dekho.
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology + 4e Computer 10th, verified 22 Dec (Computer 10th: `tp22s10.mjs` 21/21 (Physics + Chemistry + Biology + Computer), regression 362/362 sab 15 suites (mt19 ka "wrong password" phir ek dafa timing se fail, akela dobara 38/38); Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology + 4e Computer + 4f Urdu 10th, verified 22 Dec (Urdu 10th: `tp22u10.mjs` 10/10, regression 372/372 sab 16 suites (tp22u10 naya); Computer 10th: `tp22s10.mjs` 21/21 (Physics + Chemistry + Biology + Computer), regression 362/362 sab 15 suites (mt19 ka "wrong password" phir ek dafa timing se fail, akela dobara 38/38); Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4f Urdu 10th (22 Dec):** 11 papers, PDF ki text layer tooti hui — page images (Edge PDF viewer screenshot,
+  aakhri page `zoom=125` taake neeche ka hissa na kate) se type, phir har paper ka aakhri page dobara tasveer se milaya.
+  Header mein sirf numbers ("سبق: 1 نظم: 1 غزل: 1 + گرامر") — title/syllabus wahi. Time English mein ("2 hours 30 minutes")
+  kyunki paper header English hai (Urdu time bidi se ulta dikhta tha). **Teacher check kare:** PDF ki chand ghaltiyan
+  theek kin (کیلئے → کے لیے, دشن → دشمن, قاعد اعظم → قائد اعظم, امانے → امانت کی اندر سبھا, "سر متجاوز" → سرِ مُو تجاوز,
+  ملغان → لمغان); test-10 MCQ x mein PDF ne (ب) aur (ج) dono "دل فزا" chhapa — waisa hi; MCQ اعراب options (test-10 xii,
+  test-11 xii) ke zer/zabar chhote the — ek nazar; فاطمہ جناح ke saath رحمۃ اللہ علیہا; nazm mein سرکارؐ ka ؐ waisa.
 - **Phase 4e Computer Science 10th (22 Dec):** 14 papers, naya syllabus (OS, System Recovery, Python, Control
   Structures, Data Science, AI/ML, AI applications, Digital Entrepreneurship). PDF ka purana Urdu font — ulte huroof
   ("ںی" = "یں") dumps aur English se theek; Python code English mein. 50-marks papers: Q.2–4 "any four" (8 each) +
@@ -287,7 +297,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Urdu, Tarjuma,
+- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects — Tarjuma,
   Pakistan Studies, Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 
