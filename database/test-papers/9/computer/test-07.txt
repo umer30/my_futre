@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which domain uses AI for autonomous driving? | Healthcare | Agriculture | Transportation | Education
+=u کون سا ڈومین خود مختار ڈرائیونگ کے لیے AI استعمال کرتا ہے؟
+=o صحت کی دیکھ بھال یا ہیلتھ کیئر | زراعت | نقل و حمل | تعلیم
+? Which of the following is not a subfield of AI? | Machine learning | Natural Language Processing | Computer vision | DBMS
+=u مندرجہ ذیل میں سے کون سا AI (مصنوعی ذہانت) کا ذیلی شعبہ نہیں ہے؟
+=o مشین لرننگ | نیچرل لینگویج پروسیسنگ | کمپیوٹر ویژن | DBMS
+? What is the key difference between explainable (whitebox) and unexplainable (blackbox) AI models? | The complexity of the model | The ability to understand the decision-making process | The performance of the model | The training data used
+=u قابلِ وضاحت (وائٹ باکس) اور ناقابلِ وضاحت (بلیک باکس) AI ماڈلز کے درمیان اہم فرق کیا ہے؟
+=o ماڈل کی پیچیدگی | فیصلہ سازی کے عمل کو سمجھنے کی صلاحیت | ماڈل کی کارکردگی | استعمال شدہ ٹریننگ ڈیٹا
+? Which subfield of AI helps computers recognize patterns in images? | Computer Vision | NLP | Linear Regression | Decision Tree
+=u AI کا کون سا ذیلی شعبہ کمپیوٹر کو امیجز میں پیٹرن پہچاننے میں مدد کرتا ہے؟
+=o کمپیوٹر ویژن | NLP | لینیئر ریگریشن | ڈیسیژن ٹری
+? Which of the following is an application of AI in healthcare? | Personalizing treatment plans | Diagnosing diseases | Predicting patient outcomes | All of the above
+=u صحت کی دیکھ بھال کے شعبے میں AI کا اطلاق کون سا ہے؟
+=o علاج کے منصوبوں کو ذاتی نوعیت دینا | بیماریوں کی تشخیص | مریض کے نتائج کی پیش گوئی | مذکورہ بالا تمام
+? Which security practice protects IoT data from hackers? | Public Wi-Fi | Encryption | No updates | None of these
+=u کون سی سیکیورٹی پریکٹس IoT ڈیٹا کو ہیکرز سے محفوظ رکھتی ہے؟
+=o پبلک Wi-Fi | خفیہ کاری یا انکرپشن | کوئی اپڈیٹس نہیں | ان میں سے کوئی بھی نہیں
+? Which of the following is an application of IoT in the transportation domain? | Traffic management | Connected vehicles | Real-time tracking systems | All of the above
+=u نقل و حمل کے شعبے میں IoT کا اطلاق کون سا ہے؟
+=o ٹریفک مینجمنٹ | منسلک گاڑیاں | ریئل ٹائم ٹریکنگ سسٹمز | مذکورہ بالا تمام
+? Which IoT device tracks patient vital signs? | Smartwatch | Smart refrigerator | Traffic camera | None of these
+=u کون سی IoT ڈیوائس مریض کی اہم علامات کو ٹریک کرتی ہے؟
+=o اسمارٹ واچ | اسمارٹ ریفریجریٹر | ٹریفک کیمرہ | ان میں سے کوئی بھی نہیں
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define Artificial Intelligence (AI)
+=u مصنوعی ذہانت (AI) کی تعریف کریں۔
+- Provide two examples of AI applications in healthcare.
+=u صحت کی دیکھ بھال کے شعبے میں AI کے اطلاق کی دو مثالیں دیں۔
+- Explain the role of AI techniques in advancing machine learning models.
+=u مشین لرننگ ماڈلز کو بہتر بنانے میں AI تکنیکوں کے کردار کی وضاحت کریں۔
+- What is the key characteristic of whitebox algorithms?
+=u وائٹ باکس الگورتھمز کی کلیدی خصوصیت کیا ہے؟
+- Who coined the term "Internet of Things"?
+=u "Internet of Things" کی اصطلاح کس نے تیار کی؟
+- What is the purpose of data analysis in IoT systems?
+=u IoT سسٹمز میں ڈیٹا کے تجزیے کا مقصد کیا ہے؟
+- Describe applications of IoT in Transportation Domain.
+=u نقل و حمل کے شعبے میں IoT کے استعمالات بیان کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write notes on the sub-fields of AI.
+=u AI کے sub-fields پر نوٹ لکھیں۔
+n- Describe the components of an IoT system.
+=u IoT سسٹم کے components کی وضاحت کریں۔

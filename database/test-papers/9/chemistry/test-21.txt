@@ -1,0 +1,116 @@
+@series half
+@sort 19
+@title Test 21 — 2nd Half (Chapters 7–11)
+@syllabus 2nd Half (Chapters 7–11)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? What colour is chlorine gas? | Yellowish green | Colourless | Reddish brown | Violet
+=u کلورین گیس کا رنگ کیا ہے؟
+=o زردی مائل سبز | بے رنگ | سرخی مائل بھورا | بنفشی
+? Which gas makes up about 21% of dry air by volume? | Nitrogen | Oxygen | Argon | Carbon dioxide
+=u خشک ہوا کے والیوم کا تقریباً 21% کون سی گیس ہے؟
+=o نائٹروجن | آکسیجن | آرگن | کاربن ڈائی آکسائیڈ
+? According to Bronsted and Lowry concept an acid is a substance that can donate: | Proton | Electron | Neutron | None of these
+=u برونسٹڈ اور لوری کے تصور کے مطابق ایسڈ ایک ایسا مادہ ہے جو ...... دے سکتا ہے:
+=o پروٹون | الیکٹران | نیوٹران | ان میں سے کوئی بھی نہیں
+? What are the vertical columns of the periodic table called? | Groups | Series | Periods | None of these
+=u پیریاڈک ٹیبل کے عمودی کالموں کو کیا کہتے ہیں؟
+=o گروپس | سیریز | پیریڈز | ان میں سے کوئی بھی نہیں
+? Which unit is used to express molar ionisation energy? | nm and pm | kJmol⁻¹ | Newton | Pascal
+=u مولر آئیونائزیشن انرجی کو ظاہر کرنے کے لیے کون سا یونٹ استعمال ہوتا ہے؟
+=o nm اور pm | kJmol⁻¹ | نیوٹن | پاسکل
+? What type of oxide is sodium oxide, Na₂O? | Basic | Acidic | Neutral | Amphoteric
+=u سوڈیم آکسائیڈ Na₂O کس قسم کا آکسائیڈ ہے؟
+=o بیسک | ایسڈک | نیوٹرل | ایمفوٹیرک
+? Which of these elements has the highest first ionisation energy? | Li | Na | F | K
+=u ان ایلیمنٹس میں سے کس کی پہلی آئیونائزیشن انرجی سب سے زیادہ ہے؟
+? The reaction of an acid with a base to form salt and water is called: | Oxidation | Neutralisation | Reduction | Decomposition
+=u ایسڈ اور بیس کا ری ایکشن جس سے سالٹ اور پانی بنتے ہیں، کہلاتا ہے:
+=o آکسیڈیشن | نیوٹرلائزیشن | ریڈکشن | ڈی کمپوزیشن
+? Which is the simplest alkane? | CH₄ | C₃H₈ | C₂H₂ | CH₂
+=u سب سے سادہ الکَین کون سی ہے؟
+? Which halogen is a liquid at room temperature? | Fluorine | Bromine | Chlorine | Iodine
+=u کون سا ہیلوجن کمرے کے ٹمپریچر پر لیکویڈ ہوتا ہے؟
+=o فلورین | برومین | کلورین | آیوڈین
+? Which pollutant is produced by incomplete combustion of carbon-containing fuels? | Carbon monoxide | Sulfur dioxide | Ozone | Nitrogen dioxide
+=u کاربن والے فیولز کے نامکمل کمبسچن سے کون سا پولیوٹنٹ بنتا ہے؟
+=o کاربن مونو آکسائیڈ | سلفر ڈائی آکسائیڈ | اوزون | نائٹروجن ڈائی آکسائیڈ
+? Which element is present alongside carbon in every hydrocarbon? | Oxygen | Nitrogen | Hydrogen | Halogen
+=u ہر ہائیڈروکاربن میں کاربن کے ساتھ کون سا ایلیمنٹ موجود ہوتا ہے؟
+=o آکسیجن | نائٹروجن | ہائیڈروجن | ہیلوجن
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Why can the hydrogen carbonate ion act as both an acid and a base?
+=u ہائیڈروجن کاربونیٹ آئن ایسڈ اور بیس دونوں کے طور پر کیوں کام کر سکتا ہے؟
+- How does potassium react with halogens? Name the type of product formed.
+=u پوٹاشیم ہیلوجنز کے ساتھ کیسے ری ایکٹ کرتا ہے؟ بننے والی پراڈکٹ کی قسم کا نام لکھیں۔
+- What does the word periodic mean in periodic table?
+=u پیریاڈک ٹیبل میں لفظ پیریاڈک سے کیا مراد ہے؟
+- What are structural isomers? Give the two structural formulas of butane.
+=u سٹرکچرل آئسومرز کیا ہیں؟ بیوٹین کے دو سٹرکچرل فارمولے لکھیں۔
+- Write the molecular formula and condensed structural formula of ethyne.
+=u ایتھائن کا مالیکیولر اور کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- Define neutralization reaction.
+=u نیوٹرلائزیشن ری ایکشن کی تعریف کریں۔
+- Write a balanced equation for the reaction of aqueous HCl with aqueous NaOH.
+=u آبی HCl اور آبی NaOH کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Why do elements in the same main group usually have similar chemical properties?
+=u ایک ہی مین گروپ کے ایلیمنٹس کے کیمیکل خواص عام طور پر ایک جیسے کیوں ہوتے ہیں؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Define first ionisation energy and give one example.
+=u پہلی آئیونائزیشن انرجی کی تعریف کریں اور ایک مثال دیں۔
+- Why does atomic radius generally decrease across a period?
+=u ایک پیریڈ میں بائیں سے دائیں اٹامک ریڈیس عام طور پر کیوں کم ہوتا ہے؟
+- What are transition elements?
+=u ٹرانزیشن ایلیمنٹس کیا ہیں؟
+- Explain why fluorine and chlorine belong to the same group. Relate their valence electrons to the ions they form.
+=u وضاحت کریں کہ فلورین اور کلورین ایک ہی گروپ میں کیوں ہیں۔ ان کے ویلنس الیکٹرانز اور بننے والے آئنز کا تعلق بیان کریں۔
+- Write down the name of four major air pollutants.
+=u ہوا میں موجود چار بڑی آلودہ اشیا کے نام لکھیں۔
+- Give one structural formula for an alkane and one for an alkene.
+=u ایک الکَین اور ایک الکِین کا ایک ایک سٹرکچرل فارمولا لکھیں۔
+- Use the general formula for alkanes to explain how the formulas of ethane and propane differ.
+=u الکَینز کے جنرل فارمولے سے وضاحت کریں کہ ایتھین اور پروپین کے فارمولوں میں کیا فرق ہے۔
+- Define a saturated hydrocarbon and give one example.
+=u سیچوریٹڈ ہائیڈروکاربن کی تعریف کریں اور ایک مثال دیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Define a Brønsted–Lowry acid and give one example.
+=u برونسٹڈ لوری ایسڈ کی تعریف کریں اور ایک مثال دیں۔
+- Why is the first ionisation energy of magnesium lower than its second ionisation energy?
+=u میگنیشیم کی پہلی آئیونائزیشن انرجی دوسری آئیونائزیشن انرجی سے کم کیوں ہے؟
+- What gas is produced when sodium reacts with cold water? Name the other product.
+=u سوڈیم ٹھنڈے پانی سے ری ایکشن کرے تو کون سی گیس بنتی ہے؟ دوسری پراڈکٹ کا نام بھی لکھیں۔
+- Define a Brønsted–Lowry base and give one example.
+=u برونسٹڈ لوری بیس کی تعریف کریں اور ایک مثال دیں۔
+- Why are organic compounds found in large numbers?
+=u آرگینک کمپاؤنڈز بڑی تعداد میں کیوں پائے جاتے ہیں؟
+- How are organic compounds useful to us?
+=u آرگینک کمپاؤنڈز ہمارے لیے کس طرح مفید ہیں؟
+- Why are noble gases generally unreactive?
+=u نوبل گیسز عام طور پر ری ایکشن کیوں نہیں کرتیں؟
+- Write the structural formula of propene.
+=u پروپِین (الکِین) کا سٹرکچرل فارمولا لکھیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Explain what makes an Arrhenius base strong. Give two examples and show how one of them dissociates in water.
+=u واضح کریں کہ آرہینیئس بیس مضبوط کب ہوتی ہے۔ دو مثالیں دیں اور دکھائیں کہ ان میں سے ایک پانی میں کیسے ڈسوسی ایٹ ہوتی ہے۔
+a- Define electronegativity. Explain why it generally decreases down a main group.
+=u الیکٹرو نیگیٹیویٹی کی تعریف کریں۔ واضح کریں کہ ایک مین گروپ میں اوپر سے نیچے یہ عام طور پر کیوں کم ہوتی ہے۔
+## Q.6 |  |
+a- Describe how the physical states and colours of fluorine, chlorine, bromine and iodine differ at room temperature.
+=u کمرے کے ٹمپریچر پر فلورین، کلورین، برومین اور آیوڈین کی فزیکل حالتوں اور رنگوں کا فرق بیان کریں۔
+a- Classify open-chain hydrocarbons into alkanes, alkenes and alkynes by their carbon–carbon bonds. Give one example of each.
+=u کاربن کاربن بانڈز کی بنیاد پر اوپن چین ہائیڈروکاربنز کو الکَینز، الکِینز اور الکائنز میں تقسیم کریں۔ ہر قسم کی ایک مثال دیں۔
+## Q.7 |  |
+a- Name the four blocks of the periodic table. Explain how electron configuration determines which block an element belongs to.
+=u پیریاڈک ٹیبل کے چار بلاکس کے نام لکھیں۔ واضح کریں کہ الیکٹران کنفیگریشن سے ایلیمنٹ کے بلاک کا تعین کیسے ہوتا ہے۔
+a- Explain one harmful effect each of carbon monoxide, sulfur dioxide, ground-level ozone and airborne particulate matter.
+=u کاربن مونو آکسائیڈ، سلفر ڈائی آکسائیڈ، زمینی سطح کی اوزون اور ہوا میں موجود پارٹیکیولیٹ میٹر کا ایک ایک مضر اثر واضح کریں۔

@@ -1,0 +1,49 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Vernier callipers have a least count of 0.01 cm. Which reading can be recorded with this instrument? | 2.345 cm | 2.346 cm | 2.34 cm | 2.347 cm
+=u ورنیئر کیلیپرز کا لیسٹ کاؤنٹ 0.01 سینٹی میٹر ہے۔ اس آلے سے کون سی ریڈنگ درج کی جا سکتی ہے؟
+? How many SI base quantities are there? | 3 | 6 | 7 | 9
+=u SI کی بنیادی مقداریں کتنی ہیں؟
+? Which one is a derived unit? | Newton | Mole | Meter | Second
+=u ماخوذ یونٹ کون سا ہے؟
+=o نیوٹن | مول | میٹر | سیکنڈ
+? What is 6400 km in scientific notation? | 6.4 × 10² km | 6.4 × 10⁻³ km | 6.4 × 10³ km | 6.4 × 10⁴ km
+=u 6400 کلومیٹر کو سائنسی نوٹیشن میں کیسے لکھیں گے؟
+? Which prefix represents 10⁻⁶? | Milli | Micro | Nano | Kilo
+=u کون سا پریفکس 10⁻⁶ کو ظاہر کرتا ہے؟
+=o ملی | مائیکرو | نینو | کلو
+? Which instrument measures the internal diameter of a tube? | Metre rule | Measuring cylinder | Vernier callipers | Screw gauge
+=u ٹیوب کے اندرونی قطر کی پیمائش کس آلے سے کی جاتی ہے؟
+=o میٹر رول | پیمائشی سلنڈر | ورنیئر کیلیپرز | سکریو گیج
+? How many significant figures does 0.0045 have? | 1 | 2 | 3 | 4
+=u عدد 0.0045 میں کتنے نمایاں ہندسے ہیں؟
+? How many significant figures are in 1.25×10²³km? | 3 | 4 | 5 | 6
+=u مقدار 1.25 × 10²³ کلومیٹر میں کتنے نمایاں ہندسے ہیں؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define significant figures.
+=u نمایاں ہندسوں کی تعریف کریں۔
+- Write the names of the seven base quantities.
+=u سات بنیادی مقداروں کے نام لکھیں۔
+- Write these measurements in scientific notation, using one significant figure in each answer: (i) 50 000 cm (ii) 3 000 g.
+=u ہر جواب میں ایک سگنیفیکنٹ فگر استعمال کرتے ہوئے یہ پیمائشیں سائنسی نوٹیشن میں لکھیں: (الف) 50 000 سینٹی میٹر (ب) 3 000 گرام۔
+- What is the pitch of a screw gauge?
+=u سکریو گیج کی پچ سے کیا مراد ہے؟
+- Explain how water displacement is used to measure the volume of a solid.
+=u وضاحت کریں کہ واٹر ڈسپلیسمنٹ سے کسی ٹھوس جسم کا حجم کیسے معلوم ہوتا ہے۔
+- Why are standard units needed for measurement?
+=u پیمائش کے لیے معیاری یونٹس کیوں ضروری ہیں؟
+- How is a physical quantity expressed in terms of a number and a unit?
+=u فزیکل مقدار کو عدد اور یونٹ کی صورت میں کیسے ظاہر کیا جاتا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Express (i) 0.00056 m and (ii) 72 000 g in scientific notation.
+=u (الف) 0.00056 میٹر اور (ب) 72 000 گرام کو سائنسی نوٹیشن میں لکھیں۔
+n- Describe the construction and use of a micrometer screw gauge.
+=u مائیکرومیٹر سکریو گیج کی ساخت اور استعمال بیان کریں۔

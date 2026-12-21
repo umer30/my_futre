@@ -1,0 +1,116 @@
+@series half
+@sort 16
+@title Test 17 — 1st Half (Chapters 1–6)
+@syllabus 1st Half (Chapters 1–6)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? During which phase does a cell grow before DNA replication? | M phase | S phase | G1 phase | G2 phase
+=u DNA کی ریپلیکیشن سے پہلے سیل کس فیز میں بڑھتا ہے؟
+=o M فیز | S فیز | G1 فیز | G2 فیز
+? Which branch of biology studies the external form of organisms? | Anatomy | Morphology | Histology | Cytology
+=u بائیولوجی کی کون سی شاخ جانداروں کی بیرونی شکل کا مطالعہ کرتی ہے؟
+=o اناٹومی | مارفولوجی | ہسٹولوجی | سائٹولوجی
+? The study of the internal structure of organisms is called: | Ecology | Anatomy | Taxonomy | Physiology
+=u جانداروں کی اندرونی ساخت کا مطالعہ کہلاتا ہے:
+=o ایکولوجی | اناٹومی | ٹیکسانومی | فزیالوجی
+? Which branch of biology studies plants? | Zoology | Botany | Anatomy | Ecology
+=u بائیولوجی کی کون سی شاخ پودوں کا مطالعہ کرتی ہے؟
+=o زوآلوجی | باٹنی | اناٹومی | ایکولوجی
+? How many ranks are in the traditional Linnaean hierarchy from kingdom to species? | 5 | 7 | 3 | 9
+=u کنگڈم سے سپیشیز تک روایتی لینیئن درجہ بندی میں کتنے درجات ہیں؟
+? Which of these is a characteristic of organisms in Kingdom Fungi? | Cellulose cell walls | Photosynthesis | Chitinous cell walls | Lack of nuclei
+=u ان میں سے کون سی کنگڈم فنجائی کے جانداروں کی خصوصیت ہے؟
+=o سیلولوز کی سیل والز | فوٹوسنتھیسس | کائٹن کی سیل والز | نیوکلیائی کا نہ ہونا
+? Where are ribosomal subunits assembled in the nucleus? | Golgi apparatus | Nucleolus | Mitochondria | Lysosomes
+=u نیوکلیئس کے کس حصے میں رائبوسومل سب یونٹس بنتے ہیں؟
+=o گولجی اپریٹس | نیوکلیولس | مائٹوکونڈریا | لائسوسومز
+? Which tissue contains stem cells that help repair a wound? | Brain tissue | Skin | Kidney tissue | Pancreatic tissue
+=u کس ٹشو کے سٹیم سیلز زخم بھرنے میں مدد کرتے ہیں؟
+=o دماغی ٹشو | جلد | گردے کا ٹشو | پینکریاز کا ٹشو
+? During which phase does DNA replication occur? | Prophase | S phase of inter phase | Telophase | Anaphase
+=u DNA کی ریپلیکیشن کس مرحلے کے دوران ہوتی ہے؟
+=o پروفیز | انٹرفیز کا S مرحلہ | ٹیلوفیز | اینافیز
+? Which system provides the rigid framework that supports the body? | Nervous system | Muscular system | Skeletal system | Respiratory system
+=u کون سا سسٹم جسم کو سہارا دینے والا سخت ڈھانچہ فراہم کرتا ہے؟
+=o نروس سسٹم | مسکولر سسٹم | سکیلیٹل سسٹم | ریسپائریٹری سسٹم
+? How many amino acids are present in insulin? | 51 | 574 | 20 | 170
+=u انسولین میں کتنے امینو ایسڈز موجود ہیں؟
+? Which nitrogenous base characteristically replaces thymine in RNA? | Adenine | Guanine | Uracil | Cytosine
+=u RNA میں تھائمین کی جگہ عام طور پر کون سی نائٹروجینس بیس ہوتی ہے؟
+=o ایڈینین | گوانین | یوراسل | سائٹوسین
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Name any four steps of the biological method.
+=u بائیولوجیکل میتھڈ کے کوئی چار مراحل کے نام لکھیں۔
+- State two distinguishing characteristics of fungi.
+=u فنجائی کی دو امتیازی خصوصیات بیان کریں۔
+- What are cristae and where are they found?
+=u کرسٹی کیا ہیں اور یہ کہاں ہوتی ہیں؟
+- What is the role of spindle fibres during mitosis?
+=u مائٹوسس میں سپنڈل فائبرز کا کیا کردار ہے؟
+- How do the smooth muscles contribute to the stomach’s function?
+=u معدے میں سموتھ مسلز کیا کردار ادا کرتے ہیں؟
+- Name the components of a triglyceride and state how many of each it contains.
+=u ٹرائی گلیسرائیڈ کے اجزا کے نام اور ہر جزو کی تعداد لکھیں۔
+- Define physiology and give one example of an organ function it studies.
+=u فزیالوجی کی تعریف کریں اور کسی آرگن کے ایک فعل کی مثال دیں جس کا یہ مطالعہ کرتی ہے۔
+- Differentiate between botany and zoology.
+=u باٹنی اور زوآلوجی میں فرق بیان کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- How does a theory differ from a hypothesis?
+=u نظریہ ہائپوتھیسس سے کیسے مختلف ہے؟
+- Why is an experiment performed after making a deduction?
+=u ڈیڈکشن اخذ کرنے کے بعد تجربہ کیوں کیا جاتا ہے؟
+- Name the three domains of life.
+=u جانداروں کے تین ڈومینز کے نام لکھیں۔
+- State two characteristics of Kingdom Plantae.
+=u کنگڈم پلانٹی کی دو خصوصیات بیان کریں۔
+- How do animals obtain their food?
+=u جانور اپنی خوراک کیسے حاصل کرتے ہیں؟
+- What is the main advantage of binomial nomenclature?
+=u بائی نومیئل نومینکلیچر کا بنیادی فائدہ کیا ہے؟
+- What are the two main components of the cell membrane in the fluid mosaic model?
+=u فلوئڈ موزیک ماڈل کے مطابق سیل ممبرین کے دو بنیادی اجزا کون سے ہیں؟
+- Name the protein in microtubules and state one function of microtubules.
+=u مائیکرو ٹیوبیولز کے پروٹین کا نام اور مائیکرو ٹیوبیولز کا ایک فعل لکھیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- State two functions of the cell membrane.
+=u سیل ممبرین کے دو افعال بیان کریں۔
+- What is M phase?
+=u M مرحلہ سے کیا مراد ہے؟
+- What is the main event of anaphase-I?
+=u اینافیز I کا اہم واقعہ کیا ہے؟
+- Name one animal organ system and state one of its functions.
+=u جانوروں کے ایک آرگن سسٹم کا نام اور اس کا ایک فعل لکھیں۔
+- What is the function of the blood circulatory system?
+=u بلڈ سرکولیٹری سسٹم کا کیا فعل ہے؟
+- Define macromolecules and give one biological example.
+=u میکرو مالیکیولز کی تعریف کریں اور ایک حیاتیاتی مثال دیں۔
+- Name two functions of proteins other than catalysing reactions.
+=u ری ایکشنز کی کیٹالسس کے علاوہ پروٹینز کے دو افعال لکھیں۔
+- Name any two types of RNA.
+=u RNA کی کوئی دو اقسام کے نام لکھیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Explain the rules for writing scientific names in binomial nomenclature. Use one correctly written example.
+=u بائی نومیئل نومینکلیچر میں سائنسی نام لکھنے کے اصول بیان کریں اور درست لکھی ہوئی ایک مثال دیں۔
+a- Describe the significance of mitosis.
+=u مائٹوسس کی اہمیت بیان کریں۔
+## Q.6 |  | 
+a- Explain the functions of various plant organs.
+=u پودوں کے مختلف آرگنز کے افعال کی وضاحت کریں۔
+a- Describe the structure of a DNA molecule and explain complementary base pairing.
+=u DNA مالیکیول کی ساخت بیان کریں اور بیسز کے مخصوص جوڑے بننے کی وضاحت کریں۔
+## Q.7 |  | 
+a- Describe the structure and functions of the chloroplast.
+=u کلوروپلاسٹ کی ساخت اور افعال بیان کریں۔
+a- What are fatty acids? Explain their types.
+=u فیٹی ایسڈز کیا ہیں؟ ان کی اقسام بیان کریں۔

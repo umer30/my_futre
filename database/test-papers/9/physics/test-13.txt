@@ -1,0 +1,53 @@
+@series combined
+@sort 13
+@title Test 13 — Chapters 7, 8, 9
+@syllabus Chapters 7, 8, 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which form of energy is transferred between bodies because of a temperature difference? | Heat | Mechanical work | Elastic potential energy | Chemical energy
+=u ٹمپریچر کے فرق کی وجہ سے اجسام کے درمیان انرجی کس صورت میں منتقل ہوتی ہے؟
+=o حرارت | مکینیکل ورک | ایلاسٹک پوٹینشل انرجی | کیمیکل انرجی
+? On the Celsius scale, the melting point of ice at standard atmospheric pressure is: | 0 °C | 32 °C | 100 °C | 273 °C
+=u معیاری فضائی پریشر پر سیلسیس سکیل میں برف کا نقطۂ پگھلاؤ ہے:
+? What happens when the unlike poles of two magnets are brought near each other? | They repel | They attract | They lose both poles | They exert no force
+=u دو میگنیٹس کے مختلف پولز کو قریب لانے پر کیا ہوتا ہے؟
+=o ایک دوسرے کو دھکیلتے ہیں | ایک دوسرے کو کھینچتے ہیں | دونوں پولز ختم ہو جاتے ہیں | کوئی فورس نہیں لگتی
+? In which direction do magnetic field lines run outside a bar magnet? | From north to south | From south to north | Toward both poles | Away from both poles
+=u بار میگنیٹ کے باہر میگنیٹک فیلڈ لائنز کس سمت میں جاتی ہیں؟
+=o نارتھ سے ساؤتھ کی طرف | ساؤتھ سے نارتھ کی طرف | دونوں پولز کی طرف | دونوں پولز سے دور
+? Where is the magnetic field of a bar magnet strongest? | Near the poles | Near its midpoint | Far from both poles | Equally strong everywhere
+=u بار میگنیٹ کی میگنیٹک فیلڈ کہاں سب سے زیادہ مضبوط ہوتی ہے؟
+=o پولز کے قریب | درمیانی حصے کے قریب | دونوں پولز سے دور | ہر جگہ یکساں مضبوط
+? Which branch of physics deals with heat, temperature and their relation to work? | Thermodynamics | Electromagnetism | Optics | Acoustics
+=u فزکس کی کون سی شاخ ہیٹ، ٹمپریچر اور ورک کے ساتھ ان کے تعلق کا مطالعہ کرتی ہے؟
+=o تھرموڈائنامکس | الیکٹرومیگنیٹزم | آپٹکس | اکوسٹکس
+? In the scientific method, a testable explanation is called a: | Measurement | Hypothesis | Variable | Observation
+=u سائنٹیفک میتھڈ میں قابلِ آزمائش وضاحت کہلاتی ہے:
+=o پیمائش | ہائپوتھیسس | ویری ایبل | مشاہدہ
+? Which step follows the collection of results in an experiment? | Analyse the results | State the original problem | Form the initial hypothesis | Plan the initial experiment
+=u تجربے کے نتائج جمع کرنے کے بعد کون سا مرحلہ آتا ہے؟
+=o نتائج کا تجزیہ کرنا | اصل مسئلہ بیان کرنا | ابتدائی ہائپوتھیسس بنانا | ابتدائی تجربے کی منصوبہ بندی کرنا
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Distinguish between a scientific theory and a scientific law.
+=u سائنسی تھیوری اور سائنسی قانون میں فرق بیان کریں۔
+- When are two bodies in thermal equilibrium?
+=u دو اجسام تھرمل ایکویلبریم میں کب ہوتے ہیں؟
+- What happens to the induced magnetism in soft iron when the inducing magnet is removed?
+=u انڈیوس کرنے والا میگنیٹ ہٹا دیا جائے تو سوفٹ آئرن کے انڈیوسڈ میگنیٹزم پر کیا اثر پڑتا ہے؟
+- What does a circuit breaker do when the current exceeds its safe limit?
+=u جب کرنٹ محفوظ حد سے بڑھ جائے تو سرکٹ بریکر کیا کرتا ہے؟
+- How can a plotting compass be used to find the direction of a magnetic field?
+=u کسی مقام پر میگنیٹک فیلڈ کی سمت معلوم کرنے کے لیے پلاٹنگ کمپاس کیسے استعمال کیا جا سکتا ہے؟
+- In the scientific method, distinguish between a prediction and an observation.
+=u سائنٹیفک میتھڈ میں پیش گوئی اور مشاہدے کے درمیان فرق بیان کریں۔
+- Convert 30 °C to degrees Fahrenheit and kelvins. Use T(K) ≈ T(°C) + 273. (Example 7.1)
+=u 30 ڈگری سیلسیس کو ڈگری فارن ہائیٹ اور کیلون میں تبدیل کریں۔ T(K) ≈ T(°C) + 273 استعمال کریں۔ (مثال 7.1)
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Compare the Celsius and Fahrenheit scales. Give the ice point, the steam point and the number of equal divisions between them on each scale. Assume standard atmospheric pressure.
+=u سیلسیس اور فارن ہائیٹ سکیلز کا موازنہ کریں۔ ہر سکیل پر برف کا نقطۂ پگھلاؤ، پانی کا نقطۂ ابال اور ان کے درمیان برابر حصوں کی تعداد لکھیں۔ معیاری فضائی پریشر فرض کریں۔
+n- Explain why atoms in a diamagnetic material have no resultant magnetic field in the absence of an external field. Give two examples of diamagnetic materials.
+=u وضاحت کریں کہ بیرونی میگنیٹک فیلڈ کی غیر موجودگی میں ڈائی میگنیٹک میٹیریل کے ایٹمز کی ریزلٹنٹ میگنیٹک فیلڈ کیوں نہیں ہوتی۔ ڈائی میگنیٹک میٹیریلز کی دو مثالیں دیں۔

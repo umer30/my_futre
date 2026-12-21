@@ -1,0 +1,53 @@
+@series combined
+@sort 14
+@title Test 15 — Chapters 7, 8
+@syllabus Chapters 7, 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Where do intracellular enzymes carry out their functions? | Inside cells | In the stomach cavity | Outside cells | On the skin surface
+=u انٹراسیلولر اینزائمز اپنے افعال کہاں انجام دیتے ہیں؟
+=o سیلز کے اندر | معدے کی گہا میں | سیلز کے باہر | جلد کی سطح پر
+? What product forms during anaerobic respiration in animal muscle cells? | Oxygen | Ethanol | Lactic acid | Carbon dioxide
+=u جانوروں کے مسلز کے سیلز میں این ایروبک ریسپائریشن کے دوران کیا بنتا ہے؟
+=o آکسیجن | ایتھانول | لیکٹک ایسڈ | کاربن ڈائی آکسائیڈ
+? Which is an example of anabolism? | Lipolysis | Protein synthesis | Breakdown of glucose | Breakdown of protein
+=u ان میں سے کون سی اینابولزم کی مثال ہے؟
+=o لائپولائسس | پروٹین سنتھیسس | گلوکوز کا ٹوٹنا | پروٹین کا ٹوٹنا
+? Who proposed the lock-and-key model of enzyme action? | Daniel Koshland | Emil Fischer | Louis Pasteur | Gregor Mendel
+=u اینزائم کے عمل کا لاک اینڈ کی ماڈل کس نے تجویز کیا؟
+=o ڈینیئل کوشلینڈ | ایمل فشر | لوئی پاسچر | گریگر مینڈل
+? What is the optimum temperature for most human enzymes? | 25 °C | 37 °C | 50 °C | 60 °C
+=u زیادہ تر انسانی اینزائمز کا موزوں درجہ حرارت کیا ہے؟
+? Where does a non-competitive inhibitor bind on an enzyme? | At the active site | At another site | At every site | At no site
+=u غیر مسابقتی انہیبیٹر اینزائم پر کہاں جڑتا ہے؟
+=o ایکٹو سائٹ پر | کسی دوسری سائٹ پر | ہر سائٹ پر | کسی سائٹ پر نہیں
+? Which molecule provides energy directly for many cellular reactions? | DNA | RNA | ATP | Glucose
+=u کون سا مالیکیول سیلز کے بہت سے ری ایکشنز کو براہِ راست انرجی فراہم کرتا ہے؟
+=o DNA | RNA | ATP | گلوکوز
+? Which products are formed when yeast ferments glucose? | Ethanol and carbon dioxide | Lactic acid and oxygen | Glucose and oxygen | Water and oxygen
+=u جب ییسٹ گلوکوز کی فرمینٹیشن کرتی ہے تو کون سی پروڈکٹس بنتی ہیں؟
+=o ایتھانول اور کاربن ڈائی آکسائیڈ | لیکٹک ایسڈ اور آکسیجن | گلوکوز اور آکسیجن | پانی اور آکسیجن
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Differentiate between competitive and non-competitive inhibition.
+=u مسابقتی اور غیر مسابقتی انہیبیشن میں فرق بیان کریں۔
+- Where is the electron transport chain of aerobic respiration located, and what does it produce using energy from electrons?
+=u ایروبک ریسپائریشن کی الیکٹران ٹرانسپورٹ چین کہاں ہوتی ہے اور الیکٹرانز کی انرجی سے کیا بناتی ہے؟
+- Define metabolism.
+=u میٹابولزم کی تعریف کریں۔
+- How does substrate binding affect the active site in the induced-fit model?
+=u انڈیوسڈ فٹ ماڈل میں سبسٹریٹ کے جڑنے سے ایکٹو سائٹ پر کیا اثر پڑتا ہے؟
+- What is meant by saturation of enzyme active sites?
+=u اینزائم کی ایکٹو سائٹس کی سیچوریشن سے کیا مراد ہے؟
+- Name the three types of components in an ATP molecule.
+=u ATP مالیکیول کے تین قسم کے اجزا کے نام لکھیں۔
+- Name the two stages of photosynthesis.
+=u فوٹوسنتھیسس کے دو مراحل کے نام لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe how an enzyme binds to its substrate and releases the products, using the lock-and-key model.
+=u لاک اینڈ کی ماڈل کی مدد سے بیان کریں کہ اینزائم اپنے سبسٹریٹ سے کیسے جڑتا اور پروڈکٹس کو کیسے خارج کرتا ہے۔
+n- Explain the main events of the Krebs cycle and draw a labelled diagram.
+=u کربز سائیکل کے اہم مراحل بیان کریں اور لیبل شدہ ڈایاگرام بنائیں۔

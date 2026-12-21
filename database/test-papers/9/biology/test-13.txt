@@ -1,0 +1,53 @@
+@series combined
+@sort 12
+@title Test 13 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In which phase does a cell grow before DNA replication begins? | M phase | S phase | G1 phase | G2 phase
+=u DNA کی ریپلیکیشن شروع ہونے سے پہلے سیل کس فیز میں بڑھتا ہے؟
+=o M فیز | S فیز | G1 فیز | G2 فیز
+? What is the basic structural and functional unit of life? | Organ | Tissue | Organelle | Cell
+=u زندگی کا بنیادی ساختی اور فعلی یونٹ کیا ہے؟
+=o آرگن | ٹشو | آرگنیل | سیل
+? Which protein is the main component of microfilaments? | Tubulin | Actin | Keratin | Lignin
+=u مائیکرو فلامنٹس کا بنیادی پروٹین کون سا ہے؟
+=o ٹیوبیولن | ایکٹن | کیراٹن | لگنن
+? Which structure propels a cell with a long, whip-like movement? | Cilia | Flagellum | Microvilli | Pseudopodia
+=u کون سی ساخت کوڑے جیسی حرکت سے سیل کو آگے بڑھاتی ہے؟
+=o سیلیا | فلیجیلم | مائیکروویلی | سوڈوپوڈیا
+? Which cell can divide and give rise to specialised cells? | Stem cell | Red blood cell | Sperm cell | Nerve cell
+=u کون سا سیل تقسیم ہو کر سپیشلائزڈ سیلز بنا سکتا ہے؟
+=o سٹیم سیل | ریڈ بلڈ سیل | سپرم سیل | نرو سیل
+? What regulates progression through the cell cycle? | Cell wall | Regulatory genes | Ribosome | Vacuole
+=u سیل سائیکل کے مراحل کی ترتیب کو کون کنٹرول کرتا ہے؟
+=o سیل وال | ریگولیٹری جینز | رائبوسوم | ویکیول
+? During which phase of meiosis do homologous chromosomes pair? | Metaphase II | Prophase I | Anaphase II | Telophase I
+=u میوسس کے کس فیز میں ہومولوگس کروموسومز جوڑے بناتے ہیں؟
+=o میٹافیز II | پروفیز I | اینافیز II | ٹیلوفیز I
+? How many daughter cells are produced at the end of meiosis? | 2 | 3 | 6 | 4
+=u میوسس کے آخر میں کتنے ڈاٹر سیلز بنتے ہیں؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How are chromatin and chromosomes related?
+=u کروماٹن اور کروموسومز میں کیا تعلق ہے؟
+- What are sister chromatids and during which phase of meiosis do they separate?
+=u سسٹر کروماٹڈز کیا ہیں اور یہ میوسس کے کس فیز میں الگ ہوتے ہیں؟
+- What are the two types of endoplasmic reticulum?
+=u اینڈوپلازمک ریٹیکولم کی دو قسمیں کیا ہیں؟
+- What are the fluid matrix and stacks of thylakoids in a chloroplast called?
+=u کلوروپلاسٹ میں مائع میٹرکس اور تھائلاکوائیڈز کے ڈھیروں کو کیا کہتے ہیں؟
+- How do stem cells in the skin help after an injury?
+=u چوٹ لگنے پر جلد کے سٹیم سیلز کیسے مدد کرتے ہیں؟
+- Differentiate between benign and malignant tumours.
+=u بینائن اور میلگننٹ ٹیومرز میں فرق بیان کریں۔
+- What happens to chromosomes during metaphase of mitosis?
+=u مائٹوسس کے میٹافیز کے دوران کروموسومز کے ساتھ کیا ہوتا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain the fluid mosaic model of the cell membrane.
+=u سیل ممبرین کے فلوئڈ موزیک ماڈل کی وضاحت کریں۔
+n- Write a note on cell specialization.
+=u سیل سپیشلائزیشن پر ایک نوٹ لکھیں۔

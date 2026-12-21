@@ -1,0 +1,94 @@
+@series term
+@sort 16
+@title 1st Term Test — Chapters 1–5
+@syllabus Chapters 1–5
+@marks 50
+
+== Objective Type
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? The branch of Science that focuses on the study of the natural world is called...? | System Science | Natural Science | Design Science | Computer Science
+=u سائنس کی شاخ جو قدرتی دنیا کے مطالعہ پر مرکوز ہے۔۔۔۔ کہلاتی ہے؟
+=o سسٹم سائنس | قدرتی سائنس | ڈیزائن سائنس | کمپیوٹر سائنس
+? Which of the following is an example of application software? | Operating system | Device driver | Microsoft Word | Utility software
+=u مندرجہ ذیل میں سے کونسا ایپلیکیشن سافٹ ویئر کی مثال ہے؟
+=o آپریٹنگ سسٹم | ڈیوائس ڈرائیور | مائیکروسافٹ ورڈ | یوٹیلیٹی سافٹ ویئر
+? An example of a simple system is: | A human body | A computer network | A thermostat regulating temperature | The Internet
+=u سادہ سسٹم کی مثال کونسی ہے؟
+=o انسانی جسم | کمپیوٹر نیٹ ورک | ٹمپریچر کو کنٹرول کرنے والا تھرموسٹیٹ | انٹرنیٹ
+? The basic components of a system are: | Users, hardware, software | Objectives, components, environment, communication | Inputs, outputs, processes | Sensors, actuators, controllers
+=u سسٹم کے بنیادی components کونسے ہیں؟
+=o صارفین، ہارڈ ویئر، سافٹ ویئر | مقاصد، اجزاء، ماحول، مواصلات | انپٹس، آؤٹ پٹس، پروسیسز | سینسرز، ایکچویٹرز، کنٹرولرز
+? Which of the following describes the Von Neumann architecture's main characteristic? | Separate memory for data and instructions | Parallel execution of instructions | Single memory store for both program instructions and data | Multiple CPUs for different tasks
+=u مندرجہ ذیل میں سے کونسا وان نیومن آرکیٹیکچر کی اہم خصوصیت کو بیان کرتا ہے؟
+=o ڈیٹا اور انسٹرکشنز کے لیے الگ میموری | انسٹرکشنز کا متوازی ایگزیکیوشن | پروگرام انسٹرکشنز اور ڈیٹا دونوں کے لیے ایک ہی میموری | مختلف کاموں کے لیے متعدد CPUs
+? Which software is used to enhance system performance and security? | Operating system | Utility software | Application software | Device drivers
+=u سسٹم کی کارکردگی اور سیکیورٹی بہتر بنانے کے لیے کونسا سافٹ ویئر استعمال کیا جاتا ہے؟
+=o آپریٹنگ سسٹم | یوٹیلیٹی سافٹ ویئر | ایپلیکیشن سافٹ ویئر | ڈیوائس ڈرائیورز
+? ASCII stands for: | American Standard Code for Information Interchange | Advanced Standard Code for Information Interchange | American Standard Communication for Information Interchange | Advanced Standard Communication for Information Interchange
+=u ASCII کا مطلب کیا ہے؟
+=o امریکن اسٹینڈرڈ کوڈ فار انفارمیشن انٹرچینج | ایڈوانسڈ اسٹینڈرڈ کوڈ فار انفارمیشن انٹرچینج | امریکن اسٹینڈرڈ کمیونیکیشن فار انفارمیشن انٹرچینج | ایڈوانسڈ اسٹینڈرڈ کمیونیکیشن فار انفارمیشن انٹرچینج
+? The primary function of a system is: | To work independently | To achieve a common goal | To create new systems | To provide entertainment
+=u سسٹم کا بنیادی کام کیا ہے؟
+=o آزادانہ طور پر کام کرنا | مشترکہ مقصد حاصل کرنا | نئے سسٹم بنانا | تفریح فراہم کرنا
+? One of the fundamental concepts of any system is: | Its size | Its objective | Its age | Its price
+=u کسی بھی نظام کے بنیادی تصورات میں سے ایک یہ ہے:
+=o اس کا سائز | اس کا مقصد | اس کی عمر | اس کی قیمت
+? Which of the following best describes the difference between system software and application software? | System software manages computer resources; application software performs specific user tasks | System software performs user tasks; application software manages resources | Both perform the same functions | System software is for entertainment; application software is for work
+=u مندرجہ ذیل میں سے کون سا سسٹم سافٹ ویئر اور ایپلیکیشن سافٹ ویئر کے درمیان فرق کو بہتر طور پر بیان کرتا ہے؟
+=o سسٹم سافٹ ویئر کمپیوٹر کے وسائل کو منظم کرتا ہے؛ ایپلیکیشن سافٹ ویئر صارف کے مخصوص کام انجام دیتا ہے | سسٹم سافٹ ویئر صارف کے کام انجام دیتا ہے؛ ایپلیکیشن سافٹ ویئر وسائل کو منظم کرتا ہے | دونوں ایک جیسے کام کرتے ہیں | سسٹم سافٹ ویئر تفریح کے لیے ہے؛ ایپلیکیشن سافٹ ویئر کام کے لیے ہے
+== Subjective Part – Section I
+## Q.2 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- How does the central processing unit work?
+=u سینٹرل پروسیسنگ یونٹ کیسے کام کرتا ہے؟
+n- What is meant by natural Science?
+=u قدرتی سائنس سے کیا مراد ہے؟
+n- What is the main purpose of the ASCII encoding scheme?
+=u ASCII انکوڈنگ سکیم کا بنیادی مقصد کیا ہے؟
+n- How does Unicode handle characters from different languages?
+=u یونی کوڈ مختلف زبانوں کے حروف کو کیسے ہینڈل کرتا ہے؟
+n- What is ASCII?
+=u ASCII کیا ہے؟
+n- Enlist the four main steps in the Von Neumann architecture's instruction cycle?
+=u وان نیومن آرکیٹیکچر کے انسٹرکشن سائیکل کے چار اہم مراحل کی فہرست بنائیں؟
+## Q.3 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- What is a system?
+=u سسٹم کیا ہے؟
+n- Give three examples of systems in daily life?
+=u روزمرہ زندگی میں سسٹمز کی تین مثالیں دیں؟
+n- Name the components of Von Neumann architecture.
+=u وان نیومن آرکیٹیکچر کے اجزاء کے نام لکھیں۔
+n- What is 7-bit ASCII?
+=u 7 بٹ ASCII کیا ہے؟
+n- Define Unicode.
+=u یونی کوڈ (Unicode) کی تعریف کریں۔
+n- What is ASCII?
+=u ASCII کیا ہے؟
+## Q.4 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- Differentiate between system software and application software.
+=u سسٹم سافٹ ویئر اور ایپلیکیشن سافٹ ویئر کے درمیان فرق بیان کریں۔
+n- Define application software?
+=u ایپلیکیشن سافٹ ویئر کی تعریف کریں؟
+n- Why is an antivirus system important?
+=u اینٹی وائرس سسٹم کیوں اہم ہے؟
+n- What is meant by operating system?
+=u آپریٹنگ سسٹم سے کیا مراد ہے؟
+n- Define system software and give two examples.
+=u سسٹم سافٹ ویئر کی وضاحت کریں اور دو مثالیں دیں۔
+n- What is ASCII?
+=u ASCII کیا ہے؟
+== Subjective Part – Section II
+## Note | Write answers to any two questions. Each question carries 8 marks. | 16
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے 8 نمبر ہیں۔
+## Q.5 |  | 
+a- Define the von Neumann model? Also describe its components in detail?
+=u وان نیومن ماڈل کی تعریف کریں؟ نیز اس کے اجزاء (components) کو تفصیل سے بیان کریں؟
+## Q.6 |  | 
+a- What is meant by protocols in data communication? Explain its different types.
+=u ڈیٹا کمیونیکیشن میں پروٹوکولز (protocols) سے کیا مراد ہے؟ اس کی مختلف اقسام کی وضاحت کریں۔
+## Q.7 |  | 
+a- Create a basic HTML page that includes a header, a paragraph, an image, and a hyperlink.
+=u ایک بنیادی HTML صفحہ بنائیں جس میں ہیڈر، پیراگراف، تصویر اور ہائپر لنک شامل ہو۔

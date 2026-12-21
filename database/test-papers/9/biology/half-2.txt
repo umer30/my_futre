@@ -1,0 +1,115 @@
+@series half
+@sort 19
+@title Half Book Test 2 — Chapters 6–10
+@syllabus Chapters 6–10
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? How many hydrogen bonds are present between Adenine and Thymine? | 1 | 2 | 3 | 4
+=u ایڈینین اور تھائمین کے درمیان کتنے ہائیڈروجن بانڈز موجود ہیں؟
+? Which protein transports oxygen in blood? | Insulin | Haemoglobin | Collagen | Keratin
+=u خون میں کون سی پروٹین آکسیجن منتقل کرتی ہے؟
+=o انسولین | ہیموگلوبن | کولیجن | کیراٹین
+? Which base is normally found in RNA in place of thymine? | Adenine | Cytosine | Uracil | Guanine
+=u RNA میں عام طور پر تھائمین کی جگہ کون سی بیس ہوتی ہے؟
+=o ایڈینین | سائٹوسین | یوراسل | گوانین
+? What is the optimum temperature for most human enzymes? | 25 °C | 37 °C | 50 °C | 100 °C
+=u زیادہ تر انسانی اینزائمز کا موزوں درجہ حرارت کیا ہے؟
+? What is the optimum pH range for pepsin? | 1.5–2.0 | 4.0–6.0 | 7.8–8.0 | 9.5–10.0
+=u پیپسن کے لیے موزوں pH کی حد کیا ہے؟
+? Which group is released when ATP is hydrolysed to ADP? | Phosphate | Amino | Carboxyl | Methyl
+=u ATP کی ہائیڈرولائسس سے ADP بنتے وقت کون سا گروپ خارج ہوتا ہے؟
+=o فاسفیٹ | امینو | کاربوکسل | میتھائل
+? Which stage of aerobic respiration produces the most ATP? | Glycolysis | Krebs cycle | Electron transport chain | Fermentation
+=u ایروبک ریسپائریشن کا کون سا مرحلہ سب سے زیادہ ATP بناتا ہے؟
+=o گلائیکولائسس | کربز سائیکل | الیکٹران ٹرانسپورٹ چین | فرمینٹیشن
+? By which process does water enter root hairs across their cell membranes? | Osmosis | Active transport | Endocytosis | Bulk flow
+=u پانی کس عمل سے روٹ ہیئرز کی سیل ممبرین سے گزر کر اندر داخل ہوتا ہے؟
+=o اوسموسس | ایکٹو ٹرانسپورٹ | اینڈوسائٹوسس | بلک فلو
+? Inside which structure does the embryo sac develop? | Anther | Stigma | Filament | Ovule
+=u ایمبریو سیک کس ساخت کے اندر بنتا ہے؟
+=o اینتھر | سٹگما | فلامنٹ | اوویول
+? Which group includes cacti with water-storing stems? | Xerophytes | Hydrophytes | Mesophytes | Halophytes
+=u پانی ذخیرہ کرنے والے تنوں والے کیکٹس کس گروپ میں شامل ہیں؟
+=o زیروفائٹس | ہائیڈروفائٹس | میزوفائٹس | ہیلوفائٹس
+? Which plant propagates vegetatively through runners? | Potato | Strawberry | Onion | Ginger
+=u کون سا پودا رنرز سے ویجیٹیٹو پروپیگیشن کرتا ہے؟
+=o آلو | سٹرابیری | پیاز | ادرک
+? Which part of the flower is responsible for producing pollens? | Stigma | Anther | Ovary | Petal
+=u پھول کا کون سا حصہ پولن پیدا کرنے کا ذمہ دار ہے؟
+=o سٹگما | اینتھر | اووری | پیٹل
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Define amino acid and draw its structure.
+=u امینو ایسڈ کی وضاحت کریں اور اس کی ساخت بنائیں۔
+- Name any two types of RNA and state one function of each.
+=u RNA کی کوئی دو اقسام کے نام اور ہر ایک کا ایک فعل لکھیں۔
+- How do the side chains of glycine and alanine differ?
+=u گلائسین اور ایلانین کی سائیڈ چینز میں کیا فرق ہے؟
+- State two functions of lipids in living organisms.
+=u جانداروں میں لپڈز کے دو افعال لکھیں۔
+- State two structural differences between DNA and RNA.
+=u DNA اور RNA میں دو ساختی فرق بیان کریں۔
+- How do enzymes help remove stains in biological detergents? Give one example.
+=u اینزائمز بائیولوجیکل ڈیٹرجنٹس میں داغ کیسے دور کرتے ہیں؟ ایک مثال دیں۔
+- Describe the Lock and Key model of enzyme action.
+=u اینزائم ایکشن کے لاک اینڈ کی ماڈل کی وضاحت کریں۔
+- Distinguish between catabolism and anabolism.
+=u کیٹابولزم اور اینابولزم میں فرق بیان کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is the effect of substrate concentration on enzyme activity?
+=u اینزائم کی سرگرمی پر سبسٹریٹ کنسنٹریشن کا کیا اثر ہے؟
+- What do you mean by optimum temperature and pH?
+=u آپٹیمم ٹمپریچر اور pH سے آپ کا کیا مطلب ہے؟
+- Distinguish between the light-dependent and light-independent reactions of photosynthesis.
+=u فوٹوسنتھیسس کے لائٹ پر منحصر اور لائٹ پر غیر منحصر ری ایکشنز میں فرق بیان کریں۔
+- State the products of alcoholic fermentation and lactic acid fermentation.
+=u الکوحلک فرمینٹیشن اور لیکٹک ایسڈ فرمینٹیشن کی پروڈکٹس کے نام لکھیں۔
+- Write the importance of oxidation – reduction reactions.
+=u آکسیڈیشن – ریڈکشن ری ایکشنز کی اہمیت بیان کریں۔
+- Define aerobic and anaerobic respiration.
+=u ایروبک اور این ایروبک ریسپائریشن کی تعریف کریں۔
+- State the roles of ATP and NADPH in the dark reactions.
+=u ڈارک ری ایکشنز میں ATP اور NADPH کے کردار بیان کریں۔
+- Give one example each of a plant macronutrient and micronutrient.
+=u پودوں کے ایک میکرو نیوٹرینٹ اور ایک مائیکرو نیوٹرینٹ کی مثال دیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Which tissues are involved in transport of materials in plants?
+=u پودوں میں مواد کی نقل و حمل میں کون سے ٹشوز شامل ہیں؟
+- Define transpiration and name its three types.
+=u ٹرانسپائریشن کی تعریف کریں اور اس کی تین اقسام کے نام لکھیں۔
+- Give one benefit of transpiration and one harmful effect of excessive transpiration.
+=u ٹرانسپائریشن کا ایک فائدہ اور ضرورت سے زیادہ ٹرانسپائریشن کا ایک نقصان لکھیں۔
+- Distinguish between lenticular and stomatal transpiration.
+=u لینٹیکولر اور سٹومیٹل ٹرانسپائریشن میں فرق بیان کریں۔
+- What are suckers? Name one plant that reproduces by suckers.
+=u سکرز کیا ہیں؟ ایک پودے کا نام لکھیں جو سکرز سے افزائش کرتا ہے۔
+- Define propagation by cutting and give one example.
+=u کٹنگ سے پودے اگانے کے طریقے کی تعریف کریں اور ایک مثال دیں۔
+- Name the whorl made of sepals and state one function of sepals.
+=u سیپلز سے بننے والے وہورل کا نام اور سیپلز کا ایک فعل لکھیں۔
+- Distinguish between a bulb and a corm.
+=u بلب اور کورم میں فرق بیان کریں۔
+== Subjective Part – Section II
+## Note | Attempt any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Discuss the functions of proteins. Give examples.
+=u پروٹینز کے افعال مثالوں کے ساتھ بیان کریں۔
+a- What are fatty acids? Explain their types.
+=u فیٹی ایسڈز کیا ہیں؟ ان کی اقسام بیان کریں۔
+## Q.6 |  | 
+a- Explain how low temperature and temperatures well above the optimum affect enzyme activity. Describe denaturation.
+=u بیان کریں کہ کم اور موزوں حد سے بہت زیادہ درجہ حرارت اینزائم کی سرگرمی پر کیسے اثر انداز ہوتا ہے۔ ڈی نیچوریشن بھی بیان کریں۔
+a- Explain the types and importance of anaerobic respiration.
+=u این ایروبک ریسپائریشن کی اقسام اور اہمیت کی وضاحت کریں۔
+## Q.7 |  | 
+a- Explain how gas exchange in green plant leaves differs between day and night.
+=u وضاحت کریں کہ سبز پتوں میں گیسوں کا تبادلہ دن اور رات کے وقت کیسے مختلف ہوتا ہے۔
+a- Explain binary fission and budding using labelled diagrams.
+=u لیبل شدہ ڈایاگرامز کی مدد سے بائنری فیشن اور بڈنگ کی وضاحت کریں۔

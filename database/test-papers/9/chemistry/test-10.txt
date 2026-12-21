@@ -1,0 +1,53 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 10
+@syllabus Chapter 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which pollutant is produced by incomplete combustion of carbon-containing fuels? | Carbon monoxide | Sulfur dioxide | Ozone | Nitrogen dioxide
+=u کاربن والے فیولز کے نامکمل کمبشچن سے کون سا پولیوٹنٹ بنتا ہے؟
+=o کاربن مونو آکسائیڈ | سلفر ڈائی آکسائیڈ | اوزون | نائٹروجن ڈائی آکسائیڈ
+? Which gas makes up about 78% of dry air by volume? | Nitrogen | Oxygen | Argon | Carbon dioxide
+=u خشک ہوا کے والیوم کا تقریباً 78% کون سی گیس ہے؟
+=o نائٹروجن | آکسیجن | آرگن | کاربن ڈائی آکسائیڈ
+? What does 1 ppm mean when reporting the concentration of an air pollutant? | One part per hundred | One part per million | One part per thousand | One part per billion
+=u فضائی پولیوٹنٹ کی کنسنٹریشن کے لیے 1 ppm سے کیا مراد ہے؟
+=o سو حصوں میں ایک حصہ | دس لاکھ حصوں میں ایک حصہ | ہزار حصوں میں ایک حصہ | ایک ارب حصوں میں ایک حصہ
+? Which of the following air pollutants is a hydrocarbon? | SO₂ | CO | O₃ | CH₄
+=u درج ذیل فضائی پولیوٹنٹس میں سے کون سا ہائیڈروکاربن ہے؟
+? Which air pollutant can form when a fuel containing sulfur burns? | Carbon monoxide | Ozone | Methane | Sulfur dioxide
+=u سلفر والا فیول جلنے پر کون سا فضائی پولیوٹنٹ بن سکتا ہے؟
+=o کاربن مونو آکسائیڈ | اوزون | میتھین | سلفر ڈائی آکسائیڈ
+? Which pollutant reduces the oxygen-carrying capacity of blood by binding to haemoglobin? | Carbon monoxide | Sulfur dioxide | Ozone | Nitrogen dioxide
+=u کون سا پولیوٹنٹ ہیموگلوبن سے جڑ کر خون کی آکسیجن لے جانے کی صلاحیت کم کرتا ہے؟
+=o کاربن مونو آکسائیڈ | سلفر ڈائی آکسائیڈ | اوزون | نائٹروجن ڈائی آکسائیڈ
+? Which pair of pollutants is mainly responsible for acid rain? | Carbon monoxide and methane | Sulfur dioxide and nitrogen oxides | Ozone and methane | Carbon monoxide and ozone
+=u پولیوٹنٹس کی کون سی جوڑی بنیادی طور پر ایسڈ رین کا سبب بنتی ہے؟
+=o کاربن مونو آکسائیڈ اور میتھین | سلفر ڈائی آکسائیڈ اور نائٹروجن آکسائیڈز | اوزون اور میتھین | کاربن مونو آکسائیڈ اور اوزون
+? Which noble gas is most abundant in dry air? | Helium | Neon | Argon | Krypton
+=u خشک ہوا میں کون سی نوبل گیس سب سے زیادہ پائی جاتی ہے؟
+=o ہیلیم | نیون | آرگن | کرپٹون
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define an air pollutant and give one example.
+=u فضائی پولیوٹنٹ کی تعریف کریں اور ایک مثال دیں۔
+- Name the two most abundant gases in dry air and give their approximate percentages by volume.
+=u خشک ہوا میں سب سے زیادہ پائی جانے والی دو گیسوں کے نام اور والیوم کے لحاظ سے ان کی تقریباً فیصد مقداریں لکھیں۔
+- Define smog and state one harmful effect.
+=u سموگ کی تعریف کریں اور اس کا ایک مضر اثر لکھیں۔
+- What happens when sulfur dioxide and nitrogen oxides react in the atmosphere to form acid rain?
+=u ایسڈ رین بننے کے دوران سلفر ڈائی آکسائیڈ اور نائٹروجن آکسائیڈز کے فضا میں ری ایکشن کرنے سے کیا ہوتا ہے؟
+- Why does the amount of water vapour in air vary from place to place?
+=u ہوا میں واٹر ویپر کی مقدار جگہ جگہ کیوں مختلف ہوتی ہے؟
+- Give one example of particulate matter in air and state one harmful effect.
+=u ہوا میں پارٹیکیولیٹ میٹر کی ایک مثال دیں اور اس کا ایک مضر اثر لکھیں۔
+- State one harmful effect of ground-level ozone and one effect of nitrogen dioxide on human health.
+=u انسانی صحت پر زمینی سطح کی اوزون اور نائٹروجن ڈائی آکسائیڈ کا ایک ایک مضر اثر لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the sources and harmful effects of carbon monoxide and sulfur dioxide as air pollutants.
+=u فضائی پولیوٹنٹس کے طور پر کاربن مونو آکسائیڈ اور سلفر ڈائی آکسائیڈ کے ذرائع اور مضر اثرات بیان کریں۔
+n- Explain two effects of acid rain, one on soil and one on aquatic life.
+=u ایسڈ رین کے دو اثرات کی وضاحت کریں، ایک مٹی پر اور ایک آبی حیات پر۔

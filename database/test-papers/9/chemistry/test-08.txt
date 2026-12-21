@@ -1,0 +1,50 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which Group 1 element has the lowest first ionisation energy among those listed? | Na | K | Rb | Cs
+=u درج ذیل گروپ 1 ایلیمنٹس میں سے کس کی پہلی آئیونائزیشن انرجی سب سے کم ہے؟
+? What are the vertical columns of the periodic table called? | Groups | Blocks | Periods | Series
+=u پیریاڈک ٹیبل کے عمودی کالموں کو کیا کہتے ہیں؟
+=o گروپس | بلاکس | پیریڈز | سیریز
+? How many elements are in the first period of the periodic table? | 2 | 8 | 18 | 32
+=u پیریاڈک ٹیبل کے پہلے پیریڈ میں کتنے ایلیمنٹس ہیں؟
+? What is the name of the elements in Group 18? | Halogens | Alkali metals | Noble gases | Alkaline earth metals
+=u گروپ 18 کے ایلیمنٹس کو کیا کہتے ہیں؟
+=o ہیلوجنز | الکلی میٹلز | نوبل گیسز | الکلائن ارتھ میٹلز
+? How many electrons are in the outermost shell of a neutral alkali-metal atom? | 1 | 2 | 4 | 6
+=u الکلی میٹل کے نیوٹرل ایٹم کے بیرونی شیل میں کتنے الیکٹرانز ہوتے ہیں؟
+? How does atomic radius generally change from left to right across a period? | It increases | It stays constant | It decreases | It first decreases and then increases
+=u ایک پیریڈ میں بائیں سے دائیں اٹامک ریڈیس عام طور پر کیسے بدلتا ہے؟
+=o بڑھتا ہے | مستقل رہتا ہے | کم ہوتا ہے | پہلے کم ہوتا ہے پھر بڑھتا ہے
+? What is the first ionisation energy of potassium? | 419 kJ/mol | 496 kJ/mol | 403 kJ/mol | 377 kJ/mol
+=u پوٹاشیم کی پہلی آئیونائزیشن انرجی کیا ہے؟
+? Which block contains the halogens? | s-block | p-block | d-block | f-block
+=u ہیلوجنز کس بلاک میں شامل ہیں؟
+=o s بلاک | p بلاک | d بلاک | f بلاک
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How would you find the atomic radius of an atom?
+=u آپ کسی ایٹم کا ریڈیس کیسے معلوم کریں گے؟
+- Where are the d-block transition elements located in the periodic table?
+=u پیریاڈک ٹیبل میں d بلاک کے ٹرانزیشن ایلیمنٹس کہاں ہوتے ہیں؟
+- Name the two series of f-block elements.
+=u f بلاک ایلیمنٹس کی دو سیریز کے نام لکھیں۔
+- Define first ionisation energy and give one example.
+=u پہلی آئیونائزیشن انرجی کی تعریف کریں اور ایک مثال دیں۔
+- Why does first ionisation energy generally decrease down a group?
+=u گروپ میں اوپر سے نیچے پہلی آئیونائزیشن انرجی عام طور پر کیوں کم ہوتی ہے؟
+- From sodium to chlorine in Period 3, which elements have the largest and smallest atomic radii?
+=u پیریڈ 3 میں سوڈیم سے کلورین تک کن ایلیمنٹس کے اٹامک ریڈیس سب سے بڑے اور سب سے چھوٹے ہیں؟
+- An element has eight electrons in its outermost shell. Identify its group and state its usual physical state at room temperature.
+=u ایک ایلیمنٹ کے بیرونی شیل میں آٹھ الیکٹرانز ہیں۔ اس کا گروپ اور کمرے کے ٹمپریچر پر عام حالت لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Define the modern periodic table and state the modern periodic law. Explain why properties recur periodically.
+=u جدید پیریاڈک ٹیبل کی تعریف کریں اور جدید پیریاڈک قانون بیان کریں۔ واضح کریں کہ خواص باقاعدہ وقفوں سے کیوں دہرائے جاتے ہیں۔
+n- Explain how atomic radius and first ionisation energy generally change from left to right across a period. Give a reason for each trend.
+=u وضاحت کریں کہ ایک پیریڈ میں بائیں سے دائیں اٹامک ریڈیس اور پہلی آئیونائزیشن انرجی عام طور پر کیسے بدلتے ہیں۔ ہر رجحان کی وجہ لکھیں۔

@@ -1,0 +1,88 @@
+@series half
+@sort 13
+@title Test 14 — 1st Half (Chapters 1–5)
+@syllabus 1st Half (Chapters 1–5)
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? Which is NOT a common system objective? | Information processing | Supporting other systems | Entertainment creation | None of these
+=u کون سا سسٹم کے مشترکہ مقصد کا حصہ نہیں ہے؟
+=o انفارمیشن پروسیسنگ | دوسرے سسٹمز کو سپورٹ کرنا | انٹرٹینمنٹ کریشن | ان میں سے کوئی بھی نہیں
+? One of the fundamental concepts of any system is: | Its size | Its purpose | Its age | Its price
+=u کسی بھی نظام کے بنیادی تصورات میں سے ایک یہ ہے:
+=o اس کا حجم | اس کا مقصد | اس کی عمر | اس کی قیمت
+? What device connects different networks and directs data packets between them? | Switch | Hub | Router | Access Point
+=u کون سا آلہ مختلف نیٹ ورکس کو جوڑتا ہے اور ان کے درمیان ڈیٹا پیکٹ کو ڈائریکٹ کرتا ہے؟
+=o سوئچ | ہب | راؤٹر | ایکسیس پوائنٹ
+? Which protocol is used for transferring web pages over the internet? | FTP | SMTP | HTTP | TCP
+=u انٹرنیٹ پر ویب پیج کی منتقلی کے لیے کون سا پروٹوکول استعمال کیا جاتا ہے؟
+? The Data Link Layer uses which addresses? | MAC | IP | DNS | DHCP
+=u ڈیٹا لنک لیئر کون سے پتے استعمال کرتی ہے؟
+? Which symbol represents input/output in a flowchart? | Rectangle | Parallelogram | Diamond | Oval
+=u فلو چارٹ میں کون سی علامت ان پٹ/آؤٹ پٹ کو ظاہر کرتی ہے؟
+=o ریکٹینگل | پیرالیلوگرام | ڈائمنڈ | اوول
+? Which step comes after problem understanding? | Design | Dry run | Problem simplification | Debugging
+=u مسئلے کو سمجھنے کے بعد کون سا مرحلہ آتا ہے؟
+=o ڈیزائن | ڈرائی رن | مسئلے کو آسان بنانا | ڈیبگنگ
+? Which of the following is a principle of computational thinking? | Ignoring problem understanding | Problem simplification | Avoiding solution design | Implementing random solutions
+=u مندرجہ ذیل میں سے کون سا کمپیوٹیشنل تھنکنگ کا اصول ہے؟
+=o مسئلے کو سمجھنے کو نظر انداز کرنا | مسئلے کو آسان بنانا | حل کے ڈیزائن سے گریز کرنا | بے ترتیب حل نافذ کرنا
+? Which of the following tag is used to create a hyperlink in HTML? | <link> | <a> | <href> | <nav>
+=u HTML میں ہائپر لنک بنانے کے لیے مندرجہ ذیل میں سے کون سا ٹیگ استعمال ہوتا ہے؟
+? Which tag is used to display a horizontal line in HTML? | <br> | <hr> | <line> | <hline>
+=u HTML میں افقی لائن ظاہر کرنے کے لیے کون سا ٹیگ استعمال ہوتا ہے؟
+## Q.2 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Define a system. What are its basic components?
+=u ایک سسٹم کی تعریف کریں۔ اس کے بنیادی components کیا ہیں؟
+- What is a key advantage of the Von Neumann architecture?
+=u وان نیومین آرکیٹیکچر کا ایک اہم فائدہ کیا ہے؟
+- Enlist the main components of the Von Neumann architecture?
+=u وان نیومین آرکیٹیکچر کے اہم اجزاء کی فہرست بنائیں۔
+- Define system software and provide two examples.
+=u سسٹم سافٹ ویئر کی تعریف کریں اور اس کی دو مثالیں دیں۔
+- What is the primary purpose of the ASCII encoding scheme?
+=u ASCII انکوڈنگ اسکیم کا بنیادی مقصد کیا ہے؟
+- Define Unicode.
+=u یونی کوڈ (Unicode) کی تعریف کریں۔
+## Q.3 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Define computational thinking.
+=u کمپیوٹیشنل تھنکنگ کی تعریف کریں۔
+- What is decomposition in computational thinking?
+=u کمپیوٹیشنل تھنکنگ میں ڈی کمپوزیشن کیا ہے؟
+- What is an algorithm?
+=u الگورتھم (algorithm) کیا ہے؟
+- Why do we use flowcharts?
+=u ہم فلو چارٹس کیوں استعمال کرتے ہیں؟
+- What is the purpose of a dry run?
+=u ڈرائی رن کا مقصد کیا ہے؟
+- What is the purpose of pseudo code?
+=u سیوڈو کوڈ کا مقصد کیا ہے؟
+## Q.4 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Define data communication.
+=u ڈیٹا کمیونیکیشن (ڈیٹا کی ترسیل) کی تعریف کریں۔
+- Enlist key components of data communications.
+=u ڈیٹا کمیونیکیشن کے اہم اجزاء کی فہرست بنائیں۔
+- What are the main functions of the network layer in the OSI model?
+=u OSI ماڈل میں نیٹ ورک لیئر کے بنیادی کام کیا ہیں؟
+- How can you add comments in HTML?
+=u آپ HTML میں کمنٹس کیسے شامل کر سکتے ہیں؟
+- What is the use of the <table> tag in HTML?
+=u HTML میں <table> ٹیگ کا کیا استعمال ہے؟
+- What is the purpose of the <head> tag in HTML?
+=u HTML میں <head> ٹیگ کا کیا مقصد ہے؟
+## Note | Attempt any Two Questions | 16
+=u کوئی سے دو سوالات حل کریں۔
+## Q.5 |  |
+. Explain the Von Neumann Architecture of a computer
+=u کمپیوٹر کے وان نیومین آرکیٹیکچر پر تفصیلی نوٹ لکھیں۔
+## Q.6 |  |
+. What is meant by protocols in data communication? Explain its different types.
+=u ڈیٹا کمیونیکیشن میں پروٹوکولز (protocols) سے کیا مراد ہے؟ اس کی مختلف اقسام کی وضاحت کریں۔
+## Q.7 |  |
+. What is network topology? Explain any two with diagrams
+=u نیٹ ورک ٹاپولوجی کیا ہے؟ خاکوں کی مدد سے کوئی سی دو اقسام کی وضاحت کریں۔

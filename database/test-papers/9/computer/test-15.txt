@@ -1,0 +1,93 @@
+@series half
+@sort 14
+@title Test 15 — 2nd Half (Chapters 6–9)
+@syllabus 2nd Half (Chapters 6–9)
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? Which data type is collected from sensors in smart devices? | Qualitative | Ordinal | Quantitative | Nominal
+=u اسمارٹ ڈیوائسز میں سینسرز سے کس قسم کا ڈیٹا اکٹھا کیا جاتا ہے؟
+=o معیاری | آرڈینل | مقداری | نومینل
+? Which is a characteristic of qualitative data? | Descriptive labels | Numerical values | Measurable quantities | Continuous range
+=u معیاری ڈیٹا کی ایک خصوصیت کیا ہے؟
+=o وضاحتی لیبلز | عددی اقدار یا ویلیوز | قابلِ پیمائش مقدار | مسلسل رینج
+? Which tool is used for simple data organization? | Google Sheets | Microsoft Word | Adobe Photoshop | PowerPoint
+=u سادہ ڈیٹا organization کے لیے کون سا ٹول استعمال ہوتا ہے؟
+=o گوگل شیٹس | مائیکروسافٹ ورڈ | ایڈوب فوٹوشاپ | پاور پوائنٹ
+? Which of the following is an example of a blackbox AI model? | Decision tree | Neural network | Linear regression | Rule-based system
+=u درج ذیل میں سے کون سی بلیک باکس AI ماڈل کی مثال ہے؟
+=o ڈیسیژن ٹری | نیورل نیٹ ورک | لینیئر ریگریشن | رول بیسڈ سسٹم
+? Which subfield of AI helps computers recognize patterns in images? | Computer Vision | NLP | Linear Regression | Decision Tree
+=u AI کا کون سا ذیلی شعبہ کمپیوٹر کو امیجز میں پیٹرن پہچاننے میں مدد کرتا ہے؟
+=o کمپیوٹر ویژن | NLP | لینیئر ریگریشن | ڈیسیژن ٹری
+? Which security practice protects IoT data from hackers? | Public Wi-Fi | Encryption | No updates | None of these
+=u کون سی سیکیورٹی پریکٹس IoT ڈیٹا کو ہیکرز سے محفوظ رکھتی ہے؟
+=o پبلک Wi-Fi | خفیہ کاری یا انکرپشن | کوئی اپڈیٹس نہیں | ان میں سے کوئی بھی نہیں
+? Which is an example of hardware? | Microsoft Word | Google Chrome | CPU | Operating system
+=u ہارڈویئر کی مثال کون سی ہے؟
+=o مائیکروسافٹ ورڈ | گوگل کروم | سی پی یو | آپریٹنگ سسٹم
+? What should you do if a website asks for your phone number to access free content? | Provide it immediately | Share the number publicly | Disable your antivirus | Ignore the request and exit the site
+=u اگر کوئی ویب سائٹ فری مواد تک رسائی یا ایکسیس کے لیے آپ کا فون نمبر مانگے تو آپ کو کیا کرنا چاہیے؟
+=o اسے فوری فراہم کریں | نمبر عوامی یا پبلک طور پر شیئر کریں | اپنے اینٹی وائرس کو غیر فعال کریں | درخواست کو نظر انداز کریں اور سائٹ سے باہر نکلیں
+? Which of these is a key characteristic of entrepreneurs? | Avoiding risks | Job security | Risk-taking | None of these
+=u ان میں سے کون سی انٹرپرینیورز کی اہم خصوصیت ہے؟
+=o خطرات سے بچنا | ملازمت کی حفاظت | خطرہ مول لینا | ان میں سے کوئی بھی نہیں
+? Which platform allows entrepreneurs to set up online stores? | Google Docs | Shopify | Canva | None of these
+=u کون سا پلیٹ فارم انٹرپرینیورز کو آن لائن اسٹورز قائم کرنے کی اجازت دیتا ہے؟
+=o گوگل ڈاکس | شاپی فائی | کینوا | ان میں سے کوئی بھی نہیں
+== Subjective
+## Q.2 | Write short answers any Four | 8
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write two differences between qualitative and quantitative data?
+=u معیاری اور مقداری ڈیٹا کے درمیان دو فرق لکھیں۔
+- Why is data visualization important?
+=u ڈیٹا ویژولائزیشن کیوں اہم ہے؟
+- What is meant by data preprocessing?
+=u ڈیٹا پری پروسیسنگ سے کیا مراد ہے؟
+- Define Artificial Intelligence (AI)
+=u مصنوعی ذہانت (AI) کی تعریف کریں۔
+- Provide two examples of AI applications in healthcare.
+=u صحت کی دیکھ بھال کے شعبے میں AI کے اطلاق کی دو مثالیں دیں۔
+- Who coined the term "Internet of Things"?
+=u "Internet of Things" کی اصطلاح کس نے تیار کی؟
+## Q.3 | Write short answers any Four | 8
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the purpose of data analysis in IoT systems?
+=u IoT سسٹمز میں ڈیٹا کے تجزیے کا مقصد کیا ہے؟
+- Describe applications of IoT in Transportation Domain.
+=u نقل و حمل کے شعبے میں IoT کے استعمالات بیان کریں۔
+- What is the importance of using a computer safely and responsibly?
+=u کمپیوٹر کا محفوظ اور ذمہ دارانہ استعمال کیوں اہم ہے؟
+- What is the purpose of checking system requirements before installing software?
+=u سافٹ ویئر انسٹال کرنے سے پہلے سسٹم کی ضروریات کو جانچنے کا مقصد کیا ہے؟
+- How can you protect yourself from harmful links and downloads?
+=u آپ خود کو نقصان دہ لنکس اور ڈاؤن لوڈز سے کیسے محفوظ رکھ سکتے ہیں؟
+- What is two-factor authentication (2FA)?
+=u ٹو فیکٹر آتھینٹیکیشن (2FA) کیا ہے؟
+## Q.4 | Write short answers any Four | 8
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why is it a good idea to avoid using public Wi-Fi for sensitive transactions?
+=u حساس لین دین کے لیے پبلک وائی فائی کے استعمال سے گریز کرنا کیوں بہتر ہے؟
+- What is the purpose of privacy settings on social media?
+=u سوشل میڈیا پر پرائیویسی سیٹنگز کا کیا مقصد ہے؟
+- Describe safe and responsible computer use?
+=u کمپیوٹر کے محفوظ اور ذمہ دارانہ استعمال کی وضاحت کریں۔
+- What is the meaning of the word entrepreneur?
+=u لفظ entrepreneur کا کیا مطلب ہے؟
+- What is an e-commerce platform?
+=u ای کامرس پلیٹ فارم کیا ہے؟
+- Explain the importance of market analysis in a business plan.
+=u کاروباری منصوبے میں مارکیٹ کے تجزیے کی اہمیت کی وضاحت کریں۔
+## Note | Attempt any Two Questions | 16
+=u کوئی سے دو سوالات حل کریں۔
+## Q.5 |  |
+. Explain the difference between qualitative and quantitative data.
+=u معیاری اور مقداری ڈیٹا کے درمیان فرق واضح کریں۔
+## Q.6 |  |
+. Discuss the importance and benefits of data visualization.
+=u ڈیٹا ویژولائزیشن کی اہمیت اور فوائد پر بحث کریں۔
+## Q.7 |  |
+. Why is entrepreneurship important?
+=u انٹرپرینیورشپ کیوں ضروری ہے؟

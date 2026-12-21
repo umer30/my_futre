@@ -1,0 +1,54 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a heterogeneous mixture? | A sugar solution | A salt solution | A solution of potassium nitrate | A concrete mixture
+=u درج ذیل میں سے کون سا مکسچر غیر ہوموجینیس ہے؟
+=o چینی کا سولیوشن | نمک کا سولیوشن | پوٹاشیم نائٹریٹ کا سولیوشن | کنکریٹ کا مکسچر
+? Which branch of chemistry uses instruments to analyse the composition of matter? | Analytical chemistry | Organic chemistry | Nuclear chemistry | Geochemistry
+=u کیمسٹری کی کون سی شاخ مادے کی کمپوزیشن کا تجزیہ کرنے کے لیے آلات استعمال کرتی ہے؟
+=o اینالیٹیکل کیمسٹری | آرگینک کیمسٹری | نیوکلیئر کیمسٹری | جیو کیمسٹری
+? Which mixture has a uniform composition throughout? | Sand and water | Oil and water | Salt solution | Soil
+=u کس مکسچر کی کمپوزیشن ہر حصے میں یکساں ہوتی ہے؟
+=o ریت اور پانی | تیل اور پانی | نمک کا سولیوشن | مٹی
+? Which mixture contains visible dispersed particles that settle on standing? | True solution | Suspension | Colloid | Saturated solution
+=u کس مکسچر میں پھیلے ہوئے ذرات دکھائی دیتے ہیں اور رکھنے پر تہہ میں بیٹھ جاتے ہیں؟
+=o حقیقی سولیوشن | سسپنشن | کولائیڈ | سیچوریٹڈ سولیوشن
+? Which element was first produced artificially in a laboratory? | Technetium | Lithium | Rubidium | Francium
+=u لیبارٹری میں مصنوعی طور پر سب سے پہلے کون سا ایلیمنٹ بنایا گیا؟
+=o ٹیکنیشیم | لیتھیم | روبیڈیم | فرانسیم
+? Which branch of chemistry studies the environmental effects of discarded plastic bags? | Physical chemistry | Nuclear chemistry | Analytical chemistry | Environmental chemistry
+=u پھینکے گئے پلاسٹک کے تھیلوں کے ماحول پر اثرات کا مطالعہ کیمسٹری کی کون سی شاخ کرتی ہے؟
+=o فزیکل کیمسٹری | نیوکلیئر کیمسٹری | اینالیٹیکل کیمسٹری | انوائرنمنٹل کیمسٹری
+? In a salt solution, water is the: | Solute | Solvent | Suspension | Precipitate
+=u نمک کے سولیوشن میں پانی کیا ہے؟
+=o سولیوٹ | سالوینٹ | سسپنشن | پریسیپیٹیٹ
+? Which of the following is a colloid? | Sugar solution | Sand in water | Milk | Salt solution
+=u درج ذیل میں سے کون سا کولائیڈ ہے؟
+=o چینی کا سولیوشن | پانی میں ریت | دودھ | نمک کا سولیوشن
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Differentiate between a solute and a solvent.
+=u سولیوٹ اور سالوینٹ میں فرق بیان کریں۔
+- Which branch of chemistry studies changes in atomic nuclei?
+=u ایٹم کے نیوکلیئس میں ہونے والی تبدیلیوں کا مطالعہ کیمسٹری کی کون سی شاخ کرتی ہے؟
+- What is a homogeneous mixture? Give one example.
+=u ہوموجینیس مکسچر کیا ہے؟ ایک مثال دیں۔
+- Write down the name of two compounds with formulas.
+=u فارمولوں کے ساتھ دو کمپاؤنڈز کے نام لکھیں۔
+- How can you tell a true solution from a suspension after leaving both to stand?
+=u اگر ٹرو سولیوشن اور سسپنشن کو کچھ دیر ساکن رکھا جائے تو ان میں فرق کیسے معلوم ہوگا؟
+- Give two examples of suspensions.
+=u سسپنشن کی دو مثالیں دیں۔
+- What is a saturated solution? How can one be prepared at a fixed temperature?
+=u سیچوریٹڈ سولیوشن کیا ہے؟ اسے مقررہ ٹمپریچر پر کیسے تیار کیا جا سکتا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Define chemistry. Write note on four branches of chemistry.
+=u کیمسٹری کی تعریف کریں۔ کیمسٹری کی چار شاخوں پر نوٹ لکھیں۔
+n- Differentiate between compounds and mixtures.
+=u کمپاؤنڈز اور مکسچرز میں فرق بیان کریں۔

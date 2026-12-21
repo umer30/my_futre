@@ -1,0 +1,50 @@
+@series combined
+@sort 10
+@title Test 10 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? A body accelerates uniformly from rest to 144 km/h in 20 s. How far does it travel? | 100 m | 400 m | 1400 m | 1440 m
+=u ایک جسم ساکن حالت سے یونیفارم ایکسلریشن کے ساتھ 20 سیکنڈ میں 144 کلومیٹر فی گھنٹہ کی سپیڈ تک پہنچتا ہے۔ اس نے کتنا فاصلہ طے کیا؟
+? What is 6400 km in scientific notation? | 6.4 × 10² km | 6.4 × 10³ km | 6.4 × 10⁴ km | 6.4 × 10⁻³ km
+=u 6400 کلومیٹر کو سائنسی نوٹیشن میں کیسے لکھیں گے؟
+? Which unit is suitable for a volume read from a measuring cylinder? | cm | cm² | cm³ | kg
+=u پیمائشی سلنڈر سے ریڈنگ لینے پر حجم لکھنے کے لیے کون سا یونٹ موزوں ہے؟
+? Which of the following is a vector quantity? | Displacement | Distance | Speed | Time
+=u درج ذیل میں کون سی مقدار ویکٹر ہے؟
+=o ڈسپلیسمنٹ | فاصلہ | سپیڈ | وقت
+? The unit of distance is: | m² | ms | m | m³
+=u فاصلہ کا یونٹ ہے:
+? What is the point where the two axes of a graph intersect called? | Graph | Variable | Origin | Slope
+=u گراف کے دونوں ایکسز جس نقطے پر ملتے ہیں اسے کیا کہتے ہیں؟
+=o گراف | ویری ایبل | نقطۂ آغاز | سلوپ
+? Which quantity is obtained by dividing the area under a speed–time graph by the elapsed time? | Average speed | Displacement | Acceleration | Distance
+=u سپیڈ اور وقت کے گراف کے نیچے کے ایریا کو گزرے ہوئے وقت پر تقسیم کرنے سے کون سی مقدار معلوم ہوتی ہے؟
+=o اوسط سپیڈ | ڈسپلیسمنٹ | ایکسلریشن | فاصلہ
+? In which direction does gravity accelerate a freely falling body near Earth’s surface? | Vertically upwards | Vertically downwards | Horizontally | Along the initial horizontal motion
+=u زمین کی سطح کے قریب آزادانہ گرتے ہوئے جسم کی گریوٹیشنل ایکسلریشن کس سمت میں ہوتی ہے؟
+=o عمودی طور پر اوپر | عمودی طور پر نیچے | افقی طور پر | ابتدائی افقی موشن کی سمت
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- A cyclist increases speed uniformly from 2 m/s to 8 m/s in 3 s. Calculate the acceleration.
+=u ایک سائیکلسٹ 3 سیکنڈ میں اپنی سپیڈ یونیفارم طور پر 2 میٹر فی سیکنڈ سے 8 میٹر فی سیکنڈ تک بڑھاتا ہے۔ ایکسلریشن معلوم کریں۔
+- Define least count of meter rule.
+=u میٹر رول کے لیسٹ کاؤنٹ کی تعریف کریں۔
+- Express 0.00072 m in scientific notation.
+=u 0.00072 میٹر کو سائنسی نوٹیشن میں لکھیں۔
+- When is an object said to be at rest relative to a reference point?
+=u کوئی جسم ریفرنس پوائنٹ کے لحاظ سے کب ساکن ہوتا ہے؟
+- Define uniform velocity. Give example.
+=u یونیفارم ولاسٹی کی تعریف کریں۔ اس کی مثال دیں۔
+- Define uniform acceleration.
+=u یونیفارم ایکسلریشن کی تعریف کریں۔
+- Draw a vector of 350 N directed 60° above the positive x-axis. State the scale you use.
+=u مثبت x ایکسز سے 60° اوپر کی سمت میں 350 نیوٹن کا ویکٹر بنائیں۔ استعمال کردہ سکیل لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Calculate (3.2 × 10⁵) + (4.6 × 10⁴) and (3.2 × 10⁵) − (4.6 × 10⁴). Express both answers in scientific notation.
+=u درج ذیل دونوں حساب کریں اور جواب سائنسی نوٹیشن میں لکھیں: (3.2 × 10⁵) + (4.6 × 10⁴) ، (3.2 × 10⁵) − (4.6 × 10⁴)
+n- Explain how to measure the volume of an irregular solid using a measuring cylinder.
+=u پیمائشی سلنڈر سے بے قاعدہ ٹھوس جسم کا حجم معلوم کرنے کا طریقہ بیان کریں۔

@@ -1,0 +1,49 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? In which neutral oxygen isotope are the numbers of protons, electrons and neutrons equal? | ¹⁷O | ¹⁶O | ¹⁸O | ¹⁵O
+=u آکسیجن کے کس نیوٹرل آئسوٹوپ میں پروٹونز، الیکٹرانز اور نیوٹرونز کی تعداد برابر ہے؟
+? In which year did J. J. Thomson study the properties of cathode rays? | 1897 | 1886 | 1932 | 1879
+=u جے جے تھامسن نے کیتھوڈ ریز کی خصوصیات کا مطالعہ کس سال کیا؟
+? What is the approximate mass of a neutron? | 1.675 × 10⁻²⁷ kg | 1.675 × 10⁻²⁴ kg | 9.109 × 10⁻³¹ kg | 9.109 × 10⁻²⁷ kg
+=u نیوٹرون کا تقریباً ماس کیا ہے؟
+? An oxygen atom has 8 protons and 10 neutrons. What is its mass number? | 8 | 16 | 18 | 10
+=u آکسیجن کے ایک ایٹم میں 8 پروٹونز اور 10 نیوٹرونز ہیں۔ اس کا ماس نمبر کیا ہے؟
+? How many naturally occurring isotopes does hydrogen have? | Two | Three | Four | Five
+=u ہائیڈروجن کے کتنے آئسوٹوپس قدرتی طور پر پائے جاتے ہیں؟
+=o دو | تین | چار | پانچ
+? The atomic number of an element equals its number of: | Protons | Neutrons | Shells | Nucleons
+=u کسی ایلیمنٹ کا اٹامک نمبر کس کی تعداد کے برابر ہوتا ہے؟
+=o پروٹونز | نیوٹرونز | شیلز | نیوکلیونز
+? What is the approximate mass of a proton in atomic mass units (u)? | 1.0073 | 1.0087 | 0.00055 | 2.0000
+=u اٹامک ماس یونٹس (u) میں پروٹون کا تقریباً ماس کیا ہے؟
+? What quantity is used to weight each isotopic mass when calculating relative atomic mass? | Its relative abundance | Its proton number | Its neutron number | Its electron number
+=u ریلیٹو اٹامک ماس معلوم کرتے وقت ہر آئسوٹوپ کے ماس کے لیے کون سی مقدار استعمال کی جاتی ہے؟
+=o اس کی ریلیٹو ابنڈنس | اس کا پروٹون نمبر | اس کا نیوٹرون نمبر | اس کا الیکٹران نمبر
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How is Rutherford’s model of an atom similar to the solar system? Give one similarity and one difference.
+=u رتھرفورڈ کا ایٹمی ماڈل نظامِ شمسی سے کیسے ملتا ہے؟ ایک مماثلت اور ایک فرق بیان کریں۔
+- Which Greek philosopher first proposed that matter consists of tiny indivisible particles called atoms?
+=u کس یونانی فلسفی نے یہ تصور پیش کیا کہ مادہ ایٹم کہلانے والے چھوٹے ناقابلِ تقسیم ذرات سے بنا ہے؟
+- What are two properties of a neutron?
+=u نیوٹرون کی دو خصوصیات کیا ہیں؟
+- How does a neutral atom form an ion? How do isotopes of an element differ?
+=u نیوٹرل ایٹم آئن کیسے بناتا ہے؟ کسی ایلیمنٹ کے آئسوٹوپس میں کیا فرق ہوتا ہے؟
+- Can atoms of different elements have the same mass number? Explain briefly.
+=u کیا مختلف ایلیمنٹس کے ایٹمز کا ماس نمبر ایک جیسا ہو سکتا ہے؟ مختصر وضاحت کریں۔
+- Compare the relative atomic masses of Mg and Cl. Use 24.3 for Mg and 35.5 for Cl.
+=u Mg اور Cl کے ریلیٹو اٹامک ماسز کا موازنہ کریں۔ Mg کے لیے 24.3 اور Cl کے لیے 35.5 استعمال کریں۔
+- Why do isotopes of the same element show almost the same chemical behaviour but may differ in physical properties?
+=u ایک ہی ایلیمنٹ کے آئسوٹوپس کا کیمیکل رویہ تقریباً ایک جیسا کیوں ہوتا ہے جبکہ فزیکل خواص مختلف ہو سکتے ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the arrangement of electrons in a sodium atom and explain how it forms a sodium ion.
+=u سوڈیم ایٹم میں الیکٹرانز کی ترتیب بیان کریں اور وضاحت کریں کہ یہ سوڈیم آئن کیسے بناتا ہے۔
+n- Distinguish between atomic number and mass number. Use an atom with 11 protons and 12 neutrons to illustrate the difference.
+=u اٹامک نمبر اور ماس نمبر میں فرق بیان کریں۔ 11 پروٹونز اور 12 نیوٹرونز والے ایٹم کی مدد سے یہ فرق واضح کریں۔

@@ -1,0 +1,53 @@
+@series combined
+@sort 11
+@title Test 11 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a non-contact force? | Friction | Electrostatic force | Tension | Normal force
+=u درج ذیل میں کون سی نان کانٹیکٹ فورس ہے؟
+=o فرکشن | الیکٹروسٹیٹک فورس | ٹینشن | نارمل فورس
+? A net force of 12 N produces an acceleration of 3 m/s². What is the mass of the body? | 2 kg | 4 kg | 9 kg | 36 kg
+=u 12 نیوٹن کی نیٹ فورس 3 میٹر فی سیکنڈ مربع کی ایکسلریشن پیدا کرتی ہے۔ جسم کا ماس کیا ہے؟
+? When a block slides across a rough surface, most of the mechanical energy lost is transferred as: | Heat | Sound | Light | Electrical energy
+=u جب ایک بلاک کھردری سطح پر پھسلتا ہے تو ضائع ہونے والی زیادہ تر مکینیکل انرجی کس صورت میں منتقل ہوتی ہے؟
+=o ہیٹ | ساؤنڈ | روشنی | الیکٹریکل انرجی
+? Which term describes parallel forces acting in opposite directions? | Like parallel forces | Unlike parallel forces | Perpendicular forces | Concurrent forces
+=u مخالف سمتوں میں عمل کرنے والی پیرالل فورسز کو کیا کہتے ہیں؟
+=o لائک پیرالل فورسز | ان لائک پیرالل فورسز | عمودی فورسز | ایک نقطے سے گزرنے والی فورسز
+? What is the sign of the torque that tends to turn an object clockwise? | Positive | Negative | Zero | Depends on the force magnitude
+=u کسی جسم کو کلاک وائز گھمانے والے ٹارک کی علامت کیا ہوتی ہے؟
+=o مثبت | منفی | صفر | فورس کی مقدار پر منحصر
+? Which quantity equals the product of force and its perpendicular moment arm? | Pressure | Power | Torque | Momentum
+=u کون سی مقدار فورس اور اس کے عمودی مومنٹ آرم کے حاصل ضرب کے برابر ہے؟
+=o پریشر | پاور | ٹارک | مومینٹم
+? Which condition is required for rotational equilibrium? | Zero resultant torque | Maximum resultant torque | Constant nonzero torque | Increasing resultant torque
+=u روٹیشنل ایکویلبریم کے لیے کون سی شرط ضروری ہے؟
+=o صفر ریزلٹنٹ ٹارک | زیادہ سے زیادہ ریزلٹنٹ ٹارک | مستقل غیر صفر ٹارک | بڑھتا ہوا ریزلٹنٹ ٹارک
+? At constant mass and radius, what happens to the centripetal force when the speed of an object doubles? | It halves | It stays the same | It doubles | It quadruples
+=u اگر ماس اور ریڈیس مستقل رہیں تو سپیڈ دوگنی کرنے پر سینٹری پیٹل فورس پر کیا اثر پڑتا ہے؟
+=o آدھی رہ جاتی ہے | یکساں رہتی ہے | دوگنی ہو جاتی ہے | چار گنا ہو جاتی ہے
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the difference between contact and non-contact forces?
+=u کانٹیکٹ اور نان کانٹیکٹ فورسز میں کیا فرق ہے؟
+- What happens to the velocity of an object when the net force acting on it is zero?
+=u جب کسی جسم پر لگنے والی نیٹ فورس صفر ہو تو اس کی ولاسٹی پر کیا اثر پڑتا ہے؟
+- How does a lubricant reduce friction between two surfaces?
+=u لبریکینٹ دو سطحوں کے درمیان فرکشن کیسے کم کرتا ہے؟
+- Name the rule for adding two forces that act at an angle to each other. Briefly describe it.
+=u ایک دوسرے سے زاویہ بنانے والی دو فورسز کو جمع کرنے کے اصول کا نام لکھیں اور مختصر وضاحت کریں۔
+- State the SI unit of the moment of a force.
+=u فورس کے مومنٹ کا SI یونٹ لکھیں۔
+- State the two conditions for a body at rest to be in static equilibrium.
+=u کسی ساکن جسم کے سٹیٹک ایکویلبریم میں ہونے کی دو شرائط لکھیں۔
+- What is centripetal force? In which direction does it act on an object moving in a circle?
+=u سینٹری پیٹل فورس کیا ہے؟ دائرے میں حرکت کرنے والے جسم پر یہ کس سمت میں عمل کرتی ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain the principle of moments. Use a balanced seesaw to illustrate it.
+=u مومنٹس کا اصول بیان کریں۔ متوازن سی سا کی مدد سے اس کی وضاحت کریں۔
+n- Define momentum and state Newton’s second law in terms of momentum. The momentum of a trolley increases from 1.2 kg·m/s to 2.8 kg·m/s in 0.4 s. Calculate the average net force on it along its direction of motion.
+=u مومینٹم کی تعریف کریں اور نیوٹن کا دوسرا قانون مومینٹم کی صورت میں لکھیں۔ ایک ٹرالی کا مومینٹم 0.4 سیکنڈ میں 1.2 kg·m/s سے بڑھ کر 2.8 kg·m/s ہو جاتا ہے۔ حرکت کی سمت میں اس پر لگنے والی اوسط نیٹ فورس معلوم کریں۔

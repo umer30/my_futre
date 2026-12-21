@@ -1,0 +1,53 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? During which phase of the cell cycle does the cell undergo most of its growth before DNA replication? | M phase | S phase | G1 phase | G2 phase
+=u DNA ریپلیکیشن سے پہلے سیل کی زیادہ تر نشوونما سیل سائیکل کے کس فیز میں ہوتی ہے؟
+=o M فیز | S فیز | G1 فیز | G2 فیز
+? In which listed cells do centrosomes organise the mitotic spindle? | Animal cells | Typical flowering-plant cells | Bacterial cells | Archaeal cells
+=u درج ذیل میں کن سیلز میں سینٹروسومز مائٹوٹک سپنڈل منظم کرتے ہیں؟
+=o جانوروں کے سیلز | عام پھول دار پودوں کے سیلز | بیکٹیریل سیلز | آرکیئل سیلز
+? Which of the following is not part of interphase? | G1 | S | G2 | Mitosis
+=u مندرجہ ذیل میں سے کون سا انٹرفیز کا حصہ نہیں ہے؟
+=o G1 | S | G2 | مائٹوسس
+? Which structure breaks down near the end of prophase in the textbook model of mitosis? | Centrosomes | Nuclear envelope | Spindle fibers | Cell membrane
+=u مائٹوسس کے ماڈل میں پروفیز کے آخر کے قریب کون سی ساخت ٹوٹتی ہے؟
+=o سینٹروسومز | نیوکلیئر انویلپ | سپنڈل فائبرز | سیل ممبرین
+? At which mitotic stage do chromosomes line up at the cell equator? | Prophase | Metaphase | Anaphase | Telophase
+=u مائٹوسس کے کس مرحلے میں کروموسومز سیل کے وسط میں قطار بناتے ہیں؟
+=o پروفیز | میٹافیز | اینافیز | ٹیلوفیز
+? After meiosis I and its cytokinesis, how many cells are formed from one parent cell? | 1 | 2 | 3 | 4
+=u میوسس I اور اس کے سائٹوکائنیسس کے بعد ایک پیرنٹ سیل سے کتنے سیلز بنتے ہیں؟
+? During which phase does DNA replication occur? | Prophase | S phase of inter phase | Telophase | Anaphase
+=u DNA ریپلیکیشن کس مرحلے کے دوران ہوتی ہے؟
+=o پروفیز | انٹرفیز کا S مرحلہ | ٹیلوفیز | اینافیز
+? In meiosis, homologous chromosomes form pairs during: | Prophase-I | Metaphase-II | Anaphase-I | Telophase-I
+=u میوسس میں، ہومولوگس کروموسومز اس دوران جوڑے بناتے ہیں:
+=o پروفیز-I | میٹافیز-II | اینافیز-I | ٹیلوفیز-I
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How does cytokinesis differ between an animal cell and a plant cell?
+=u جانور اور پودے کے سیلز میں سائٹوکائنیسس کیسے مختلف ہوتا ہے؟
+- How is mitosis related to the process of regeneration?
+=u مائٹوسس کا ری جنریشن کے عمل سے کیا تعلق ہے؟
+- What happens to homologous chromosomes during anaphase I of meiosis?
+=u میوسس کے اینافیز I میں ہومولوگس کروموسومز کے ساتھ کیا ہوتا ہے؟
+- Name the two processes that make up M phase.
+=u M فیز بنانے والے دو عمل کے نام لکھیں۔
+- What is the significance of mitosis in growth?
+=u گروتھ میں مائٹوسس کی کیا اہمیت ہے؟
+- What is the significance of crossing over?
+=u کراسنگ اوور کی کیا اہمیت ہے؟
+- What do spindle fibres do during mitosis?
+=u مائٹوسس کے دوران سپنڈل فائبرز کیا کام کرتے ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain what happens during G1 and G2 of interphase. State when DNA is replicated in relation to these phases.
+=u انٹرفیز کے G1 اور G2 فیزز میں ہونے والے عمل بیان کریں۔ ان فیزز کے لحاظ سے بتائیں کہ DNA ریپلیکیشن کب ہوتی ہے۔
+n- Describe the stages of mitosis with labelled diagrams.
+=u مائٹوسس کے مراحل لیبل شدہ ڈایاگرامز کی مدد سے بیان کریں۔

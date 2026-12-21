@@ -1,0 +1,90 @@
+@series full
+@sort 15
+@title Test 16 — Full Book
+@syllabus Full Book
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? One of the fundamental concepts of any system is: | Its size | Its purpose | Its age | Its price
+=u کسی بھی نظام کے بنیادی تصورات میں سے ایک یہ ہے:
+=o اس کا حجم | اس کا مقصد | اس کی عمر | اس کی قیمت
+? Which protocol is used for transferring web pages over the internet? | FTP | SMTP | HTTP | TCP
+=u انٹرنیٹ پر ویب پیج کی منتقلی کے لیے کون سا پروٹوکول استعمال کیا جاتا ہے؟
+? Which symbol represents input/output in a flowchart? | Rectangle | Parallelogram | Diamond | Oval
+=u فلو چارٹ میں کون سی علامت ان پٹ/آؤٹ پٹ کو ظاہر کرتی ہے؟
+=o ریکٹینگل | پیرالیلوگرام | ڈائمنڈ | اوول
+? Full-stack developers handle which parts of a login system? | Only UI | Only databases | UI and back-end | Networking
+=u فل اسٹیک ڈویلپرز لاگ ان سسٹم کے کن حصوں کو سنبھالتے ہیں؟
+=o صرف UI کو | صرف ڈیٹا بیس کو | UI اور بیک اینڈ کو | نیٹ ورکنگ کو
+? Which Sustainable Development Goal (SDG) focuses on affordable and clean energy? | SDG5 | SDG7 | SDG12 | SDG17
+=u کون سا پائیدار ترقی کا ہدف (SDG) سستی اور صاف توانائی پر توجہ مرکوز کرتا ہے؟
+? Which tool is used for simple data organization? | Google Sheets | Microsoft Word | Adobe Photoshop | PowerPoint
+=u سادہ ڈیٹا organization کے لیے کون سا ٹول استعمال ہوتا ہے؟
+=o گوگل شیٹس | مائیکروسافٹ ورڈ | ایڈوب فوٹوشاپ | پاور پوائنٹ
+? Which of the following tag is used to create a hyperlink in HTML? | <link> | <a> | <href> | <nav>
+=u HTML میں ہائپر لنک بنانے کے لیے مندرجہ ذیل میں سے کون سا ٹیگ استعمال ہوتا ہے؟
+? Which security practice protects IoT data from hackers? | Public Wi-Fi | Encryption | No updates | None of these
+=u کون سی سیکیورٹی پریکٹس IoT ڈیٹا کو ہیکرز سے محفوظ رکھتی ہے؟
+=o پبلک Wi-Fi | خفیہ کاری یا انکرپشن | کوئی اپڈیٹس نہیں | ان میں سے کوئی بھی نہیں
+? Which is an example of hardware? | Microsoft Word | Google Chrome | CPU | Operating system
+=u ہارڈویئر کی مثال کون سی ہے؟
+=o مائیکروسافٹ ورڈ | گوگل کروم | سی پی یو | آپریٹنگ سسٹم
+? What does Two-Factor Authentication (2FA) do? | It makes your password easier to guess | It adds an extra layer of security by requiring a second form of verification | It removes the need for a password | It reduces the need for software updates
+=u ٹو فیکٹر آتھینٹیکیشن (2FA) کیا کرتی ہے؟
+=o یہ آپ کا پاس ورڈ اندازہ لگانا آسان بنا دیتا ہے | یہ تصدیق کی دوسری شکل مانگ کر سیکیورٹی کی ایک اضافی تہہ شامل کرتا ہے | یہ پاس ورڈ کی ضرورت ختم کر دیتا ہے | یہ سافٹ ویئر اپڈیٹس کی ضرورت کم کر دیتا ہے
+== Subjective
+## Q.2 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What is a key advantage of the Von Neumann architecture?
+=u وان نیومین آرکیٹیکچر کا ایک اہم فائدہ کیا ہے؟
+- Define application software.
+=u ایپلیکیشن سافٹ ویئر کی تعریف کریں۔
+- Define computational thinking.
+=u کمپیوٹیشنل تھنکنگ کی تعریف کریں۔
+- What is an algorithm?
+=u الگورتھم (algorithm) کیا ہے؟
+- Why do we use flowcharts?
+=u ہم فلو چارٹس کیوں استعمال کرتے ہیں؟
+- What is the purpose of pseudo code?
+=u سیوڈو کوڈ کا مقصد کیا ہے؟
+## Q.3 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Enlist key components of data communications.
+=u ڈیٹا کمیونیکیشن کے اہم اجزاء کی فہرست بنائیں۔
+- What is the use of the <table> tag in HTML?
+=u HTML میں <table> ٹیگ کا کیا استعمال ہے؟
+- Explain the syntax for creating a hyperlink in HTML
+=u HTML میں ہائپر لنک بنانے کا سنٹیکس بیان کریں۔
+- Define Artificial Intelligence (AI)
+=u مصنوعی ذہانت (AI) کی تعریف کریں۔
+- What is the key characteristic of whitebox algorithms?
+=u وائٹ باکس الگورتھمز کی کلیدی خصوصیت کیا ہے؟
+- Who coined the term "Internet of Things"?
+=u "Internet of Things" کی اصطلاح کس نے تیار کی؟
+## Q.4 | Write short answers any Four | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Write two differences between qualitative and quantitative data?
+=u معیاری اور مقداری ڈیٹا کے درمیان دو فرق لکھیں۔
+- What is SQL?
+=u ایس کیو ایل (SQL) کیا ہے؟
+- What is the importance of using a computer safely and responsibly?
+=u کمپیوٹر کا محفوظ اور ذمہ دارانہ استعمال کیوں اہم ہے؟
+- How can you protect yourself from harmful links and downloads?
+=u آپ خود کو نقصان دہ لنکس اور ڈاؤن لوڈز سے کیسے محفوظ رکھ سکتے ہیں؟
+- What is two-factor authentication (2FA)?
+=u ٹو فیکٹر آتھینٹیکیشن (2FA) کیا ہے؟
+- What is the meaning of the word entrepreneur?
+=u لفظ entrepreneur کا کیا مطلب ہے؟
+## Note | Attempt any Two Questions | 16
+=u کوئی سے دو سوالات حل کریں۔
+## Q.5 |  |
+. Explain the Von Neumann Architecture of a computer
+=u کمپیوٹر کے وان نیومین آرکیٹیکچر پر تفصیلی نوٹ لکھیں۔
+## Q.6 |  |
+. What is network topology? Explain any two with diagrams
+=u نیٹ ورک ٹاپولوجی کیا ہے؟ خاکوں کی مدد سے کوئی سی دو اقسام کی وضاحت کریں۔
+## Q.7 |  |
+. Explain the difference between qualitative and quantitative data.
+=u معیاری اور مقداری ڈیٹا کے درمیان فرق واضح کریں۔

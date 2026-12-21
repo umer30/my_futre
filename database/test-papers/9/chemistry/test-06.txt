@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which atmospheric gases react in the presence of lightning to form nitric oxide? | N₂ and H₂O | O₂ and H₂O | CO₂ and O₂ | N₂ and O₂
+=u آسمانی بجلی چمکنے پر فضا کی کون سی گیسیں ری ایکشن کر کے نائٹرک آکسائیڈ بناتی ہیں؟
+=o N₂ اور H₂O | O₂ اور H₂O | CO₂ اور O₂ | N₂ اور O₂
+? In a reversible reaction at dynamic equilibrium, what is true of the forward and reverse rates? | Both are equal and nonzero | Both are zero | The forward rate is higher | The reverse rate is higher
+=u ڈائنامک ایکویلبریم میں ریورسیبل ری ایکشن کے فارورڈ اور ریورس ریٹس کے بارے میں کیا درست ہے؟
+=o دونوں برابر اور غیر صفر ہیں | دونوں صفر ہیں | فارورڈ ریٹ زیادہ ہے | ریورس ریٹ زیادہ ہے
+? The colour of hydrated copper sulphate solid is: | Blue | Black | Pink | White
+=u ہائیڈریٹڈ کاپر سلفیٹ ٹھوس کا رنگ ہوتا ہے:
+=o نیلا | سیاہ | گلابی | سفید
+? What is a reaction that can proceed in both directions called? | Irreversible reaction | Reversible reaction | Combustion reaction | Precipitation reaction
+=u دونوں سمتوں میں جاری رہ سکنے والے ری ایکشن کو کیا کہتے ہیں؟
+=o اِرریورسیبل ری ایکشن | ریورسیبل ری ایکشن | کمبشچن ری ایکشن | پریسیپیٹیشن ری ایکشن
+? What is the colour of cobalt(II) chloride hexahydrate? | Blue | Pink | Black | White
+=u کوبالٹ (II) کلورائیڈ ہیکسا ہائیڈریٹ کا رنگ کیا ہے؟
+=o نیلا | گلابی | سیاہ | سفید
+? Colour of N₂O₄ is: | Black | Blue | Brown | Colourless
+=u N₂O₄ کا رنگ ہے:
+=o سیاہ | نیلا | بھورا | بے رنگ
+? In a sealed container at liquid–vapour equilibrium, which two processes occur at equal rates? | Evaporation and condensation | Melting and freezing | Sublimation and deposition | Melting and evaporation
+=u بند برتن میں لیکویڈ اور ویپر کے ایکویلبریم پر کون سے دو عمل برابر ریٹ سے ہوتے ہیں؟
+=o ایواپوریشن اور کنڈینسیشن | میلٹنگ اور فریزنگ | سبلیمیشن اور ڈیپوزیشن | میلٹنگ اور ایواپوریشن
+? What does the symbol ⇌ indicate in a chemical equation? | A reaction can proceed in both directions | A reaction proceeds only forward | A reaction proceeds only in reverse | A reaction has not yet started
+=u کیمیکل مساوات میں علامت ⇌ کیا ظاہر کرتی ہے؟
+=o ری ایکشن دونوں سمتوں میں ہو سکتا ہے | ری ایکشن صرف فارورڈ سمت میں ہوتا ہے | ری ایکشن صرف ریورس سمت میں ہوتا ہے | ری ایکشن ابھی شروع نہیں ہوا
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why are combustion reactions generally irreversible?
+=u کمبشچن ری ایکشنز عام طور پر اِرریورسیبل کیوں ہوتے ہیں؟
+- What is the difference between static equilibrium and dynamic equilibrium?
+=u سٹیٹک ایکویلبریم اور ڈائنامک ایکویلبریم میں کیا فرق ہے؟
+- What is meant by reversible reaction?
+=u ریورسیبل ری ایکشن سے کیا مراد ہے؟
+- Why can reactants and products both be present when a reversible reaction reaches equilibrium?
+=u ریورسیبل ری ایکشن کے ایکویلبریم تک پہنچنے پر ری ایکٹنٹس اور پروڈکٹس دونوں کیوں موجود ہو سکتے ہیں؟
+- Define chemical equilibrium state.
+=u کیمیکل ایکویلبریم کی حالت (سٹیٹ) کی تعریف کریں۔
+- Explain why a liquid and its vapour can coexist in dynamic equilibrium in a sealed container.
+=u وضاحت کریں کہ بند برتن میں لیکویڈ اور اس کا ویپر ڈائنامک ایکویلبریم میں ایک ساتھ کیوں موجود رہ سکتے ہیں۔
+- Why must a reaction that involves gases be contained to establish dynamic equilibrium?
+=u گیسوں والے ری ایکشن میں ڈائنامک ایکویلبریم قائم کرنے کے لیے سسٹم کا بند ہونا کیوں ضروری ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Differentiate between reversible and irreversible reactions.
+=u ریورسیبل اور اِرریورسیبل ری ایکشنز کے درمیان فرق بیان کریں۔
+n- Explain how a reversible reaction reaches dynamic equilibrium in a closed system. Describe what happens to the rates of the forward and reverse reactions.
+=u وضاحت کریں کہ بند سسٹم میں ریورسیبل ری ایکشن ڈائنامک ایکویلبریم تک کیسے پہنچتا ہے۔ فارورڈ اور ریورس ری ایکشنز کی رفتار میں ہونے والی تبدیلی بیان کریں۔

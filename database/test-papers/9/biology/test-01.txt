@@ -1,0 +1,54 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The study of interactions between organisms and their environment is known as: | Physiology | Ecology | Anatomy | Biotechnology
+=u جانداروں اور ان کے ماحول کے باہمی تعلقات کا مطالعہ کہلاتا ہے:
+=o فزیالوجی | ایکالوجی | اناٹومی | بائیوٹیکنالوجی
+? The study of the internal structure of organisms is called: | Ecology | Anatomy | Taxonomy | Physiology
+=u جانداروں کی اندرونی ساخت کا مطالعہ کہلاتا ہے:
+=o ایکالوجی | اناٹومی | ٹیکسانومی | فزیالوجی
+? Which branch of biology studies plants? | Zoology | Botany | Anatomy | Ecology
+=u بائیولوجی کی کون سی شاخ پودوں کا مطالعہ کرتی ہے؟
+=o زوالوجی | باٹنی | اناٹومی | ایکالوجی
+? Which branch of biology studies fossils? | Palaeontology | Physiology | Embryology | Taxonomy
+=u بائیولوجی کی کون سی شاخ فوسلز کا مطالعہ کرتی ہے؟
+=o پیلیاونٹولوجی | فزیالوجی | ایمبریالوجی | ٹیکسانومی
+? Which step of the biological method tests a hypothesis? | Observation | Experimentation | Reporting | Identifying a problem
+=u بائیولوجیکل میتھڈ کا کون سا مرحلہ ہائپوتھیسس کی جانچ کرتا ہے؟
+=o مشاہدہ | تجربہ | رپورٹنگ | مسئلے کی نشاندہی
+? What do scientists do in the reporting step of the scientific method? | State the original problem | Share their findings | Form the first hypothesis | Set up the first experiment
+=u سائنٹیفک میتھڈ کے رپورٹنگ مرحلے میں سائنس دان کیا کرتے ہیں؟
+=o اصل مسئلہ بیان کرتے ہیں | اپنے نتائج شیئر کرتے ہیں | ابتدائی ہائپوتھیسس بناتے ہیں | ابتدائی تجربہ ترتیب دیتے ہیں
+? Which statement correctly distinguishes a scientific law from a scientific theory? | Both are untested guesses | A law explains why; a theory only describes | A law describes patterns. A theory explains them. | A theory always becomes a law
+=u کون سا بیان سائنسی قانون اور سائنسی تھیوری کے درمیان درست فرق بتاتا ہے؟
+=o دونوں غیر آزمودہ اندازے ہیں | قانون وجہ بتاتا ہے اور تھیوری صرف بیان کرتی ہے | قانون پیٹرن بیان کرتا ہے۔ تھیوری ان کی وضاحت کرتی ہے۔ | تھیوری ہمیشہ قانون بن جاتی ہے
+? A testable explanation of a biological problem is called a: | Result | Observation | Hypothesis | Experiment
+=u کسی بائیولوجیکل مسئلے کی قابلِ آزمائش وضاحت کیا کہلاتی ہے؟
+=o نتیجہ | مشاہدہ | ہائپوتھیسس | تجربہ
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Differentiate between an observation and a hypothesis.
+=u مشاہدے اور ہائپوتھیسس میں فرق بیان کریں۔
+- Define biology.
+=u بائیولوجی کی تعریف کریں۔
+- What does physiology study? Give one example of a body function studied in physiology.
+=u فزیالوجی میں کس چیز کا مطالعہ کیا جاتا ہے؟ جسم کے کسی ایک فعل کی مثال دیں جس کا مطالعہ فزیالوجی میں ہوتا ہے۔
+- What is a deduction in the biological method?
+=u بائیولوجیکل میتھڈ میں ڈیڈکشن سے کیا مراد ہے؟
+- Why is an experiment performed after making a deduction?
+=u ڈیڈکشن اخذ کرنے کے بعد تجربہ کیوں کیا جاتا ہے؟
+- Differentiate between qualitative and quantitative observations.
+=u کوالیٹیٹو اور کوانٹیٹیٹو مشاہدات میں فرق بیان کریں۔
+- Differentiate between botany and zoology.
+=u باٹنی اور زوالوجی میں فرق بیان کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain the roles of the experimental group and the control group. Use a simple investigation of plant growth to show why the control group is needed.
+=u ایکسپیریمینٹل گروپ اور کنٹرول گروپ کے کرداروں کی وضاحت کریں۔ پودوں کی نشوونما کے ایک سادہ تجربے سے دکھائیں کہ کنٹرول گروپ کیوں ضروری ہے۔
+n- Draw a flow chart of the main steps of the biological method from identifying a problem to reporting results.
+=u مسئلے کی نشاندہی سے نتائج کی رپورٹنگ تک بائیولوجیکل میتھڈ کے اہم مراحل کا فلوچارٹ بنائیں۔

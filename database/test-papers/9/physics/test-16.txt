@@ -1,0 +1,115 @@
+@series full
+@sort 16
+@title Test 16 — Full Book
+@syllabus Full Book
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? For fixed magnitudes of force and displacement, at which angle between them is the work done by the force greatest? | 0° | 30° | 60° | 90°
+=u فورس اور ڈسپلیسمنٹ کی مقداریں مقرر ہوں تو ان کے درمیان کس زاویے پر فورس سب سے زیادہ ورک کرتی ہے؟
+? Ten Vernier divisions span nine 1 mm main-scale divisions. Find the least count. | 0.01 mm | 0.001 mm | 0.1 mm | 1 mm
+=u ورنیئر کے دس حصوں کی لمبائی مین سکیل کے 1 ملی میٹر والے نو حصوں کے برابر ہے۔ لیسٹ کاؤنٹ معلوم کریں۔
+? Which of the following is a vector quantity? | Displacement | Mass | Time | Length
+=u درج ذیل میں کون سی مقدار ویکٹر ہے؟
+=o ڈسپلیسمنٹ | ماس | وقت | لمبائی
+? Which quantity equals constant velocity multiplied by the elapsed time? | Mass | Force | Acceleration | Displacement
+=u مستقل ولاسٹی کو گزرے ہوئے وقت سے ضرب دینے پر کون سی مقدار حاصل ہوتی ہے؟
+=o ماس | فورس | ایکسلریشن | ڈسپلیسمنٹ
+? The area under a speed–time graph gives: | Acceleration | Distance travelled | Speed | Time
+=u سپیڈ اور وقت کے گراف کے نیچے کا ایریا کیا ظاہر کرتا ہے؟
+=o ایکسلریشن | طے شدہ فاصلہ | سپیڈ | وقت
+? What is needed to change the velocity of a body? | An internal force only | Zero net force | A nonzero net force | Constant speed
+=u کسی جسم کی ولاسٹی میں تبدیلی لانے کے لیے کیا ضروری ہے؟
+=o صرف اندرونی فورس | صفر نیٹ فورس | غیر صفر نیٹ فورس | مستقل سپیڈ
+? Which force opposes the sliding of one dry surface over another? | Gravity | Friction | Magnetism | Electric force
+=u جب ایک خشک سطح دوسری سطح پر پھسلتی ہے تو کون سی فورس اس پھسلن کی مخالفت کرتی ہے؟
+=o گریویٹی | فرکشن | میگنیٹزم | الیکٹرک فورس
+? A force of 10 N acts perpendicular to a spanner at a point 0.20 m from the pivot. What is the magnitude of its moment about the pivot? | 0.5 N m | 2 N m | 10 N m | 50 N m
+=u 10 نیوٹن کی فورس پِوٹ سے 0.20 میٹر دور سپینر پر عمودی طور پر لگتی ہے۔ پِوٹ کے لحاظ سے فورس کے مومنٹ کی مقدار کیا ہے؟
+? What form of energy is stored in a bow held in its drawn position? | Elastic potential energy | Sound energy | Thermal energy | Kinetic energy
+=u تنی ہوئی کمان میں انرجی کس صورت میں ذخیرہ ہوتی ہے؟
+=o ایلاسٹک پوٹینشل انرجی | ساؤنڈ انرجی | تھرمل انرجی | کائنیٹک انرجی
+? Rate of doing work is called: | Energy | Torque | Power | Momentum
+=u ورک کرنے کی شرح کو کہا جاتا ہے:
+=o انرجی | ٹارک | پاور | مومینٹم
+? Which law explains how a hydraulic press works? | Hooke’s law | Pascal’s law | Ohm’s law | Newton’s first law
+=u ہائیڈرولک پریس کے کام کرنے کی وضاحت کون سا قانون کرتا ہے؟
+=o ہک کا قانون | پاسکل کا قانون | اوہم کا قانون | نیوٹن کا پہلا قانون
+? At which pole of a bar magnet do the exterior magnetic field lines emerge? | North pole | South pole | Both poles | Neither pole
+=u بار میگنیٹ کی بیرونی میگنیٹک فیلڈ لائنز کس پول سے نکلتی ہیں؟
+=o نارتھ پول | ساؤتھ پول | دونوں پولز | کسی پول سے نہیں
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Write the names and symbols of the seven SI base units.
+=u سات SI بنیادی یونٹس کے نام اور علامات لکھیں۔
+- What does it mean for an object to have 1 J of gravitational potential energy relative to a chosen level?
+=u کسی منتخب سطح کے لحاظ سے جسم کی گریویٹیشنل پوٹینشل انرجی 1 جول ہونے کا کیا مطلب ہے؟
+- Differentiate between base quantities and derived quantities.
+=u بنیادی اور ماخوذ مقداروں کے درمیان فرق بیان کریں۔
+- What is the difference between the prefixes milli and micro? Give the power of ten for each.
+=u ملی اور مائیکرو پریفکسز میں کیا فرق ہے؟ ہر ایک کو دس کی پاور میں لکھیں۔
+- Is distance a scalar or a vector? Give a reason.
+=u فاصلہ سکیلر ہے یا ویکٹر؟ وجہ بیان کریں۔
+- What is the unit of the area under a speed–time graph when speed is in m/s and time is in s?
+=u اگر سپیڈ m/s میں اور وقت s میں ہو تو سپیڈ اور وقت کے گراف کے نیچے کے رقبے کا یونٹ کیا ہوگا؟
+- What is meant by the weight of an object? Write the equation for weight.
+=u کسی جسم کے وزن سے کیا مراد ہے؟ وزن کی مساوات لکھیں۔
+- Write the SI unit of force and express it in base units.
+=u فورس کا SI یونٹ لکھیں اور اسے بنیادی یونٹس میں ظاہر کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is momentum?
+=u مومینٹم کیا ہے؟
+- What is meant by the turning effect of a force? Give one example.
+=u فورس کے ٹرننگ ایفیکٹ سے کیا مراد ہے؟ ایک مثال دیں۔
+- Define the moment arm of a force.
+=u فورس کے مومنٹ آرم کی تعریف کریں۔
+- What provides the centripetal force on the Moon as it orbits Earth? In which direction does this force act?
+=u زمین کے گرد گردش کرتے چاند پر سینٹری پیٹل فورس کون فراہم کرتا ہے؟ یہ فورس کس سمت میں لگتی ہے؟
+- Name the two main forms of mechanical energy.
+=u مکینیکل انرجی کی دو اہم صورتوں کے نام لکھیں۔
+- A motor delivers a constant output power of 60 W for 5 s. Calculate the work it does.
+=u ایک موٹر 5 سیکنڈ تک 60 واٹ کی مستقل آؤٹ پٹ پاور دیتی ہے۔ اس کا کیا گیا ورک معلوم کریں۔
+- A solid has a mass of 270 g and a volume of 100 cm³. Calculate its density in g/cm³.
+=u ایک ٹھوس جسم کا ماس 270 گرام اور حجم 100 مکعب سینٹی میٹر ہے۔ اس کی ڈینسٹی g/cm³ میں معلوم کریں۔
+- Why does standing on the tip of one foot exert more pressure on the floor than standing flat on both feet?
+=u دونوں پاؤں پر سیدھا کھڑے ہونے کے مقابلے میں ایک پاؤں کے پنجے پر کھڑے ہونے سے فرش پر زیادہ پریشر کیوں پڑتا ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Name the law on which hydraulic brakes operate and state it.
+=u وہ قانون لکھیں جس پر ہائیڈرولک بریک کام کرتے ہیں اور اسے بیان کریں۔
+- What determines the direction of heat flow between two bodies in thermal contact?
+=u تھرمل رابطے میں موجود دو اجسام کے درمیان حرارت کی منتقلی کی سمت کس چیز سے متعین ہوتی ہے؟
+- Convert 0 °C to degrees Fahrenheit.
+=u 0 ڈگری سیلسیس کو ڈگری فارن ہائیٹ میں تبدیل کریں۔
+- Which end of a compass needle points approximately toward geographic north?
+=u کمپاس کی سوئی کا کون سا سرا تقریباً جغرافیائی شمال کی طرف اشارہ کرتا ہے؟
+- How can you tell where a magnetic field is stronger from a field-line diagram?
+=u میگنیٹک فیلڈ لائنز کے ڈایاگرام سے آپ کیسے معلوم کریں گے کہ فیلڈ کہاں زیادہ مضبوط ہے؟
+- What is the function of a circuit breaker?
+=u سرکٹ بریکر کا کیا کام ہے؟
+- Differentiate between nuclear physics and astronomy.
+=u نیوکلیئر فزکس اور فلکیات کے درمیان فرق بیان کریں۔
+- What is a hypothesis? Give one example.
+=u ہائپوتھیسس کیا ہے؟ ایک مثال دیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Explain rest and motion with respect to a reference point. Use one example to show how the same object can be at rest relative to one reference point and moving relative to another.
+=u کسی ریفرنس پوائنٹ کی نسبت ریسٹ اور موشن کی وضاحت کریں۔ ایک مثال سے دکھائیں کہ ایک ہی جسم ایک ریفرنس پوائنٹ کی نسبت ساکن اور دوسرے کی نسبت حرکت میں کیسے ہو سکتا ہے۔
+a- A 3 kg trolley moving at 5 m/s to the right collides with a 2 kg trolley moving at 5 m/s to the left. The trolleys stick together. Calculate their common velocity. Assume the net external horizontal force is negligible.
+=u دائیں طرف 5 میٹر فی سیکنڈ سے چلتی 3 کلوگرام کی ٹرالی بائیں طرف 5 میٹر فی سیکنڈ سے چلتی 2 کلوگرام کی ٹرالی سے ٹکراتی ہے۔ دونوں جڑ جاتی ہیں۔ ان کی مشترکہ ولاسٹی معلوم کریں۔ افقی نیٹ بیرونی فورس کو قابلِ نظر انداز سمجھیں۔
+## Q.6 |  |
+a- Define kinetic and gravitational potential energy. Derive the expression for the gain in gravitational potential energy when a body is lifted near Earth’s surface.
+=u کائنیٹک انرجی اور گریویٹیشنل پوٹینشل انرجی کی تعریف کریں۔ زمین کی سطح کے قریب جسم اٹھانے پر اس کی گریویٹیشنل پوٹینشل انرجی میں اضافے کی مساوات اخذ کریں۔
+a- A gas in a cylinder exerts a pressure of 200 kPa on a piston of area 0.10 m². Calculate the force that the gas exerts on the piston.
+=u ایک سلنڈر میں بند گیس 0.10 مربع میٹر ایریا کے پسٹن پر 200 kPa پریشر ڈالتی ہے۔ گیس کی طرف سے پسٹن پر لگنے والی فورس معلوم کریں۔
+## Q.7 |  |
+a- Explain how to use a plotting compass to trace a magnetic field line around a bar magnet. Draw a labelled diagram showing the field direction outside the magnet.
+=u پلاٹنگ کمپاس سے بار میگنیٹ کے گرد ایک میگنیٹک فیلڈ لائن بنانے کا طریقہ واضح کریں۔ لیبل شدہ ڈایاگرام میں میگنیٹ کے باہر فیلڈ کی سمت دکھائیں۔
+a- A moving object of mass 15 g has a velocity of 150 m/s to the right. Calculate its momentum in SI units and state its direction.
+=u 15 گرام ماس کا ایک جسم 150 میٹر فی سیکنڈ کی ولاسٹی سے دائیں طرف حرکت کرتا ہے۔ اس کا مومینٹم SI یونٹس میں معلوم کریں اور سمت لکھیں۔

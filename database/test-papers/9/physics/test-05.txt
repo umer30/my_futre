@@ -1,0 +1,49 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? A hoist delivers 600 W of useful power while lifting a 30 kg load vertically at constant speed. How far does the load rise in 5 s? Take g = 10 m/s². | 2 m | 5 m | 10 m | 20 m
+=u ایک ہائسٹ 30 کلوگرام کے لوڈ کو مستقل سپیڈ سے عمودی طور پر اٹھاتے ہوئے 600 واٹ مفید پاور دیتا ہے۔ 5 سیکنڈ میں لوڈ کتنی بلندی تک اٹھتا ہے؟ g = 10 میٹر فی سیکنڈ مربع لیں۔
+? What is relationship between work and energy? | Work is energy transferred | Work is energy stored | Both A and B | None of these
+=u ورک اور انرجی کے درمیان کیا تعلق ہے؟
+=o ورک انرجی کو منتقل کرنا ہے | ورک ذخیرہ شدہ انرجی ہے | اے اور بی دونوں | ان میں سے کوئی بھی نہیں
+? Formula of kinetic energy is: | K.E=mg | K.E=1/2mv² | K.E=w/t | K.E=mgh
+=u کائنیٹک انرجی کا فارمولا ہے:
+? What is the total energy of an isolated system? | Constant | Increasing | Decreasing | None of these
+=u آئسولیٹڈ سسٹم کی ٹوٹل انرجی کیا ہوتی ہے؟
+=o کانسٹنٹ | بڑھتی ہے | کم ہوتی ہے | ان میں سے کوئی بھی نہیں
+? Which expression gives the gravitational potential energy gained by a body of mass m when it rises through a height h? | mg | mgh | ½mv² | mg/h
+=u ماس m کے جسم کو h بلندی تک اٹھانے سے حاصل ہونے والی گریوٹیشنل پوٹینشل انرجی کس ایکسپریشن سے معلوم ہوتی ہے؟
+? What is the SI unit of power? | Joule | Watt | Newton | Pascal
+=u پاور کا SI یونٹ کیا ہے؟
+=o جول | واٹ | نیوٹن | پاسکل
+? A machine does 240 J of work in 8 s. What is its power? | 20 W | 30 W | 240 W | 1920 W
+=u ایک مشین 8 سیکنڈ میں 240 جول ورک کرتی ہے۔ اس کی پاور کتنی ہے؟
+? A bulb uses 100 J of electrical energy in 10 s. What is its average power? | 1 W | 10 W | 100 W | 1000 W
+=u ایک بلب 10 سیکنڈ میں 100 جول الیکٹریکل انرجی استعمال کرتا ہے۔ اس کی اوسط پاور کیا ہے؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- A ball falls from rest. Describe the changes in its gravitational potential energy and kinetic energy as it falls, ignoring air resistance.
+=u ایک گیند ساکن حالت سے گرتی ہے۔ ہوا کی مزاحمت کو نظر انداز کرتے ہوئے بتائیں کہ گرنے کے دوران اس کی گریوٹیشنل پوٹینشل انرجی اور کائنیٹک انرجی کیسے بدلتی ہیں۔
+- What work is done by a force that is perpendicular to the displacement? Give a reason.
+=u ڈسپلیسمنٹ پر عمودی فورس کتنا ورک کرتی ہے؟ وجہ بیان کریں۔
+- Define energy with an example.
+=u مثال کے ساتھ انرجی کی تعریف کریں۔
+- State the law of conservation of energy.
+=u بقائے انرجی کا قانون بیان کریں۔
+- A body of mass 2 kg is lifted 3 m. Calculate the increase in its gravitational potential energy. Take g = 10 m/s².
+=u ایک جسم کو 3 میٹر عمودی طور پر اوپر اٹھایا جاتا ہے۔ جسم کا ماس 2 کلوگرام ہے۔ اس کی گریوٹیشنل پوٹینشل انرجی میں اضافہ معلوم کریں۔ g = 10 میٹر فی سیکنڈ مربع لیں۔
+- Distinguish between work and power. State their SI units.
+=u ورک اور پاور میں فرق بیان کریں۔ ان کے SI یونٹس لکھیں۔
+- Why is an actual machine usually less than 100% efficient?
+=u حقیقی مشین کی ایفیشینسی عموماً 100% سے کم کیوں ہوتی ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Derive the expression Eₚ = mgh for the increase in gravitational potential energy when a body is lifted through height h near Earth’s surface.
+=u زمین کی سطح کے قریب جسم کو h بلندی تک اٹھانے سے گریوٹیشنل پوٹینشل انرجی میں اضافے کا ایکسپریشن Eₚ = mgh اخذ کریں۔
+n- A block weighing 120 N is pulled 20 m up a slope by a 100 N force parallel to the slope. The block rises vertically by 10 m. Calculate the efficiency of the system.
+=u 120 نیوٹن وزن کے بلاک کو ڈھلوان کے متوازی 100 نیوٹن کی فورس سے 20 میٹر اوپر کھینچا جاتا ہے۔ بلاک عمودی طور پر 10 میٹر بلند ہوتا ہے۔ سسٹم کی ایفیشینسی معلوم کریں۔

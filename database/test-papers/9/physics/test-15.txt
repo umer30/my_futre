@@ -1,0 +1,115 @@
+@series half
+@sort 15
+@title Test 15 — 2nd Half (Chapters 5–9)
+@syllabus 2nd Half (Chapters 5–9)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? What is the SI unit of power? | Joule | Newton | Watt | Second
+=u پاور کا SI یونٹ کیا ہے؟
+=o جول | نیوٹن | واٹ | سیکنڈ
+? At what temperature do the Celsius and Fahrenheit scales show the same numerical reading? | -40 | +40 | +45 | -45
+=u کس ٹمپریچر پر سیلسیس اور فارن ہائیٹ سکیلز ایک ہی عددی ریڈنگ دیتے ہیں؟
+? What is the nature of work done by a force? | A scalar quantity | A vector quantity | A base quantity | A dimensionless quantity
+=u فورس کے کیے گئے ورک کی نوعیت کیا ہے؟
+=o سکیلر مقدار | ویکٹر مقدار | بنیادی مقدار | بغیر ڈائمینشن کی مقدار
+? A device uses 200 J of energy in 20 s. What is its average input power? | 5 W | 10 W | 20 W | 50 W
+=u ایک ڈیوائس 20 سیکنڈ میں 200 جول انرجی استعمال کرتی ہے۔ اس کی اوسط ان پٹ پاور کیا ہے؟
+? A liquid in an open container is at rest. What is the pressure at its exposed surface? | Atmospheric pressure | Twice atmospheric pressure | Half atmospheric pressure | Zero absolute pressure
+=u کھلے برتن میں لیکویڈ ساکن ہے۔ اس کی کھلی سطح پر پریشر کیا ہے؟
+=o ایٹموسفیرک پریشر | دو گنا ایٹموسفیرک پریشر | نصف ایٹموسفیرک پریشر | صفر ایبسولیوٹ پریشر
+? What temperature on the Kelvin scale is approximately equal to 27 °C? | 246 K | 273 K | 300 K | 327 K
+=u تقریباً 27 ڈگری سیلسیس کے برابر کیلون سکیل پر ٹمپریچر کیا ہے؟
+? What happens when like poles of two magnets are brought close together? | They attract | They repel | They lose magnetism | They exert no force
+=u دو میگنیٹس کے یکساں پولز کو قریب لانے سے کیا ہوتا ہے؟
+=o ایک دوسرے کو کھینچتے ہیں | ایک دوسرے کو دھکیلتے ہیں | میگنیٹزم کھو دیتے ہیں | کوئی فورس نہیں لگتی
+? What produces the magnetic field in an electromagnet? | Current in the coil | Pressure on the core | Heating the core | Turning the coil by hand
+=u الیکٹرومیگنیٹ میں میگنیٹک فیلڈ کس سے پیدا ہوتی ہے؟
+=o کوائل میں کرنٹ | کور پر پریشر | کور کو گرم کرنا | کوائل کو ہاتھ سے گھمانا
+? Which branch applies physics principles to diagnosis and treatment? | Medical physics | Geophysics | Astrophysics | Acoustics
+=u تشخیص اور علاج میں فزکس کے اصول استعمال کرنے والی شاخ کون سی ہے؟
+=o میڈیکل فزکس | جیو فزکس | ایسٹروفزکس | اکوسٹکس
+? Which branch of physics explains the behaviour of particles at the atomic and subatomic scales? | Quantum mechanics | Classical mechanics | Acoustics | Thermodynamics
+=u ایٹمی اور ذیلی ایٹمی پیمانے پر پارٹیکلز کے رویے کی وضاحت فزکس کی کون سی شاخ کرتی ہے؟
+=o کوانٹم مکینکس | کلاسیکل مکینکس | اکوسٹکس | تھرموڈائنامکس
+? What should a scientist do if repeated experiments contradict a hypothesis? | Revise or reject it | Declare it a law | Discard the experimental data | Accept it without change
+=u اگر بار بار تجربات کے نتائج ہائپوتھیسس کے خلاف ہوں تو سائنس دان کو کیا کرنا چاہیے؟
+=o اس پر نظرِ ثانی کریں یا اسے رد کریں | اسے قانون قرار دیں | تجرباتی ڈیٹا ضائع کریں | اسے جوں کا توں قبول کریں
+? In the scientific method, a testable explanation is called a: | Measurement | Hypothesis | Variable | Observation
+=u سائنٹیفک میتھڈ میں قابلِ آزمائش وضاحت کہلاتی ہے:
+=o پیمائش | ہائپوتھیسس | ویری ایبل | مشاہدہ
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Can the kinetic energy of a body ever be negative? Explain briefly.
+=u کیا کسی جسم کی کائنیٹک انرجی منفی ہو سکتی ہے؟ مختصر وضاحت کریں۔
+- What are magnetic lines of force?
+=u میگنیٹک لائنز آف فورس کیا ہوتی ہیں؟
+- Define work. Write its SI unit.
+=u ورک کی تعریف کریں۔ اس کا SI یونٹ لکھیں۔
+- Can the total energy of an isolated system be changed?
+=u کیا آئسولیٹڈ سسٹم کی ٹوٹل انرجی کو تبدیل کیا جا سکتا ہے؟
+- State the conditions under which the work done by a force is zero.
+=u وہ حالات بیان کریں جن میں فورس کا کیا گیا ورک صفر ہوتا ہے۔
+- A motor does 600 J of work in 10 s. Calculate its average output power.
+=u ایک موٹر 10 سیکنڈ میں 600 جول ورک کرتی ہے۔ اس کی اوسط آؤٹ پٹ پاور معلوم کریں۔
+- What is meant by deformation of a solid?
+=u ٹھوس جسم کی ڈیفارمیشن سے کیا مراد ہے؟
+- State the SI unit of pressure and express it in terms of newtons and metres.
+=u پریشر کا SI یونٹ لکھیں اور اسے نیوٹن اور میٹر کی مدد سے ظاہر کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- In the same liquid, the pressure due to the liquid at a depth of 2 m is 20 kPa. What is the pressure due to the liquid at a depth of 6 m? Explain briefly.
+=u ایک ہی لیکویڈ میں 2 میٹر کی گہرائی پر صرف لیکویڈ کی وجہ سے پریشر 20 kPa ہے۔ 6 میٹر کی گہرائی پر صرف لیکویڈ کی وجہ سے پریشر کتنا ہوگا؟ مختصر وضاحت کریں۔
+- Define the elastic limit.
+=u ایلاسٹک لمٹ کی تعریف کریں۔
+- Differentiate between heat and temperature.
+=u حرارت اور ٹمپریچر میں فرق بیان کریں۔
+- What is the steam point used to define a temperature scale?
+=u ٹمپریچر سکیل متعین کرنے کے لیے استعمال ہونے والے سٹیم پوائنٹ سے کیا مراد ہے؟
+- At what temperatures do ice melt and pure water boil on the Kelvin scale at standard atmospheric pressure?
+=u معیاری فضائی پریشر پر کیلون سکیل میں برف کس ٹمپریچر پر پگھلتی ہے اور خالص پانی کس ٹمپریچر پر اُبلتا ہے؟
+- Near the north pole of a bar magnet, does the north end of a compass needle point toward the pole or away from it? Give a reason.
+=u بار میگنیٹ کے نارتھ پول کے قریب کمپاس کی سوئی کا نارتھ سرا پول کی طرف اشارہ کرتا ہے یا اس سے دور؟ وجہ بیان کریں۔
+- How does the spacing of magnetic field lines near the poles of a bar magnet indicate field strength?
+=u بار میگنیٹ کے پولز کے قریب میگنیٹک فیلڈ لائنز کا درمیانی فاصلہ فیلڈ کی مضبوطی کیسے ظاہر کرتا ہے؟
+- What does acoustics study? Give one example of a phenomenon studied in acoustics.
+=u اکوسٹکس میں کس چیز کا مطالعہ کیا جاتا ہے؟ اس میں پڑھا جانے والا کوئی ایک مظہر بطور مثال لکھیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is a diamagnetic material? Give one example.
+=u ڈائی میگنیٹک میٹیریل کیا ہوتا ہے؟ ایک مثال دیں۔
+- What happens when a bar magnet is strongly heated?
+=u بار میگنیٹ کو بہت زیادہ گرم کرنے سے کیا ہوتا ہے؟
+- Name one use of physics in medical diagnosis and one in medical treatment.
+=u طبی تشخیص اور طبی علاج میں فزکس کے استعمال کی ایک ایک مثال دیں۔
+- What does geophysics study? Give one example.
+=u جیو فزکس میں کس چیز کا مطالعہ کیا جاتا ہے؟ ایک مثال دیں۔
+- In the scientific method, why are measurements repeated before drawing a conclusion?
+=u سائنٹیفک میتھڈ میں نتیجہ اخذ کرنے سے پہلے پیمائشیں بار بار کیوں کی جاتی ہیں؟
+- Name the three main temperature scales.
+=u ٹمپریچر کے تین اہم سکیلز کے نام لکھیں۔
+- Describe the pattern of magnetic field lines around a bar magnet. Draw a labelled diagram.
+=u بار میگنیٹ کے گرد میگنیٹک فیلڈ لائنز کا پیٹرن بیان کریں۔ لیبل شدہ ڈایاگرام بنائیں۔
+- Why is there no net transfer of heat between bodies in thermal equilibrium?
+=u تھرمل ایکویلبریم میں موجود دو جسموں کے درمیان حرارت کی نیٹ منتقلی کیوں نہیں ہوتی؟
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Define gravitational potential energy. Derive the expression for the gain in gravitational potential energy when a body of mass m is lifted vertically through a height h near Earth’s surface.
+=u گریویٹیشنل پوٹینشل انرجی کی تعریف کریں۔ زمین کی سطح کے قریب m ماس کے جسم کو عمودی طور پر h بلندی تک اٹھانے سے گریویٹیشنل پوٹینشل انرجی میں اضافے کی مساوات اخذ کریں۔
+a- Within its elastic limit, a spring extends by 15 mm when a force of 30 N is applied. Calculate the spring constant in N/m and the force needed to extend it by 10 mm.
+=u ایلاسٹک لمٹ کے اندر 30 نیوٹن فورس لگانے پر ایک سپرنگ 15 ملی میٹر کھنچتا ہے۔ سپرنگ کانسٹنٹ N/m میں اور اسے 10 ملی میٹر کھینچنے کے لیے درکار فورس معلوم کریں۔
+## Q.6 |  |
+a- Explain the working principle of a hydraulic press.
+=u ہائیڈرولک پریس کے کام کرنے کا اصول واضح کریں۔
+a- Convert 30 °C to degrees Fahrenheit and kelvins. Use T(K) ≈ T(°C) + 273.
+=u 30 ڈگری سیلسیس کو ڈگری فارن ہائیٹ اور کیلون میں تبدیل کریں۔ T(K) ≈ T(°C) + 273 استعمال کریں۔
+## Q.7 |  |
+a- Explain how an electromagnetic crane picks up and releases iron scrap.
+=u وضاحت کریں کہ الیکٹرو میگنیٹک کرین لوہے کا سکریپ کیسے اٹھاتی اور چھوڑتی ہے۔
+a- A truck of mass 3,000 kg moves at a constant speed of 54 km/h. Calculate its kinetic energy. (Example 5.3)
+=u 3,000 کلوگرام ماس کا ٹرک 54 کلومیٹر فی گھنٹہ کی مستقل سپیڈ سے چلتا ہے۔ اس کی کائنیٹک انرجی معلوم کریں۔ (مثال 5.3)

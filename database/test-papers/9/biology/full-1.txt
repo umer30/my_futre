@@ -1,0 +1,116 @@
+@series full
+@sort 21
+@title Full Book Test
+@syllabus Full Book
+@marks 60
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which branch of biology studies how organs function? | Physiology | Anatomy | Morphology | Histology
+=u بائیولوجی کی کون سی شاخ آرگنز کے افعال کا مطالعہ کرتی ہے؟
+=o فزیالوجی | اناٹومی | مارفولوجی | ہسٹولوجی
+? Which is the broadest taxonomic rank listed? | Species | Genus | Kingdom | Domain
+=u درج ذیل ٹیکسانومک درجات میں سب سے وسیع درجہ کون سا ہے؟
+=o سپیشیز | جینس | کنگڈم | ڈومین
+? Which specialized region of the nucleus is responsible for ribosome assembly? | Nucleoplasm | Nucleolus | Chromatin | Nuclear envelope
+=u نیوکلیئس کا کون سا مخصوص علاقہ رائبوسومز کی اسمبلی کے لیے ذمہ دار ہے؟
+=o نیوکلیوپلازم | نیوکلیولس | کروماٹن | نیوکلیئر اینولپ
+? In which phase does a cell grow before DNA replication begins? | M phase | S phase | G1 phase | G2 phase
+=u DNA کی ریپلیکیشن شروع ہونے سے پہلے سیل کس فیز میں بڑھتا ہے؟
+=o M فیز | S فیز | G1 فیز | G2 فیز
+? Which stomach tissue contains blood vessels and nerves beneath the epithelium? | Epithelial tissue | Muscle tissue | Inner connective tissue | Outer connective tissue
+=u معدے میں ایپی تھیلیم کے نیچے کس ٹشو میں خون کی نالیاں اور اعصاب ہوتے ہیں؟
+=o ایپی تھیلیل ٹشو | مسل ٹشو | اندرونی کنیکٹو ٹشو | بیرونی کنیکٹو ٹشو
+? Which proteins are involved in defense against pathogens? | Antibodies | Myosin | Fibrinogen | Haemoglobin
+=u کون سے پروٹین پیتھوجینز کے خلاف دفاع میں شامل ہیں؟
+=o اینٹی باڈیز | مائیوسین | فائبرینوجن | ہیموگلوبن
+? What is the optimum temperature for most human enzymes? | 25 °C | 37 °C | 50 °C | 100 °C
+=u زیادہ تر انسانی اینزائمز کا موزوں درجہ حرارت کیا ہے؟
+? Where do the light reactions of photosynthesis occur? | Plasma membrane | Cytoplasm | Chloroplast stroma | Thylakoid membranes
+=u فوٹوسنتھیسس کے لائٹ ری ایکشنز کہاں ہوتے ہیں؟
+=o پلازما ممبرین | سائٹوپلازم | کلوروپلاسٹ کا سٹروما | تھائلاکوئڈ ممبرینز
+? Which tissue carries water and dissolved salts upwards from the root? | Epidermis | Endodermis | Xylem | Phloem
+=u کون سا ٹشو جڑ سے پانی اور حل شدہ نمکیات اوپر لے جاتا ہے؟
+=o ایپی ڈرمس | اینڈوڈرمس | زائلم | فلوئم
+? Which of these nutrients do plants need in large amounts? | Iron | Zinc | Potassium | Boron
+=u پودوں کو ان میں سے کون سا نیوٹرینٹ زیادہ مقدار میں درکار ہوتا ہے؟
+=o آئرن | زنک | پوٹاشیم | بورون
+? Which of the following organisms commonly reproduce by binary fission? | Yeast | Bacteria | Rhizopus | Plants
+=u درج ذیل میں سے کون سا جاندار عام طور پر بائنری فیشن کے ذریعے دوبارہ پیدا ہوتا ہے؟
+=o ییسٹ | بیکٹیریا | رائزوپس | پودے
+? In which structure does the female gametophyte of a flowering plant develop? | Pollen grain | Ovule | Anther | Stigma
+=u پھول دار پودے کا مادہ گیمیٹوفائٹ کس ساخت کے اندر بنتا ہے؟
+=o پولن گرین | اوویول | اینتھر | سٹگما
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is the difference between zoology and botany?
+=u زوآلوجی اور باٹنی میں کیا فرق ہے؟
+- What is a hypothesis? State one feature of a scientific hypothesis.
+=u ہائپوتھیسس کیا ہے؟ سائنسی ہائپوتھیسس کی ایک خاصیت لکھیں۔
+- Distinguish between qualitative and quantitative observations.
+=u کوالیٹیٹو اور کوانٹیٹیٹو مشاہدات میں فرق بیان کریں۔
+- Define anatomy and marine biology.
+=u اناٹومی اور میرین بائیولوجی کی تعریف کریں۔
+- What are the seven taxonomic ranks used in the Linnaean system?
+=u Linnaean نظام میں استعمال ہونے والے سات ٹیکسانومک رینک کیا ہیں؟
+- List the three domains that encompass all living organisms.
+=u ان تین ڈومینز کی فہرست بنائیں جو تمام جانداروں کی اقسام بیان کرتی ہیں۔
+- What is turgor pressure in a plant cell?
+=u پودے کے سیل میں ٹرگر پریشر کیا ہے؟
+- How do lysosomes contribute to the cells functioning?
+=u لائسوسومز کس طرح خلیات کے کام کرنے میں حصہ ڈالتے ہیں؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What happens during the G2 phase?
+=u G2 مرحلے کے دوران کیا ہوتا ہے؟
+- What happens to DNA in the S phase of the cell cycle?
+=u سیل سائیکل کے S فیز میں DNA کے ساتھ کیا ہوتا ہے؟
+- Enlist the levels of organization from cells to organ system?
+=u خلیوں سے اعضاء کے نظام تک تنظیم کی سطحوں کی فہرست بنائیں۔
+- Differentiate between palisade mesophyll and spongy mesophyll.
+=u پیلی سیڈ میسوفل اور سپونجی میسوفل میں فرق بیان کریں۔
+- Name two classes of carbohydrates and give an example of each.
+=u کاربو ہائیڈریٹس کی دو اقسام کے نام لکھیں اور ہر ایک کی مثال دیں۔
+- What is the function of DNA?
+=u DNA کا کام کیا ہے؟
+- What do you know about grafting? Give example.
+=u آپ پیوند کاری کے بارے میں کیا جانتے ہیں؟ مثال دیں۔
+- Describe how vegetative propagation occurs through runners?
+=u بیان کریں کہ رنرز کے ذریعے پودوں کی افزائش کیسے ہوتی ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Define denaturation of enzymes.
+=u اینزائمز کی ڈی نیچوریشن کی وضاحت کریں۔
+- Define an enzyme. What is its role in metabolism?
+=u اینزائم کی تعریف کریں اور میٹابولزم میں اس کا کردار بیان کریں۔
+- Distinguish between the light-dependent and light-independent reactions of photosynthesis.
+=u فوٹوسنتھیسس کے لائٹ پر منحصر اور لائٹ پر غیر منحصر ری ایکشنز میں فرق بیان کریں۔
+- Write the importance of oxidation – reduction reactions.
+=u آکسیڈیشن – ریڈکشن ری ایکشنز کی اہمیت کو بیان کریں۔
+- Write the full names of ATP and ADP.
+=u ATP اور ADP کے پورے نام لکھیں۔
+- Name two metabolic waste products of plants.
+=u پودوں کے میٹابولزم سے پیدا ہونے والے دو فاضل مادوں کے نام لکھیں۔
+- Give one example each of a plant macronutrient and a plant micronutrient.
+=u پودوں کے ایک میکرو نیوٹرینٹ اور ایک مائیکرو نیوٹرینٹ کی مثال دیں۔
+- Differentiate between Xylem and phloem.
+=u زائلم اور فلوئم کے درمیان فرق کریں۔
+== Subjective Part – Section II
+## Note | Attempt any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Describe the seven ranks of Linnaean classification and explain how smaller groups are nested within larger ones.
+=u لینیئن کلاسیفیکیشن کے سات درجات بیان کریں اور وضاحت کریں کہ چھوٹے گروپ بڑے گروپوں میں کیسے شامل ہوتے ہیں۔
+a- Describe the structure and function of lysosome and endoplasmic reticulum.
+=u لائسوسومز اور اینڈوپلازمک ریٹیکولم کی ساخت اور افعال تحریر کریں۔
+## Q.6 |  | 
+a- Explain the structure and roles of the three classes of carbohydrates.
+=u کاربو ہائیڈریٹس کی تین اقسام کی ساخت اور افعال کی وضاحت کریں۔
+a- Describe the characteristics of enzymes.
+=u اینزائمز کے خواص تحریر کریں۔
+## Q.7 |  | 
+a- Explain internal structure of root and describe the uptake of salts and water by root.
+=u جڑ کی اندرونی ساخت اور اس سے پانی اور نمکیات کا انجذاب بیان کریں۔
+a- Define vegetative propagation and distinguish between three structures used in natural vegetative propagation.
+=u ویجیٹیٹو پروپیگیشن کی تعریف کریں اور تین ساختوں میں فرق بیان کریں جو قدرتی ویجیٹیٹو پروپیگیشن میں استعمال ہوتی ہیں۔

@@ -1,0 +1,112 @@
+@series full
+@sort 17
+@title Full Book Paper
+@syllabus Full Book (Chapters 1–9)
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? One femtometre is equal to: | 10⁻⁹ m | 10⁻¹⁵ m | 10⁹ m | 10¹⁵ m
+=u ایک فیمٹو میٹر کس کے برابر ہے؟
+? A ball is dropped from rest. How far does it fall in the first second? Neglect air resistance and take g = 10 m/s². | 5 m | 10 m | 50 m | 100 m
+=u ایک گیند ساکن حالت سے گرائی جاتی ہے۔ یہ پہلے سیکنڈ میں کتنا فاصلہ طے کرتی ہے؟ ہوا کی مزاحمت نظر انداز کریں اور g = 10 میٹر فی سیکنڈ مربع لیں۔
+? When a person kicks a stone, what causes the force on the foot? | Inertia | Velocity | Momentum | Reaction
+=u جب کوئی شخص پتھر کو ٹھوکر مارتا ہے تو پاؤں پر لگنے والی فورس کا سبب کیا ہوتا ہے؟
+=o انرشیا | ولاسٹی | مومینٹم | ردِ عمل
+? What is another name for the moment of a force? | Moment arm | Couple | Couple arm | Torque
+=u فورس کے مومنٹ کا دوسرا نام کیا ہے؟
+=o مومنٹ آرم | کپل | کپل آرم | ٹارک
+? What is the kinetic energy of a 0.05 kg object moving at 300 m/s? | 2250 J | 4500 J | 1500 J | 1125 J
+=u 300 میٹر فی سیکنڈ کی سپیڈ سے حرکت کرنے والے 0.05 کلوگرام ماس کے جسم کی کائنیٹک انرجی کتنی ہے؟
+? Which form of energy is stored in a compressed spring? | Kinetic energy | Elastic potential energy | Sound energy | Heat
+=u دبے ہوئے سپرنگ میں انرجی کس صورت میں ذخیرہ ہوتی ہے؟
+=o کائنیٹک انرجی | ایلاسٹک پوٹینشل انرجی | صوتی انرجی | حرارت
+? At what temperature are the numerical readings on the Celsius and Fahrenheit scales equal? | -40 | +40 | +45 | -45
+=u کس ٹمپریچر پر سیلسیس اور فارن ہائیٹ سکیلز کی عددی ریڈنگ برابر ہوتی ہے؟
+? What happens to the field produced by an electromagnet’s coil when its current is switched off? | It strengthens | It disappears | It reverses | It stays the same
+=u الیکٹرومیگنیٹ کی کوائل کا کرنٹ بند کرنے سے کوائل کی پیدا کردہ فیلڈ پر کیا اثر پڑتا ہے؟
+=o زیادہ مضبوط ہو جاتی ہے | ختم ہو جاتی ہے | اس کی سمت الٹ جاتی ہے | ویسی ہی رہتی ہے
+? Which step uses a controlled test to evaluate a prediction? | Forming a hypothesis | Experimentation | Stating a law | Reporting a result
+=u کس مرحلے میں پیش گوئی جانچنے کے لیے کنٹرولڈ ٹیسٹ استعمال کیا جاتا ہے؟
+=o ہائپوتھیسس بنانا | تجربہ کرنا | قانون بیان کرنا | نتیجہ رپورٹ کرنا
+? A net force of 15 N acts on a mass of 5 kg. What acceleration does it produce? | 2 m/s² | 3 m/s² | 10 m/s² | 75 m/s²
+=u 15 نیوٹن کی نیٹ فورس 5 کلوگرام ماس پر عمل کرتی ہے۔ پیدا ہونے والی ایکسلریشن کتنی ہے؟
+? Which of the following is the SI unit of force? | Joule | Newton | Watt | Pascal
+=u درج ذیل میں فورس کا SI یونٹ کون سا ہے؟
+=o جول | نیوٹن | واٹ | پاسکل
+? A device uses 1,200 J of energy in 6 s. What is its average input power? | 20 W | 120 W | 200 W | 7200 W
+=u ایک آلہ 6 سیکنڈ میں 1,200 جول انرجی استعمال کرتا ہے۔ اس کی اوسط ان پٹ پاور کیا ہے؟
+== Subjective Part – Section I
+## Q.2 | Write short answers to the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Can a non-physical quantity be measured with an instrument? Explain briefly.
+=u کیا نان فزیکل مقدار کسی آلے سے ماپی جا سکتی ہے؟ مختصر وضاحت کریں۔
+- Why do we need a standard unit for measurement?
+=u ہمیں پیمائش کے لیے معیاری یونٹ کی ضرورت کیوں ہے؟
+- Define acceleration. Give its formula and SI unit.
+=u ایکسلریشن کی تعریف کریں۔ اس کا فارمولا اور SI یونٹ لکھیں۔
+- Distinguish between uniform and non-uniform acceleration.
+=u یونیفارم اور نان یونیفارم ایکسلریشن میں فرق بیان کریں۔
+- Two objects of different masses are dropped together near Earth’s surface. Will the heavier object fall faster if air resistance is negligible? Explain.
+=u زمین کی سطح کے قریب مختلف ماس کے دو جسم ایک ساتھ گرائے جاتے ہیں۔ اگر ہوا کی مزاحمت قابلِ نظر انداز ہو تو کیا بھاری جسم زیادہ تیزی سے گرے گا؟ وضاحت کریں۔
+- Define impulse and write its formula for a constant force.
+=u امپلس کی تعریف کریں اور مستقل فورس کے لیے اس کا فارمولا لکھیں۔
+- Define terminal velocity.
+=u ٹرمینل ولاسٹی کی تعریف کریں۔
+- How long will an object continue moving with constant velocity if its net external force remains zero?
+=u اگر نیٹ بیرونی فورس صفر رہے تو جسم مستقل ولاسٹی سے کب تک حرکت کرتا رہے گا؟
+## Q.3 | Write short answers to the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why can a body with nonzero linear acceleration not be in translational equilibrium?
+=u غیر صفر لینیئر ایکسلریشن والا جسم ٹرانسلیشنل ایکویلبریم میں کیوں نہیں ہو سکتا؟
+- What are the rectangular components of a vector? Give their values if the vector makes an angle θ with the positive x-axis.
+=u ویکٹر کے باہم عمودی کمپوننٹس کیا ہوتے ہیں؟ اگر ویکٹر مثبت x ایکسس سے θ زاویہ بنائے تو ان کی قدریں لکھیں۔
+- A person rows against the current and keeps the boat stationary relative to the shore. Does the person do work on the water? Explain.
+=u ایک شخص بہاؤ کے خلاف چپو چلاتا ہے اور کشتی کو کنارے کی نسبت ساکن رکھتا ہے۔ کیا وہ پانی پر ورک کرتا ہے؟ وضاحت کریں۔
+- Define work and state its SI unit.
+=u ورک کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- A car travels along a curved road at constant speed. Does its kinetic energy change? Explain.
+=u ایک کار خمدار سڑک پر مستقل سپیڈ سے چلتی ہے۔ کیا اس کی کائنیٹک انرجی بدلتی ہے؟ وضاحت کریں۔
+- Distinguish between force and pressure.
+=u فورس اور پریشر میں فرق بیان کریں۔
+- How does the pressure due to a liquid of uniform density change with depth?
+=u یکساں ڈینسٹی کے لیکویڈ کی وجہ سے پریشر گہرائی کے ساتھ کیسے بدلتا ہے؟
+- State the principle on which hydraulic brakes operate.
+=u وہ اصول بیان کریں جس پر ہائیڈرولک بریک کام کرتے ہیں۔
+## Q.4 | Write short answers to the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Name the three main temperature scales. Give the approximate Kelvin equivalent of 0 °C.
+=u ٹمپریچر کے تین اہم سکیلز کے نام لکھیں۔ 0 ڈگری سیلسیس کے تقریباً برابر کیلون ٹمپریچر لکھیں۔
+- What is meant by the temperature of a body?
+=u کسی جسم کے ٹمپریچر سے کیا مراد ہے؟
+- Why are ordinary temperatures not below 0 K?
+=u عام حالات میں ٹمپریچر 0 K سے کم کیوں نہیں ہوتا؟
+- Distinguish between temporary and permanent magnets in terms of how long they retain magnetism.
+=u میگنیٹزم برقرار رہنے کے لحاظ سے عارضی اور مستقل میگنیٹس میں فرق بیان کریں۔
+- What happens to an electromagnet’s field strength when the current through its coil increases and other conditions stay the same?
+=u دیگر حالات یکساں رہیں تو کوائل میں کرنٹ بڑھانے سے الیکٹرومیگنیٹ کی فیلڈ کی مضبوطی پر کیا اثر پڑتا ہے؟
+- How can a compass show the direction of the magnetic field at a point near a bar magnet?
+=u بار میگنیٹ کے قریب کسی مقام پر کمپاس سے میگنیٹک فیلڈ کی سمت کیسے معلوم ہوتی ہے؟
+- What is a hypothesis? Give an example.
+=u ہائپوتھیسس کیا ہے؟ ایک مثال دیں۔
+- Can a well-supported scientific theory be revised? Explain briefly.
+=u کیا شواہد سے تقویت پانے والی سائنسی تھیوری پر نظرِ ثانی ہو سکتی ہے؟ مختصر وضاحت کریں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks (a: 4, b: 5). | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں، حصہ الف کے 4 اور حصہ ب کے 5۔
+## Q.5 |  |
+a- State and explain the principle of conservation of momentum.
+=u کنزرویشن آف مومینٹم کے اصول کو بیان کریں اور اس کی وضاحت کریں۔
+a- A ball is dropped from rest from the top of a tower and hits the ground after 5 s. Find the height of the tower and the velocity just before impact. Neglect air resistance and use g = 10 m/s².
+=u ٹاور کی چوٹی سے ایک گیند ساکن حالت سے گرائی جاتی ہے اور 5 سیکنڈ بعد زمین سے ٹکراتی ہے۔ ٹاور کی اونچائی اور ٹکرانے سے ذرا پہلے گیند کی ولاسٹی معلوم کریں۔ ہوا کی مزاحمت نظر انداز کریں اور g = 10 میٹر فی سیکنڈ مربع لیں۔
+## Q.6 |  |
+a- Define and explain the principle of moments with an example.
+=u پرنسپل آف مومنٹس کی تعریف کریں اور مثال کے ساتھ وضاحت کریں۔
+a- A body of mass 20 kg starts from rest. A constant net force of 40 N acts on it for 5 s. Find its final speed and kinetic energy.
+=u 20 کلوگرام ماس کا جسم ابتدا میں ساکن ہے۔ اس پر 5 سیکنڈ تک 40 نیوٹن کی مستقل نیٹ فورس لگتی ہے۔ اس کی آخری سپیڈ اور کائنیٹک انرجی معلوم کریں۔
+## Q.7 |  |
+a- What is a circuit breaker? Describe its working with the help of a diagram.
+=u سرکٹ بریکر کیا ہے؟ خاکے کی مدد سے اس کے کام کی وضاحت کریں۔
+a- Normal body temperature is 98.6 °F. Convert it to degrees Celsius and kelvins. Use T(K) ≈ T(°C) + 273.
+=u جسم کا نارمل ٹمپریچر 98.6 °F ہے۔ اسے ڈگری سیلسیس اور کیلون میں تبدیل کریں۔ T(K) ≈ T(°C) + 273 استعمال کریں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What are the two types of components of a triglyceride? | Amino acids | Fatty acids and glycerol | Nucleotides | Simple sugars
+=u ٹرائی گلیسرائیڈ بنانے والے دو قسم کے اجزا کون سے ہیں؟
+=o امینو ایسڈز | فیٹی ایسڈز اور گلیسرول | نیوکلیوٹائیڈز | سادہ شوگرز
+? Which of these is a macromolecule? | Glucose | Sodium chloride | Protein | Carbon dioxide
+=u ان میں سے کون سا میکرومالیکیول ہے؟
+=o گلوکوز | سوڈیم کلورائیڈ | پروٹین | کاربن ڈائی آکسائیڈ
+? Which of the following is a hexose? | Ribose | Deoxyribose | Glucose | Sucrose
+=u مندرجہ ذیل میں سے کون سا ہیگزوز ہے؟
+=o رائبوز | ڈی آکسی رائبوز | گلوکوز | سکروز
+? Which units join to form proteins? | Monosaccharides | Amino acids | Fatty acids | Nucleotides
+=u کون سے یونٹس آپس میں جڑ کر پروٹینز بناتے ہیں؟
+=o مونوسیکرائیڈز | امینو ایسڈز | فیٹی ایسڈز | نیوکلیوٹائیڈز
+? Which protein is a component of hair and nails? | Collagen | Keratin | Hemoglobin | Fibrin
+=u کون سا پروٹین بالوں اور ناخنوں کا جزو ہے؟
+=o کولیجن | کیراٹین | ہیموگلوبن | فائبرن
+? Which substance is an example of a lipid? | Glucose | Glycogen | Cholesterol | Haemoglobin
+=u کون سا مادہ لپڈ کی مثال ہے؟
+=o گلوکوز | گلائیکوجن | کولیسٹرول | ہیموگلوبن
+? Which nitrogenous base pairs with cytosine in DNA? | Adenine | Thymine | Guanine | Uracil
+=u DNA میں سائٹوسین کے ساتھ کون سی نائٹروجینس بیس جوڑا بناتی ہے؟
+=o ایڈینین | تھائمین | گوانین | یوراسل
+? Which base is found in RNA in place of thymine? | Adenine | Cytosine | Uracil | Guanine
+=u RNA میں تھائمین کی جگہ کون سی بیس ہوتی ہے؟
+=o ایڈینین | سائٹوسین | یوراسل | گوانین
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Name the storage polysaccharide in plants and the storage polysaccharide in animals.
+=u پودوں اور جانوروں میں ذخیرہ ہونے والے پولی سیکرائیڈز کا ایک ایک نام لکھیں۔
+- List four main categories of biomolecules.
+=u بائیو مالیکیولز کی چار اہم اقسام کی فہرست بنائیں۔
+- Distinguish between a monosaccharide and a disaccharide. Give an example of each.
+=u مونوسیکرائیڈ اور ڈائی سیکرائیڈ میں فرق بیان کریں۔ ہر ایک کی مثال دیں۔
+- What are proteins? Name the units from which they are made.
+=u پروٹینز کیا ہیں؟ انہیں بنانے والے یونٹس کا نام لکھیں۔
+- Name the components of a triglyceride and state how many of each are present in one molecule.
+=u ٹرائی گلیسرائیڈ کے اجزا کے نام لکھیں اور بتائیں کہ ایک مالیکیول میں ہر جزو کتنی تعداد میں ہوتا ہے۔
+- Name the three components of a nucleotide.
+=u ایک نیوکلیوٹائیڈ کے تین اجزا کے نام لکھیں۔
+- What is the main function of DNA in a cell?
+=u سیل میں DNA کا اہم کام کیا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the general structure of an amino acid. Draw a labelled diagram and explain what makes one amino acid different from another.
+=u امینو ایسڈ کی عمومی ساخت بیان کریں۔ لیبل شدہ ڈایاگرام بنائیں اور واضح کریں کہ ایک امینو ایسڈ دوسرے سے کیسے مختلف ہوتا ہے۔
+n- Explain four functions of proteins. Give one example for each.
+=u پروٹینز کے چار افعال بیان کریں۔ ہر فعل کی ایک مثال دیں۔

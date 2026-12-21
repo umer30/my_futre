@@ -1,0 +1,53 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which sign of ΔH identifies an endothermic reaction? | Positive | Negative | Zero | Either sign
+=u ΔH کی کون سی علامت اینڈوتھرمک ری ایکشن کو ظاہر کرتی ہے؟
+=o مثبت | منفی | صفر | دونوں میں سے کوئی ایک
+? What do chemists call the part of the universe under study? | Surroundings | System | Boundary | Environment
+=u کیمسٹ کائنات کے زیرِ مطالعہ حصے کو کیا کہتے ہیں؟
+=o سراؤنڈنگز | سسٹم | باؤنڈری | ماحول
+? What is the symbol for enthalpy? | H | U | G | S
+=u اینتھالپی کی علامت کیا ہے؟
+? What is the SI unit of heat transferred during a reaction? | Watt | Joule | Kelvin | Pascal
+=u ری ایکشن کے دوران منتقل ہونے والی ہیٹ کا SI یونٹ کیا ہے؟
+=o واٹ | جول | کیلون | پاسکل
+? What does a catalyst usually change by providing an alternative reaction pathway? | Activation energy | Enthalpy change of the reaction | Enthalpy of the reactants | Enthalpy of the products
+=u متبادل راستہ مہیا کر کے کیٹالسٹ عام طور پر کس مقدار کو تبدیل کرتا ہے؟
+=o ایکٹیویشن انرجی | ری ایکشن کی اینتھالپی میں تبدیلی | ری ایکٹنٹس کی اینتھالپی | پروڈکٹس کی اینتھالپی
+? What happens to the atoms of reactants during a chemical reaction? | They are rearranged | They are destroyed | New atoms are created | Their nuclei fuse
+=u کیمیکل ری ایکشن میں ری ایکٹنٹس کے ایٹمز کے ساتھ کیا ہوتا ہے؟
+=o ان کی ترتیب بدلتی ہے | وہ ختم ہو جاتے ہیں | نئے ایٹمز بنتے ہیں | ان کے نیوکلیائی آپس میں جڑ جاتے ہیں
+? What does the peak of a reaction energy profile represent? | The transition state | The reactants | The products | The surroundings
+=u ری ایکشن انرجی پروفائل کا بلند ترین نقطہ کیا ظاہر کرتا ہے؟
+=o ٹرانزیشن سٹیٹ | ری ایکٹنٹس | پروڈکٹس | سراؤنڈنگز
+? What happens to energy when a chemical bond is broken? | It is absorbed | It is released | It is destroyed | It is created
+=u کیمیکل بانڈ ٹوٹنے پر انرجی کے ساتھ کیا ہوتا ہے؟
+=o یہ جذب ہوتی ہے | یہ خارج ہوتی ہے | یہ ختم ہو جاتی ہے | یہ پیدا ہو جاتی ہے
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define activation energy.
+=u ایکٹیویشن انرجی کی تعریف کریں۔
+- Distinguish between a system and its surroundings.
+=u سسٹم اور اس کی سراؤنڈنگز میں فرق بیان کریں۔
+- What is an exothermic reaction?
+=u ایگزوتھرمک ری ایکشن کیا ہوتا ہے؟
+- At constant pressure, a reaction releases 45 kJ of heat. What is ΔH for the reaction, including its sign?
+=u مستقل پریشر پر ایک ری ایکشن 45 kJ حرارت خارج کرتا ہے۔ علامت سمیت ری ایکشن کا ΔH لکھیں۔
+- What role does glycogen play in the body?
+=u جسم میں گلائیکوجن کیا کردار ادا کرتا ہے؟
+- Can a reaction transfer energy in a form other than heat? Give one example.
+=u کیا ری ایکشن حرارت کے علاوہ کسی اور صورت میں انرجی منتقل کر سکتا ہے؟ ایک مثال دیں۔
+- How can you tell from an energy profile whether a reaction is exothermic?
+=u انرجی پروفائل سے کیسے معلوم ہوتا ہے کہ ری ایکشن ایگزوتھرمک ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain what enthalpy and enthalpy change mean. Describe how ΔH is obtained from the enthalpies of the reactants and products.
+=u اینتھالپی اور اینتھالپی میں تبدیلی کی وضاحت کریں۔ بتائیں کہ ری ایکٹنٹس اور پروڈکٹس کی اینتھالپی سے ΔH کیسے معلوم کیا جاتا ہے۔
+n- Compare an exothermic and an endothermic reaction in terms of heat transfer. Give one example of each.
+=u حرارت کی منتقلی کے لحاظ سے ایک ایگزوتھرمک اور ایک اینڈوتھرمک ری ایکشن کا موازنہ کریں۔ ہر ایک کی ایک مثال دیں۔

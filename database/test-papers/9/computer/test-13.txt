@@ -1,0 +1,53 @@
+@series combined
+@sort 12
+@title Test 13 — Chapters 7, 8, 9
+@syllabus Chapters 7, 8, 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What does NLP help computers to do? | Understand and talk to us in our language | See and understand images | Build robots | Play games
+=u NLP کمپیوٹر کو کیا کرنے میں مدد کرتا ہے؟
+=o ہماری زبان میں ہمیں سمجھنا اور ہم سے بات کرنا | تصاویر کو دیکھنا اور سمجھنا | روبوٹ بنانا | گیمز کھیلنا
+? Which AI subfield uses neural networks inspired by the human brain? | Machine Learning | Robotics | Deep Learning | NLP
+=u کون سا AI سب فیلڈ انسانی دماغ سے متاثر نیورل نیٹ ورک استعمال کرتا ہے؟
+=o مشین لرننگ | روبوٹکس | ڈیپ لرننگ | NLP
+? Who coined the term "Internet of Things"? | John McCarthy | Kevin Ashton | Alan Turing | Herbert A. Simon
+=u "Internet of Things" کی اصطلاح کس نے تیار کی؟
+=o جان میک کارتھی | کیون ایشٹن | ایلن ٹورنگ | ہربرٹ اے سائمن
+? Which security practice protects IoT data from hackers? | Public Wi-Fi | Encryption | No updates | None of these
+=u کون سی سیکیورٹی پریکٹس IoT ڈیٹا کو ہیکرز سے محفوظ رکھتی ہے؟
+=o پبلک Wi-Fi | خفیہ کاری یا انکرپشن | کوئی اپڈیٹس نہیں | ان میں سے کوئی بھی نہیں
+? What is a risk of entering personal information on unfamiliar websites? | Identity theft or data misuse | Faster research completion | Increased followers | Automatic software updates
+=u انفیملیئر ویب سائٹس پر ذاتی معلومات یا پرسنل انفارمیشن داخل کرنے کا کیا خطرہ ہے؟
+=o شناخت کی چوری یا ڈیٹا کا غلط استعمال | تیز تر تحقیق یا ریسرچ کی تکمیل | فالوورز میں اضافہ | آٹومیٹک سافٹ ویئر اپڈیٹس
+? Which country is mentioned for having one of the largest freelancing communities globally? | India | China | USA | Pakistan
+=u عالمی سطح پر سب سے بڑی فری لانسنگ کمیونٹی رکھنے کے لیے کس ملک کا ذکر کیا گیا ہے؟
+=o انڈیا | چین | USA | پاکستان
+? What does SEO stand for? | Search Engine Optimization | Email Outreach | System Efficiency Operation | None of these
+=u SEO کا کیا مطلب ہے؟
+=o سرچ انجن آپٹیمائزیشن | ای میل آؤٹ ریچ | سسٹم ایفیشنسی آپریشن | ان میں سے کوئی بھی نہیں
+? Which SDG focuses on affordable and clean energy? | SDG5 | SDG12 | SDG7 | SDG17
+=u کون سا SDG سستی اور کلین انرجی پر توجہ مرکوز کرتا ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What does NLP stand for in the context of AI?
+=u AI کے تناظر میں NLP کا کیا مطلب ہے؟
+- Define the Internet of Things (IoT).
+=u انٹرنیٹ آف تھنگز (IoT) کی تعریف کریں۔
+- What is the difference between hardware and software?
+=u ہارڈویئر اور سافٹ ویئر میں کیا فرق ہے؟
+- Why is it important to be careful about what you share on social media?
+=u سوشل میڈیا پر جو کچھ شیئر کرتے ہیں اس کے بارے میں محتاط رہنا کیوں ضروری ہے؟
+- What historical example is given about Walt Disney’s entrepreneurial journey?
+=u والٹ ڈزنی کے کاروباری یا انٹرپرینیوریل سفر کے بارے میں کیا تاریخی مثال دی گئی ہے؟
+- What technology allows businesses to store data over the Internet?
+=u کون سی ٹیکنالوجی کاروبار کو انٹرنیٹ پر ڈیٹا ذخیرہ کرنے کی اجازت دیتی ہے؟
+- Name one principle of ethical entrepreneurship.
+=u ایتھیکل انٹرپرینیورشپ کے ایک اصول کا نام بتائیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Discuss the various applications of AI in the field of education.
+=u تعلیم کے میدان میں AI کی مختلف ایپلیکیشنز پر بحث کریں۔
+n- Write the components of a business plan.
+=u بزنس پلان کے اجزاء تحریر کریں۔

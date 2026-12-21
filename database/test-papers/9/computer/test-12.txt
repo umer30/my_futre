@@ -1,0 +1,52 @@
+@series combined
+@sort 11
+@title Test 12 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What does the <title> tag affect? | Browser tab name | Page content | Image size | Background color
+=u <title> ٹیگ کیا اثر کرتا ہے؟
+=o براؤزر کے ٹیب کا نام بتاتا ہے | پیج کے مواد کو دکھاتا ہے | تصویر کا سائز دکھاتا ہے | پس منظر کا رنگ دکھاتا ہے
+? Which tag creates a numbered list? | <ul> | <li> | <ol> | <list>
+=u کون سا ٹیگ نمبر والی فہرست بناتا ہے؟
+? Which tag is used to define a paragraph in HTML? | <p> | <h1> | <div> | <span>
+=u HTML میں پیراگراف کی وضاحت کے لیے کون سا ٹیگ استعمال ہوتا ہے؟
+? What is an example of "sales data"? | Temperature readings from a weather station | Records of product quantities sold in a store | Website visitor demographics | None of these
+=u "سیلز ڈیٹا" کی مثال کیا ہے؟
+=o موسمی اسٹیشن سے ٹمپریچر کی ریڈنگ | اسٹور میں فروخت ہونے والی پراڈکٹ کی مقدار کا ریکارڈ | ویب سائٹ وزیٹر ڈیموگرافکس | ان میں سے کوئی بھی نہیں
+? Which of the following is an example of qualitative data? | Temperature readings in degrees Celsius | Number of students in a class | Favourite ice cream flavours | Test scores out of 100
+=u مندرجہ ذیل میں سے کون سا معیاری ڈیٹا کی مثال ہے؟
+=o ڈگری سیلسیس میں درجہ حرارت کی ریڈنگز | کلاس میں طلباء کی تعداد | پسندیدہ آئس کریم کے ذائقے | 100 میں سے ٹیسٹ کے نمبر
+? Organizing data into tables helps: | Increase data volume | Reduce errors and improve clarity | Convert unstructured data | None of these
+=u ڈیٹا کو ٹیبل میں ترتیب دینے سے مدد ملتی ہے:
+=o ڈیٹا والیوم میں اضافہ کریں | غلطیوں یا ایررز کو کم کریں اور وضاحت کو بہتر بنائیں | اَن اسٹرکچرڈ ڈیٹا کو تبدیل کریں | ان میں سے کوئی بھی نہیں
+? What is the first step in data preprocessing? | Data visualization | Data cleaning | Data collection | Data encryption
+=u ڈیٹا پری پروسیسنگ میں پہلا قدم کیا ہے؟
+=o ڈیٹا ویژولائزیشن | ڈیٹا کلیننگ | ڈیٹا اکٹھا کرنا | ڈیٹا کی خفیہ کاری یا انکرپشن
+? Which field is NOT part of data science interdisciplinary nature? | Biology | Computer Science | Mathematics | None of these
+=u کون سا فیلڈ ڈیٹا سائنس کی interdisciplinary nature کا حصہ نہیں ہے؟
+=o بائیولوجی | کمپیوٹر سائنس | ریاضی | ان میں سے کوئی بھی نہیں
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the purpose of the <title> tag in HTML?
+=u HTML میں <title> ٹیگ کا کیا مقصد ہے؟
+- Which tag creates a bulleted list?
+=u کون سا ٹیگ بُلٹس (bullets) والی فہرست بناتا ہے؟
+- Give an example of a paired tag.
+=u paired tag کی مثال دیں۔
+- For which purpose do we use a line graph?
+=u لائن گراف کس مقصد کے لیے استعمال کرتے ہیں؟
+- Why is it important to organise data into tables or charts before analyzing it?
+=u تجزیہ کرنے سے پہلے ڈیٹا کو ٹیبلز یا چارٹس میں ترتیب دینا کیوں ضروری ہے؟
+- Define "data validation".
+=u "ڈیٹا کی ویلیڈیشن" کی تعریف کریں۔
+- How does data science help in education?
+=u ڈیٹا سائنس تعلیم میں کس طرح مدد کرتی ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Create a table with three rows and two columns using HTML.
+=u HTML کا استعمال کرتے ہوئے تین قطاروں اور دو کالموں پر مشتمل ایک ٹیبل بنائیں۔
+n- Explain the role of tables and charts in data analysis. Also provide one example of each.
+=u ڈیٹا کے تجزیے میں ٹیبلز اور چارٹس کے کردار کی وضاحت کریں۔ ایک، ایک مثال بھی فراہم کریں۔

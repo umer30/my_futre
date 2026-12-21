@@ -1,0 +1,117 @@
+@series full
+@sort 20
+@title Test 19 — Full Book
+@syllabus Full Book
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which tissue transports food through a plant? | Xylem | Palisade mesophyll | Phloem | Spongy mesophyll
+=u پودے میں خوراک کون سا ٹشو منتقل کرتا ہے؟
+=o زائلم | پیلی سیڈ میسوفل | فلوئم | سپونجی میسوفل
+? The male gametophyte in flowering plants is known as: | Pollen grain | Embryo sac | Ovary | Carpel
+=u پھول دار پودوں میں نر گیمیٹوفائٹ کو کیا کہتے ہیں:
+=o پولن گرین | ایمبریو سیک | اووری | کارپل
+? Which step immediately follows forming a hypothesis in the biological method? | Deduction | Observation | Conclusion | Reporting
+=u بائیولوجیکل میتھڈ میں ہائپوتھیسس بنانے کے فوراً بعد کون سا مرحلہ آتا ہے؟
+=o ڈیڈکشن | مشاہدہ | نتیجہ | رپورٹنگ
+? The first word of a binomial scientific name denotes the: | Family | Order | Genus | Kingdom
+=u دو اسمی سائنسی نام کا پہلا لفظ کیا ظاہر کرتا ہے؟
+=o فیملی | آرڈر | جینس | کنگڈم
+? Which domain includes organisms whose cell walls contain peptidoglycan? | Archaea | Eukarya | Bacteria | Both Archaea and Eukarya
+=u کس ڈومین کے جانداروں کی سیل والز میں پیپٹیڈو گلائیکن ہوتا ہے؟
+=o آرکیا | یوکیریا | بیکٹیریا | آرکیا اور یوکیریا دونوں
+? Which organelle contains chlorophyll and carries out photosynthesis in plant cells? | Chloroplast | Lysosome | Vacuole | Nucleus
+=u پودوں کے سیلز کا کون سا آرگنیل کلوروفل رکھتا ہے اور فوٹوسنتھیسس کرتا ہے؟
+=o کلوروپلاسٹ | لائسوسوم | ویکیول | نیوکلیئس
+? In animals, which cells undergo meiosis to produce gametes? | Liver cells | Germ cells | Skin cells | Muscle cells
+=u جانوروں میں کون سے سیلز گیمیٹس بنانے کے لیے مائیوسس سے گزرتے ہیں؟
+=o جگر کے سیلز | جرم سیلز | جلد کے سیلز | مسل سیلز
+? Which nutrient is stored as glycogen in animals? | Amino acids | Glucose | Fatty acids | Nucleotides
+=u جانوروں میں کون سا نیوٹرینٹ گلائیکوجن کی صورت میں ذخیرہ ہوتا ہے؟
+=o امینو ایسڈز | گلوکوز | فیٹی ایسڈز | نیوکلیوٹائیڈز
+? How many hydrogen bonds are formed between cytosine and guanine? | 1 | 2 | 4 | 3
+=u سائٹوسین اور گوانین کے درمیان کتنے ہائیڈروجن بانڈز بنتے ہیں؟
+? Where does a non-competitive inhibitor bind on an enzyme? | At the active site | At every site | At another site | At no site
+=u غیر مسابقتی انہیبیٹر اینزائم پر کہاں جڑتا ہے؟
+=o ایکٹو سائٹ پر | ہر سائٹ پر | کسی اور سائٹ پر | کسی سائٹ پر نہیں
+? Which process produces new individuals of the same species? | Digestion | Reproduction | Respiration | Circulation
+=u کون سا عمل اسی سپیشیز کے نئے جاندار پیدا کرتا ہے؟
+=o ڈائجیشن | ریپروڈکشن | ریسپائریشن | سرکولیشن
+? Pollen grains develop in the: | Stigma | Ovary | Anther | Sepal
+=u پولن گرینز کہاں بنتے ہیں؟
+=o سٹگما | اووری | اینتھر | سیپل
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What are the seven taxonomic ranks used in the Linnaean system?
+=u لینیئن سسٹم میں استعمال ہونے والے ٹیکسانومی کے سات درجات کون سے ہیں؟
+- During which phase of mitosis sister chromatids separate?
+=u مائٹوسس کے کس مرحلے کے دوران سسٹر کروماٹڈز الگ ہوتے ہیں؟
+- How do the smooth muscles contribute to the stomach’s function?
+=u معدے میں سموتھ مسلز کیا کردار ادا کرتے ہیں؟
+- Explain what an enzyme’s active site does.
+=u اینزائم کی ایکٹو سائٹ کا کام بیان کریں۔
+- Give one example each of a plant macronutrient and a plant micronutrient.
+=u پودوں کے ایک میکرو نیوٹرینٹ اور ایک مائیکرو نیوٹرینٹ کی مثال دیں۔
+- Name the four whorls of a flower.
+=u پھول کے چاروں وہورلز کے نام لکھیں۔
+- Differentiate between botany and zoology.
+=u باٹنی اور زوآلوجی میں فرق بیان کریں۔
+- What are the roles of observation and experimentation in the biological method?
+=u بائیولوجیکل میتھڈ میں مشاہدے اور تجربے کا کیا کردار ہے؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What are the three domains of life?
+=u جانداروں کے تین ڈومینز کون سے ہیں؟
+- What is the main difference between the cell wall of archaea and bacteria?
+=u آرکیا اور بیکٹیریا کی سیل وال کے درمیان بنیادی فرق کیا ہے؟
+- Why is the cell called the basic unit of life?
+=u سیل کو زندگی کا بنیادی یونٹ کیوں کہا جاتا ہے؟
+- What is cytoplasm? Give an example of a structure found in it.
+=u سائٹوپلازم کیا ہے؟ اس میں موجود ایک ساخت کی مثال دیں۔
+- State two activities of a cell during the G1 phase.
+=u G1 فیز میں سیل کی دو سرگرمیاں لکھیں۔
+- What happens to sister chromatids during anaphase II?
+=u اینافیز II میں سسٹر کروماٹڈز کے ساتھ کیا ہوتا ہے؟
+- What does the heart do in the circulatory system?
+=u سرکولیٹری سسٹم میں دل کا کیا کام ہے؟
+- Define carbohydrates and give one example.
+=u کاربو ہائیڈریٹس کی تعریف کریں اور ایک مثال دیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- State two structural differences between DNA and RNA.
+=u DNA اور RNA میں دو ساختی فرق بیان کریں۔
+- How do prosthetic groups and coenzymes differ in their attachment to enzymes?
+=u اینزائمز سے جڑنے کے لحاظ سے پروستھیٹک گروپس اور کو اینزائمز میں کیا فرق ہے؟
+- Define photosynthesis.
+=u فوٹوسنتھیسس کی تعریف کریں۔
+- Define osmosis.
+=u اوسموسس کی تعریف کریں۔
+- Differentiate between xylem and phloem.
+=u زائلم اور فلوئم میں فرق بیان کریں۔
+- What is a spore in asexual reproduction? Give one example of an organism that produces spores.
+=u ایسیکسوئل ریپروڈکشن میں سپور کیا ہے؟ سپورز بنانے والے ایک جاندار کی مثال دیں۔
+- What is the role of the pollen tube in fertilisation?
+=u فرٹیلائزیشن میں پولن ٹیوب کا کیا کردار ہے؟
+- Define a stem cell.
+=u سٹیم سیل کی تعریف کریں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Compare and contrast the domains Archaea and Bacteria, focusing on their key characteristics.
+=u ڈومین آرکیا اور ڈومین بیکٹیریا کی اہم خصوصیات بیان کرتے ہوئے ان دونوں کا موازنہ کریں۔
+a- How do the organ systems come together to form the human body?
+=u انسانی جسم کی تشکیل کے لیے آرگن سسٹمز کس طرح اکٹھے ہوتے ہیں؟
+## Q.6 |  | 
+a- Describe the light and dark reactions of photosynthesis. State where each occurs.
+=u فوٹوسنتھیسس کے لائٹ اور ڈارک ری ایکشنز بیان کریں اور بتائیں کہ ہر ری ایکشن کہاں ہوتا ہے۔
+a- Explain how cutting and grafting are used to grow new plants.
+=u وضاحت کریں کہ کٹنگ اور گرافٹنگ سے نئے پودے کیسے اگائے جاتے ہیں۔
+## Q.7 |  | 
+a- Describe the structure of the Golgi apparatus and explain its role in modifying and packaging materials.
+=u گالجی اپریٹس کی ساخت بیان کریں اور مادوں کی تبدیلی اور پیکنگ میں اس کا کردار واضح کریں۔
+a- Explain the double helix structure of DNA, and discuss the base pairing in this structure.
+=u DNA کے ڈبل ہیلکس سٹرکچر کی وضاحت کریں، اور اس سٹرکچر میں بیس پیئرنگ کو بیان کریں۔

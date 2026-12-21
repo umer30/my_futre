@@ -1,0 +1,53 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Unlike parallel forces act in: | The same direction | Opposite directions | Perpendicular directions | Directions at 45°
+=u انلائک پیرالل فورسز کس سمت میں عمل کرتی ہیں؟
+=o ایک ہی سمت | مخالف سمتوں میں | باہم عمودی سمتوں میں | 45° کے زاویے والی سمتوں میں
+? A force of 8 N acts east and a force of 3 N acts west on the same object. What is the resultant force? | 5 N east | 5 N west | 11 N east | 11 N west
+=u ایک ہی جسم پر 8 نیوٹن کی فورس مشرق اور 3 نیوٹن کی فورس مغرب کی طرف لگتی ہے۔ ریزلٹنٹ فورس کیا ہے؟
+=o 5 N مشرق کی طرف | 5 N مغرب کی طرف | 11 N مشرق کی طرف | 11 N مغرب کی طرف
+? A force of 4 N acts at 30° above the horizontal. What is its vertical component? | 1 N | 2 N | 3 N | 4 N
+=u 4 نیوٹن کی فورس افقی سمت سے 30° اوپر عمل کرتی ہے۔ اس کا عمودی کمپوننٹ کیا ہے؟
+? Which quantity equals the product of force and its perpendicular moment arm? | Pressure | Power | Torque | Momentum
+=u کون سی مقدار فورس اور اس کے عمودی مومنٹ آرم کے حاصلِ ضرب کے برابر ہے؟
+=o پریشر | پاور | ٹارک | مومینٹم
+? Which object is in dynamic equilibrium? | A car moving at constant velocity | A car speeding up | A car turning a corner | A book resting on a table
+=u کون سا جسم ڈائنامک ایکویلبریم میں ہے؟
+=o مستقل ولاسٹی سے چلتی کار | سپیڈ بڑھاتی کار | موڑ کاٹتی کار | میز پر ساکن کتاب
+? How many conditions must be satisfied for a rigid body to be in complete equilibrium? | Two | Three | Four | Five
+=u کسی رِجڈ باڈی کے مکمل ایکویلبریم میں ہونے کے لیے کتنی شرائط پوری ہونی چاہئیں؟
+=o دو | تین | چار | پانچ
+? Two equal and opposite parallel forces acting along different lines form a: | Couple | Resultant | Component | Moment arm
+=u مختلف خطوط پر عمل کرنے والی برابر اور مخالف متوازی فورسز بناتی ہیں:
+=o کپل | ریزلٹنٹ | کمپوننٹ | مومنٹ آرم
+? Which example requires a centripetal force? | A car turning a corner | A ball falling vertically | A plane flying in a straight line at constant speed | A book resting on a table
+=u کس مثال میں سینٹری پیٹل فورس کی ضرورت ہے؟
+=o موڑ کاٹتی ہوئی کار | عمودی طور پر گرتی ہوئی گیند | مستقل سپیڈ سے سیدھی لائن میں اُڑتا ہوا طیارہ | میز پر ساکن کتاب
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What are unlike parallel forces?
+=u انلائک پیرالل فورسز سے کیا مراد ہے؟
+- What is Turning effect of force?
+=u فورس کے ٹرننگ ایفیکٹ سے کیا مراد ہے؟
+- Write the expression for the angle a force makes with the positive x-axis in terms of its positive components Fₓ and Fᵧ.
+=u فورس کے مثبت کمپوننٹس Fₓ اور Fᵧ کی مدد سے وہ فارمولا لکھیں جو فورس کا مثبت x ایکسز کے ساتھ زاویہ بتاتا ہے۔
+- State the first condition for equilibrium.
+=u ایکویلبریم کی پہلی شرط بیان کریں۔
+- Two equal and opposite forces act on the same line on a body. What is the resultant force? Explain.
+=u ایک جسم پر دو برابر اور مخالف فورسز ایک ہی لائن پر لگتی ہیں۔ ریزلٹنٹ فورس کتنی ہے؟ وضاحت کریں۔
+- State the second condition for equilibrium and explain how it applies to a balanced seesaw.
+=u ایکویلبریم کی دوسری شرط بیان کریں اور متوازن سی سا پر اس کا اطلاق واضح کریں۔
+- What are the horizontal and vertical components of a force of 10 N acting at 30° above the positive x-axis?
+=u مثبت x ایکسز سے 30° اوپر عمل کرنے والی 10 نیوٹن فورس کے افقی اور عمودی کمپوننٹس کیا ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain the principle of moments with an example.
+=u مومنٹس کا اصول ایک مثال کی مدد سے واضح کریں۔
+n- State the two conditions of equilibrium. Explain what each condition tells us about the motion of a body.
+=u ایکویلبریم کی دونوں شرائط بیان کریں۔ وضاحت کریں کہ ہر شرط کسی جسم کی حرکت کے بارے میں کیا بتاتی ہے۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What do iron filings sprinkled around a bar magnet show? | The pattern of its magnetic field | The mass of the magnet | The temperature of the magnet | The density of iron
+=u بار میگنیٹ کے گرد لوہے کے برادے سے کیا ظاہر ہوتا ہے؟
+=o اس کی میگنیٹک فیلڈ کا پیٹرن | میگنیٹ کا ماس | میگنیٹ کا ٹمپریچر | آئرن کی ڈینسٹی
+? Outside a bar magnet, magnetic field lines are directed from the: | South pole to the north pole | North pole to the south pole | Centre to both poles | Both poles to the centre
+=u بار میگنیٹ کے باہر میگنیٹک فیلڈ لائنز کی سمت ہے:
+=o جنوبی پول سے شمالی پول کی طرف | شمالی پول سے جنوبی پول کی طرف | مرکز سے دونوں پولز کی طرف | دونوں پولز سے مرکز کی طرف
+? What is a coil that acts as a magnet when current flows through it called? | Electromagnet | Permanent magnet | Compass | Circuit breaker
+=u کوائل میں کرنٹ گزرنے پر وہ میگنیٹ کی طرح عمل کرتی ہے۔ اسے کیا کہتے ہیں؟
+=o الیکٹرو میگنیٹ | مستقل میگنیٹ | کمپاس | سرکٹ بریکر
+? What happens to the magnetic field strength as the distance from a bar magnet increases? | Increases | Decreases | Becomes zero | None of these
+=u بار میگنیٹ سے فاصلہ بڑھنے پر میگنیٹک فیلڈ کی طاقت پر کیا اثر پڑتا ہے؟
+=o زیادہ ہوتی ہے | کم ہوتی ہے | صفر ہو جاتی ہے | ان میں سے کوئی بھی نہیں
+? Which material loses most of its induced magnetism when the magnetising field is removed? | Hard steel | Soft iron | Permanent magnet alloy | Magnetite
+=u میگنیٹائز کرنے والی فیلڈ ہٹانے پر کون سا مادہ اپنی زیادہ تر انڈیوسڈ میگنیٹزم کھو دیتا ہے؟
+=o ہارڈ سٹیل | سوفٹ آئرن | مستقل میگنیٹ کا الائے | میگنیٹائٹ
+? At room temperature, how is iron classified by its magnetic behaviour? | Diamagnetic | Ferromagnetic | Paramagnetic | None of these
+=u کمرے کے ٹمپریچر پر آئرن کو اس کے میگنیٹک رویے کے لحاظ سے کیسے کلاسیفائی کیا جاتا ہے؟
+=o ڈائی میگنیٹک | فیرو میگنیٹک | پیرا میگنیٹک | ان میں سے کوئی بھی نہیں
+? Which action can demagnetise a bar magnet? | Heating it strongly | Cooling it slightly | Placing it on paper | Measuring its length
+=u کون سا عمل بار میگنیٹ کو ڈی میگنیٹائز کر سکتا ہے؟
+=o اسے بہت زیادہ گرم کرنا | اسے تھوڑا ٹھنڈا کرنا | اسے کاغذ پر رکھنا | اس کی لمبائی ناپنا
+? Which material is strongly attracted to a bar magnet at room temperature? | Glass | Iron | Wood | Copper
+=u کمرے کے ٹمپریچر پر کون سا میٹیریل بار میگنیٹ کی طرف مضبوطی سے کھنچتا ہے؟
+=o شیشہ | آئرن | لکڑی | کاپر
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- List three non-magnetic materials.
+=u تین نان میگنیٹک میٹیریلز کی فہرست بنائیں۔
+- What happens to an iron nail when it is placed in contact with a bar magnet?
+=u لوہے کی کیل کا کیا ہوتا ہے جب اسے بار میگنیٹ کے ساتھ رابطے میں رکھا جاتا ہے؟
+- What do closely spaced field lines indicate about a magnetic field?
+=u قریب قریب بنی ہوئی فیلڈ لائنز میگنیٹک فیلڈ کے بارے میں کیا ظاہر کرتی ہیں؟
+- Why is soft iron suitable for the core of an electromagnet?
+=u الیکٹرو میگنیٹ کے کور کے لیے سوفٹ آئرن کیوں موزوں ہے؟
+- How can a plotting compass be used to find the direction of a magnetic field?
+=u کسی مقام پر میگنیٹک فیلڈ کی سمت معلوم کرنے کے لیے پلاٹنگ کمپاس کیسے استعمال کیا جا سکتا ہے؟
+- Describe the pattern of magnetic field lines around a bar magnet. Draw a labelled diagram.
+=u بار میگنیٹ کے گرد میگنیٹک فیلڈ لائنز کا پیٹرن بیان کریں۔ لیبل شدہ ڈایاگرام بنائیں۔
+- What happens when the north poles of two bar magnets are brought close together? Give a reason.
+=u دو بار میگنیٹس کے شمالی پولز کو قریب لانے پر کیا ہوتا ہے؟ وجہ بیان کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Write a note on induced magnetism.
+=u انڈیوسڈ میگنیٹزم پر ایک نوٹ لکھیں۔
+n- Explain how an electromagnetic circuit breaker opens a circuit when the current becomes too large. Include a labelled diagram.
+=u وضاحت کریں کہ کرنٹ حد سے بڑھنے پر الیکٹرو میگنیٹک سرکٹ بریکر سرکٹ کو کیسے کھولتا ہے۔ لیبل شدہ ڈایاگرام شامل کریں۔

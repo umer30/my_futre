@@ -1,0 +1,115 @@
+@series half
+@sort 14
+@title Test 14 — 1st Half (Chapters 1–5)
+@syllabus 1st Half (Chapters 1–5)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? One femtometre is equal to: | 10⁻⁹ m | 10⁻¹⁵ m | 10⁹ m | 10¹⁵ m
+=u ایک فیمٹو میٹر کس کے برابر ہے؟
+? The area under a speed–time graph is numerically equal to which quantity? | Velocity | Uniform velocity | Acceleration | Distance travelled
+=u سپیڈ اور وقت کے گراف کے نیچے کا رقبہ عددی طور پر کس مقدار کے برابر ہوتا ہے؟
+=o ولاسٹی | یونیفارم ولاسٹی | ایکسلریشن | طے کردہ فاصلہ
+? What is the net force on an object in translational equilibrium? | Zero | Always equal to its weight | Always twice its weight | Always half its weight
+=u ٹرانسلیشنل ایکویلبریم میں موجود جسم پر نیٹ فورس کتنی ہوتی ہے؟
+=o صفر | ہمیشہ وزن کے برابر | ہمیشہ وزن سے دوگنا | ہمیشہ وزن کا نصف
+? What is the SI unit of work? | Joule | Watt | Newton | Pascal
+=u ورک کا SI یونٹ کیا ہے؟
+=o جول | واٹ | نیوٹن | پاسکل
+? A screw gauge has a pitch of 1 mm and 100 circular scale divisions. What is its least count? | 0.1 mm | 0.001 mm | 0.01 mm | 1 mm
+=u ایک سکریو گیج کی پچ 1 ملی میٹر ہے اور اس کے سرکلر سکیل کے 100 حصے ہیں۔ اس کا لیسٹ کاؤنٹ کیا ہے؟
+? Which prefix represents 10⁻⁶? | Milli | Micro | Nano | Kilo
+=u کون سا پریفکس 10⁻⁶ کو ظاہر کرتا ہے؟
+=o ملی | مائیکرو | نینو | کلو
+? A passenger seated in a moving bus is at rest relative to which object? | A tree | A road sign | The bus seat | A footpath
+=u چلتی بس میں بیٹھا مسافر کس چیز کی نسبت ساکن ہے؟
+=o درخت | روڈ سائن | بس کی سیٹ | فٹ پاتھ
+? What is the distance travelled per unit time called? | Velocity | Speed | Uniform speed | Variable velocity
+=u فی یونٹ ٹائم طے کیے گئے فاصلے کو کیا کہتے ہیں؟
+=o ولاسٹی | سپیڈ | یونیفارم سپیڈ | ویری ایبل ولاسٹی
+? The SI unit of momentum is: | N kg⁻¹ | kg m s⁻¹ | kg m s⁻² | kg m² s⁻²
+=u مومینٹم کا SI یونٹ ہے:
+? Which property of a body is a measure of its inertia? | Speed | Volume | Mass | Acceleration
+=u جسم کی کون سی خاصیت اس کے انرشیا کی پیمائش ہے؟
+=o سپیڈ | حجم | ماس | ایکسلریشن
+? If the net external force on a system is zero, its total momentum: | Increases | Decreases | Remains constant | Is always zero
+=u اگر سسٹم پر نیٹ بیرونی فورس صفر ہے تو اس کا کل مومینٹم:
+=o بڑھتا ہے | کم ہوتا ہے | مستقل رہتا ہے | ہمیشہ صفر ہوتا ہے
+? What happens when a nonzero net force acts on an object? | It remains at rest | It moves with constant velocity | It accelerates | Both A and B are possible
+=u جب کسی جسم پر لگنے والی نیٹ فورس صفر نہ ہو تو کیا ہوتا ہے؟
+=o جسم ساکن رہتا ہے | جسم کی ولاسٹی مستقل رہتی ہے | جسم میں ایکسلریشن پیدا ہوتی ہے | اے اور بی دونوں ممکن ہیں
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Write the names and symbols of the seven SI base units.
+=u سات SI بنیادی یونٹس کے نام اور علامات لکھیں۔
+- What is the line of action of a force?
+=u فورس کی لائن آف ایکشن کیا ہوتی ہے؟
+- What is a standard unit of measurement?
+=u پیمائش کا معیاری یونٹ کیا ہوتا ہے؟
+- What is an SI prefix? Give one example.
+=u SI پریفکس کیا ہے؟ ایک مثال دیں۔
+- What is meant by the least count of a measuring instrument?
+=u کسی پیمائشی آلے کے لیسٹ کاؤنٹ سے کیا مراد ہے؟
+- How is the least count of a screw gauge calculated?
+=u سکریو گیج کا لیسٹ کاؤنٹ کیسے معلوم کیا جاتا ہے؟
+- Define power and write its SI unit.
+=u پاور کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Give one example of a body in motion. State what it moves relative to.
+=u حرکت کرتے جسم کی ایک مثال دیں اور لکھیں کہ وہ کس چیز کی نسبت حرکت کرتا ہے۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- How do you determine the displacement of an object from its initial and final positions along a straight line?
+=u سیدھی لائن میں جسم کی ابتدائی اور آخری پوزیشن سے ڈسپلیسمنٹ کیسے معلوم کرتے ہیں؟
+- Define distance.
+=u فاصلہ کی تعریف کریں۔
+- What is meant by variable velocity? Give one example.
+=u ویری ایبل ولاسٹی سے کیا مراد ہے؟ ایک مثال دیں۔
+- Distinguish between speed and velocity.
+=u سپیڈ اور ولاسٹی میں فرق بیان کریں۔
+- What is the universal speed limit?
+=u یونیورسل سپیڈ لمٹ کیا ہے؟
+- State the law of conservation of momentum.
+=u مومینٹم کے قانونِ بقا کو بیان کریں۔
+- Can the weight of an object change while its mass remains constant? Explain briefly.
+=u کیا جسم کا ماس مستقل رہنے کے باوجود اس کا وزن بدل سکتا ہے؟ مختصر وضاحت کریں۔
+- What is rolling friction?
+=u رولنگ فرکشن کیا ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What conditions must a pair of forces satisfy to balance each other without turning the body?
+=u دو فورسز ایک دوسرے کو بیلنس کریں اور جسم کو بھی نہ گھمائیں، اس کے لیے کون سی شرائط ضروری ہیں؟
+- What is resolution of forces?
+=u فورسز کی ریزولیوشن سے کیا مراد ہے؟
+- Define the moment arm of a force.
+=u فورس کے مومنٹ آرم کی تعریف کریں۔
+- State the first condition of equilibrium.
+=u ایکویلبریم کی پہلی شرط بیان کریں۔
+- What can be said about the velocity of an object in translational equilibrium?
+=u ٹرانسلیشنل ایکویلبریم میں جسم کی ولاسٹی کے بارے میں کیا کہا جا سکتا ہے؟
+- State the second condition for equilibrium.
+=u ایکویلبریم کی دوسری شرط بیان کریں۔
+- What provides the centripetal force on a stone being whirled on a string? In which direction does this force act?
+=u ڈوری سے بندھے گھومتے پتھر پر سینٹری پیٹل فورس کون فراہم کرتا ہے؟ یہ فورس کس سمت میں عمل کرتی ہے؟
+- A 10 kg block accelerates horizontally at 2 m/s² on a frictionless surface. Calculate the net horizontal force on it. (Example 3.1)
+=u ایک 10 کلوگرام کا بلاک بے فرکشن سطح پر افقی سمت میں 2 میٹر فی سیکنڈ مربع کی ایکسلریشن سے حرکت کرتا ہے۔ بلاک پر لگنے والی افقی نیٹ فورس معلوم کریں۔ (مثال 3.1)
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Explain how a micrometer screw gauge is used to measure the diameter of a wire. Describe how the main and circular scales are read.
+=u سمجھائیں کہ مائیکرو میٹر سکریو گیج سے تار کا قطر کیسے معلوم کیا جاتا ہے۔ مین سکیل اور سرکلر سکیل سے ریڈنگ لینے کا طریقہ بیان کریں۔
+a- Explain uniform and variable acceleration. Describe positive and negative acceleration along a straight line and give one example of each.
+=u یونیفارم اور ویری ایبل ایکسلریشن کی وضاحت کریں۔ سیدھی لائن میں مثبت اور منفی ایکسلریشن بیان کریں اور ہر ایک کی ایک مثال دیں۔
+## Q.6 |  |
+a- State Newton’s third law of motion. Use examples to explain why the forces in each action–reaction pair act on different objects.
+=u نیوٹن کا حرکت کا تیسرا قانون بیان کریں۔ مثالوں سے واضح کریں کہ ایکشن اور ری ایکشن کی ہر جوڑی میں فورسز مختلف اجسام پر کیوں لگتی ہیں۔
+a- A constant force of 40 N moves a box 3 m in the direction of the force in 6 s. Calculate the work done and the average power.
+=u 40 نیوٹن کی مستقل فورس ایک بکس کو فورس کی سمت میں 6 سیکنڈ میں 3 میٹر منتقل کرتی ہے۔ کیا گیا ورک اور اوسط پاور معلوم کریں۔
+## Q.7 |  |
+a- State the second condition for equilibrium and explain how it applies to a balanced seesaw.
+=u ایکویلبریم کی دوسری شرط بیان کریں اور متوازن سی سا پر اس کا اطلاق واضح کریں۔
+a- A constant net force of 7,500 N acts in the direction of motion of a 3,000 kg truck. Find its acceleration and the time for its speed to increase from 36 km/h to 72 km/h. (Example 3.2)
+=u 3,000 کلوگرام ماس کے ٹرک پر حرکت کی سمت میں 7,500 نیوٹن کی مستقل نیٹ فورس لگتی ہے۔ ایکسلریشن اور سپیڈ کو 36 کلومیٹر فی گھنٹہ سے 72 کلومیٹر فی گھنٹہ تک بڑھانے میں درکار وقت معلوم کریں۔ (مثال 3.2)

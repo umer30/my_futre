@@ -1,0 +1,96 @@
+@series term
+@sort 17
+@title 2nd Term Test — Chapters 1–8
+@syllabus Chapters 1–8
+@marks 50
+
+== Objective Type
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? Which of the following describes the main feature of the von Neumann model? | Separate memory for data and instructions | Running parallel to instructions | Single memory store for data | Using multiple CPUs
+=u مندرجہ ذیل میں سے کون وان نیومن ماڈل کی اہم خصوصیت کو بیان کرتا ہے؟
+=o ڈیٹا اور ہدایات کے لیے الگ میموری | ہدایات کا متوازی چلنا | ڈیٹا کے لیے سنگل میموری سٹور | ایک سے زیادہ CPUs کا استعمال
+? Which of the following is an example of application software? | Operating system | Device driver | Microsoft Word | Utility software
+=u مندرجہ ذیل میں سے کونسا ایپلیکیشن سافٹ ویئر کی مثال ہے؟
+=o آپریٹنگ سسٹم | ڈیوائس ڈرائیور | مائیکروسافٹ ورڈ | یوٹیلیٹی سافٹ ویئر
+? An example of a simple system is: | A human body | A computer network | A thermostat regulating temperature | The Internet
+=u سادہ سسٹم کی مثال کونسی ہے؟
+=o انسانی جسم | کمپیوٹر نیٹ ورک | ٹمپریچر کو کنٹرول کرنے والا تھرموسٹیٹ | انٹرنیٹ
+? The basic components of a system are: | Users, hardware, software | Objectives, components, environment, communication | Inputs, outputs, processes | Sensors, actuators, controllers
+=u سسٹم کے بنیادی components کونسے ہیں؟
+=o صارفین، ہارڈ ویئر، سافٹ ویئر | مقاصد، اجزاء، ماحول، مواصلات | انپٹس، آؤٹ پٹس، پروسیسز | سینسرز، ایکچویٹرز، کنٹرولرز
+? Which of the following describes the Von Neumann architecture's main characteristic? | Separate memory for data and instructions | Parallel execution of instructions | Single memory store for both program instructions and data | Multiple CPUs for different tasks
+=u مندرجہ ذیل میں سے کونسا وان نیومن آرکیٹیکچر کی اہم خصوصیت کو بیان کرتا ہے؟
+=o ڈیٹا اور انسٹرکشنز کے لیے الگ میموری | انسٹرکشنز کا متوازی ایگزیکیوشن | پروگرام انسٹرکشنز اور ڈیٹا دونوں کے لیے ایک ہی میموری | مختلف کاموں کے لیے متعدد CPUs
+? What does Two-Factor Authentication (2FA) do? | It makes your password easier to guess | It adds an extra layer of security by requiring a second form of verification | It removes the need for a password | It reduces the need for software updates
+=u ٹو فیکٹر آتھینٹیکیشن (2FA) کیا کرتا ہے؟
+=o یہ آپ کا پاس ورڈ اندازہ لگانا آسان بنا دیتا ہے | یہ تصدیق کی دوسری شکل مانگ کر سیکیورٹی کی ایک اضافی تہہ شامل کرتا ہے | یہ پاس ورڈ کی ضرورت ختم کر دیتا ہے | یہ سافٹ ویئر اپ ڈیٹس کی ضرورت کم کر دیتا ہے
+? Which layer of the OSI model is responsible for data transfer from node to node and error detection? | Physical layer | Data Link Layer | Network layer | Transport layer
+=u OSI ماڈل کی کونسی لیئر نوڈ سے نوڈ تک ڈیٹا کی منتقلی اور غلطی کا پتہ لگانے کے لیے ذمہ دار ہے؟
+=o فزیکل لیئر | ڈیٹا لنک لیئر | نیٹ ورک لیئر | ٹرانسپورٹ لیئر
+? ______ is spread throughout a city. | LAN | MAN | PAN | WAN
+=u ۔۔۔۔ ایک شہر میں پھیلا ہوتا ہے۔
+? _____ Symbol indicates the direction of flow? | Rectangle | Flow lines | Diamond | Terminal
+=u ۔۔۔ کی علامت بہاؤ کی سمت کو ظاہر کرتی ہے؟
+=o مستطیل | فلو لائنز | ڈائمنڈ | ٹرمینل
+? Which of the following tags is not a valid HTML tag? | <div> | <span> | <head> | <foot>
+=u درج ذیل میں سے کونسا ٹیگ درست HTML ٹیگ نہیں ہے؟
+== Subjective Part – Section I
+## Q.2 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- What are the main advantages of the von Neumann model?
+=u وان نیومن ماڈل کے اہم فوائد کیا ہیں؟
+n- What is ASCII?
+=u ASCII کیا ہے؟
+n- What is 7-bit ASCII?
+=u 7 بٹ ASCII کیا ہے؟
+n- Define Unicode.
+=u یونی کوڈ (Unicode) کی تعریف کریں۔
+n- What is a system?
+=u سسٹم کیا ہے؟
+n- Give three examples of systems in daily life?
+=u روزمرہ زندگی میں سسٹمز کی تین مثالیں دیں؟
+## Q.3 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- Define application software?
+=u ایپلیکیشن سافٹ ویئر کی تعریف کریں؟
+n- Why is antivirus important for the system?
+=u سسٹم کے لیے اینٹی وائرس کیوں اہم ہے؟
+n- Define protocol?
+=u پروٹوکول کی تعریف کریں؟
+n- What do networking devices do?
+=u نیٹ ورکنگ ڈیوائسز کیا کام کرتی ہیں؟
+n- Define nodes?
+=u نوڈز کی تعریف کریں؟
+n- What is meant by network?
+=u نیٹ ورک سے کیا مراد ہے؟
+## Q.4 | Write answers to any four questions. | 8
+=u کوئی سے چار سوالات کے جوابات لکھیں۔
+n- Explain computational thinking.
+=u کمپیوٹیشنل سوچ کی وضاحت کریں۔
+n- What is meant by dry run?
+=u ڈرائی رن سے کیا مراد ہے؟
+n- Explain the purpose of pseudocode.
+=u سوڈو کوڈ کے مقصد کی وضاحت کریں۔
+n- Which element describes the Web Page content?
+=u ویب پیج کا مواد کون سا ایلیمنٹ بیان کرتا ہے؟
+n- Give an example of a paired tag.
+=u paired tag کی مثال دیں۔
+n- What is the purpose of the <head> tag in HTML?
+=u HTML میں <head> ٹیگ کا مقصد کیا ہے؟
+== Subjective Part – Section II
+## Note | Write answers to any two questions. Each question carries 8 marks. | 16
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے 8 نمبر ہیں۔
+## Q.5 |  | 
+a- Define the von Neumann model? Also describe its components in detail?
+=u وان نیومن ماڈل کی تعریف کریں؟ نیز اس کے اجزاء (components) کو تفصیل سے بیان کریں؟
+a- Explain the working of the von Neumann model?
+=u وان نیومن ماڈل کی ورکنگ بیان کریں؟
+## Q.6 |  | 
+a- What is meant by network topologies? Describe any two network topologies.
+=u نیٹ ورک ٹاپولوجیز سے کیا مراد ہے؟ کوئی سی دو نیٹ ورک ٹاپولوجیز کو بیان کریں۔
+a- Explain the transmission modes in detail?
+=u ٹرانسمیشن موڈز کو تفصیل سے بیان کریں؟
+## Q.7 |  | 
+a- Explain the difference between qualitative and quantitative data.
+=u معیاری اور مقداری ڈیٹا کے درمیان فرق واضح کریں۔

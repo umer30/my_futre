@@ -1,0 +1,54 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What does biodiversity describe in an ecosystem? | Variety of living organisms | Amount of rainfall | Temperature of the soil | Area of the habitat
+=u ایک ایکوسسٹم میں بائیو ڈائیورسٹی کس چیز کو ظاہر کرتی ہے؟
+=o جانداروں کی گوناگونی | بارش کی مقدار | مٹی کا ٹمپریچر | ہیبی ٹیٹ کا رقبہ
+? Which taxonomic rank is immediately above genus? | Species | Family | Domain | Kingdom
+=u جینس سے فوراً اوپر کون سا ٹیکسانومک درجہ ہے؟
+=o سپیشیز | فیملی | ڈومین | کنگڈم
+? Which of these is the highest taxonomic rank? | Species | Domain | Kingdom | Phylum
+=u درج ذیل میں سب سے اعلیٰ ٹیکسانومک درجہ کون سا ہے؟
+=o سپیشیز | ڈومین | کنگڈم | فائلم
+? Which kingdom contains multicellular heterotrophs that lack cell walls? | Animalia | Plantae | Fungi | Archaea
+=u کس کنگڈم کے ملٹی سیلولر ہیٹروٹروفس میں سیل وال نہیں ہوتی؟
+=o اینیمیلیا | پلانٹی | فنجائی | آرکیا
+? To which domain do methanogens belong? | Archaea | Bacteria | Eukarya | Protista
+=u میتھانوجنز کا تعلق کس ڈومین سے ہے؟
+=o آرکیا | بیکٹیریا | یوکیریا | پروٹسٹا
+? How is Amoeba classified within the protists? | Plant-like protist | Animal-like protist | Fungus-like protist | Multicellular plant
+=u پروٹسٹس میں امیبا کس قسم سے تعلق رکھتا ہے؟
+=o پودے جیسا پروٹسٹ | جانور جیسا پروٹسٹ | فنگس جیسا پروٹسٹ | ملٹی سیلولر پودا
+? Which structure is present in bacteria and archaea but absent in viruses? | DNA or RNA | Proteins | Ribosomes | Protein coat
+=u کون سی ساخت بیکٹیریا اور آرکیا میں موجود ہوتی ہے لیکن وائرسز میں نہیں ہوتی؟
+=o DNA یا RNA | پروٹینز | رائبوسومز | پروٹین کوٹ
+? How many words make up a binomial scientific name? | One | Two | Three | Four
+=u دو اسمی سائنسی نام کتنے الفاظ پر مشتمل ہوتا ہے؟
+=o ایک | دو | تین | چار
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State two distinguishing characteristics of fungi.
+=u فنجائی کی دو امتیازی خصوصیات بیان کریں۔
+- Give one example of a habitat with relatively low biodiversity and state why.
+=u نسبتاً کم بائیو ڈائیورسٹی والے ہیبی ٹیٹ کی ایک مثال دیں اور وجہ لکھیں۔
+- List the three domains of cellular life.
+=u سیلولر جانداروں کے تین ڈومینز کے نام لکھیں۔
+- Which domain includes all eukaryotes? Name one kingdom in it.
+=u کس ڈومین میں تمام یوکیریوٹس شامل ہیں؟ اس کی ایک کنگڈم کا نام لکھیں۔
+- Name three types of protists.
+=u پروٹسٹس کی تین اقسام کے نام بتائیں۔
+- Why is yeast placed in Fungi rather than Plantae?
+=u ییسٹ کو پلانٹی کی بجائے فنجائی میں کیوں رکھا جاتا ہے؟
+- Why do scientists use one standard scientific name for an organism across languages?
+=u سائنس دان مختلف زبانوں میں ایک جاندار کے لیے ایک ہی معیاری سائنسی نام کیوں استعمال کرتے ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain what is meant by a taxonomic hierarchy. List the main taxonomic ranks from domain to species.
+=u ٹیکسانومک درجہ بندی کی وضاحت کریں۔ ڈومین سے سپیشیز تک درجہ بندی کے اہم مراتب لکھیں۔
+n- Explain binomial nomenclature. State three rules for writing a scientific name and give one example.
+=u دو اسمی نام رکھنے کے طریقے کی وضاحت کریں۔ سائنسی نام لکھنے کے تین اصول اور ایک مثال بیان کریں۔

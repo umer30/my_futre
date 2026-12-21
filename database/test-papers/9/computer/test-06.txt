@@ -1,0 +1,54 @@
+@series chapter
+@sort 5
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which data type is collected from sensors in smart devices? | Qualitative | Ordinal | Quantitative | Nominal
+=u سمارٹ ڈیوائسز میں سینسرز سے کس قسم کا ڈیٹا اکٹھا کیا جاتا ہے؟
+=o معیاری | آرڈینل | مقداری | نومینل
+? Which is a characteristic of qualitative data? | Descriptive labels | Numerical values | Measurable quantities | Continuous range
+=u معیاری ڈیٹا کی ایک خصوصیت کیا ہے؟
+=o وضاحتی لیبلز | عددی اقدار یا ویلیوز | قابل پیمائش مقدار | مسلسل رینج
+? Nominal data is characterized by: | Non-numeric labels | Ordered categories | Measurable quantities | Continuous values
+=u نومینل ڈیٹا کی خصوصیات ہیں:
+=o غیر عددی لیبلز | ترتیب شدہ زمرے | قابل پیمائش مقدار | مسلسل اقدار یا ویلیوز
+? Which tool is used for simple data organization? | Google Sheets | Microsoft Word | Adobe Photoshop | PowerPoint
+=u سادہ ڈیٹا organization کے لیے کون سا ٹول استعمال ہوتا ہے؟
+=o گوگل شیٹس | مائیکروسافٹ ورڈ | ایڈوب فوٹوشاپ | پاور پوائنٹ
+? What tool is used to create a bar chart in the data visualization step? | SQL | MongoDB | Python’s Matplotlib | None of these
+=u ڈیٹا ویژولائزیشن مرحلے میں بار چارٹ بنانے کے لیے کون سا ٹول استعمال کیا جاتا ہے؟
+=o SQL | MongoDB | Python’s Matplotlib | ان میں سے کوئی بھی نہیں
+? What is the first step in data preprocessing? | Data visualization | Data cleaning | Data collection | Data encryption
+=u ڈیٹا پری پروسیسنگ میں پہلا قدم کیا ہے؟
+=o ڈیٹا ویژولائزیشن | ڈیٹا کلیننگ | ڈیٹا اکٹھا کرنا | ڈیٹا کی خفیہ کاری یا انکرپشن
+? Which tool is specifically designed to create detailed and interactive visualizations? | Google Sheets | Microsoft Excel | Tableau | Power point
+=u کون سا ٹول خاص طور پر تفصیلی اور انٹرایکٹو ویژولائزیشنز (visualizations) بنانے کے لیے ڈیزائن کیا گیا ہے؟
+=o گوگل شیٹس | مائیکروسافٹ ایکسل | ٹیبلو | پاور پوائنٹ
+? What is data? | Processed information | Raw facts gathered about things | A collection of numbers only | A list of observed events
+=u ڈیٹا کیا ہے؟
+=o پروسیس شدہ معلومات | چیزوں کے بارے میں جمع کیے گئے خام حقائق | صرف اعداد کا مجموعہ | مشاہدہ شدہ واقعات کی فہرست
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What type of data is the number of students in your class?
+=u آپ کی کلاس میں طلباء کی تعداد کس قسم کا ڈیٹا ہے؟
+- Write two differences between qualitative and quantitative data?
+=u معیاری اور مقداری ڈیٹا کے درمیان دو فرق لکھیں۔
+- Why is data visualization important?
+=u ڈیٹا ویژولائزیشن کیوں اہم ہے؟
+- How can we use Python in Data Science?
+=u ہم ڈیٹا سائنس میں پائتھون کا استعمال کیسے کر سکتے ہیں؟
+- What is SQL?
+=u ایس کیو ایل (SQL) کیا ہے؟
+- How is data collected in a survey?
+=u سروے میں ڈیٹا کیسے اکٹھا کیا جاتا ہے؟
+- What is meant by data preprocessing?
+=u ڈیٹا پری پروسیسنگ سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Explain the difference between qualitative and quantitative data.
+=u معیاری اور مقداری ڈیٹا کے درمیان فرق واضح کریں۔
+n- Discuss the importance and benefits of data visualization.
+=u ڈیٹا ویژولائزیشن کی اہمیت اور فوائد پر بحث کریں۔

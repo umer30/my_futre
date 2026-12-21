@@ -1,0 +1,50 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How many hydroxide ions are released per formula unit of calcium hydroxide that dissociates in water? | 1 | 2 | 0 | 3
+=u پانی میں کیلشیم ہائیڈرو آکسائیڈ کے ایک فارمولا یونٹ کے ڈسوسی ایٹ ہونے پر کتنے ہائیڈرو آکسائیڈ آئنز خارج ہوتے ہیں؟
+? Which common food ingredient contains acetic acid? | Vinegar | Table salt | Baking soda | Sugar
+=u کھانے کے کس عام جزو میں ایسیٹک ایسڈ ہوتا ہے؟
+=o سرکہ | کھانے کا نمک | بیکنگ سوڈا | چینی
+? Which ion does an Arrhenius base increase in aqueous solution? | OH⁻ | H₃O⁺ | Cl⁻ | NO₃⁻
+=u آرہینیئس بیس آبی سولیوشن میں کس آئن کی مقدار بڑھاتی ہے؟
+? Which substance is an acidic oxide rather than a substance that directly donates a proton to water? | HNO₃ | H₂CO₃ | CO₂ | H₂SO₄
+=u کون سا مادہ پانی کو براہِ راست پروٹون دینے کی بجائے ایک ایسڈک آکسائیڈ ہے؟
+? Which of the following is a strong acid in water? | CH₃COOH | NH₃ | HCl | H₂O
+=u درج ذیل میں سے کون سا پانی میں مضبوط ایسڈ ہے؟
+? Which of the following is a weak base in water? | Sodium hydroxide | Potassium hydroxide | Calcium hydroxide | Ammonia
+=u درج ذیل میں سے کون سی پانی میں کمزور بیس ہے؟
+=o سوڈیم ہائیڈرو آکسائیڈ | پوٹاشیم ہائیڈرو آکسائیڈ | کیلشیم ہائیڈرو آکسائیڈ | امونیا
+? What is formed when a Brønsted–Lowry acid loses a proton? | Its conjugate base | Its conjugate acid | A neutral salt in every case | A hydroxide ion in every case
+=u برونسٹڈ لوری ایسڈ سے ایک پروٹون الگ ہو تو کیا بنتا ہے؟
+=o اس کی کنجوگیٹ بیس | اس کا کنجوگیٹ ایسڈ | ہر صورت میں ایک نیوٹرل سالٹ | ہر صورت میں ایک ہائیڈرو آکسائیڈ آئن
+? The reaction of an acid with a base to form salt and water is called: | Oxidation | Neutralisation | Reduction | Decomposition
+=u ایسڈ اور بیس کا ری ایکشن جس سے سالٹ اور پانی بنتے ہیں، کہلاتا ہے:
+=o آکسیڈیشن | نیوٹرلائزیشن | ریڈکشن | ڈی کمپوزیشن
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Distinguish between a strong acid and a concentrated acid.
+=u مضبوط ایسڈ اور کنسنٹریٹڈ ایسڈ میں فرق بیان کریں۔
+- According to Arrhenius, how do acids and bases differ in the ions they produce in water?
+=u آرہینیئس کے مطابق ایسڈز اور بیسز پانی میں پیدا ہونے والے آئنز کے لحاظ سے کیسے مختلف ہیں؟
+- Define neutralization reaction.
+=u نیوٹرلائزیشن ری ایکشن کی تعریف کریں۔
+- Define acid according to the Bronsted-Lowry.
+=u برونسٹڈ لوری کے مطابق ایسڈ کی تعریف کریں۔
+- Write the balanced equation for the reaction of aqueous HCl with aqueous NaOH.
+=u آبی HCl اور آبی NaOH کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Why can water act as both a Brønsted–Lowry acid and a Brønsted–Lowry base?
+=u پانی برونسٹڈ لوری ایسڈ اور برونسٹڈ لوری بیس دونوں کے طور پر کیوں کام کر سکتا ہے؟
+- Why is ammonia a weak base in water?
+=u امونیا پانی میں کمزور بیس کیوں ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Compare Arrhenius and Bronsted-Lowry concepts of acids and bases.
+=u ایسڈز اور بیسز کے بارے میں آرہینیئس اور برونسٹڈ لوری کے نظریات کا موازنہ کریں۔
+n- Explain how hydrogen chloride forms hydronium ions in water. Write the equation and identify the Brønsted–Lowry acid and base.
+=u وضاحت کریں کہ ہائیڈروجن کلورائیڈ پانی میں ہائیڈرونیم آئنز کیسے بناتی ہے۔ مساوات لکھیں اور برونسٹڈ لوری ایسڈ اور بیس کی نشاندہی کریں۔

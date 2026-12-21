@@ -1,0 +1,47 @@
+@series combined
+@sort 14
+@title Test 15 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How many electron pairs are shared between the two carbon atoms in ethene? | 1 | 2 | 3 | 4
+=u ایتھین میں دو کاربن ایٹمز کے درمیان کتنے الیکٹران پیئرز شیئر ہوتے ہیں؟
+? Which valence-shell configuration is typical of noble gases other than helium? | ns² np⁶ | ns² np⁴ | ns² np³ | ns² np⁵
+=u ہیلیم کے علاوہ نوبل گیسز کے ویلنس شیل کی عمومی کنفیگریشن کیا ہے؟
+? In the metallic bonding model, what attracts the positive metal ions? | Delocalised electrons | Other positive ions | Neutral molecules | Free neutrons
+=u میٹلک بانڈنگ کے ماڈل میں مثبت میٹل آئنز کس چیز کی طرف کھنچتے ہیں؟
+=o ڈیلوکلائزڈ الیکٹرانز | دوسرے مثبت آئنز | نیوٹرل مالیکیولز | آزاد نیوٹرانز
+? What is the ratio of Na⁺ ions to Cl⁻ ions in sodium chloride? | 2:1 | 1:1 | 1:2 | 2:3
+=u سوڈیم کلورائیڈ میں Na⁺ آئنز اور Cl⁻ آئنز کا تناسب کیا ہے؟
+? Which molecule contains a triple covalent bond? | H₂ | O₂ | N₂ | Cl₂
+=u کس مالیکیول میں ٹرپل کوویلنٹ بانڈ ہوتا ہے؟
+? What is the formula of magnesium nitride? | Mg₃N₂ | Mg₂N₃ | MgN₂ | Mg₂N₂
+=u میگنیشیم نائٹرائیڈ کا فارمولا کیا ہے؟
+? What is the SI unit of the Avogadro constant? | g⁻¹ | g | mol⁻¹ | mol
+=u ایووگیڈرو کانسٹنٹ کا SI یونٹ کیا ہے؟
+? How many moles are in 40 g of H₃PO₄ of molar mass 98 g/mol? | 0.58 mol | 4.8 mol | 0.408 mol | 5.8 mol
+=u 98 g/mol مولر ماس والے H₃PO₄ کے 40 گرام میں کتنے مول ہیں؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write down dot and cross formula of HNO₃.
+=u نائٹرک ایسڈ (HNO₃) کا ڈاٹ اور کراس سٹرکچر لکھیں۔
+- What is meant by a delocalised electron in the metallic bonding model?
+=u میٹلک بانڈنگ کے ماڈل میں ڈیلوکلائزڈ الیکٹران سے کیا مراد ہے؟
+- How to write a formula of binary ionic compounds?
+=u بائنری آئیونک کمپاؤنڈز کا فارمولا کیسے لکھتے ہیں؟
+- What is the role of the electron-pair donor in forming a coordinate covalent bond?
+=u کوآرڈینیٹ کوویلنٹ بانڈ بننے میں الیکٹران پیئر کے ڈونر کا کیا کردار ہے؟
+- How are the bonding electrons shared in a polar covalent bond? Give one example.
+=u پولر کوویلنٹ بانڈ میں بانڈنگ الیکٹرانز کیسے شیئر ہوتے ہیں؟ ایک مثال دیں۔
+- What type of substances do non-metals form with other non-metals?
+=u نان میٹلز دیگر نان میٹلز کے ساتھ کس قسم کے مادے بناتی ہیں؟
+- What is the difference between empirical and molecular formulas?
+=u امپیریکل اور مالیکیولر فارمولوں میں کیا فرق ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain ionic and covalent bond formation using NaCl and H₂ as examples.
+=u NaCl اور H₂ کی مثالوں سے آئیونک اور کوویلنٹ بانڈز کی تشکیل کی وضاحت کریں۔
+n- Explain how intermolecular forces affect the boiling points of molecular substances. Use water and hydrogen sulfide as examples.
+=u وضاحت کریں کہ انٹرمالیکیولر فورسز مالیکیولر مادوں کے بوائلنگ پوائنٹس پر کیسے اثر انداز ہوتی ہیں۔ پانی اور ہائیڈروجن سلفائیڈ کی مثالیں دیں۔

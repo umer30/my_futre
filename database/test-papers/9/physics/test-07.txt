@@ -1,0 +1,50 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? At standard atmospheric pressure, the melting point of ice is approximately: | 0 K | 32 K | 100 K | 273 K
+=u معیاری فضائی پریشر پر برف کا نقطۂ پگھلاؤ تقریباً ہے:
+? On the Celsius scale, the melting point of ice at standard atmospheric pressure is: | 0 °C | 32 °C | 100 °C | 273 °C
+=u معیاری فضائی پریشر پر سیلسیس سکیل میں برف کا نقطۂ پگھلاؤ ہے:
+? What is the boiling point of pure water on the Celsius scale at standard atmospheric pressure? | 0 °C | 32 °C | 100 °C | 273 °C
+=u معیاری فضائی پریشر پر سیلسیس سکیل میں خالص پانی کا نقطۂ اُبال کیا ہے؟
+? Which scale has its zero at absolute zero? | Celsius | Kelvin | Fahrenheit | Both Celsius and Fahrenheit
+=u کس سکیل کا صفر ایبسولیوٹ زیرو پر ہے؟
+=o سیلسیس | کیلون | فارن ہائیٹ | سیلسیس اور فارن ہائیٹ دونوں
+? How many temperature scales are commonly used in this chapter? | One | Two | Three | Four
+=u اس باب میں ٹمپریچر کے کتنے عام سکیلز بیان کیے گئے ہیں؟
+=o ایک | دو | تین | چار
+? Which formula converts a temperature C in degrees Celsius to F in degrees Fahrenheit? | F = (9/5)C + 32 | F = (5/9)C + 32 | F = (9/5)C − 32 | F = C + 273
+=u درجہ حرارت C کو ڈگری سیلسیس سے ڈگری فارن ہائیٹ F میں تبدیل کرنے کا فارمولا کون سا ہے؟
+? Two bodies are in thermal equilibrium. What must be the same for both bodies? | Mass | Temperature | Volume | Density
+=u دو جسم تھرمل ایکویلبریم میں ہیں۔ دونوں اجسام کی کون سی مقدار لازماً یکساں ہے؟
+=o ماس | ٹمپریچر | حجم | ڈینسٹی
+? Heat flows spontaneously from: | A colder body to a hotter body | A hotter body to a colder body | One body to another at the same temperature | A body at lower pressure to a body at higher pressure only
+=u حرارت خود بخود منتقل ہوتی ہے:
+=o ٹھنڈے جسم سے گرم جسم کی طرف | گرم جسم سے ٹھنڈے جسم کی طرف | برابر ٹمپریچر والے ایک جسم سے دوسرے جسم کی طرف | کم پریشر کے جسم سے زیادہ پریشر کے جسم کی طرف
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Explain the difference between heat and the internal energy of a hot body.
+=u حرارت اور گرم جسم کی اندرونی انرجی میں فرق بیان کریں۔
+- Convert 20 °C to degrees Fahrenheit.
+=u 20 ڈگری سیلسیس کو ڈگری فارن ہائیٹ میں تبدیل کریں۔
+- What is a thermometric property? Give one example.
+=u تھرمومیٹرک خاصیت سے کیا مراد ہے؟ ایک مثال دیں۔
+- Describe Kelvin scale in detail.
+=u کیلون سکیل کو تفصیل سے بیان کریں۔
+- Differentiate between heat and temperature.
+=u حرارت اور ٹمپریچر میں فرق بیان کریں۔
+- Convert 25 °C into kelvins.
+=u 25 ڈگری سیلسیس کو کیلون میں تبدیل کریں۔
+- Bodies at 25 °C and 50 °C are brought into thermal contact. In which direction does heat flow, and when does net transfer stop?
+=u 25 ڈگری سیلسیس اور 50 ڈگری سیلسیس کے اجسام کو تھرمل رابطے میں لایا جاتا ہے۔ حرارت کس سمت میں منتقل ہوتی ہے اور نیٹ منتقلی کب رکتی ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Compare the three scales used for measuring temperature.
+=u ٹمپریچر ماپنے والی تین سکیلز کا موازنہ کریں۔
+n- A thermometer reads 35 °C. Convert this temperature to the Fahrenheit and Kelvin scales. Show your working.
+=u ایک تھرمامیٹر کی ریڈنگ 35 ڈگری سیلسیس ہے۔ اس ٹمپریچر کو فارن ہائیٹ اور کیلون سکیل میں تبدیل کریں۔ حساب کے مراحل لکھیں۔

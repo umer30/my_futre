@@ -1,0 +1,53 @@
+@series chapter
+@sort 8
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of these is a key characteristic of entrepreneurs? | Avoiding risks | Job security | Risk-taking | None of these
+=u ان میں سے کون سی انٹرپرینیورز کی اہم خصوصیت ہے؟
+=o خطرات سے بچنا | ملازمت کی حفاظت | خطرہ مول لینا | ان میں سے کوئی بھی نہیں
+? Which of the following is NOT a technique for identifying market needs? | Surveys and Questionnaires | Market Research | Observation | Brainstorming
+=u مندرجہ ذیل میں سے کون سی مارکیٹ کی ضروریات کی شناخت کی تکنیک نہیں ہے؟
+=o سروے اور سوال نامے | مارکیٹ ریسرچ | مشاہدہ | برین اسٹارمنگ
+? Which platform allows entrepreneurs to set up online stores? | Google Docs | Shopify | Canva | None of these
+=u کون سا پلیٹ فارم انٹرپرینیورز کو آن لائن اسٹورز قائم کرنے کی اجازت دیتا ہے؟
+=o گوگل ڈاکس | شاپی فائی | کینوا | ان میں سے کوئی بھی نہیں
+? The first step in the design thinking process is: | Prototyping | Testing | Empathizing | Defining
+=u ڈیزائن تھنکنگ کے عمل کا پہلا قدم کون سا ہے؟
+=o پروٹو ٹائپنگ | ٹیسٹنگ | ہمدردی | تعریف کرنا
+? What does "ideation" refer to? | Generating ideas | Selling products | Analyzing data | None of these
+=u "آئیڈی ایشن" سے کیا مراد ہے؟
+=o خیالات پیدا کرنا | مصنوعات فروخت کرنا | ڈیٹا کا تجزیہ | ان میں سے کوئی بھی نہیں
+? Which Sustainable Development Goal (SDG) focuses on affordable and clean energy? | SDG5 | SDG7 | SDG12 | SDG17
+=u کون سا پائیدار ترقی کا ہدف (SDG) سستی اور صاف توانائی پر توجہ مرکوز کرتا ہے؟
+? Which ethical principle involves truthful business dealings? | Integrity | Honesty | Respect | Fairness
+=u کون سے اخلاقی یا ایتھیکل اصول میں سچے کاروباری معاملات شامل ہیں؟
+=o سالمیت | ایمانداری | احترام | انصاف پسندی
+? What is an example of digital technology used by modern entrepreneurs? | Newspaper advertisements | Television advertisements | Mobile apps | Door-to-door sales
+=u جدید کاروباری افراد کی جانب سے استعمال کی جانے والی ڈیجیٹل ٹیکنالوجی کی مثال کیا ہے؟
+=o اخبارات میں اشتہارات | ٹیلی ویژن پر اشتہارات | موبائل ایپس | گھر گھر جا کر فروخت کرنا
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the meaning of the word entrepreneur?
+=u لفظ entrepreneur کا کیا مطلب ہے؟
+- What is an e-commerce platform?
+=u ای کامرس پلیٹ فارم کیا ہے؟
+- How do digital technologies help entrepreneurs reach a global audience?
+=u ڈیجیٹل ٹیکنالوجیز کس طرح کاروباریوں کو عالمی سامعین تک پہنچنے میں مدد کرتی ہیں؟
+- Which activity involves creating product prototypes for feedback?
+=u کون سی سرگرمی میں فیڈبیک کے لیے پروڈکٹ پروٹو ٹائپ بنانا شامل ہے؟
+- Which method involves observing how people use existing products?
+=u کون سا طریقہ یہ مشاہدہ کرتا ہے کہ لوگ موجودہ مصنوعات کو کس طرح استعمال کرتے ہیں؟
+- What is the main purpose of using design thinking in creative problem-solving?
+=u تخلیقی مسئلہ حل کرنے میں ڈیزائن تھنکنگ استعمال کرنے کا بنیادی مقصد کیا ہے؟
+- Explain the importance of market analysis in a business plan.
+=u کاروباری منصوبے میں مارکیٹ کے تجزیے کی اہمیت کی وضاحت کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Why is Entrepreneurship Important?
+=u انٹرپرینیورشپ کیوں ضروری ہے؟
+n- Explain digital entrepreneurship? Also write the principles of ethics in Business.
+=u ڈیجیٹل انٹرپرینیورشپ کی وضاحت کریں؟ نیز، کاروبار میں اخلاقی اصول بھی بیان کریں۔

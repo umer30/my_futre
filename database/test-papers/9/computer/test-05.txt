@@ -1,0 +1,47 @@
+@series chapter
+@sort 4
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following tag is not a correct HTML tag? | <div> | <span> | <head> | <foot>
+=u مندرجہ ذیل میں سے کون سا درست HTML ٹیگ نہیں ہے؟
+? Full-stack developers handle which parts of a login system? | Only UI | Only databases | UI and back-end | Networking
+=u فل اسٹیک ڈویلپرز لاگ ان سسٹم کے کن حصوں کو سنبھالتے ہیں؟
+=o صرف UI کو | صرف ڈیٹا بیس کو | UI اور بیک اینڈ کو | نیٹ ورکنگ کو
+? Which of the following tag is used to create a hyperlink in HTML? | <link> | <a> | <href> | <nav>
+=u HTML میں ہائپر لنک بنانے کے لیے مندرجہ ذیل میں سے کون سا ٹیگ استعمال ہوتا ہے؟
+? In HTML, which markup is used for comments? | /**/ | /--/ | <-- | <!-- -->
+=u HTML میں کمنٹس کے لیے کون سا مارک اپ استعمال ہوتا ہے؟
+? Which tag contains meta-information about the HTML document? | <body> | <head> | <footer> | <meta>
+=u کون سا ٹیگ HTML دستاویز کے بارے میں میٹا معلومات پر مشتمل ہے؟
+? Which tag defines a table header cell? | <th> | <tableh> | <tr> | <td>
+=u کون سا ٹیگ ٹیبل ہیڈر سیل کو ظاہر کرتا ہے؟
+? Which HTML tag is used to create an unordered list? | <ol> | <ul> | <li> | <list>
+=u HTML میں ان آرڈرڈ لسٹ بنانے کے لیے کون سا ٹیگ استعمال ہوتا ہے؟
+? Which tag is used to display a horizontal line in HTML? | <br> | <hr> | <line> | <hline>
+=u HTML میں افقی لائن ظاہر کرنے کے لیے کون سا ٹیگ استعمال ہوتا ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the purpose of the <head> tag in HTML?
+=u HTML میں <head> ٹیگ کا کیا مقصد ہے؟
+- Explain the difference between an ordered list and an unordered list in HTML.
+=u HTML میں آرڈرڈ لسٹ اور ان آرڈرڈ لسٹ کے درمیان فرق بیان کریں۔
+- How can you add comments in HTML?
+=u آپ HTML میں کمنٹس کیسے شامل کر سکتے ہیں؟
+- Give an example of a paired tag.
+=u paired tag کی مثال دیں۔
+- What does the alt attribute do in the <img> tag?
+=u alt ایٹریبیوٹ (attribute) <img> ٹیگ میں کیا کرتا ہے؟
+- What is the use of the <table> tag in HTML?
+=u HTML میں <table> ٹیگ کا کیا استعمال ہے؟
+- Explain the syntax for creating a hyperlink in HTML.
+=u HTML میں ہائپر لنک بنانے کا سنٹیکس بیان کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- List and explain three reasons to learn web development mentioned.
+=u ویب ڈویلپمنٹ سیکھنے کی تین وجوہات کی فہرست بنائیں اور ان کی وضاحت کریں۔
+n- Create an HTML page with headings <h1> to <h6> and describe their visual hierarchy.
+=u ہیڈنگز <h1> سے <h6> کے ساتھ ایک HTML صفحہ بنائیں اور ان کی وژیول درجہ بندی کو بیان کریں۔

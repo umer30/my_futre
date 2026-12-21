@@ -238,7 +238,8 @@ View = wahi full-screen viewer (upar back + "9TH CLASS · PHYSICS · PECTAA 2027
 sawal PECTAA PDFs se, lekin PDF nahi dikhate — hamare paper format mein (board-paper header, user ka school naam/logo),
 PECTAA logo aur waqasnawaz footer nahi; free; answer key nahi; edit nahi. Farq: popup ki jagah page par class tab +
 subject chip + series sections; har card par View · PDF · Word (waqax par sirf View + Download PDF).
-Baqi subjects (Phase 2–3) aur 10th **PLANNED**.
+**Phase 2 (21 Dec):** Physics, Chemistry, Biology, Computer 9th — English + Urdu, page par Medium switch (English / اردو /
+Dual), Word usi medium mein (waqax sirf PECTAA PDF dikhata hai). Maths 9th, Phase 3 (Urdu, Tarjama, Islamiat) aur 10th **PLANNED**.
 
 ## 23. E-Sheet builder
 

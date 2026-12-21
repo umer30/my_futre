@@ -1,0 +1,52 @@
+@series combined
+@sort 13
+@title Test 14 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which mixture contains visible dispersed particles that settle on standing? | True solution | Suspension | Colloid | Saturated solution
+=u کس مکسچر میں پھیلے ہوئے ذرات دکھائی دیتے ہیں اور رکھنے پر تہہ میں بیٹھ جاتے ہیں؟
+=o حقیقی سولیوشن | سسپنشن | کولائیڈ | سیچوریٹڈ سولیوشن
+? Which particle has a negative charge? | Proton | Neutron | Electron | Nucleus
+=u کس پارٹیکل پر منفی چارج ہوتا ہے؟
+=o پروٹون | نیوٹران | الیکٹران | نیوکلیئس
+? Which branch of chemistry studies the composition of a sample? | Physical chemistry | Nuclear chemistry | Analytical chemistry | Environmental chemistry
+=u کیمسٹری کی کون سی شاخ سیمپل کی کمپوزیشن کا مطالعہ کرتی ہے؟
+=o فزیکل کیمسٹری | نیوکلیئر کیمسٹری | اینالیٹیکل کیمسٹری | انوائرنمنٹل کیمسٹری
+? In a salt solution, water is the: | Solute | Solvent | Suspension | Precipitate
+=u نمک کے سولیوشن میں پانی کیا ہے؟
+=o سولیوٹ | سالوینٹ | سسپنشن | پریسیپیٹیٹ
+? Who proposed the modern chemical atomic theory in the early nineteenth century? | John Dalton | Newton | J-J Thomson | Bohr
+=u انیسویں صدی کے آغاز میں جدید کیمیکل اٹامک تھیوری کس نے پیش کی؟
+=o جان ڈالٹن | نیوٹن | جے جے تھامسن | بوہر
+? In which year did Niels Bohr propose his model of the hydrogen atom? | 1912 | 1913 | 1911 | 1920
+=u نیلز بوہر نے ہائیڈروجن ایٹم کا ماڈل کس سال پیش کیا؟
+? The atomic number of an element equals its number of: | Protons | Neutrons | Shells | Nucleons
+=u کسی ایلیمنٹ کا اٹامک نمبر کس کی تعداد کے برابر ہوتا ہے؟
+=o پروٹونز | نیوٹرانز | شیلز | نیوکلیونز
+? An element has two isotopes, of masses 20 u and 22 u, with equal abundance. What is its relative atomic mass? | 21 | 20 | 22 | 42
+=u ایک ایلیمنٹ کے دو آئسوٹوپس کے ماس 20 u اور 22 u ہیں اور دونوں کی ابنڈنس برابر ہے۔ اس کا ریلیٹو اٹامک ماس کیا ہے؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Distinguish between environmental chemistry and analytical chemistry.
+=u انوائرنمنٹل کیمسٹری اور اینالیٹیکل کیمسٹری میں فرق بیان کریں۔
+- Define a mixture and name one physical method that can separate a mixture.
+=u مکسچر کی تعریف کریں اور مکسچر کو الگ کرنے کا ایک فزیکل طریقہ لکھیں۔
+- Why can an element not be broken down into simpler substances by ordinary chemical reactions?
+=u عام کیمیکل ری ایکشنز سے ایک ایلیمنٹ کو مزید سادہ مادوں میں کیوں نہیں توڑا جا سکتا؟
+- Differentiate between a solute and a solvent.
+=u سولیوٹ اور سالوینٹ میں فرق بیان کریں۔
+- Define the atomic mass unit (u).
+=u اٹامک ماس یونٹ (u) کی تعریف کریں۔
+- Explain how a sodium atom forms a sodium ion.
+=u وضاحت کریں کہ سوڈیم ایٹم سے سوڈیم آئن کیسے بنتا ہے۔
+- Compare the relative atomic masses of Mg and Cl using 24.3 for Mg and 35.5 for Cl.
+=u Mg کے لیے 24.3 اور Cl کے لیے 35.5 استعمال کرتے ہوئے ان کے ریلیٹو اٹامک ماسز کا موازنہ کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Distinguish between homogeneous and heterogeneous mixtures. Explain one example of each in terms of composition.
+=u ہوموجینیئس اور ہیٹروجینیئس مکسچرز میں فرق بیان کریں۔ کمپوزیشن کی بنیاد پر ہر ایک کی ایک مثال کی وضاحت کریں۔
+n- An element has two isotopes with relative isotopic masses 10 and 11. Their abundances are 20% and 80%, respectively. Calculate the relative atomic mass and explain why it is closer to 11 than to 10.
+=u ایک ایلیمنٹ کے دو آئسوٹوپس کے ریلیٹو آئسوٹوپک ماسز 10 اور 11 ہیں۔ ان کی ابنڈنس بالترتیب 20% اور 80% ہے۔ ریلیٹو اٹامک ماس معلوم کریں اور واضح کریں کہ یہ 10 کی نسبت 11 کے زیادہ قریب کیوں ہے۔

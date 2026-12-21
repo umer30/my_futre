@@ -1,0 +1,50 @@
+@series combined
+@sort 12
+@title Test 12 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? A constant force F moves a body through distance s in the direction of the force. What is the work done? | W = Fs | W = Ft | W = F/s | W = t/F
+=u مستقل فورس F جسم کو فورس کی سمت میں فاصلہ s تک منتقل کرتی ہے۔ ورک کتنا ہوگا؟
+? How does the total energy of an isolated system change over time? | It stays constant | It increases | It decreases | It drops to zero
+=u آئسولیٹڈ سسٹم کی ٹوٹل انرجی وقت کے ساتھ کیسے بدلتی ہے؟
+=o مستقل رہتی ہے | بڑھتی ہے | کم ہوتی ہے | صفر ہو جاتی ہے
+? What is the SI unit of power? | Joule | Watt | Newton | Pascal
+=u پاور کا SI یونٹ کیا ہے؟
+=o جول | واٹ | نیوٹن | پاسکل
+? A machine receives 200 J of energy and gives 150 J of useful output. What is its efficiency? | 25% | 50% | 75% | 100%
+=u ایک مشین 200 جول انرجی لیتی ہے اور 150 جول مفید آؤٹ پٹ دیتی ہے۔ اس کی ایفیشینسی کیا ہے؟
+? A force of 20 N stretches a spring by 0.1 m within its elastic limit. What is the spring constant? | 200 N/m | 100 N/m | 50 N/m | 20 N/m
+=u 20 نیوٹن کی فورس ایک سپرنگ کو اس کی ایلاسٹک لمٹ کے اندر 0.1 میٹر تک کھینچتی ہے۔ سپرنگ کانسٹنٹ معلوم کریں۔
+? What happens to the pressure in a liquid of uniform density as depth increases? | It decreases | It increases | It stays constant | It drops to zero
+=u یکساں ڈینسٹی والے لیکویڈ میں گہرائی بڑھنے سے پریشر پر کیا اثر پڑتا ہے؟
+=o کم ہوتا ہے | بڑھتا ہے | مستقل رہتا ہے | صفر ہو جاتا ہے
+? A force of 100 N is exerted uniformly and perpendicularly on a surface of area 2 m². What is the pressure? | 25 Pa | 50 Pa | 100 Pa | 200 Pa
+=u 100 نیوٹن کی فورس 2 مربع میٹر کے ایریا پر یکساں اور عمودی طور پر لگتی ہے۔ پریشر کیا ہے؟
+? Which of the following components is not part of a hydraulic brake system? | Piston | Brake pads | Spark plug | Brake fluid
+=u مندرجہ ذیل اجزاء میں سے کون سا ہائیڈرولک بریک سسٹم کا حصہ نہیں ہے؟
+=o پسٹن | بریک پیڈز | سپارک پلگ | بریک فلوئڈ
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define the elastic limit.
+=u ایلاسٹک لمٹ کی تعریف کریں۔
+- State the law of conservation of energy.
+=u انرجی کے تحفظ کا قانون بیان کریں۔
+- Define power and give its SI unit.
+=u پاور کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Define spring constant.
+=u سپرنگ کانسٹنٹ کی تعریف کریں۔
+- Write the equation for the pressure due to a liquid at depth h and identify its symbols.
+=u گہرائی h پر لیکویڈ کی وجہ سے پریشر کی مساوات لکھیں اور اس کی علامات کی وضاحت کریں۔
+- How does the pressure in a liquid change with depth?
+=u لیکویڈ کا پریشر گہرائی کے ساتھ کیسے بدلتا ہے؟
+- State Pascal’s law.
+=u پاسکل کا قانون بیان کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- A horizontal force of 600 N pushes a box 5 m in the direction of the force in 15 s. Calculate the average power delivered by the force. (Numerical Problem 5.11)
+=u 600 نیوٹن کی افقی فورس ایک بکس کو فورس کی سمت میں 15 سیکنڈ کے دوران 5 میٹر دھکیلتی ہے۔ فورس سے حاصل ہونے والی اوسط پاور معلوم کریں۔ (حسابی سوال 5.11)
+n- A ball of mass 180 g is thrown vertically upward and rises 12 m. Calculate the gain in gravitational potential energy. Take g = 10 m/s². (Example 5.4)
+=u 180 گرام ماس کی ایک بال عمودی طور پر اوپر پھینکی جاتی ہے اور 12 میٹر بلند ہوتی ہے۔ گریویٹیشنل پوٹینشل انرجی میں اضافہ معلوم کریں۔ g = 10 میٹر فی سیکنڈ مربع لیں۔ (مثال 5.4)

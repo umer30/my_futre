@@ -1,0 +1,112 @@
+@series term
+@sort 19
+@title 2nd Term Test — Chapters 1–7
+@syllabus Chapters 1–7
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? Which of the following is a non-physical quantity? | Distance | Density | Honesty | Temperature
+=u درج ذیل میں کون سی مقدار نان فزیکل ہے؟
+=o فاصلہ | ڈینسٹی | ایمانداری | ٹمپریچر
+? The area under the speed-time graph is numerically equal to: | Velocity | uniform velocity | Acceleration | distance covered
+=u سپیڈ-ٹائم گراف کے نیچے کا رقبہ عددی اعتبار سے کس کے برابر ہے؟
+=o ولاسٹی | یونیفارم ولاسٹی | ایکسلریشن | طے کردہ فاصلہ
+? When a person kicks a stone, what causes the force on the foot? | Inertia | Velocity | Momentum | Reaction
+=u جب کوئی شخص پتھر کو ٹھوکر مارتا ہے تو پاؤں پر لگنے والی فورس کا سبب کیا ہوتا ہے؟
+=o انرشیا | ولاسٹی | مومینٹم | ردِ عمل
+? What is another name for the moment of a force? | Moment arm | Couple | Couple arm | Torque
+=u فورس کے مومنٹ کا دوسرا نام کیا ہے؟
+=o مومنٹ آرم | کپل | کپل آرم | ٹارک
+? A car doubles its speed while its mass stays the same. What happens to its kinetic energy? | Stays the same | Doubles | Triples | Quadruples
+=u ایک کار کا ماس وہی رہتا ہے اور اس کی سپیڈ دوگنی ہو جاتی ہے۔ اس کی کائنیٹک انرجی پر کیا اثر پڑتا ہے؟
+=o وہی رہتی ہے | دوگنی ہو جاتی ہے | تین گنا ہو جاتی ہے | چار گنا ہو جاتی ہے
+? Which law explains why a passenger tends to move forward when a bus stops suddenly? | Newton’s first law | Newton’s second law | Newton’s third law | Pascal’s law
+=u بس اچانک رکنے پر مسافر آگے کی طرف حرکت کرتا رہتا ہے۔ کون سا قانون اس کی وضاحت کرتا ہے؟
+=o نیوٹن کا پہلا قانون | نیوٹن کا دوسرا قانون | نیوٹن کا تیسرا قانون | پاسکل کا قانون
+? At what temperature are the numerical readings on the Celsius and Fahrenheit scales equal? | -40 | +40 | +45 | -45
+=u کس ٹمپریچر پر سیلسیس اور فارن ہائیٹ سکیلز کی عددی ریڈنگ برابر ہوتی ہے؟
+? Which expression gives 0.004 kg in scientific notation? | 4 × 10² kg | 4 × 10⁻² kg | 4 × 10⁻³ kg | 4 × 10³ kg
+=u سائنسی نوٹیشن میں 0.004 کلوگرام کس ایکسپریشن سے ظاہر ہوتا ہے؟
+? What mass has a weight of 1 N where g = 10 N/kg? | 10 g | 100 g | 1000 g | 0.50 kg
+=u جہاں g = 10 N/kg ہو وہاں 1 نیوٹن وزن کا ماس کیا ہے؟
+? A 160 N force acts at 60° above the positive x-axis. What is its y-component to the nearest 0.1 N? | 40 N | 480 N | 80 N | 138.6 N
+=u 160 نیوٹن کی فورس مثبت x ایکسس سے 60° اوپر کی سمت میں لگتی ہے۔ قریب ترین 0.1 نیوٹن تک اس کا y کمپوننٹ کیا ہے؟
+? Which of the following is the approximate density of steel in kg/m³? | 600 | 780 | 7800 | 2700
+=u درج ذیل میں سٹیل کی تقریباً ڈینسٹی kg/m³ میں کتنی ہے؟
+? What is the approximate ice point on the Kelvin scale at standard atmospheric pressure? | 273 K | 373 K | 100 K | 32 K
+=u معیاری فضائی پریشر پر کیلون سکیل میں برف کا نقطۂ پگھلاؤ تقریباً کیا ہے؟
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why do we need a standard unit for measurement?
+=u ہمیں پیمائش کے لیے معیاری یونٹ کی ضرورت کیوں ہے؟
+- Write the names and symbols of the seven SI base units.
+=u سات SI بنیادی یونٹس کے نام اور علامات لکھیں۔
+- Distinguish between scalar and vector quantities. Give one example of each.
+=u سکیلر اور ویکٹر مقداروں میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں۔
+- Define velocity. Give its formula for uniform motion and state its SI unit.
+=u ولاسٹی کی تعریف کریں۔ یونیفارم موشن کے لیے اس کا فارمولا اور SI یونٹ لکھیں۔
+- Define acceleration. Give its formula and SI unit.
+=u ایکسلریشن کی تعریف کریں۔ اس کا فارمولا اور SI یونٹ لکھیں۔
+- Distinguish between distance and displacement using a simple example.
+=u ایک سادہ مثال کی مدد سے فاصلے اور ڈسپلیسمنٹ میں فرق بیان کریں۔
+- Distinguish between uniform and non-uniform acceleration.
+=u یونیفارم اور نان یونیفارم ایکسلریشن میں فرق بیان کریں۔
+- Distinguish between speed and velocity.
+=u سپیڈ اور ولاسٹی میں فرق بیان کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why can a body with nonzero linear acceleration not be in translational equilibrium?
+=u غیر صفر لینیئر ایکسلریشن والا جسم ٹرانسلیشنل ایکویلبریم میں کیوں نہیں ہو سکتا؟
+- Define the moment of a force. Explain why its magnitude is rF sin θ when θ is the angle between the position vector and the force.
+=u فورس کے مومنٹ کی تعریف کریں۔ اگر θ پوزیشن ویکٹر اور فورس کے درمیان زاویہ ہو تو واضح کریں کہ مومنٹ کی مقدار rF sin θ کیوں ہے۔
+- Define impulse and state its SI unit.
+=u امپلس کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why is it difficult to observe a moving body with zero net force in everyday conditions on Earth?
+=u زمین پر روزمرہ حالات میں ایسے حرکت کرتے جسم کا مشاہدہ کیوں مشکل ہے جس پر نیٹ فورس صفر ہو؟
+- Define terminal velocity.
+=u ٹرمینل ولاسٹی کی تعریف کریں۔
+- Define like and unlike parallel forces.
+=u لائک اور ان لائک پیرالل فورسز کی تعریف کریں۔
+- Write the expression for kinetic energy and identify its symbols.
+=u کائنیٹک انرجی کی مساوات لکھیں اور اس کی علامات واضح کریں۔
+- Define power and explain what one watt means.
+=u پاور کی تعریف کریں اور واضح کریں کہ ایک واٹ سے کیا مراد ہے۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- How do an elephant’s broad feet reduce the pressure it exerts on the ground?
+=u ہاتھی کے چوڑے پاؤں زمین پر اس کا پریشر کیسے کم کرتے ہیں؟
+- Why is walking barefoot on pebbles often painful?
+=u کنکریوں پر ننگے پاؤں چلنا اکثر تکلیف دہ کیوں ہوتا ہے؟
+- What is meant by the elasticity of a solid?
+=u ٹھوس جسم کی ایلاسٹیسٹی سے کیا مراد ہے؟
+- Distinguish between force and pressure.
+=u فورس اور پریشر میں فرق بیان کریں۔
+- Why is there no net transfer of heat between two bodies in thermal equilibrium?
+=u تھرمل ایکویلبریم میں موجود دو اجسام کے درمیان حرارت کی نیٹ منتقلی کیوں نہیں ہوتی؟
+- What is meant by the temperature of a body?
+=u کسی جسم کے ٹمپریچر سے کیا مراد ہے؟
+- What determines the direction of heat flow between bodies in thermal contact?
+=u تھرمل رابطے میں موجود اجسام کے درمیان حرارت کی منتقلی کی سمت کس چیز سے متعین ہوتی ہے؟
+- Distinguish between heat and internal energy.
+=u حرارت اور انٹرنل انرجی میں فرق بیان کریں۔
+== Subjective Part – Section II
+## Note | Attempt any two questions. Each question carries 9 marks (a: 4 marks, b: 5 marks). | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں (الف: 4 نمبر، ب: 5 نمبر)۔
+## Q.5 |  |
+a- Explain the principle of moments with an example.
+=u مومنٹس کے اصول کی ایک مثال سے وضاحت کریں۔
+a- State the number of significant figures in each measurement below. (i) 0.0045 m, (ii) 2.047 m, (iii) 3.420 × 10⁴ m (iv) 0.004002 m, (v) 45.000 m
+=u ساتھ دی گئی ہر پیمائش میں سگنیفیکنٹ فگرز کی تعداد بتائیں۔ (i) 0.0045 m، (ii) 2.047 m، (iii) 3.420 × 10⁴ m، (iv) 0.004002 m، (v) 45.000 m
+## Q.6 |  |
+a- State Pascal’s law and explain two applications.
+=u پاسکل کا قانون بیان کریں اور دو اطلاقات کی وضاحت کریں۔
+a- A block weighing 120 N is pulled 20 m up a slope by a constant force of 100 N parallel to the slope. It rises vertically by 10 m. Calculate the efficiency of the system.
+=u 120 نیوٹن وزن کے بلاک کو ڈھلوان کے متوازی 100 نیوٹن کی مستقل فورس سے 20 میٹر اوپر کھینچا جاتا ہے۔ بلاک عمودی طور پر 10 میٹر بلند ہوتا ہے۔ سسٹم کی ایفیشینسی معلوم کریں۔
+## Q.7 |  |
+a- Compare the Celsius, Fahrenheit and Kelvin scales using their ice and steam points at standard atmospheric pressure.
+=u معیاری فضائی پریشر پر سیلسیس، فارن ہائیٹ اور کیلون سکیلز کا ان کے آئس پوائنٹ اور سٹیم پوائنٹ کے لحاظ سے موازنہ کریں۔
+a- The small and large pistons of an ideal hydraulic press have cross-sectional areas of 10 cm² and 100 cm² respectively. What force must be applied to the small piston to lift a car weighing 4,000 N?
+=u ایک آئیڈیل ہائیڈرولک پریس کے چھوٹے اور بڑے پسٹن کے کراس سیکشنل ایریاز بالترتیب 10 cm² اور 100 cm² ہیں۔ 4,000 نیوٹن وزن کی کار اٹھانے کے لیے چھوٹے پسٹن پر کتنی فورس لگانا ہوگی؟

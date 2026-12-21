@@ -1,0 +1,53 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What type of compound forms when an alkali metal reacts with chlorine? | Metal chloride | Metal oxide | Metal hydride | Metal hydroxide
+=u الکلی میٹل کے کلورین کے ساتھ ری ایکشن سے کس قسم کا کمپاؤنڈ بنتا ہے؟
+=o میٹل کلورائیڈ | میٹل آکسائیڈ | میٹل ہائیڈرائیڈ | میٹل ہائیڈرو آکسائیڈ
+? What is typical of the first ionisation energy of alkali metals? | Relatively high | Relatively low | Zero | Negative
+=u الکلی میٹلز کی پہلی آئیونائزیشن انرجی عام طور پر کیسی ہوتی ہے؟
+=o نسبتاً زیادہ | نسبتاً کم | صفر | منفی
+? Which halogen is a solid at room temperature? | Iodine | Chlorine | Bromine | Fluorine
+=u کون سا ہیلوجن کمرے کے ٹمپریچر پر ٹھوس ہوتا ہے؟
+=o آیوڈین | کلورین | برومین | فلورین
+? Which of the following halogens is liquid at room temperature? | Bromine | Fluorine | Chlorine | Iodine
+=u درج ذیل میں سے کون سا ہیلوجن کمرے کے ٹمپریچر پر لیکویڈ ہوتا ہے؟
+=o برومین | فلورین | کلورین | آیوڈین
+? Which of the following elements is a transition metal? | Sodium | Calcium | Iron | Chlorine
+=u درج ذیل میں سے کون سا ایلیمنٹ ٹرانزیشن میٹل ہے؟
+=o سوڈیم | کیلشیم | آئرن | کلورین
+? Which valence-shell configuration is typical of noble gases other than helium? | ns² | ns² np⁶ | ns² np⁵ | ns² np¹
+=u ہیلیم کے علاوہ نوبل گیسز کے ویلنس شیل کی عمومی کنفیگریشن کیا ہے؟
+? Which of the following is a noble gas? | Argon | Oxygen | Chlorine | Nitrogen
+=u درج ذیل میں سے کون سی نوبل گیس ہے؟
+=o آرگن | آکسیجن | کلورین | نائٹروجن
+? What does an alkali-metal atom usually do to form its ion? | Gains one electron | Loses one electron | Gains two electrons | Loses two electrons
+=u الکلی میٹل کا ایٹم اپنا آئن بنانے کے لیے عام طور پر کیا کرتا ہے؟
+=o ایک الیکٹران حاصل کرتا ہے | ایک الیکٹران کھو دیتا ہے | دو الیکٹرانز حاصل کرتا ہے | دو الیکٹرانز کھو دیتا ہے
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why does iodine exist in the solid state at room temperature?
+=u آیوڈین عام درجہ حرارت پر ٹھوس حالت میں کیوں پائی جاتی ہے؟
+- Which reacts more vigorously with chlorine, lithium or potassium? Explain briefly.
+=u کلورین سے لیتھیم یا پوٹاشیم میں سے کون زیادہ تیزی سے ری ایکشن کرتا ہے؟ مختصر وضاحت کریں۔
+- Write a balanced equation for the reaction of sodium with chlorine.
+=u سوڈیم اور کلورین کے ری ایکشن کی متوازن مساوات لکھیں۔
+- Why does the reactivity of halogens generally decrease down the group?
+=u گروپ میں اوپر سے نیچے ہیلوجنز کی ری ایکٹیویٹی عام طور پر کیوں کم ہوتی ہے؟
+- What does high tensile strength mean for a transition metal?
+=u ٹرانزیشن میٹل کی زیادہ ٹینسائل سٹرینتھ سے کیا مراد ہے؟
+- Why do alkali-metal atoms usually form ions with a charge of +1?
+=u الکلی میٹلز کے ایٹمز عام طور پر +1 چارج والے آئنز کیوں بناتے ہیں؟
+- What does it mean to say that noble gases are monatomic? Give one example.
+=u نوبل گیسز کے مونو ایٹامک ہونے سے کیا مراد ہے؟ ایک مثال دیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Compare and contrast the reactivity of lithium, sodium and potassium.
+=u لیتھیم، سوڈیم اور پوٹاشیم کی ری ایکٹیویٹی کا موازنہ اور ان کے درمیان فرق بیان کریں۔
+n- Explain why noble gases are generally unreactive. Use the electron arrangements of helium and neon in your explanation.
+=u وضاحت کریں کہ نوبل گیسز عام طور پر ری ایکشن کیوں نہیں کرتیں۔ اپنی وضاحت میں ہیلیم اور نیون کی الیکٹران ترتیب استعمال کریں۔

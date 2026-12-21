@@ -1,0 +1,48 @@
+@series chapter
+@sort 7
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? What should you do if you receive an email from an unknown sender requesting personal information? | Provide the requested information | Send the email to your friends | Ignore or delete the email | Open the email and click on any link
+=u اگر آپ کو کسی نامعلوم بھیجنے والے کی طرف سے ای میل موصول ہو جس میں ذاتی معلومات مانگی گئی ہوں، تو آپ کو کیا کرنا چاہیے؟
+=o مانگی گئی معلومات فراہم کر دیں | ای میل اپنے دوستوں کو بھیج دیں | ای میل کو نظر انداز یا ڈیلیٹ کر دیں | ای میل کھولیں اور کسی بھی لنک پر کلک کر دیں
+? Why is compatibility between hardware and software important? | To ensure they work together without issues | To reduce the cost of the computer | To make the computer lighter | To increase the number of ads displayed
+=u ہارڈویئر اور سافٹ ویئر کے درمیان مطابقت کیوں ضروری ہے؟
+=o اس بات کو یقینی بنانے کے لیے کہ وہ مسائل کے بغیر مل کر کام کریں | کمپیوٹر کی قیمت کو کم کرنے کے لیے | کمپیوٹر کو ہلکا کرنے کے لیے | دکھائے جانے والے اشتہارات کی تعداد بڑھانے کے لیے
+? Which is an example of hardware? | Microsoft Word | Google Chrome | CPU | Operating system
+=u ہارڈویئر کی مثال کون سی ہے؟
+=o مائیکروسافٹ ورڈ | گوگل کروم | سی پی یو | آپریٹنگ سسٹم
+? What should you do if a website asks for your phone number to access free content? | Provide it immediately | Share the number publicly | Disable your antivirus | Ignore the request and exit the site
+=u اگر کوئی ویب سائٹ فری مواد تک رسائی یا ایکسیس کے لیے آپ کا فون نمبر مانگے تو آپ کو کیا کرنا چاہیے؟
+=o اسے فوری فراہم کریں | نمبر پبلک طور پر شیئر کریں | اپنے اینٹی وائرس کو غیر فعال کریں | درخواست کو نظر انداز کریں اور سائٹ سے باہر نکلیں
+? What is a strategy to avoid internet addiction? | Spending 10 hours daily on social media | Ignoring offline hobbies | Using weak passwords | Setting time limits for internet use
+=u انٹرنیٹ ایڈکشن سے بچنے کی حکمتِ عملی کیا ہے؟
+=o سوشل میڈیا پر روزانہ 10 گھنٹے گزارنا | آف لائن مشاغل کو نظر انداز کرنا | کمزور پاس ورڈ استعمال کرنا | انٹرنیٹ کے استعمال کے لیے وقت کی حد مقرر کرنا
+? What does Two-Factor Authentication (2FA) do? | It makes your password easier to guess | It adds an extra layer of security by requiring a second form of verification | It removes the need for a password | It reduces the need for software updates
+=u Two-Factor Authentication (2FA) کیا کرتی ہے؟
+=o یہ آپ کا پاس ورڈ اندازہ لگانا آسان بنا دیتا ہے | یہ تصدیق کی دوسری شکل مانگ کر سیکیورٹی کی ایک اضافی تہہ شامل کرتا ہے | یہ پاس ورڈ کی ضرورت ختم کر دیتا ہے | یہ سافٹ ویئر اپڈیٹس کی ضرورت کم کر دیتا ہے
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the importance of using a computer safely and responsibly?
+=u کمپیوٹر کا محفوظ اور ذمہ دارانہ استعمال کیوں اہم ہے؟
+- What is the purpose of checking system requirements before installing software?
+=u سافٹ ویئر انسٹال کرنے سے پہلے سسٹم کی ضروریات کو جانچنے کا مقصد کیا ہے؟
+- How can you protect yourself from harmful links and downloads?
+=u آپ خود کو نقصان دہ لنکس اور ڈاؤن لوڈز سے کیسے محفوظ رکھ سکتے ہیں؟
+- What is two-factor authentication (2FA)?
+=u ٹو فیکٹر آتھینٹیکیشن (2FA) کیا ہے؟
+- Why is it a good idea to avoid using public Wi-Fi for sensitive transactions?
+=u حساس لین دین کے لیے پبلک وائی فائی کے استعمال سے گریز کرنا کیوں بہتر ہے؟
+- What is the purpose of privacy settings on social media?
+=u سوشل میڈیا پر پرائیویسی سیٹنگز کا کیا مقصد ہے؟
+- Describe safe and responsible computer use?
+=u کمپیوٹر کے محفوظ اور ذمہ دارانہ استعمال کی وضاحت کریں۔
+## Q.3 | Write detailed answers to the following questions: | 10
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Discuss the importance of responsible computer usage in today’s digital world.
+=u آج کی ڈیجیٹل دنیا میں کمپیوٹر کے ذمہ دارانہ استعمال کی اہمیت پر تبادلۂ خیال کریں۔
+n- Describe the steps you should take to ensure the safe operation of digital platforms and devices.
+=u ڈیجیٹل پلیٹ فارمز اور آلات کے محفوظ آپریشن کو یقینی بنانے کے لیے آپ کو کن اقدامات پر عمل کرنا چاہیے، بیان کریں۔

@@ -1,0 +1,58 @@
+@series combined
+@sort 11
+@title Test 12 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The first word of a binomial scientific name denotes the: | Family | Order | Genus | Kingdom
+=u دو اسمی سائنسی نام کا پہلا لفظ کیا ظاہر کرتا ہے؟
+=o فیملی | آرڈر | جینس | کنگڈم
+? Which branch of biology studies the internal structure of organisms? | Ecology | Anatomy | Physiology | Embryology
+=u بائیولوجی کی کون سی شاخ جانداروں کی اندرونی ساخت کا مطالعہ کرتی ہے؟
+=o ایکالوجی | اناٹومی | فزیالوجی | ایمبریالوجی
+? Which branch of biology studies diseases in living organisms? | Botany | Ecology | Palaeontology | Pathology
+=u بائیولوجی کی کون سی شاخ جانداروں کی بیماریوں کا مطالعہ کرتی ہے؟
+=o باٹنی | ایکالوجی | پیلیاونٹولوجی | پیتھالوجی
+? What is a testable explanation for an observation called? | Result | Hypothesis | Law | Measurement
+=u کسی مشاہدے کی قابلِ آزمائش وضاحت کو کیا کہتے ہیں؟
+=o نتیجہ | ہائپوتھیسس | قانون | پیمائش
+? What is the main structural material of fungal cell walls? | Cellulose | Chitin | Starch | Glycogen
+=u فنجائی کی سیل والز کا بنیادی ساختی مادہ کیا ہے؟
+=o سیلولوز | کائٹن | سٹارچ | گلائیکوجن
+? Which rank comes immediately below family in the taxonomic hierarchy? | Class | Order | Genus | Kingdom
+=u ٹیکسانومی میں فیملی سے فوراً نیچے کون سا درجہ آتا ہے؟
+=o کلاس | آرڈر | جینس | کنگڈم
+? Which of these is a domain of life? | Protista | Plantae | Archaea | Fungi
+=u ان میں سے کون سا جانداروں کا ایک ڈومین ہے؟
+=o پروٹسٹا | پلانٹی | آرکیا | فنجائی
+? What role do viruses play in their host organisms? | Mutualistic symbionts | Parasites | Producers | Decomposers
+=u وائرس اپنے میزبان جانداروں میں کیا کردار ادا کرتے ہیں؟
+=o باہمی فائدہ دینے والے ساتھی | پیراسائٹس | پروڈیوسرز | ڈی کمپوزرز
+## Q.2 | Write short answers to any seven of the following questions. | 14
+=u درج ذیل میں سے کوئی سے سات سوالات کے مختصر جوابات لکھیں۔
+- Define botany and zoology.
+=u باٹنی اور زوالوجی کی تعریف کریں۔
+- What are the seven taxonomic ranks used in the Linnaean system?
+=u لینیئن سسٹم میں استعمال ہونے والے ٹیکسانومی کے سات درجات کون سے ہیں؟
+- Differentiate between qualitative and quantitative observations.
+=u کوالیٹیٹو اور کوانٹیٹیٹو مشاہدات میں فرق بیان کریں۔
+- What is the role of a control group in an experiment?
+=u ایکسپیریمنٹ میں کنٹرول گروپ کا کیا کردار ہے؟
+- How does a theory differ from a hypothesis?
+=u تھیوری ہائپوتھیسس سے کیسے مختلف ہے؟
+- What is a deduction in the biological method?
+=u بائیولوجیکل میتھڈ میں ڈیڈکشن سے کیا مراد ہے؟
+- Name the three domains of life.
+=u جانداروں کے تین ڈومینز کے نام لکھیں۔
+- How do animals obtain their food?
+=u جانور اپنی خوراک کیسے حاصل کرتے ہیں؟
+- Define binomial nomenclature and name the two parts of a scientific name.
+=u بائی نومیئل نومینکلیچر کی تعریف کریں اور سائنسی نام کے دو حصوں کے نام لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe how observation, hypothesis, deduction and experimentation are used in the biological method.
+=u بیان کریں کہ بائیولوجیکل میتھڈ میں مشاہدہ، ہائپوتھیسس، ڈیڈکشن اور ایکسپیریمنٹ کیسے استعمال ہوتے ہیں۔
+n- Describe one distinguishing characteristic of each of the four kingdoms in Eukarya.
+=u یوکیریا کی چاروں کنگڈمز میں سے ہر ایک کی کوئی ایک امتیازی خصوصیت بیان کریں۔

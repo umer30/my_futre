@@ -1,0 +1,54 @@
+@series chapter
+@sort 3
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What term describes step-by-step instructions to solve a problem? | Flowchart | Pseudocode | Algorithm | Debugging
+=u کون سی اصطلاح کسی مسئلے کو حل کرنے کے لیے مرحلہ وار ہدایات کی وضاحت کرتی ہے؟
+=o فلو چارٹ | سوڈوکوڈ | الگورتھم | ڈیبگنگ
+? Which step comes after problem understanding? | Design | Dry run | Problem simplification | Debugging
+=u مسئلہ کو سمجھنے کے بعد کون سا مرحلہ آتا ہے؟
+=o ڈیزائن | ڈرائی رن | مسئلہ کو آسان بنانا | ڈیبگنگ
+? Which symbol represents input/output in a flowchart? | Rectangle | Parallelogram | Diamond | Oval
+=u فلو چارٹ میں کون سی علامت ان پٹ/آؤٹ پٹ کو ظاہر کرتی ہے؟
+=o ریکٹینگل | پیرالیلوگرام | ڈائمنڈ | اوول
+? Which activity helps compare two sorting algorithms’ efficiency? | Dry run | Simulation | Decomposition | Debugging
+=u کون سی سرگرمی دو ترتیب دینے والے الگورتھمز کی کارکردگی کا موازنہ کرنے میں مدد کرتی ہے؟
+=o ڈرائی رن | سیمولیشن | ڈی کمپوزیشن | ڈیبگنگ
+? What is the first step in dry-running a flowchart? | Start | Input data | Output result | None of these
+=u فلو چارٹ کو ڈرائی رن کرنے کا پہلا قدم کیا ہے؟
+=o اسٹارٹ | ان پٹ ڈیٹا | آؤٹ پٹ رزلٹ | ان میں سے کوئی بھی نہیں
+? Which tool is used for dry-running a flowchart? | Pen and paper | Pseudocode | Computer | None of these
+=u فلو چارٹ کو ڈرائی رن کرنے کے لیے کون سا ٹول استعمال کیا جاتا ہے؟
+=o قلم اور کاغذ | سوڈوکوڈ | کمپیوٹر | ان میں سے کوئی بھی نہیں
+? Which of the following is the first step in problem solving according to computational thinking? | Writing the solution | Understanding the problem | Designing a flowchart | Selecting a solution
+=u کمپیوٹیشنل تھنکنگ کے مطابق مسئلہ حل کرنے کا پہلا قدم کون سا ہے؟
+=o حل لکھنا | مسئلہ کو سمجھنا | فلو چارٹ ڈیزائن کرنا | حل کا انتخاب کرنا
+? Pattern recognition involves: | Finding and using similarities within problems | Ignoring repetitive elements | Breaking problems into smaller pieces | Writing detailed algorithms
+=u پیٹرن ریکگنیشن میں کیا شامل ہے؟
+=o مسائل کے اندر مماثلتیں تلاش کرنا اور استعمال کرنا | دہرائے جانے والے عناصر کو نظر انداز کرنا | مسائل کو چھوٹے حصوں میں توڑنا | تفصیلی الگورتھم لکھنا
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define computational thinking.
+=u کمپیوٹیشنل تھنکنگ کی تعریف کریں۔
+- What is decomposition in computational thinking?
+=u کمپیوٹیشنل تھنکنگ میں ڈی کمپوزیشن کیا ہے؟
+- What is an algorithm?
+=u الگورتھم (algorithm) کیا ہے؟
+- Why do we use flowcharts?
+=u ہم فلو چارٹس کیوں استعمال کرتے ہیں؟
+- What is the purpose of a dry run?
+=u ڈرائی رن کا مقصد کیا ہے؟
+- What is the purpose of pseudo code?
+=u سوڈوکوڈ کا مقصد کیا ہے؟
+- What is meant by simulation?
+=u سیمولیشن (simulation) سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What is meant by computational thinking? Also describe its components?
+=u کمپیوٹیشنل تھنکنگ (computational thinking) سے کیا مراد ہے؟ نیز اس کے اجزاء کی وضاحت کریں۔
+n- Define flow chart and explain its different symbols.
+=u فلو چارٹ کی تعریف کریں اور اس کی مختلف علامات کی وضاحت کریں۔

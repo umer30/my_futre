@@ -1,0 +1,112 @@
+@series term
+@sort 22
+@title 2nd Term Test — Chapters 1–9
+@syllabus Chapters 1–9
+@marks 60
+
+== Objective Part
+## Q.1 | Possible answers are given to each statement. Tick the best one. | 12
+=u ہر سوال کے ممکنہ جوابات دیے گئے ہیں۔ سب سے بہتر جواب پر نشان لگائیں۔
+? Which of the following is a synthetic polymer? | Starch | Polystyrene | Protein | Cellulose
+=u درج ذیل میں سے کون سا مصنوعی پولیمر ہے؟
+=o سٹارچ | پولی سٹائرین | پروٹین | سیلولوز
+? Which is a characteristic of neutral alkali-metal atoms? | One valence electron | Two valence electrons | Seven valence electrons | Eight valence electrons
+=u الکلی میٹلز کے نیوٹرل ایٹمز کی کون سی خصوصیت ہے؟
+=o ایک ویلنس الیکٹران | دو ویلنس الیکٹرانز | سات ویلنس الیکٹرانز | آٹھ ویلنس الیکٹرانز
+? How many electrons can be accommodated at the most in the third shell of the elements? | 8 | 18 | 10 | 32
+=u کسی بھی ایلیمنٹ کے تیسرے شیل میں زیادہ سے زیادہ کتنے الیکٹرانز سما سکتے ہیں؟
+? Which type of bond forms when one atom supplies both electrons of a shared pair? | Ionic bond | Coordinate covalent bond | Metallic bond | Hydrogen bond
+=u جب مشترکہ پیئر کے دونوں الیکٹرانز ایک ہی ایٹم دے تو کون سا بانڈ بنتا ہے؟
+=o آئیونک بانڈ | کوآرڈینیٹ کوویلنٹ بانڈ | میٹلک بانڈ | ہائیڈروجن بانڈ
+? Which gas is produced when sodium reacts with water? | O₂ | N₂ | H₂ | CO₂
+=u سوڈیم اور پانی کے ری ایکشن سے کون سی گیس بنتی ہے؟
+? When a reaction absorbs heat at constant pressure, what is the sign of ΔH? | Positive | Negative | Zero | Either sign
+=u مستقل پریشر پر ری ایکشن حرارت جذب کرے تو ΔH کی علامت کیا ہوتی ہے؟
+=o مثبت | منفی | صفر | دونوں میں سے کوئی ایک
+? How many moles are in 25 g of sulfuric acid? Use a molar mass of 98 g/mol. | 0.765 moles | 0.51 moles | 0.255 moles | 0.4 moles
+=u سلفیورک ایسڈ کے 25 گرام میں کتنے مول ہیں؟ مولر ماس 98 g/mol لیں۔
+? What is the mass of aluminium in 204 g of Al₂O₃? Use Ar(Al)=27 and Ar(O)=16. | 26 g | 27 g | 54 g | 108 g
+=u Al₂O₃ کے 204 گرام میں ایلومینیم کا ماس کیا ہے؟ Ar(Al)=27 اور Ar(O)=16 لیں۔
+? Which atmospheric gases react in the presence of lightning to form nitric oxide? | N₂ and H₂O | O₂ and H₂O | CO₂ and O₂ | N₂ and O₂
+=u آسمانی بجلی چمکنے پر فضا کی کون سی گیسیں ری ایکشن کر کے نائٹرک آکسائیڈ بناتی ہیں؟
+=o N₂ اور H₂O | O₂ اور H₂O | CO₂ اور O₂ | N₂ اور O₂
+? Which of the following acts as an Arrhenius acid in water? | NaOH | KOH | Ca(OH)₂ | HCl
+=u درج ذیل میں سے کون سا پانی میں آرہینیئس ایسڈ کے طور پر کام کرتا ہے؟
+? Which listed alkali metal has the highest first ionisation energy? | Li | Na | K | Rb
+=u ان الکلی میٹلز میں سے کس کی پہلی آئیونائزیشن انرجی سب سے زیادہ ہے؟
+? Which listed halogen gains an electron least readily in the textbook reactivity trend? | Chlorine | Iodine | Bromine | Fluorine
+=u درسی ری ایکٹیویٹی کے رجحان کے لحاظ سے ان ہیلوجنز میں سے کون سب سے کم آسانی سے الیکٹران حاصل کرتا ہے؟
+=o کلورین | آیوڈین | برومین | فلورین
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Why is there a need to divide chemistry into many branches? Give two reasons.
+=u کیمسٹری کو شاخوں میں تقسیم کرنے کی ضرورت کیوں پڑی؟ دو وجوہات بیان کریں۔
+n- Differentiate between a solute and a solvent.
+=u سولیوٹ اور سالوینٹ میں فرق بیان کریں۔
+n- Are most everyday materials pure substances or mixtures? Give one example.
+=u روزمرہ کی زیادہ تر چیزیں خالص مادے ہیں یا مکسچرز؟ ایک مثال دیں۔
+n- Why is it said that almost all the mass of an atom is concentrated in its nucleus?
+=u یہ کیوں کہا جاتا ہے کہ ایٹم کا تقریباً تمام ماس اس کے نیوکلیئس میں مرکوز ہوتا ہے؟
+n- Why is it needed to lower the pressure of the gas inside the discharge tube?
+=u ڈسچارج ٹیوب میں گیس کے پریشر کو کم کرنے کی ضرورت کیوں پیش آئی؟
+n- What is the classical concept of an electron? How has this concept changed with time?
+=u الیکٹران کا کلاسیکل کانسیپٹ کیا ہے؟ وقت کے ساتھ اس میں کس طرح تبدیلی آئی؟
+n- Define a coordinate covalent bond and state where its shared electron pair comes from.
+=u کوآرڈینیٹ کوویلنٹ بانڈ کی تعریف کریں اور بتائیں کہ اس کا مشترکہ الیکٹران پیئر کہاں سے آتا ہے۔
+n- What type of elements lose their outer electron easily and what type of elements gain electron easily?
+=u کس طرح کے ایلیمنٹس اپنے بیرونی الیکٹران آسانی سے خارج کر دیتے ہیں اور کون سے ایلیمنٹس آسانی سے الیکٹران حاصل کرتے ہیں؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Why does HF have a higher boiling point than HCl?
+=u HF کا بوائلنگ پوائنٹ HCl سے زیادہ کیوں ہوتا ہے؟
+n- How many molecules are in 1.5 g of water? Use 18 g/mol and Nₐ = 6.02 × 10²³ mol⁻¹.
+=u 1.5 گرام پانی میں کتنے مالیکیولز ہیں؟ 18 g/mol اور Nₐ = 6.02 × 10²³ mol⁻¹ لیں۔
+n- What is the difference between a mole and Avogadro number?
+=u مول اور ایووگیڈرو نمبر میں فرق کریں۔
+n- Explain how two compounds with different molecular formulas can have the same empirical formula. Give one example.
+=u مثال سے سمجھائیں کہ دو کمپاؤنڈز کے مالیکیولر فارمولے مختلف ہونے کے باوجود ان کا امپیریکل فارمولا ایک جیسا کیسے ہو سکتا ہے۔
+n- What is the difference between enthalpy and enthalpy change?
+=u اینتھالپی اور اینتھالپی میں تبدیلی کے درمیان فرق کریں۔
+n- What is the role of glycogen in our body?
+=u ہمارے جسم میں گلائیکوجن کا کیا کردار ہے؟
+n- Why is breaking of a bond an endothermic process?
+=u بانڈ کے ٹوٹنے کا عمل ایک اینڈوتھرمک پروسیس کیوں ہے؟
+n- How is dynamic equilibrium different from the static equilibrium?
+=u ڈائنامک ایکویلبریم اور سٹیٹک ایکویلبریم میں کیا فرق ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Why are combustion reactions generally irreversible?
+=u کمبسچن ری ایکشنز عام طور پر اِرریورسیبل کیوں ہوتے ہیں؟
+n- Explain how dynamic equilibrium is established in a closed system. Give one example.
+=u وضاحت کریں کہ بند سسٹم میں ڈائنامک ایکویلبریم کیسے قائم ہوتا ہے۔ ایک مثال دیں۔
+n- What is the difference between a strong acid and a concentrated acid?
+=u مضبوط ایسڈ اور کنسنٹریٹڈ ایسڈ کے درمیان فرق کریں۔
+n- Give one example of a Brønsted–Lowry base and explain how it accepts a proton.
+=u برونسٹڈ لوری بیس کی ایک مثال دیں اور وضاحت کریں کہ یہ پروٹون کیسے حاصل کرتی ہے۔
+n- How does magnesium oxide react with dilute sulfuric acid? Name the products.
+=u میگنیشیم آکسائیڈ ڈائلیوٹ سلفیورک ایسڈ سے کیسے ری ایکٹ کرتا ہے؟ پراڈکٹس کے نام لکھیں۔
+n- Why are oxygen and fluorine strongly electronegative?
+=u آکسیجن اور فلورین زیادہ الیکٹرونیگیٹو کیوں ہیں؟
+n- The first ionization energy value of magnesium is less than the second one. Give reason.
+=u میگنیشیم کی پہلی آئیونائزیشن انرجی کی قیمت دوسری سے کم کیوں ہوتی ہے؟ وجہ بیان کریں۔
+n- Name the first element in the periodic table. How many valence electrons does its neutral atom have?
+=u پیریاڈک ٹیبل کے پہلے ایلیمنٹ کا نام لکھیں۔ اس کے نیوٹرل ایٹم میں کتنے ویلنس الیکٹرانز ہیں؟
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Compare compounds and mixtures in terms of composition, properties and methods of separation. Give one example of each.
+=u کمپوزیشن، خواص اور علیحدگی کے طریقوں کے لحاظ سے کمپاؤنڈز اور مکسچرز کا موازنہ کریں۔ ہر ایک کی ایک مثال دیں۔
+a- Describe Goldstein’s discharge-tube experiment. Explain why the rays observed through the perforated cathode were identified as positively charged.
+=u گولڈسٹین کا ڈسچارج ٹیوب تجربہ بیان کریں۔ وضاحت کریں کہ سوراخ دار کیتھوڈ سے گزرنے والی ریز کو مثبت چارج والی کیوں قرار دیا گیا۔
+## Q.6 |  |
+a- Define dipole–dipole attraction and explain hydrogen bonding between water molecules.
+=u ڈائی پول ڈائی پول کشش کی تعریف کریں اور پانی کے مالیکیولز کے درمیان ہائیڈروجن بانڈنگ کی وضاحت کریں۔
+a- Explain the Arrhenius concept of acids and bases. Use HCl and NaOH in water as examples.
+=u ایسڈز اور بیسز کے آرہینیئس تصور کی وضاحت کریں۔ پانی میں HCl اور NaOH کی مثالیں دیں۔
+## Q.7 |  |
+a- Define atomic radius and describe how it generally changes across a period and down a group. Give reasons.
+=u اٹامک ریڈیس کی تعریف کریں۔ بتائیں کہ یہ پیریڈ میں بائیں سے دائیں اور گروپ میں اوپر سے نیچے عام طور پر کیسے بدلتا ہے۔ وجوہات لکھیں۔
+a- Explain the role of a catalytic converter in an automobile. Name two metals used as its catalysts.
+=u گاڑی میں کیٹالیٹک کنورٹر کا کردار بیان کریں۔ اس کے کیٹالسٹ کے طور پر استعمال ہونے والی دو میٹلز کے نام لکھیں۔

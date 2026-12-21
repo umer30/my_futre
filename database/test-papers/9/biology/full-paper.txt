@@ -1,0 +1,117 @@
+@series full
+@sort 22
+@title Full Book Paper
+@syllabus Full Book
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے چار ممکنہ جوابات دیے گئے ہیں۔ سب سے بہتر جواب پر نشان لگائیں۔
+? Which observation is quantitative? | The leaf is green | The leaf is 5 cm long | The leaf feels rough | The leaf smells sweet
+=u کون سا مشاہدہ کوانٹیٹیٹو ہے؟
+=o پتا سبز ہے | پتے کی لمبائی 5 سینٹی میٹر ہے | پتا کھردرا ہے | پتے سے میٹھی خوشبو آتی ہے
+? Which substance is the main structural component of a plant cell wall? | Cellulose | Glycogen | Chitin | Starch
+=u پودے کی سیل وال کا بنیادی ساختی مادہ کیا ہے؟
+=o سیلولوز | گلائیکوجن | کائٹن | سٹارچ
+? Which rank falls immediately below kingdom in the traditional classification hierarchy? | Class | Order | Phylum | Species
+=u روایتی کلاسیفیکیشن میں کنگڈم سے فوراً نیچے کون سا درجہ آتا ہے؟
+=o کلاس | آرڈر | فائلم | سپیشیز
+? During which phase of the cell cycle is chromosomal DNA replicated? | M phase | S phase | G2 phase | G1 phase
+=u سیل سائیکل کے کس فیز میں کروموسومل DNA کی ریپلیکیشن ہوتی ہے؟
+=o M فیز | S فیز | G2 فیز | G1 فیز
+? Which structure is a cell organelle? | Mitochondrion | Stomach | Muscle tissue | Root
+=u کون سی ساخت سیل کا آرگنیل ہے؟
+=o مائٹوکونڈریون | معدہ | مسل ٹشو | جڑ
+? Which protein helps defend the body against pathogens? | Haemoglobin | Antibody | Keratin | Myosin
+=u کون سی پروٹین پیتھوجینز کے خلاف جسم کے دفاع میں مدد دیتی ہے؟
+=o ہیموگلوبن | اینٹی باڈی | کیراٹین | مائیوسن
+? Which description fits a coenzyme? | Inorganic ion | Loosely bound organic cofactor | Tightly bound prosthetic group | Product of enzyme action
+=u کون سی وضاحت کو اینزائم پر درست ہے؟
+=o غیر نامیاتی آئن | کمزور طور پر جڑا نامیاتی کوفیکٹر | مضبوطی سے جڑا پروستھیٹک گروپ | اینزائم کے عمل کی پروڈکٹ
+? How many phosphate groups are present in one ATP molecule? | 1 | 2 | 3 | 4
+=u ATP کے ایک مالیکیول میں کتنے فاسفیٹ گروپس ہوتے ہیں؟
+? Cacti store water in fleshy stems. Which group do they belong to? | Hydrophytes | Mesophytes | Halophytes | Xerophytes
+=u کیکٹس گوشت دار تنوں میں پانی ذخیرہ کرتے ہیں۔ یہ کس گروپ میں شامل ہیں؟
+=o ہائیڈروفائٹس | میزوفائٹس | ہیلوفائٹس | زیروفائٹس
+? Which cells control the opening of stomata? | Companion cells | Root hair cells | Guard cells | Palisade cells
+=u کون سے سیلز سٹومیٹا کے کھلنے کو کنٹرول کرتے ہیں؟
+=o کمپینین سیلز | روٹ ہیئر سیلز | گارڈ سیلز | پیلی سیڈ سیلز
+? Which type of reproduction involves the fusion of gametes? | Budding | Sexual reproduction | Binary fission | Vegetative propagation
+=u کس قسم کی ریپروڈکشن میں گیمیٹس آپس میں ملتے ہیں؟
+=o بڈنگ | سیکسوئل ریپروڈکشن | بائنری فیشن | ویجیٹیٹو پروپیگیشن
+? Inside which structure does the embryo sac develop? | filament | anther | style | ovule
+=u ایمبریو سیک کس ساخت کے اندر بنتا ہے؟
+=o فلامنٹ | اینتھر | سٹائل | اوویول
+== Subjective Part – Section I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define biology.
+=u بائیولوجی کی تعریف کریں۔
+- What is histology?
+=u ہسٹولوجی سے کیا مراد ہے؟
+- Define palaeontology.
+=u پیلی اونٹولوجی کی تعریف کریں۔
+- Distinguish between a scientific theory and a scientific law.
+=u سائنسی تھیوری اور سائنسی قانون میں فرق بیان کریں۔
+- State two distinguishing characteristics of fungi.
+=u فنجائی کی دو امتیازی خصوصیات لکھیں۔
+- Why do biologists use binomial nomenclature?
+=u بائیولوجسٹس بائی نومیئل نومینکلیچر کیوں استعمال کرتے ہیں؟
+- Briefly describe the fluid mosaic model.
+=u فلوئڈ موزیک ماڈل مختصر طور پر بیان کریں۔
+- State two functions of the Golgi apparatus.
+=u گالجی اپریٹس کے دو افعال بیان کریں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define mitosis.
+=u مائٹوسس کی تعریف کریں۔
+- How does crossing over contribute to genetic variation?
+=u کراسنگ اوور جینیاتی تنوع میں کیسے مدد کرتی ہے؟
+- Name the two organ systems in a flowering plant.
+=u پھول دار پودے کے دو آرگن سسٹمز کے نام لکھیں۔
+- State two functions of epithelial tissue in the stomach.
+=u معدے کے ایپی تھیلیل ٹشو کے دو افعال لکھیں۔
+- What did Watson and Crick propose about the structure of DNA?
+=u واٹسن اور کرک نے DNA کی ساخت کے بارے میں کیا ماڈل پیش کیا؟
+- Name two monosaccharides.
+=u دو مونو سیکرائیڈز کے نام لکھیں۔
+- Name the four floral whorls.
+=u پھول کے چاروں وہورلز کے نام لکھیں۔
+- What is double fertilisation?
+=u ڈبل فرٹیلائزیشن سے کیا مراد ہے؟
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define an enzyme.
+=u اینزائم کی تعریف کریں۔
+- What is the optimum temperature of an enzyme?
+=u اینزائم کا موزوں درجہ حرارت کیا ہوتا ہے؟
+- Why is chlorophyll important in photosynthesis?
+=u فوٹوسنتھیسس میں کلوروفل کیوں اہم ہے؟
+- Define aerobic respiration.
+=u ایروبک ریسپائریشن کی تعریف کریں۔
+- Write the full name of ATP and state one role it plays in cells.
+=u ATP کا پورا نام اور سیلز میں اس کا ایک کردار لکھیں۔
+- Distinguish between a source and a sink in food translocation.
+=u خوراک کی ٹرانسلوکیشن میں سورس اور سنک کے درمیان فرق بیان کریں۔
+- How does water enter root hairs from the soil?
+=u پانی مٹی سے روٹ ہیئرز میں کیسے داخل ہوتا ہے؟
+- Define hydrophytes and give one example.
+=u ہائیڈروفائٹس کی تعریف کریں اور ایک مثال دیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔
+## Q.5 |  | 
+a- Explain the rules for writing scientific names. Give one correctly written example.
+=u سائنسی نام لکھنے کے اصول بیان کریں اور ایک درست لکھی ہوئی مثال دیں۔
+a- Describe the three types of plastids and state one function of each.
+=u پلاسٹڈز کی تین اقسام بیان کریں اور ہر ایک کا ایک فعل لکھیں۔
+## Q.6 |  | 
+a- Give two dietary sources of proteins and explain three functions of proteins.
+=u پروٹینز کے دو غذائی ذرائع لکھیں اور پروٹینز کے تین افعال کی وضاحت کریں۔
+a- Describe four characteristics of enzymes.
+=u اینزائمز کی چار خصوصیات بیان کریں۔
+## Q.7 |  | 
+a- Describe the events involved in opening and closing of stomata.
+=u سٹومیٹا کے کھلنے اور بند ہونے میں شامل واقعات بیان کریں۔
+a- Define sporophyte and gametophyte and state the role of each in the plant life cycle.
+=u سپوروفائٹ اور گیمیٹوفائٹ کی تعریف کریں اور پودے کے لائف سائیکل میں ہر ایک کا کردار لکھیں۔

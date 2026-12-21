@@ -1,0 +1,118 @@
+@series half
+@sort 18
+@title Half Book Test 1 — Chapters 1–5
+@syllabus Chapters 1–5
+@marks 60
+@time 2 hours
+
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? The study of the process of heredity and variation in living organisms is known as: | Ecology | Genetics | Anatomy | Embryology
+=u جانداروں میں وراثت اور تغیر کے عمل کا مطالعہ کہلاتا ہے:
+=o ایکولوجی | جینیٹکس | اناٹومی | ایمبریالوجی
+? Which branch of biology studies the outward form of organisms? | Anatomy | Genetics | Embryology | Morphology
+=u بائیولوجی کی کون سی شاخ جانداروں کی بیرونی شکل کا مطالعہ کرتی ہے؟
+=o اناٹومی | جینیٹکس | ایمبریالوجی | مارفولوجی
+? Which kingdom includes organisms that absorb nutrients and have chitin in their cell walls? | Plantae | Fungi | Animalia | Protista
+=u کون سی کنگڈم ایسے جانداروں پر مشتمل ہے جو غذائی اجزا جذب کرتے ہیں اور جن کی سیل والز میں کائٹن ہوتا ہے؟
+=o پلانٹی | فنجائی | اینیمیلیا | پروٹسٹا
+? Which feature distinguishes eukaryotic cells from prokaryotic cells? | No cell wall | Membrane-bound nucleus | No ribosomes | Smaller size
+=u کون سی خصوصیت یوکیریوٹک سیلز کو پروکیریوٹک سیلز سے ممتاز کرتی ہے؟
+=o سیل وال کا نہ ہونا | ممبرین میں گھرا نیوکلیئس | رائبوسومز کا نہ ہونا | چھوٹا سائز
+? What is the main function of the nuclear pores? | Regulation of division | Control of pH of the cell | Protein synthesis | Control of transport of molecules
+=u نیوکلیئر پورز کا بنیادی کام کیا ہے؟
+=o تقسیم کا کنٹرول | سیل کی pH کا کنٹرول | پروٹین کی تیاری | مالیکیولز کی منتقلی کا کنٹرول
+? Which leaf tissue carries out most photosynthesis? | Xylem | Phloem | Epidermis | Mesophyll
+=u پتے کا کون سا ٹشو زیادہ تر فوٹوسنتھیسس کرتا ہے؟
+=o زائلم | فلوئم | ایپی ڈرمس | میسوفل
+? Which process divides the cytoplasm into two daughter cells? | DNA replication | Crossing over | Karyokinesis | Cytokinesis
+=u کون سا عمل سائٹوپلازم کو دو ڈاٹر سیلز میں تقسیم کرتا ہے؟
+=o DNA ریپلیکیشن | کراسنگ اوور | کیریوکائینیسس | سائٹوکائینیسس
+? At which stage of mitosis do chromosomes line up at the cell equator? | Prophase | Metaphase | Anaphase | Telophase
+=u مائٹوسس کے کس مرحلے میں کروموسومز سیل کے درمیان قطار بناتے ہیں؟
+=o پروفیز | میٹافیز | اینافیز | ٹیلوفیز
+? During which stage do homologous chromosomes exchange segments? | Metaphase II | Anaphase I | Prophase I | Telophase II
+=u ہومولوگس کروموسومز کس مرحلے میں حصوں کا تبادلہ کرتے ہیں؟
+=o میٹافیز II | اینافیز I | پروفیز I | ٹیلوفیز II
+? Which organ system removes urea from blood and excretes it in urine? | Nervous system | Muscular system | Urinary system | Skeletal system
+=u کون سا آرگن سسٹم خون سے یوریا نکال کر اسے پیشاب میں خارج کرتا ہے؟
+=o نروس سسٹم | مسکولر سسٹم | یورینری سسٹم | سکیلیٹل سسٹم
+? What structure forms when two or more atoms are chemically bonded? | Cell | Atom | Molecule | Tissues
+=u دو یا زیادہ ایٹم کیمیائی بانڈ سے جڑ کر کیا بناتے ہیں؟
+=o سیل | ایٹم | مالیکیول | ٹشوز
+? Division of nucleus is called: | Cytokinesis | Tetrad | Chiasmata | Karyokinesis
+=u نیوکلیئس کی تقسیم کو کہا جاتا ہے:
+=o سائٹوکائینیسس | ٹیٹراڈ | کیازماٹا | کیریوکائینیسس
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Define immunology and name the system that it studies.
+=u امیونولوجی کی تعریف کریں اور اس سسٹم کا نام لکھیں جس کا یہ مطالعہ کرتی ہے۔
+- What are the characteristics of a hypothesis?
+=u ہائپوتھیسس کی خصوصیات کیا ہیں؟
+- Define anatomy and marine biology.
+=u اناٹومی اور میرین بائیولوجی کی تعریف کریں۔
+- Differentiate between Morphology and Physiology.
+=u مارفولوجی اور فزیالوجی میں فرق کریں۔
+- What is the role of observation and experiments in the scientific method?
+=u سائنسی طریقہ کار میں مشاہدے اور تجربات کا کیا کردار ہے؟
+- What are the three types of protists?
+=u پروٹسٹس کی تین قسمیں کیا ہیں؟
+- Name the two main components of a virus particle.
+=u وائرس کے ذرّے کے دو اہم اجزا کے نام لکھیں۔
+- State one difference between the cell walls of Bacteria and Archaea.
+=u بیکٹیریا اور آرکیا کی سیل والز میں ایک فرق بیان کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- State two distinguishing characteristics of fungi.
+=u فنجائی کی دو امتیازی خصوصیات بیان کریں۔
+- How does binomial nomenclature help people identify the same organism across languages?
+=u بائی نومیئل نومینکلیچر مختلف زبانوں میں ایک ہی جاندار کی شناخت میں کیسے مدد دیتا ہے؟
+- State two structural differences between skeletal and smooth muscle cells.
+=u سکیلیٹل اور سموتھ مسلز کے سیلز میں دو ساختی فرق بیان کریں۔
+- Name two functions of the Golgi apparatus.
+=u گالجی اپریٹس کے دو افعال لکھیں۔
+- What are the main functions of cell membrane?
+=u سیل ممبرین کے اہم کام کیا ہیں؟
+- State two functions of smooth endoplasmic reticulum.
+=u سموتھ اینڈوپلازمک ریٹیکولم کے دو افعال لکھیں۔
+- How are chromatin and chromosomes related?
+=u کروماٹن اور کروموسوم کا تعلق کیسے ہے؟
+- Define mitosis.
+=u مائٹوسس کی تعریف کریں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What happens to homologous chromosomes during anaphase I?
+=u اینافیز I میں ہومولوگس کروموسومز کے ساتھ کیا ہوتا ہے؟
+- Enlist the events that occur during the G1 phase of interphase?
+=u انٹرفیز کے G1 مرحلے کے دوران ہونے والے واقعات کی فہرست بنائیں۔
+- How is cytokinesis in animal cell different from plant cell?
+=u جانوروں کے خلیے میں سائٹوکائینیسس پودوں کے خلیے سے کیسے مختلف ہے؟
+- What are sister chromatids and when do they separate in meiosis?
+=u سسٹر کروماٹڈز کیا ہیں اور وہ مائیوسس میں کب الگ ہوتے ہیں؟
+- What is tissue? Give example.
+=u ٹشو کیا ہے؟ مثال دیں۔
+- What are stomata? State one function.
+=u سٹومیٹا کیا ہیں؟ ایک فعل بیان کریں۔
+- How do the smooth muscles contribute the stomach’s function?
+=u سموتھ مسلز معدے کے کام میں کیسے حصہ ڈالتے ہیں؟
+- Differentiate between epidermal and mesophyll tissue.
+=u ایپی ڈرمل اور میسوفل ٹشو کے درمیان فرق کریں۔
+== Subjective Part – Section II
+## Note | Attempt any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Describe the seven ranks of Linnaean classification and explain how they are related.
+=u لینیئن کلاسیفیکیشن کے سات درجات بیان کریں اور ان کا باہمی تعلق واضح کریں۔
+a- Describe the composition of a plant cell wall and explain two of its functions.
+=u پودے کی سیل وال کی ساخت بیان کریں اور اس کے دو افعال کی وضاحت کریں۔
+## Q.6 |  | 
+a- Compare Archaea and Bacteria with respect to cell structure and habitat.
+=u آرکیا اور بیکٹیریا کا سیل کی ساخت اور رہائش کے لحاظ سے موازنہ کریں۔
+a- Describe the roles of the Golgi apparatus and vacuoles in cells.
+=u سیلز میں گالجی اپریٹس اور ویکیولز کے افعال بیان کریں۔
+## Q.7 |  | 
+a- Describe key characteristics of Protista and Plantae. Give one example of each.
+=u پروٹسٹا اور پلانٹی کی اہم خصوصیات بیان کریں اور ہر ایک کی مثال دیں۔
+a- Explain how a red blood cell and a neuron are specialised for their functions.
+=u وضاحت کریں کہ ریڈ بلڈ سیل اور نیوران اپنے افعال کے لیے کس طرح سپیشلائزڈ ہوتے ہیں۔

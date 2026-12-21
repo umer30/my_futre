@@ -33,6 +33,9 @@ Upar `@meta` lines, phir **ek khali line**, phir body.
 | `? stem \| A \| B \| C \| D` | MCQ (poore paper mein 1, 2, 3 … khud number) |
 | `- text` | (i), (ii) … item |
 | `n- text` | 1. 2. … item |
+| `a- text` | lambe sawal ke hisse (a), (b) … (Urdu medium mein (الف), (ب)) |
+| `=u text` | upar wali line (heading / MCQ / item / plain) ka Urdu tarjuma — science papers (dual medium) |
+| `=o a \| b \| c \| d` | upar wale MCQ ke options ka Urdu (4 hisse) |
 | `u- text` | Urdu (RTL) item (1) (2) … |
 | `> text` | paragraph / passage |
 | `~ text` | nazm / shair ki ek line (lagataar lines ek block) |
@@ -42,3 +45,11 @@ Upar `@meta` lines, phir **ek khali line**, phir body.
 | `__word__` | underline (PDF mein underlined lafz) |
 
 Marks check: har paper mein `##` marks ka jod `@marks` ke barabar hona chahiye (E2E test yahi dekhta hai).
+Board pattern ka Section II: `## Note | Answer any two questions. Each question carries 9 marks. | 18`, phir har sawal
+`## Q.5 |  | ` (khali text/marks) aur us ke `a-` hisse.
+
+## Medium (science, Phase 2)
+Jis paper mein `=u` / `=o` lines hon us ke page par **English / اردو / Dual** switch aata hai (`?medium=english|urdu|dual`,
+default dual); Word download bhi usi medium mein. English subject ke papers (koi `=u` nahi) hamesha English.
+Physics / Chemistry / Biology / Computer 9th: PDFs se convert + Urdu proofread (spacing, toote glyphs, brackets).
+Maths abhi nahi (fractions / roots / powers PDF se toot jate hain).

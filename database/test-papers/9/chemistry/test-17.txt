@@ -1,0 +1,50 @@
+@series combined
+@sort 16
+@title Test 17 — Chapters 7, 8
+@syllabus Chapters 7, 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How many more electrons are needed to complete the octet of a neutral nitrogen atom? | 2 | 3 | 4 | 5
+=u نیوٹرل نائٹروجن ایٹم کا آکٹیٹ مکمل کرنے کے لیے کتنے مزید الیکٹرانز درکار ہیں؟
+? Which acid is present in vinegar? | Citric acid | Lactic acid | Formic acid | Acetic acid
+=u سرکے میں کون سا ایسڈ ہوتا ہے؟
+=o سٹرک ایسڈ | لیکٹک ایسڈ | فارمک ایسڈ | ایسیٹک ایسڈ
+? Which of the following is a strong acid in water? | CH₃COOH | NH₃ | HCl | H₂O
+=u درج ذیل میں سے کون سا پانی میں مضبوط ایسڈ ہے؟
+? The reaction of an acid with a base to form salt and water is called: | Oxidation | Neutralisation | Reduction | Decomposition
+=u ایسڈ اور بیس کا ری ایکشن جس سے سالٹ اور پانی بنتے ہیں، کہلاتا ہے:
+=o آکسیڈیشن | نیوٹرلائزیشن | ریڈکشن | ڈی کمپوزیشن
+? Why do main-group elements in the same group usually have similar chemical properties? | Same number of inner shells | Same number of valence electrons | Same atomic radius | Same mass number
+=u ایک ہی مین گروپ کے ایلیمنٹس کے کیمیکل خواص عام طور پر ایک جیسے کیوں ہوتے ہیں؟
+=o اندرونی شیلز کی تعداد برابر ہوتی ہے | ویلنس الیکٹرانز کی تعداد برابر ہوتی ہے | اٹامک ریڈیس برابر ہوتا ہے | ماس نمبر برابر ہوتا ہے
+? What is the general valence-shell configuration of the halogens? | ns² np⁶ | ns² np⁴ | ns² np⁵ | ns² np²
+=u ہیلوجنز کے ویلنس شیل کی عمومی کنفیگریشن کیا ہے؟
+? How does first ionisation energy generally change down a group? | It increases | It decreases | It stays constant | It first falls and then rises
+=u گروپ میں اوپر سے نیچے پہلی آئیونائزیشن انرجی عام طور پر کیسے بدلتی ہے؟
+=o بڑھتی ہے | کم ہوتی ہے | مستقل رہتی ہے | پہلے کم ہوتی ہے پھر بڑھتی ہے
+? What is the approximate density of sodium? | 0.53 g/cm³ | 1.63 g/cm³ | 0.97 g/cm³ | 1.00 g/cm³
+=u سوڈیم کی تقریباً ڈینسٹی کیا ہے؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why are elements arranged by atomic number in the modern periodic table?
+=u جدید پیریاڈک ٹیبل میں ایلیمنٹس کو اٹامک نمبر کے مطابق کیوں ترتیب دیا گیا ہے؟
+- Define neutralization reaction.
+=u نیوٹرلائزیشن ری ایکشن کی تعریف کریں۔
+- Complete and balance this equation for the reaction with dilute sulfuric acid: Zn + H₂SO₄ →
+=u ڈائلیوٹ سلفیورک ایسڈ کے ساتھ ری ایکشن کی مساوات مکمل اور متوازن کریں: Zn + H₂SO₄ →
+- Where are the d-block transition elements located in the periodic table?
+=u پیریاڈک ٹیبل میں d بلاک کے ٹرانزیشن ایلیمنٹس کہاں واقع ہیں؟
+- Define atomic radius for two identical bonded atoms and give a unit used to express it.
+=u ایک جیسے بانڈڈ ایٹمز کے لیے اٹامک ریڈیس کی تعریف کریں اور اس کا ایک یونٹ لکھیں۔
+- Why is the first ionisation energy of magnesium lower than its second ionisation energy?
+=u میگنیشیم کی پہلی آئیونائزیشن انرجی دوسری آئیونائزیشن انرجی سے کم کیوں ہے؟
+- In HCl + H₂O → H₃O⁺ + Cl⁻, identify the proton donor and the proton acceptor.
+=u HCl + H₂O → H₃O⁺ + Cl⁻ میں پروٹون ڈونر اور پروٹون ایکسیپٹر کی شناخت کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Distinguish between strong and weak acids, and between concentrated and dilute acids. Give examples.
+=u مضبوط اور کمزور ایسڈز میں، اور کنسنٹریٹڈ اور ڈائلیوٹ ایسڈز میں فرق بیان کریں۔ مثالیں دیں۔
+n- Describe the four blocks of the periodic table. Explain how the block of an element depends on the subshell into which its last electron enters.
+=u پیریاڈک ٹیبل کے چار بلاکس بیان کریں۔ وضاحت کریں کہ کسی ایلیمنٹ کے آخری الیکٹران کے داخل ہونے والے سب شیل سے اس کے بلاک کا تعین کیسے ہوتا ہے۔

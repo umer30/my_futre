@@ -1,0 +1,114 @@
+@series half
+@sort 18
+@title Test 20 — 1st Half (Chapters 1–6)
+@syllabus 1st Half (Chapters 1–6)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which is the correct formula of calcium phosphide? | CaP | CaP₂ | Ca₂P₃ | Ca₃P₂
+=u کیلشیم فاسفائیڈ کا درست فارمولا کیا ہے؟
+? The Branch of chemistry that helps to treat diseases and synthesize new medicines: | Physical Chemistry | Polymer Chemistry | Medicinal Chemistry | Inorganic Chemistry
+=u کیمسٹری کی وہ شاخ جو بیماریوں کے علاج اور نئی ادویات کی ترکیب میں مدد کرتی ہے:
+=o فزیکل کیمسٹری | پولیمر کیمسٹری | میڈیسنل کیمسٹری | ان آرگینک کیمسٹری
+? How is a clear mixture of copper sulfate fully dissolved in water classified? | True solution | Colloid | Suspension | Emulsion
+=u پانی میں مکمل حل شدہ کاپر سلفیٹ کے شفاف مکسچر کو کس قسم میں رکھا جاتا ہے؟
+=o ٹرو سولیوشن | کولائیڈ | سسپنشن | ایملشن
+? Which particle has a negative charge? | Proton | Neutron | Electron | Nucleus
+=u کس پارٹیکل پر منفی چارج ہوتا ہے؟
+=o پروٹون | نیوٹران | الیکٹران | نیوکلیئس
+? When a highly electronegative nonmetal forms a simple ion with a metal, what does the nonmetal atom do? | Gains electrons | Loses electrons | Gains protons | Loses protons
+=u زیادہ الیکٹرونیگیٹو نان میٹل جب میٹل کے ساتھ سادہ آئن بناتا ہے تو نان میٹل کا ایٹم کیا کرتا ہے؟
+=o الیکٹرانز حاصل کرتا ہے | الیکٹرانز کھو دیتا ہے | پروٹونز حاصل کرتا ہے | پروٹونز کھو دیتا ہے
+? Which of the following non-metals has the highest electronegativity value? | Oxygen (O) | Fluorine (F) | Nitrogen (N) | Chlorine (Cl)
+=u مندرجہ ذیل میں سے کون سی نان میٹل کی الیکٹرو نیگیٹیویٹی ویلیو سب سے زیادہ ہے؟
+=o آکسیجن (O) | فلورین (F) | نائٹروجن (N) | کلورین (Cl)
+? Which statement describes an endothermic reaction at constant pressure? | It absorbs heat and ΔH is positive | It releases heat and ΔH is negative | It absorbs heat and ΔH is negative | It releases heat and ΔH is positive
+=u مستقل پریشر پر کون سا بیان اینڈوتھرمک ری ایکشن کو ظاہر کرتا ہے؟
+=o یہ حرارت جذب کرتا ہے اور ΔH مثبت ہوتا ہے | یہ حرارت خارج کرتا ہے اور ΔH منفی ہوتا ہے | یہ حرارت جذب کرتا ہے اور ΔH منفی ہوتا ہے | یہ حرارت خارج کرتا ہے اور ΔH مثبت ہوتا ہے
+? Which two atmospheric gases react during lightning to form nitric oxide? | N₂ + H₂O | O₂ + H₂O | CO₂ + O₂ | N₂ + O₂
+=u آسمانی بجلی چمکنے پر فضا کی کون سی دو گیسیں نائٹرک آکسائیڈ بناتی ہیں؟
+? What is the approximate molar mass of sodium chloride? | 15.5 g/mol | 58.5 g/mol | 70 g/mol | 60 g/mol
+=u سوڈیم کلورائیڈ کا تقریباً مولر ماس کیا ہے؟
+? A chemist studies the reaction mixture inside a flask. What is the system in this study? | The reaction mixture | The surrounding air | The stand holding the flask | The laboratory bench
+=u ایک کیمسٹ فلاسک کے اندر ری ایکشن مکسچر کا مطالعہ کرتا ہے۔ اس مطالعے میں سسٹم کیا ہے؟
+=o ری ایکشن مکسچر | ارد گرد کی ہوا | فلاسک تھامنے والا سٹینڈ | لیبارٹری کی میز
+? What is the molecular formula of glucose? | H₂SO₄ | C₆H₁₂O₆ | H₂O | C₃H₄O₃
+=u گلوکوز کا مالیکیولر فارمولا کیا ہے؟
+? What happens to the forward and reverse reactions at dynamic equilibrium? | Both stop | Both proceed at equal rates | Only the forward reaction proceeds | Only the reverse reaction proceeds
+=u ڈائنامک ایکویلبریم پر فارورڈ اور ریورس ری ایکشنز کے ساتھ کیا ہوتا ہے؟
+=o دونوں رک جاتے ہیں | دونوں برابر ریٹ سے جاری رہتے ہیں | صرف فارورڈ ری ایکشن جاری رہتا ہے | صرف ریورس ری ایکشن جاری رہتا ہے
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is the difference between a naturally occurring element and an artificially produced element? Give one example of each.
+=u قدرتی طور پر پائے جانے والے اور مصنوعی طور پر تیار کیے گئے ایلیمنٹ میں کیا فرق ہے؟ ہر ایک کی ایک مثال دیں۔
+- Explain how a single covalent bond forms in a hydrogen molecule.
+=u ہائیڈروجن مالیکیول میں سنگل کوویلنٹ بانڈ بننے کی وضاحت کریں۔
+- What is the role of glycogen in our body?
+=u ہمارے جسم میں گلائیکوجن (Glycogen) کیا کام کرتی ہے؟
+- Classify matter by composition into elements, compounds and mixtures. Give an example of one of these categories.
+=u کمپوزیشن کے لحاظ سے مادے کو ایلیمنٹس، کمپاؤنڈز اور مکسچرز میں تقسیم کریں۔ ان میں سے کسی ایک قسم کی مثال دیں۔
+- What distinguishes a colloid from a suspension on standing?
+=u ساکن رکھنے پر کولائیڈ اور سسپنشن میں کیا فرق ہوتا ہے؟
+- What is a saturated solution? How can it be prepared at a fixed temperature?
+=u سیچوریٹڈ سولیوشن کیا ہے؟ اسے مقررہ ٹمپریچر پر کیسے تیار کیا جا سکتا ہے؟
+- Can the mass of an atom in atomic mass units be non-integer? Explain briefly.
+=u کیا اٹامک ماس یونٹس میں ایٹم کا ماس غیر صحیح عدد ہو سکتا ہے؟ مختصر وضاحت کریں۔
+- Why is relative atomic mass dimensionless?
+=u ریلیٹو اٹامک ماس کا کوئی یونٹ کیوں نہیں ہوتا؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Draw the dot-and-cross diagram for a chlorine molecule.
+=u کلورین مالیکیول کا ڈاٹ اینڈ کراس ڈایاگرام بنائیں۔
+- Define an isotope and give one example of a pair of isotopes.
+=u آئسوٹوپ کی تعریف کریں اور آئسوٹوپس کی ایک جوڑی کی مثال دیں۔
+- Distinguish between atomic number and mass number.
+=u اٹامک نمبر اور ماس نمبر میں فرق بیان کریں۔
+- What is the difference between enthalpy and enthalpy change?
+=u اینتھالپی اور اینتھالپی میں تبدیلی میں کیا فرق ہے؟
+- Define a chemical system and give one example.
+=u کیمیکل سسٹم کی تعریف کریں اور ایک مثال دیں۔
+- What effect does a catalyst have on activation energy and reaction rate?
+=u کیٹالسٹ ایکٹیویشن انرجی اور ری ایکشن ریٹ پر کیا اثر ڈالتا ہے؟
+- Define static equilibrium and give one example.
+=u سٹیٹک ایکویلبریم کی تعریف کریں اور ایک مثال دیں۔
+- What does ⇌ mean in a chemical equation?
+=u کیمیکل مساوات میں ⇌ سے کیا مراد ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- How many electrons does helium have in its outermost shell, and why is this shell full?
+=u ہیلیم کے بیرونی شیل میں کتنے الیکٹرانز ہیں اور یہ شیل مکمل کیوں ہے؟
+- Why do the ions in a binary ionic compound combine in a definite ratio?
+=u بائنری آئیونک کمپاؤنڈ میں آئنز ایک مقررہ تناسب سے کیوں ملتے ہیں؟
+- Identify the two particles involved in metallic bonding and state how they attract.
+=u میٹلک بانڈنگ میں شامل دو قسم کے ذرات لکھیں اور بتائیں کہ وہ ایک دوسرے کو کیسے کھینچتے ہیں۔
+- Why is aluminium described as electropositive?
+=u ایلومینیم کو الیکٹروپازیٹو کیوں کہا جاتا ہے؟
+- Why is a covalent bond between two identical atoms nonpolar?
+=u ایک جیسے دو ایٹمز کے درمیان کوویلنٹ بانڈ نان پولر کیوں ہوتا ہے؟
+- State the meaning and SI unit of the Avogadro constant.
+=u ایووگیڈرو کانسٹنٹ سے مراد اور اس کا SI یونٹ لکھیں۔
+- How many molecules are present in 1.5 g of water? Use a molar mass of 18 g/mol and an Avogadro constant of 6.02 × 10²³ mol⁻¹.
+=u 1.5 گرام پانی میں کتنے مالیکیولز ہیں؟ مولر ماس 18 g/mol اور ایووگیڈرو کانسٹنٹ 6.02 × 10²³ mol⁻¹ لیں۔
+- Why does water have a higher boiling point than hydrogen sulfide?
+=u ہائیڈروجن سلفائیڈ کے مقابلے میں پانی کا بوائلنگ پوائنٹ زیادہ کیوں ہے؟
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Describe four properties of cathode rays observed in discharge-tube experiments.
+=u ڈسچارج ٹیوب کے تجربات میں کیتھوڈ ریز کی چار مشاہدہ شدہ خصوصیات بیان کریں۔
+a- Explain how sodium and chlorine form an ionic bond. Use electron arrangements and charges to show the transfer and the attraction that follows.
+=u واضح کریں کہ سوڈیم اور کلورین آئیونک بانڈ کیسے بناتے ہیں۔ الیکٹران ترتیب اور چارجز سے منتقلی اور اس کے بعد ہونے والی کشش دکھائیں۔
+## Q.6 |  |
+a- Compare empirical and molecular formulas using glucose as an example.
+=u گلوکوز کی مثال سے امپیریکل اور مالیکیولر فارمولوں کا موازنہ کریں۔
+a- Calculate the mass of sodium chloride in 0.25 mol and the number of formula units in that amount. Take its molar mass as 58.5 g/mol and Nₐ = 6.02 × 10²³ mol⁻¹.
+=u سوڈیم کلورائیڈ کے 0.25 مول کا ماس اور اس مقدار میں فارمولا یونٹس کی تعداد معلوم کریں۔ مولر ماس 58.5 g/mol اور Nₐ = 6.02 × 10²³ mol⁻¹ لیں۔
+## Q.7 |  |
+a- Draw one energy profile for a reaction with ΔH = 0. Label the axes, reactants, products, transition state and activation energy.
+=u ΔH = 0 والے ایک ری ایکشن کا انرجی پروفائل بنائیں۔ ایکسز، ری ایکٹنٹس، پراڈکٹس، ٹرانزیشن سٹیٹ اور ایکٹیویشن انرجی کو لیبل کریں۔
+a- Explain how dynamic equilibrium is established in a closed system. Describe changes in the forward and reverse rates before and at equilibrium.
+=u وضاحت کریں کہ بند سسٹم میں ڈائنامک ایکویلبریم کیسے قائم ہوتا ہے۔ ایکویلبریم سے پہلے اور اس پر فارورڈ اور ریورس ریٹس کی تبدیلی بیان کریں۔

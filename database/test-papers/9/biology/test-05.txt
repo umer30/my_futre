@@ -1,0 +1,54 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which structures are responsible for the transport of food in plant body? | Xylem tissue | Palisade mesophyll | Phloem tissue | Spongy mesophyll
+=u پودوں کے جسم میں خوراک کے نقل و حمل کے لیے کون سی ساختیں ذمہ دار ہیں؟
+=o زائلم ٹشو | پیلی سیڈ میزوفل | فلوئم ٹشو | سپونجی میزوفل
+? Which of these is a molecule? | Mitochondrion | Carbon atom | Water molecule | Skin tissue
+=u درج ذیل میں سے کون سا مالیکیول ہے؟
+=o مائٹوکونڈریون | کاربن ایٹم | پانی کا مالیکیول | جلد کا ٹشو
+? Which leaf tissue forms the protective outer covering? | Phloem | Xylem | Epidermis | Mesophyll
+=u پتے کی حفاظتی بیرونی تہہ کون سا ٹشو بناتا ہے؟
+=o فلوئم | زائلم | ایپی ڈرمس | میزوفل
+? Which plant organ is responsible for sexual reproduction in flowering plants? | Leaf | Stem | Flower | Root
+=u پھول دار پودوں میں جنسی تولید کا کام کون سا آرگن کرتا ہے؟
+=o پتہ | تنا | پھول | جڑ
+? In the leaf cross-section shown in the chapter, which layer contains most stomata? | Upper epidermis | Palisade mesophyll | Spongy mesophyll | Lower epidermis
+=u باب میں دکھائے گئے پتے کے کراس سیکشن میں زیادہ تر سٹومیٹا کس پرت میں ہیں؟
+=o بالائی ایپی ڈرمس | پیلی سیڈ میزوفل | سپونجی میزوفل | زیریں ایپی ڈرمس
+? Which enzyme is responsible for protein digestion in the stomach? | Amylase | Trypsin | Pepsin | Lipase
+=u معدے میں پروٹین کے عمل انہضام کے لیے کون سا انزائم ذمہ دار ہے؟
+=o امائلیز | ٹرپسن | پیپسن | لائپیز
+? Which organ system includes the trachea, bronchi and lungs? | Digestive system | Nervous system | Respiratory system | Muscular system
+=u ٹریکیا، برونکائی اور پھیپھڑے کس آرگن سسٹم میں شامل ہیں؟
+=o ڈائجسٹو سسٹم | نروس سسٹم | ریسپائریٹری سسٹم | مسکولر سسٹم
+? Which pair of organ systems works together to support the body and produce movement? | Digestive and urinary | Respiratory and endocrine | Muscular and skeletal | Nervous and integumentary
+=u کون سے دو آرگن سسٹمز جسم کو سہارا دینے اور حرکت پیدا کرنے کے لیے مل کر کام کرتے ہیں؟
+=o ڈائجسٹو اور یورینری | ریسپائریٹری اور اینڈوکرائن | مسکولر اور سکیلیٹل | نروس اور انٹیگومینٹری
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What are the major roles of the epithelial tissue present in the stomach?
+=u معدے میں موجود ایپی تھیلیئل ٹشو کے اہم کردار کیا ہیں؟
+- Differentiate between a tissue and an organ. Give one example of each.
+=u ٹشو اور آرگن میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں۔
+- Name one animal organ system and state one of its functions.
+=u جانوروں کے ایک آرگن سسٹم کا نام اور اس کا ایک کام لکھیں۔
+- Name the two main organ systems of a plant.
+=u پودے کے دو اہم آرگن سسٹمز کے نام لکھیں۔
+- Name two organs of the human digestive system.
+=u انسانی ڈائجسٹو سسٹم کے دو آرگنز کے نام لکھیں۔
+- How does smooth muscle help the stomach digest food?
+=u سموتھ مسلز معدے کو خوراک ہضم کرنے میں کیسے مدد دیتے ہیں؟
+- State one transport function each of xylem and phloem.
+=u زائلم اور فلوئم کا ٹرانسپورٹ سے متعلق ایک ایک کام لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- What is an organ system? Explain with examples from both plants and animals.
+=u آرگن سسٹم سے کیا مراد ہے؟ پودوں اور جانوروں دونوں کی مثالوں کے ساتھ وضاحت کریں۔
+n- Describe the roles of the epidermis, palisade mesophyll, spongy mesophyll and vascular tissue in a leaf.
+=u پتے میں ایپی ڈرمس، پیلی سیڈ میزوفل، سپونجی میزوفل اور ویسکولر ٹشو کے کردار بیان کریں۔

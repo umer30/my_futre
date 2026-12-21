@@ -1,0 +1,54 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 10
+@syllabus Chapter 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which plant reproduces vegetatively through runners? | Potato | Strawberry | Onion | Ginger
+=u کون سا پودا رنرز کے ذریعے ویجیٹیٹو پروپیگیشن کرتا ہے؟
+=o آلو | سٹرابیری | پیاز | ادرک
+? Pollen grains develop in the: | Stigma | Ovary | Anther | Sepal
+=u پولن گرینز کہاں بنتے ہیں؟
+=o سٹگما | اووری | اینتھر | سیپل
+? Inside which structure does the embryo sac form? | Filament | Anther | Style | Ovule
+=u ایمبریو سیک کس ساخت کے اندر بنتا ہے؟
+=o فلامنٹ | اینتھر | سٹائل | اوویول
+? Which flower whorl consists of sepals? | Corolla | Androecium | Calyx | Gynoecium
+=u پھول کا کون سا وہورل سیپلز پر مشتمل ہوتا ہے؟
+=o کرولا | اینڈروشیئم | کیلکس | گائنوشیئم
+? Which plant reproduces vegetatively by suckers? | Raspberry | Potato | Ginger | Bryophyllum
+=u کون سا پودا سکرز کے ذریعے ویجیٹیٹو پروپیگیشن کرتا ہے؟
+=o رس بھری | آلو | ادرک | برائیوفائلم
+? Which plant can be grown from root cuttings? | Rose | Grapevine | Almond | Sweet potato
+=u کون سا پودا جڑ کی کٹنگز سے اگایا جا سکتا ہے؟
+=o گلاب | انگور کی بیل | بادام | شکر قندی
+? Which generation of a plant is diploid (2n)? | Gametophyte | Sporophyte | Both generations | Neither generation
+=u پودے کی کون سی نسل ڈپلائیڈ (2n) ہوتی ہے؟
+=o گیمیٹوفائٹ | سپوروفائٹ | دونوں نسلیں | دونوں میں سے کوئی نہیں
+? Which part of the carpel contains the ovules? | Stigma | Style | Ovary | Filament
+=u کارپل کے کس حصے میں اوویولز ہوتے ہیں؟
+=o سٹگما | سٹائل | اووری | فلامنٹ
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Differentiate between asexual and sexual reproduction.
+=u ایسیکسوئل اور سیکسوئل ریپروڈکشن میں فرق بیان کریں۔
+- Differentiate between a bulb and a corm.
+=u بلب اور کورم میں فرق بیان کریں۔
+- Briefly describe how the egg cell and polar nuclei form in the embryo sac.
+=u مختصر طور پر بتائیں کہ ایمبریو سیک میں ایگ سیل اور پولر نیوکلیائی کیسے بنتے ہیں۔
+- Define reproduction.
+=u ریپروڈکشن کی تعریف کریں۔
+- What is vegetative propagation?
+=u ویجیٹیٹو پروپیگیشن سے کیا مراد ہے؟
+- What is grafting?
+=u گرافٹنگ سے کیا مراد ہے؟
+- What is a pistil?
+=u پسٹل سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Define sporophyte and gametophyte. State their roles in the life cycle of plants.
+=u سپوروفائٹ اور گیمیٹوفائٹ کی تعریف لکھیں۔ پودوں کے لائف سائیکل میں ان کا کردار بیان کریں۔
+n- Name the four floral whorls and identify the structures that make up each whorl.
+=u پھول کے چاروں وہورلز کے نام اور ہر وہورل کو بنانے والی ساختیں لکھیں۔

@@ -22,8 +22,8 @@
 | `sw.js` | GET | Service worker (cache strategy ARCHITECTURE.md mein) | Public |
 | `offline.html` | GET | Offline fallback page | Public |
 | `test-papers.php` | GET `?class_id=&subject_id=` | Test Papers list (class tab, subject chip, series sections) | Public (free) |
-| `test-paper.php?id=` | GET (`&print=1` = khud print) | Ek test paper; login + Institute profile ho to apna naam/logo/footer; 404 agar nahi | Public (free) |
-| `test-paper-word.php?id=` | GET | Test paper ki .docx (koi quota nahi); 404 agar nahi, 500 agar ZipArchive nahi | Public (free) |
+| `test-paper.php?id=` | GET (`&print=1` = khud print, `&medium=english\|urdu\|dual` — sirf Urdu wale papers, default dual) | Ek test paper; login + Institute profile ho to apna naam/logo/footer; 404 agar nahi | Public (free) |
+| `test-paper-word.php?id=` | GET (`&medium=` jaisa upar) | Test paper ki .docx (koi quota nahi); 404 agar nahi, 500 agar ZipArchive nahi | Public (free) |
 
 ## Form POST endpoints (pages khud handle karte hain)
 `login.php`, `register.php`, `checkout.php` (payment submit),

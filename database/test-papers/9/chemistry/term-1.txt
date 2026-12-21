@@ -1,0 +1,113 @@
+@series term
+@sort 21
+@title 1st Term Test — Chapters 1–6
+@syllabus Chapters 1–6
+@marks 60
+
+== Objective Part
+## Q.1 | Possible answers are given to each statement. Tick the best one. | 12
+=u ہر سوال کے ممکنہ جوابات دیے گئے ہیں۔ سب سے بہتر جواب پر نشان لگائیں۔
+? Which of the following is a synthetic polymer? | Starch | Polystyrene | Protein | Cellulose
+=u درج ذیل میں سے کون سا مصنوعی پولیمر ہے؟
+=o سٹارچ | پولی سٹائرین | پروٹین | سیلولوز
+? Which of the following is a colloid? | Salt solution | Sand in water | Milk | Vinegar
+=u درج ذیل میں سے کون سا کولائیڈ ہے؟
+=o نمک کا سولیوشن | پانی میں ریت | دودھ | سرکہ
+? Which particles account for nearly all the mass of an atom? | Protons and neutrons | Protons and electrons | Neutrons and electrons | Electrons only
+=u ایٹم کا تقریباً تمام ماس کن ذرات کی وجہ سے ہوتا ہے؟
+=o پروٹونز اور نیوٹرانز | پروٹونز اور الیکٹرانز | نیوٹرانز اور الیکٹرانز | صرف الیکٹرانز
+? Approximately how many atomic mass units (u) are in 1 g? | 6.022 × 10²³ u | 6.022 × 10²² u | 1.000 × 10²³ u | 1 u
+=u 1 گرام میں تقریباً کتنے اٹامک ماس یونٹس (u) ہوتے ہیں؟
+? How many moles are in 25 g of H₂SO₄? Use a molar mass of 98 g/mol. | 0.765 mol | 0.510 mol | 0.255 mol | 0.400 mol
+=u H₂SO₄ کے 25 گرام میں کتنے مول ہیں؟ مولر ماس 98 g/mol لیں۔
+? What is the formula of calcium phosphide? | CaP | CaP₂ | Ca₂P₃ | Ca₃P₂
+=u کیلشیم فاسفائیڈ کا فارمولا کیا ہے؟
+? What does a negative ΔH indicate for a reaction at constant pressure? | Heat is released | Heat is absorbed | Heat transfer is zero | The reaction cannot occur
+=u مستقل پریشر پر ری ایکشن کے لیے منفی ΔH کیا ظاہر کرتا ہے؟
+=o حرارت خارج ہوتی ہے | حرارت جذب ہوتی ہے | حرارت کی منتقلی صفر ہے | ری ایکشن نہیں ہو سکتا
+? What type of attraction is a hydrogen bond between separate water molecules? | Ionic bond | Covalent bond | Metallic bond | Intermolecular force
+=u پانی کے علیحدہ مالیکیولز کے درمیان ہائیڈروجن بانڈ کس قسم کی کشش ہے؟
+=o آئیونک بانڈ | کوویلنٹ بانڈ | میٹلک بانڈ | انٹرمالیکیولر فورس
+? What forms when the forward and reverse reaction rates become equal in a closed system? | Dynamic equilibrium | Static equilibrium | Complete conversion to products | Complete conversion to reactants
+=u بند سسٹم میں فارورڈ اور ریورس ری ایکشن ریٹس برابر ہوں تو کیا قائم ہوتا ہے؟
+=o ڈائنامک ایکویلبریم | سٹیٹک ایکویلبریم | ری ایکٹنٹس کی پراڈکٹس میں مکمل تبدیلی | پراڈکٹس کی ری ایکٹنٹس میں مکمل تبدیلی
+? Which molecule contains a double covalent bond? | H₂ | Cl₂ | O₂ | N₂
+=u کس مالیکیول میں ڈبل کوویلنٹ بانڈ ہوتا ہے؟
+? What is the maximum number of electrons the third shell can hold? | 8 | 18 | 10 | 32
+=u تیسرے شیل میں زیادہ سے زیادہ کتنے الیکٹرانز ہو سکتے ہیں؟
+? Which atmospheric gases combine during lightning to form nitric oxide? | N₂ and H₂O | O₂ and H₂O | CO₂ and O₂ | N₂ and O₂
+=u آسمانی بجلی چمکنے پر فضا کی کون سی گیسیں مل کر نائٹرک آکسائیڈ بناتی ہیں؟
+=o N₂ اور H₂O | O₂ اور H₂O | CO₂ اور O₂ | N₂ اور O₂
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Why is chemistry divided into branches? Give two reasons.
+=u کیمسٹری کو شاخوں میں کیوں تقسیم کیا گیا ہے؟ دو وجوہات لکھیں۔
+n- Differentiate between a solute and a solvent.
+=u سولیوٹ اور سالوینٹ میں فرق بیان کریں۔
+n- Differentiate between saturated and unsaturated solutions at a fixed temperature.
+=u مقررہ ٹمپریچر پر سیچوریٹڈ اور اَن سیچوریٹڈ سولیوشنز میں فرق بیان کریں۔
+n- Differentiate between homogeneous and heterogeneous mixtures.
+=u ہوموجینیئس اور ہیٹروجینیئس مکسچرز میں فرق بیان کریں۔
+n- Why is the energy of an electron greater in the second shell than in the first shell?
+=u دوسرے شیل میں الیکٹران کی انرجی پہلے شیل کی نسبت زیادہ کیوں ہوتی ہے؟
+n- Why was the gas pressure in a discharge tube lowered in cathode-ray experiments?
+=u کیتھوڈ ریز کے تجربات میں ڈسچارج ٹیوب میں گیس کا پریشر کم کیوں کیا گیا؟
+n- What did Rutherford conclude from the observation that most alpha particles passed through the gold foil without deflection?
+=u زیادہ تر ایلفا ذرات سونے کی فوائل سے بغیر مڑے گزر گئے۔ رتھرفورڈ نے اس مشاہدے سے کیا نتیجہ نکالا؟
+n- State two properties of a neutron.
+=u نیوٹران کی دو خصوصیات بیان کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Define a coordinate covalent bond and state where its shared electron pair comes from.
+=u کوآرڈینیٹ کوویلنٹ بانڈ کی تعریف کریں اور بتائیں کہ اس کا مشترکہ الیکٹران پیئر کہاں سے آتا ہے۔
+n- Why does HF have a much higher boiling point than HCl?
+=u HF کا بوائلنگ پوائنٹ HCl کی نسبت بہت زیادہ کیوں ہوتا ہے؟
+n- What is a hydrogen bond between water molecules? Identify the atoms involved.
+=u پانی کے مالیکیولز کے درمیان ہائیڈروجن بانڈ کیا ہے؟ اس میں شامل ایٹمز کی شناخت کریں۔
+n- Differentiate between polar and non polar covalent bond.
+=u پولر اور نان پولر کوویلنٹ بانڈ میں فرق کریں۔
+n- Write the chemical formula of barium nitride and show how its ion charges balance.
+=u بیریم نائٹرائیڈ کا کیمیکل فارمولا لکھیں اور دکھائیں کہ اس کے آئنز کے چارجز کیسے بیلنس ہوتے ہیں۔
+n- Differentiate between one mole and the Avogadro constant.
+=u ایک مول اور ایووگیڈرو کانسٹنٹ میں فرق بیان کریں۔
+n- How do you obtain a molecular formula from a structural formula?
+=u سٹرکچرل فارمولے سے مالیکیولر فارمولا کیسے معلوم کیا جاتا ہے؟
+n- Write the empirical formulas of water (H₂O) and benzene (C₆H₆).
+=u پانی (H₂O) اور بینزین (C₆H₆) کے امپیریکل فارمولے لکھیں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+n- Why is breaking of a bond an endothermic process?
+=u بانڈ کا ٹوٹنا ایک اینڈوتھرمک عمل کیوں ہے؟
+n- What is the role of glycogen in the body?
+=u جسم میں گلائیکوجن کا کیا کردار ہے؟
+n- Define activation energy and transition state.
+=u ایکٹیویشن انرجی اور ٹرانزیشن سٹیٹ کی تعریف کریں۔
+n- Distinguish between heat and enthalpy.
+=u حرارت اور اینتھالپی میں فرق بیان کریں۔
+n- How does a reversible reaction reach dynamic equilibrium in a closed system?
+=u بند سسٹم میں ریورسیبل ری ایکشن ڈائنامک ایکویلبریم تک کیسے پہنچتا ہے؟
+n- Differentiate between static and dynamic equilibrium.
+=u سٹیٹک اور ڈائنامک ایکویلبریم میں کیا فرق ہے؟
+n- What does ⇌ in a chemical equation indicate? Give one example of a reversible reaction.
+=u کیمیکل مساوات میں ⇌ کیا ظاہر کرتا ہے؟ ریورسیبل ری ایکشن کی ایک مثال دیں۔
+n- Distinguish between reversible and irreversible reactions.
+=u ریورسیبل اور اِرریورسیبل ری ایکشنز میں فرق بیان کریں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Compare elements, compounds and mixtures in terms of composition and how their components can be separated.
+=u ایلیمنٹس، کمپاؤنڈز اور مکسچرز کا ان کی کمپوزیشن اور اجزا کو الگ کرنے کے طریقوں کے لحاظ سے موازنہ کریں۔
+a- Define chemistry and explain any three of its branches.
+=u کیمسٹری کی تعریف کریں اور اس کی کوئی سی تین شاخیں واضح کریں۔
+## Q.6 |  |
+a- Distinguish between a shell and a subshell. Describe how the eight electrons of a filled second shell are distributed between its subshells.
+=u شیل اور سب شیل میں فرق بیان کریں۔ واضح کریں کہ مکمل دوسرے شیل کے آٹھ الیکٹرانز اس کے سب شیلز میں کیسے تقسیم ہوتے ہیں۔
+a- Describe four properties of cathode rays.
+=u کیتھوڈ ریز کی چار خصوصیات بیان کریں۔
+## Q.7 |  |
+a- Define a coordinate covalent bond. Explain how a lone pair on water forms this bond with H⁺ in the hydronium ion.
+=u کوآرڈینیٹ کوویلنٹ بانڈ کی تعریف کریں۔ وضاحت کریں کہ پانی کا لون پیئر H⁺ کے ساتھ یہ بانڈ بنا کر ہائیڈرونیم آئن کیسے بناتا ہے۔
+a- Describe metallic bonding using the model of positive metal ions and delocalised electrons. Include a labelled diagram.
+=u مثبت میٹل آئنز اور ڈیلوکلائزڈ الیکٹرانز کے ماڈل سے میٹلک بانڈنگ بیان کریں۔ لیبل شدہ ڈایاگرام بھی بنائیں۔

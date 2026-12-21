@@ -2355,3 +2355,20 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
 @media (max-width:640px){.tp-card-actions{width:100%}.tp-card-actions .btn{flex:1;justify-content:center}}
 @media print{.tp-paper{font-size:13px}.tp-body{font-size:13.5px;line-height:1.45}.tp-urdu{font-size:16px}.tp-banner{background:#0B2A4A!important}body.print-bw .tp-banner{background:#fff!important;color:#000;border:1.5px solid #000}}
 .tp-toolbar~.tp-brand-tip{max-width:820px;margin:0 auto 10px;box-sizing:border-box}
+/* Test Papers — medium switch (English / اردو / Dual) + bilingual lines (waqax §22 Phase 2) */
+.tp-medium{display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:820px;margin:0 auto 10px;font-size:14px;font-weight:700;color:var(--muted)}
+.tp-medium-pill{padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none;line-height:1.4}
+.tp-medium-pill:hover{border-color:var(--blue);color:var(--blue)}
+.tp-medium-pill.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.tp-medium-pill:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.tp-bi{flex:1 1 auto;min-width:0}
+.tp-ur{direction:rtl;unicode-bidi:isolate;font-size:17px;line-height:2}
+.tp-med-dual .tp-ur{display:block;text-align:right;margin-top:1px}
+.tp-med-dual .tp-en{display:block}
+.tp-mcq-stem{display:flex;gap:4px;align-items:baseline}
+.tp-opt{display:flex;gap:4px;align-items:baseline;min-width:0}
+.tp-med-dual .tp-opt .tp-ur{text-align:left;font-size:15.5px;line-height:1.9}
+.tp-q-head-bi{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+.tp-q-head-bi>.tp-ur{flex:1 1 220px;margin:0;font-weight:400}
+.tp-med-urdu .tp-q-text .tp-ur{font-weight:700}
+@media print{.tp-ur{font-size:14.5px;line-height:1.8}.tp-med-dual .tp-opt .tp-ur{font-size:13.5px}}

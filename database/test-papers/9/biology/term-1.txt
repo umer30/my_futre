@@ -1,0 +1,118 @@
+@series term
+@sort 23
+@title 1st Term Test — Chapters 1–5
+@syllabus Chapters 1–5
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے چار ممکنہ جوابات دیے گئے ہیں۔ سب سے بہتر جواب پر نشان لگائیں۔
+? Which branch studies fossils? | Morphology | Histology | Palaeontology | Genetics
+=u کون سی شاخ فوسلز کا مطالعہ کرتی ہے؟
+=o مارفولوجی | ہسٹولوجی | پیلی اونٹولوجی | جینیٹکس
+? Which system removes urea from blood and excretes it in urine? | Respiratory system | Urinary system | Skeletal system | Nervous system
+=u کون سا سسٹم خون سے یوریا نکال کر اسے پیشاب میں خارج کرتا ہے؟
+=o ریسپائریٹری سسٹم | یورینری سسٹم | سکیلیٹل سسٹم | نروس سسٹم
+? Which type of observation describes colour or texture without taking measurements? | Qualitative | Quantitative | Numerical | Statistical
+=u کس قسم کا مشاہدہ پیمائش کیے بغیر رنگ یا بناوٹ بیان کرتا ہے؟
+=o کوالیٹیٹو | کوانٹیٹیٹو | عددی | شماریاتی
+? Which rank is immediately below phylum? | Order | Genus | Class | Phylum
+=u فائلم سے فوراً نیچے کون سا درجہ آتا ہے؟
+=o آرڈر | جینس | کلاس | فائلم
+? Which kingdom includes mushrooms and yeasts? | Plantae | Fungi | Protista | Animalia
+=u مشرومز اور ییسٹ کس کنگڈم میں شامل ہیں؟
+=o پلانٹی | فنجائی | پروٹسٹا | اینیمیلیا
+? Which trait is shared by Archaea and Bacteria? | They lack a membrane-bound nucleus | They have chloroplasts | They have mitochondria | They are always multicellular
+=u آرکیا اور بیکٹیریا میں کون سی خصوصیت مشترک ہے؟
+=o ان میں ممبرین سے گھرا نیوکلیئس نہیں ہوتا | ان میں کلوروپلاسٹس ہوتے ہیں | ان میں مائٹوکونڈریا ہوتے ہیں | یہ ہمیشہ ملٹی سیلولر ہوتے ہیں
+? Which structure controls movement of substances into and out of a cell? | Cell membrane | Nucleolus | Ribosome | Centromere
+=u کون سی ساخت سیل کے اندر اور باہر مادوں کی حرکت کنٹرول کرتی ہے؟
+=o سیل ممبرین | نیوکلیولس | رائبوسوم | سینٹرومیئر
+? Which organelle contains enzymes that digest worn cell components? | Ribosome | Nucleolus | Lysosome | Centromere
+=u کس آرگنیل میں ایسے اینزائمز ہوتے ہیں جو سیل کے پرانے اجزا کو توڑتے ہیں؟
+=o رائبوسوم | نیوکلیولس | لائسوسوم | سینٹرومیئر
+? In the cell membrane, carbohydrates can be attached to which molecules? | Nucleic acids | Proteins only | Lipids only | Proteins or lipids
+=u سیل ممبرین میں کاربو ہائیڈریٹس کن مالیکیولز سے جڑے ہو سکتے ہیں؟
+=o نیوکلیک ایسڈز | صرف پروٹینز | صرف لپڈز | پروٹینز یا لپڈز
+? What does meiosis produce in flowering plants? | Gametes | Spores | Zygotes | Chromosomes
+=u پھول دار پودوں میں مائیوسس سے کیا بنتا ہے؟
+=o گیمیٹس | سپورز | زائگوٹس | کروموسومز
+? During which stage of mitosis do sister chromatids separate? | Anaphase | Metaphase | Prophase | Telophase
+=u مائٹوسس کے کس مرحلے میں سسٹر کروماٹڈز الگ ہوتے ہیں؟
+=o اینافیز | میٹافیز | پروفیز | ٹیلوفیز
+? Which of these is a plant organ? | Xylem | Leaf | Guard cell | Cell wall
+=u ان میں سے کون سا پودے کا آرگن ہے؟
+=o زائلم | پتا | گارڈ سیل | سیل وال
+== Subjective Part – Section I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define marine biology.
+=u میرین بائیولوجی کی تعریف کریں۔
+- Distinguish between a theory and a scientific law.
+=u سائنسی تھیوری اور قانون میں فرق بیان کریں۔
+- What is a deduction in the biological method?
+=u بائیولوجیکل میتھڈ میں ڈیڈکشن سے کیا مراد ہے؟
+- Why do biologists use binomial nomenclature?
+=u بائیولوجسٹس بائی نومیئل نومینکلیچر کیوں استعمال کرتے ہیں؟
+- Name the three domains of life.
+=u جانداروں کے تین ڈومینز کے نام لکھیں۔
+- What are erythrocytes? State one function.
+=u اریتھروسائٹس کیا ہیں؟ ایک فعل لکھیں۔
+- Distinguish between prokaryotic and eukaryotic cells on the basis of their nuclei.
+=u نیوکلیئس کی بنیاد پر پروکیریوٹک اور یوکیریوٹک سیلز میں فرق بیان کریں۔
+- What are plasmodesmata?
+=u پلازموڈیسمیٹا کیا ہیں؟
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Distinguish between a control group and an experimental group.
+=u کنٹرول گروپ اور ایکسپیریمنٹل گروپ میں فرق بیان کریں۔
+- Name two structural components of a virus particle.
+=u وائرس کے ذرّے کے دو ساختی اجزا کے نام لکھیں۔
+- Define palaeontology.
+=u پیلی اونٹولوجی کی تعریف کریں۔
+- Distinguish between the middle lamella and the primary cell wall.
+=u مڈل لیمیلا اور پرائمری سیل وال میں فرق بیان کریں۔
+- What are dendrites and what is their function?
+=u ڈینڈرائٹس کیا ہیں اور ان کا کیا فعل ہے؟
+- What are chiasmata?
+=u کیازماٹا کیا ہیں؟
+- How does cytokinesis differ between animal and plant cells?
+=u جانوروں اور پودوں کے سیلز میں سائٹوکائینیسس کیسے مختلف ہوتی ہے؟
+- Describe how fungi obtain nutrients.
+=u بیان کریں کہ فنجائی غذائی اجزا کیسے حاصل کرتی ہیں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- What is a taxonomic rank? Give one example.
+=u ٹیکسانومک رینک سے کیا مراد ہے؟ ایک مثال دیں۔
+- Define a fossil.
+=u فوسل کی تعریف کریں۔
+- Distinguish between a hypothesis and a deduction.
+=u ہائپوتھیسس اور ڈیڈکشن میں فرق بیان کریں۔
+- Where are cristae found, and which membrane forms them?
+=u کرسٹی کہاں ہوتی ہیں اور کون سی ممبرین انہیں بناتی ہے؟
+- What is crossing over?
+=u کراسنگ اوور سے کیا مراد ہے؟
+- Define an organ system and give one example.
+=u آرگن سسٹم کی تعریف کریں اور ایک مثال دیں۔
+- Distinguish between benign and malignant tumours.
+=u بینائن اور میلیگننٹ ٹیومرز میں فرق بیان کریں۔
+- Give one difference between inner and outer connective tissue in the stomach.
+=u معدے کے اندرونی اور بیرونی کنیکٹو ٹشو میں ایک فرق لکھیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔
+## Q.5 |  | 
+a- Describe the structure of a mitochondrion with a labelled diagram.
+=u لیبل شدہ ڈایاگرام کے ساتھ مائٹوکونڈریون کی ساخت بیان کریں۔
+a- Describe two characteristics of fungi and give two examples.
+=u فنجائی کی دو خصوصیات اور دو مثالیں لکھیں۔
+## Q.6 |  | 
+a- Describe the structure and functions of the chloroplast.
+=u کلوروپلاسٹ کی ساخت اور افعال بیان کریں۔
+a- Describe the basic cell structure and habitats of bacteria.
+=u بیکٹیریا کے سیل کی بنیادی ساخت اور ان کے رہائشی ماحول بیان کریں۔
+## Q.7 |  | 
+a- Describe the layers and functions of the plant cell wall.
+=u پودے کی سیل وال کی تہیں اور افعال بیان کریں۔
+a- Explain the rules of binomial nomenclature and give a correctly written example.
+=u بائی نومیئل نومینکلیچر کے اصول بیان کریں اور ایک درست لکھی ہوئی مثال دیں۔

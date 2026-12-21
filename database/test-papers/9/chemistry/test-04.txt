@@ -1,0 +1,49 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What does stoichiometry help determine in a chemical reaction? | Reactant/product amounts | Colour of the products | Reaction time | Reaction temperature
+=u سٹائیکیو میٹری سے کیمیکل ری ایکشن میں کیا معلوم کیا جا سکتا ہے؟
+=o ری ایکٹنٹ اور پروڈکٹ کی مقدار | پروڈکٹس کا رنگ | ری ایکشن کا وقت | ری ایکشن کا درجہ حرارت
+? Empirical formula of acetylene is: | CH₂ | CH | CHO | C₂H
+=u ایسیٹیلین کا امپیریکل فارمولا ہے:
+? Which symbol represents an anion? | Na⁺ | Mg²⁺ | Cl⁻ | Ne
+=u کون سی علامت اینائن کو ظاہر کرتی ہے؟
+? What is the chemical formula of sodium chloride? | NaCl₂ | Na₂Cl | NaCl | NaCl₃
+=u سوڈیم کلورائیڈ کا کیمیکل فارمولا کیا ہے؟
+? What is the molecular formula represented by CH₃CH₂COOCH₃? | C₄H₈O₂ | C₅H₁₀O₂ | C₅H₁₂O₂ | C₄H₁₀O₂
+=u CH₃CH₂COOCH₃ کس مالیکیولر فارمولے کو ظاہر کرتا ہے؟
+? What quantity is measured in moles? | Volume | Mass | Temperature | Amount of substance
+=u مول میں کون سی مقدار ماپی جاتی ہے؟
+=o والیوم | ماس | ٹمپریچر | مادے کی مقدار
+? What is the coefficient of O₂ in the balanced equation for the formation of water from H₂ and O₂? | 1 | 2 | 3 | 4
+=u H₂ اور O₂ سے پانی بننے کی متوازن مساوات میں O₂ کا کوایفیشنٹ کیا ہے؟
+? What is the same for 1 mol of O₂ and 1 mol of H₂O? | Number of molecules | Number of atoms | Mass | Number of oxygen atoms
+=u 1 مول O₂ اور 1 مول H₂O میں کیا چیز برابر ہے؟
+=o مالیکیولز کی تعداد | ایٹمز کی تعداد | ماس | آکسیجن ایٹمز کی تعداد
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Can two compounds with different molecular formulas have the same empirical formula? Give an example.
+=u کیا مختلف مالیکیولر فارمولوں والے دو کمپاؤنڈز کا امپیریکل فارمولا ایک جیسا ہو سکتا ہے؟ ایک مثال دیں۔
+- Write the names and formulas of four compounds.
+=u چار کمپاؤنڈز کے نام اور فارمولے لکھیں۔
+- Give four examples of binary ionic compounds.
+=u بائنری آئیونک کمپاؤنڈز کی چار مثالیں دیں۔
+- What is meant by the structural formula?
+=u سٹرکچرل فارمولا سے کیا مراد ہے؟
+- What is the significance of Avogadro’s number in chemistry?
+=u کیمسٹری میں ایووگیڈرو کے نمبر کی کیا اہمیت ہے؟
+- What makes a chemical equation balanced?
+=u کیمیکل مساوات کب متوازن ہوتی ہے؟
+- How does the chemical formula of an element differ from that of a compound? Give one example of each.
+=u ایلیمنٹ کا کیمیکل فارمولا کمپاؤنڈ کے کیمیکل فارمولے سے کیسے مختلف ہوتا ہے؟ ہر ایک کی مثال دیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain what empirical and molecular formulas show. Use glucose, C₆H₁₂O₆, to illustrate the difference.
+=u واضح کریں کہ امپیریکل اور مالیکیولر فارمولے کیا ظاہر کرتے ہیں۔ گلوکوز C₆H₁₂O₆ سے فرق واضح کریں۔
+n- State Avogadro’s constant. Use it to calculate the number of molecules in 0.50 mol of water. Show your working.
+=u ایووگیڈرو کانسٹنٹ لکھیں۔ اس کی مدد سے 0.50 مول پانی میں مالیکیولز کی تعداد معلوم کریں۔ حساب کے مراحل لکھیں۔

@@ -1,0 +1,111 @@
+@series full
+@sort 20
+@title Test 22 — Full Book
+@syllabus Full Book
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Across a period from left to right, atomic radius generally: | Increases | Decreases | Remains constant | First increases, then decreases
+=u پیریڈ میں بائیں سے دائیں اٹامک ریڈیس عموماً:
+=o بڑھتا ہے | کم ہوتا ہے | مستقل رہتا ہے | پہلے بڑھتا ہے پھر کم ہوتا ہے
+? Which of the following is a basic oxide formed by a Group 1 element? | Na₂O | CO₂ | MgO | SO₂
+=u درج ذیل میں سے کون سا گروپ 1 ایلیمنٹ کا بنایا ہوا بیسک آکسائیڈ ہے؟
+? Which symbol represents the atomic number? | A | Z | N | B
+=u اٹامک نمبر کو کون سی علامت ظاہر کرتی ہے؟
+? Which type of mixture contains dispersed particles that settle if left to stand? | Suspension | True solution | Colloid | Homogeneous gas mixture
+=u کس قسم کے مکسچر میں پھیلے ہوئے ذرات ساکن رکھنے پر تہہ میں بیٹھ جاتے ہیں؟
+=o سسپنشن | ٹرو سولیوشن | کولائیڈ | ہوموجینیئس گیس مکسچر
+? Which of the following is an ionic compound? | CaCl₂ | H₂O | CO₂ | H₂O₂
+=u درج ذیل میں سے کون سا آئیونک کمپاؤنڈ ہے؟
+? How many molecules are present in 2.0 mol of water? Use Nₐ = 6.02 × 10²³ mol⁻¹. | 1.20 × 10²⁴ | 6.02 × 10²³ | 3.01 × 10²³ | 2.00 × 10²³
+=u 2.0 مول پانی میں کتنے مالیکیولز ہیں؟ Nₐ = 6.02 × 10²³ mol⁻¹ لیں۔
+? What does a catalyst do to the activation energy of a reaction? | Increases it | Keeps it unchanged | Lowers it | Makes it negative
+=u کیٹالسٹ ری ایکشن کی ایکٹیویشن انرجی پر کیا اثر ڈالتا ہے؟
+=o اسے بڑھاتا ہے | اسے وہی رکھتا ہے | اسے کم کرتا ہے | اسے منفی کر دیتا ہے
+? Which of the following acts as a weak base in water? | NaOH | HCl | NH₃ | CH₃COOH
+=u درج ذیل میں سے کون سا پانی میں کمزور بیس کے طور پر کام کرتا ہے؟
+? What is the molecular formula of the simplest alkyne? | C₂H₆ | C₂H₄ | C₂H₂ | CH₄
+=u سادہ ترین الکائن کا مالیکیولر فارمولا کیا ہے؟
+? Which statement describes a reaction at dynamic equilibrium? | Both reactions have stopped | Only the forward reaction continues | Only the reverse reaction continues | Both reactions continue at equal rates
+=u کون سا بیان ڈائنامک ایکویلبریم پر موجود ری ایکشن کو ظاہر کرتا ہے؟
+=o دونوں ری ایکشن رک گئے ہیں | صرف فارورڈ ری ایکشن جاری ہے | صرف ریورس ری ایکشن جاری ہے | دونوں ری ایکشن برابر ریٹ سے جاری ہیں
+? The general formula for open-chain alkanes is: | CₙH₂ₙ₊₂ | CₙH₂ₙ | CₙH₂ₙ₋₂ | CₙHₙ
+=u کھلی چین والے الکَینز کا عمومی فارمولا ہے:
+? Which pollutant is produced by incomplete combustion of carbon-containing fuels? | Carbon monoxide | Sulfur dioxide | Ozone | Nitrogen dioxide
+=u کاربن والے فیولز کے نامکمل کمبسچن سے کون سا پولیوٹنٹ بنتا ہے؟
+=o کاربن مونو آکسائیڈ | سلفر ڈائی آکسائیڈ | اوزون | نائٹروجن ڈائی آکسائیڈ
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What is an isotope? Give one example of two isotopes of the same element.
+=u آئسوٹوپ کیا ہے؟ ایک ہی ایلیمنٹ کے دو آئسوٹوپس کی ایک مثال دیں۔
+- Why does Na₂CO₃ behave like a base in water?
+=u سوڈیم کاربونیٹ (Na₂CO₃) پانی میں ایک بیس کی طرح کی خصوصیات کیوں رکھتا ہے؟
+- Why is almost all the mass of an atom in its nucleus?
+=u ایٹم کا تقریباً تمام ماس اس کے نیوکلیئس میں کیوں ہوتا ہے؟
+- What is a coordinate covalent bond? Give one example.
+=u کوآرڈینیٹ کوویلنٹ بانڈ کیا ہے؟ ایک مثال دیں۔
+- Define a compound and give one example.
+=u کمپاؤنڈ کی تعریف کریں اور ایک مثال دیں۔
+- Differentiate between a solute and a solvent.
+=u سولیوٹ اور سالوینٹ میں فرق بیان کریں۔
+- Explain how a sodium atom forms a sodium ion.
+=u وضاحت کریں کہ سوڈیم ایٹم سے سوڈیم آئن کیسے بنتا ہے۔
+- What is meant by intermolecular forces?
+=u انٹرمالیکیولر فورسز سے کیا مراد ہے؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What information does the balanced equation 2H₂ + O₂ → 2H₂O give about the mole ratio of reactants and product?
+=u متوازن مساوات 2H₂ + O₂ → 2H₂O ری ایکٹنٹس اور پراڈکٹ کے مول تناسب کے بارے میں کیا بتاتی ہے؟
+- Define activation energy.
+=u ایکٹیویشن انرجی کی تعریف کریں۔
+- How does a reversible reaction reach dynamic equilibrium in a closed system?
+=u بند سسٹم میں ریورسیبل ری ایکشن ڈائنامک ایکویلبریم تک کیسے پہنچتا ہے؟
+- How many valence electrons do main-group atoms in Group 16 have? Name one Group 16 element.
+=u گروپ 16 کے مین گروپ ایٹمز کے کتنے ویلنس الیکٹرانز ہوتے ہیں؟ اس گروپ کے ایک ایلیمنٹ کا نام لکھیں۔
+- What is a strong base in water? Give one example.
+=u پانی میں مضبوط بیس کیا ہوتی ہے؟ ایک مثال دیں۔
+- Define standard enthalpy change of reaction.
+=u ری ایکشن کی سٹینڈرڈ اینتھالپی میں تبدیلی کی تعریف کریں۔
+- How does atomic radius generally change down a group? Give a reason.
+=u گروپ میں اوپر سے نیچے اٹامک ریڈیس عام طور پر کیسے بدلتا ہے؟ وجہ بیان کریں۔
+- How does a catalyst affect the activation energy and rate of a reaction?
+=u کیٹالسٹ ایکٹیویشن انرجی اور ری ایکشن ریٹ پر کیا اثر ڈالتا ہے؟
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- How can burning a sulfur-containing fossil fuel contribute to acid rain?
+=u سلفر والے فوسل فیول کو جلانے سے ایسڈ رین کیسے بن سکتی ہے؟
+- Name two noble gases and explain why they are generally unreactive.
+=u دو نوبل گیسز کے نام لکھیں اور وضاحت کریں کہ وہ عام طور پر ری ایکشن کیوں نہیں کرتیں۔
+- Name two naturally occurring organic compounds.
+=u قدرتی طور پر پائے جانے والے دو آرگینک کمپاؤنڈز کے نام لکھیں۔
+- Name the two main gases in dry air and give their approximate percentages by volume.
+=u خشک ہوا کی دو اہم گیسوں کے نام اور والیوم کے لحاظ سے ان کی تقریباً فیصد مقداریں لکھیں۔
+- How does potassium react with chlorine? Name the product.
+=u پوٹاشیم کلورین کے ساتھ کیسے ری ایکٹ کرتا ہے؟ پراڈکٹ کا نام لکھیں۔
+- Distinguish between an alkene and an alkyne by the type of carbon–carbon bond.
+=u کاربن ایٹمز کے درمیان بانڈ کی قسم کی بنیاد پر الکِین اور الکائن میں فرق بیان کریں۔
+- How do the structures of normal butane and isobutane differ?
+=u نارمل بیوٹین اور آئسو بیوٹین کے سٹرکچرز میں کیا فرق ہے؟
+- Why is carbon monoxide harmful when inhaled?
+=u سانس کے ساتھ جسم میں جانے والی کاربن مونو آکسائیڈ نقصان دہ کیوں ہے؟
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  |
+a- Distinguish between atomic number and mass number. Use an atom with 17 protons and 18 neutrons as an example.
+=u اٹامک نمبر اور ماس نمبر میں فرق بیان کریں۔ 17 پروٹونز اور 18 نیوٹرانز والے ایٹم کی مثال استعمال کریں۔
+a- Compare ionic and covalent bond formation using sodium chloride and hydrogen as examples.
+=u سوڈیم کلورائیڈ اور ہائیڈروجن کی مثالوں سے آئیونک اور کوویلنٹ بانڈز کی تشکیل کا موازنہ کریں۔
+## Q.6 |  |
+a- Explain the Brønsted–Lowry concept. Use the reaction of ammonia with water to identify the proton donor, acceptor and their conjugates.
+=u برونسٹڈ لوری کا تصور واضح کریں۔ امونیا اور پانی کے ری ایکشن سے پروٹون ڈونر، ایکسیپٹر اور ان کے کنجوگیٹس کی شناخت کریں۔
+a- Describe one source and one harmful effect each of carbon monoxide and sulfur dioxide.
+=u کاربن مونو آکسائیڈ اور سلفر ڈائی آکسائیڈ کا ایک ایک ذریعہ اور ایک ایک مضر اثر بیان کریں۔
+## Q.7 |  |
+a- Explain how dynamic equilibrium is established in a closed system. Give one example.
+=u وضاحت کریں کہ بند سسٹم میں ڈائنامک ایکویلبریم کیسے قائم ہوتا ہے۔ ایک مثال دیں۔
+a- Describe how the boiling points and physical states of fluorine, chlorine, bromine and iodine differ. Explain why the boiling points increase down the group.
+=u فلورین، کلورین، برومین اور آیوڈین کے بوائلنگ پوائنٹس اور فزیکل حالتوں کا فرق بیان کریں۔ واضح کریں کہ گروپ میں اوپر سے نیچے بوائلنگ پوائنٹس کیوں بڑھتے ہیں۔

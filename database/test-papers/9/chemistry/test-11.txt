@@ -1,0 +1,51 @@
+@series chapter
+@sort 11
+@title Test 11 — Chapter 11
+@syllabus Chapter 11
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is the simplest alkane? | Ethane | Propane | Butane | Methane
+=u درج ذیل میں سے سب سے سادہ الکَین کون سی ہے؟
+=o ایتھین | پروپین | بیوٹین | میتھین
+? Which class of hydrocarbons contains only single carbon–carbon bonds in an open chain? | Alkanes | Alkenes | Alkynes | Aromatic hydrocarbons
+=u اوپن چین میں کاربن ایٹمز کے درمیان صرف سنگل بانڈز رکھنے والے ہائیڈروکاربنز کس کلاس سے تعلق رکھتے ہیں؟
+=o الکَینز | الکِینز | الکائنز | ایرومیٹک ہائیڈروکاربنز
+? What is the general formula for open-chain alkenes with one carbon–carbon double bond? | CₙH₂ₙ | CₙH₂ₙ₊₂ | CₙH₂ₙ₋₂ | CₙH₂ₙ₋₆
+=u ایک کاربن کاربن ڈبل بانڈ والے اوپن چین الکِینز کا جنرل فارمولا کیا ہے؟
+? What is the molecular formula of ethane? | C₂H₄ | C₂H₆ | C₂H₂ | C₃H₈
+=u ایتھین کا مالیکیولر فارمولا کیا ہے؟
+? Which part of an IUPAC name identifies an alkyl group attached to the parent chain? | Parent-chain root | Suffix | Substituent prefix | Locant number
+=u IUPAC نام کا کون سا حصہ پیرنٹ چین سے منسلک الکائل گروپ کی شناخت کرتا ہے؟
+=o پیرنٹ چین کا روٹ | سفکس | سبسٹیچوئنٹ پریفکس | لوکینٹ نمبر
+? What does cracking do to large hydrocarbon molecules? | Splits them into smaller hydrocarbon molecules | Joins them into larger molecules | Converts them entirely into water | Leaves them unchanged
+=u کریکنگ بڑے ہائیڈروکاربن مالیکیولز کے ساتھ کیا کرتی ہے؟
+=o انہیں چھوٹے ہائیڈروکاربن مالیکیولز میں توڑ دیتی ہے | انہیں جوڑ کر بڑے مالیکیولز بناتی ہے | انہیں مکمل طور پر پانی میں بدل دیتی ہے | انہیں ویسا ہی رہنے دیتی ہے
+? Which alkyl group is obtained by removing one hydrogen atom from methane? | Methyl | Ethyl | Propyl | Butyl
+=u میتھین سے ایک ہائیڈروجن ایٹم الگ کرنے پر کون سا الکائل گروپ بنتا ہے؟
+=o میتھائل | ایتھائل | پروپائل | بیوٹائل
+? Which of the following formulas represents an open-chain alkyne with one triple bond? | C₃H₈ | C₃H₆ | C₃H₄ | C₃H₁₀
+=u کون سا فارمولا ایک ٹرپل بانڈ والے اوپن چین الکائن کو ظاہر کرتا ہے؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write the molecular and condensed structural formulas of isobutane.
+=u آئسو بیوٹین کے مالیکیولر اور کنڈینسڈ سٹرکچرل فارمولے لکھیں۔
+- Define hydrocarbons.
+=u ہائیڈروکاربنز کی تعریف کریں۔
+- Why can carbon form a large variety of organic compounds? Give two reasons.
+=u کاربن طرح طرح کے آرگینک کمپاؤنڈز کیوں بنا سکتا ہے؟ دو وجوہات لکھیں۔
+- How is an alkyl group obtained from an alkane? Give one example.
+=u الکَین سے الکائل گروپ کیسے حاصل ہوتا ہے؟ ایک مثال دیں۔
+- What is cracking?
+=u کریکنگ سے کیا مراد ہے؟
+- Define a saturated hydrocarbon and give one example.
+=u سیچوریٹڈ ہائیڈروکاربن کی تعریف کریں اور ایک مثال دیں۔
+- Write the structural formula of propene.
+=u پروپین (الکِین) کا سٹرکچرل فارمولا لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe four uses of hydrocarbons. Name a hydrocarbon or hydrocarbon mixture for each use.
+=u ہائیڈروکاربنز کے چار استعمالات بتائیں۔ ہر استعمال کے لیے متعلقہ ہائیڈروکاربن یا ہائیڈروکاربن مکسچر کا نام لکھیں۔
+n- Compare an open-chain alkene and an open-chain alkyne with one multiple bond. State the type of bond and general formula of each, and give one example of each.
+=u ایک ملٹیپل بانڈ والے اوپن چین الکِین اور اوپن چین الکائن کا موازنہ کریں۔ دونوں کے بانڈ کی قسم اور جنرل فارمولا لکھیں اور ہر ایک کی ایک مثال دیں۔

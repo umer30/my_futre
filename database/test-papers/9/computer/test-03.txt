@@ -1,0 +1,52 @@
+@series chapter
+@sort 2
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What device connects different networks and directs data packets between them? | Switch | Hub | Router | Access Point
+=u کون سا آلہ مختلف نیٹ ورکس کو جوڑتا ہے اور ان کے درمیان ڈیٹا پیکٹ کو ڈائریکٹ کرتا ہے؟
+=o سوئچ | ہب | راؤٹر | ایکسیس پوائنٹ
+? Which protocol is used for transferring web pages over the internet? | FTP | SMTP | HTTP | TCP
+=u انٹرنیٹ پر ویب پیج کی منتقلی کے لیے کون سا پروٹوکول استعمال کیا جاتا ہے؟
+? Which device is essential for connecting to a mobile network? | Hub | Firewall | DNS server | SIM card
+=u موبائل نیٹ ورک سے جڑنے کے لیے کون سا آلہ ضروری ہے؟
+=o ہب | فائر وال | DNS سرور | سم (SIM) کارڈ
+? Which mode is used in modern telephone conversations? | Simplex | Half-Duplex | Full-Duplex | None of these
+=u ماڈرن ٹیلی فون گفتگو میں کون سا موڈ استعمال ہوتا ہے؟
+=o سمپلیکس | ہاف ڈوپلیکس | فل ڈوپلیکس | ان میں سے کوئی بھی نہیں
+? The Data Link Layer uses which addresses? | MAC | IP | DNS | DHCP
+=u ڈیٹا لنک لیئر کون سے پتے استعمال کرتی ہے؟
+? What does DHCP simplify? | Network security | Data encryption | IP address assignment | File compression
+=u DHCP کیا آسان بناتا ہے؟
+=o نیٹ ورک سیکیورٹی | ڈیٹا انکرپشن | IP ایڈریس اسائنمنٹ | فائل کمپریشن
+? The main purpose of a firewall in network security is: | Convert data into a secure format | Monitor and control network traffic | Assign IP addresses | Translate domain names
+=u نیٹ ورک سیکیورٹی میں فائر وال کا بنیادی مقصد کیا ہے؟
+=o ڈیٹا کو محفوظ فارمیٹ میں تبدیل کرنا | نیٹ ورک ٹریفک کی نگرانی اور کنٹرول کرنا | IP ایڈریس تفویض کرنا | ڈومین ناموں کا ترجمہ کرنا
+? Which sector uses telemedicine? | Education | Agriculture | Healthcare | None of these
+=u کون سا شعبہ ٹیلی میڈیسن استعمال کرتا ہے؟
+=o تعلیم | زراعت | ہیلتھ کیئر | ان میں سے کوئی بھی نہیں
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define data communication.
+=u ڈیٹا کمیونیکیشن (ڈیٹا کی ترسیل) کی تعریف کریں۔
+- Explain the role of routers in a computer network.
+=u کمپیوٹر نیٹ ورک میں راؤٹرز کے کردار کی وضاحت کریں۔
+- Enlist key components of data communications.
+=u ڈیٹا کمیونیکیشن کے اہم اجزاء کی فہرست بنائیں۔
+- What is the purpose of DHCP?
+=u DHCP کا کیا مقصد ہے؟
+- Define star topology?
+=u سٹار ٹاپولوجی (star topology) کی تعریف کریں؟
+- Differentiate between TCP and UDP.
+=u TCP اور UDP کے درمیان فرق بیان کریں۔
+- What are the main functions of the network layer in the OSI model?
+=u OSI ماڈل میں نیٹ ورک لیئر کے بنیادی کام کیا ہیں؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- What is meant by protocols in data communication? Explain its different types.
+=u ڈیٹا کمیونیکیشن میں پروٹوکولز (protocols) سے کیا مراد ہے؟ اس کی مختلف اقسام کی وضاحت کریں۔
+n- What is network topology? Explain any two with diagrams.
+=u نیٹ ورک ٹاپولوجی کیا ہے؟ خاکوں کی مدد سے کوئی سی دو اقسام کی وضاحت کریں۔

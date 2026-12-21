@@ -1,0 +1,115 @@
+@series term
+@sort 24
+@title 2nd Term Test — Chapters 1–8
+@syllabus Chapters 1–8
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے چار ممکنہ جوابات دیے گئے ہیں۔ سب سے بہتر جواب پر نشان لگائیں۔
+? Which branch of biology studies plants? | Zoology | Botany | Ecology | Genetics
+=u بائیولوجی کی کون سی شاخ پودوں کا مطالعہ کرتی ہے؟
+=o زوآلوجی | باٹنی | ایکولوجی | جینیٹکس
+? Which process in green plants uses carbon dioxide to make sugars? | Aerobic respiration | Fermentation | Photosynthesis | Transpiration
+=u سبز پودوں میں کون سا عمل کاربن ڈائی آکسائیڈ سے شوگرز بناتا ہے؟
+=o ایروبک ریسپائریشن | فرمینٹیشن | فوٹوسنتھیسس | ٹرانسپائریشن
+? What is the basic structural and functional unit of life? | Cell | Atom | Tissue | Organ
+=u زندگی کا بنیادی ساختی اور فعلی یونٹ کیا ہے؟
+=o سیل | ایٹم | ٹشو | آرگن
+? During which phase of the cell cycle is chromosomal DNA replicated? | G1 | S | G2 | G0
+=u سیل سائیکل کے کس فیز میں کروموسومل DNA کی ریپلیکیشن ہوتی ہے؟
+? Which of these structures is a cell organelle? | Mitochondrion | Stomach | Muscle tissue | Leaf
+=u ان میں سے کون سی ساخت سیل کا آرگنیل ہے؟
+=o مائٹوکونڈریون | معدہ | مسل ٹشو | پتا
+? Which biomolecules help insulate animals against heat loss when stored as body fat? | DNA | RNA | Proteins | Lipids
+=u جسم میں چربی کے طور پر ذخیرہ ہونے والے کون سے بائیو مالیکیولز جانوروں میں حرارت کے اخراج کو کم کرنے میں مدد دیتے ہیں؟
+=o DNA | RNA | پروٹینز | لپڈز
+? What is the optimum temperature for most human enzymes? | 25 °C | 37 °C | 50 °C | 100 °C
+=u زیادہ تر انسانی اینزائمز کا موزوں درجہ حرارت کیا ہے؟
+? What is the general term for a non-protein component required by some enzymes? | Cofactor | Substrate | Active site | Product
+=u بعض اینزائمز کو درکار نان پروٹین جزو کے لیے عام اصطلاح کیا ہے؟
+=o کوفیکٹر | سبسٹریٹ | ایکٹو سائٹ | پروڈکٹ
+? Which molecule is the main energy currency of the cell? | ATP | DNA | RNA | NAD
+=u کون سا مالیکیول سیل کی انرجی کی بنیادی کرنسی ہے؟
+? Which sugar is part of ATP? | Glucose | Ribose | Deoxyribose | Fructose
+=u کون سی شوگر ATP کا جزو ہے؟
+=o گلوکوز | رائبوز | ڈی آکسی رائبوز | فرکٹوز
+? What are the two main phases of the cell cycle? | Interphase and M phase | G1 and S phases | S and G2 phases | Prophase and metaphase
+=u سیل سائیکل کے دو بنیادی فیز کون سے ہیں؟
+=o انٹرفیز اور M فیز | G1 اور S فیز | S اور G2 فیز | پروفیز اور میٹافیز
+? What is the main function of the skeletal system? | Supporting the body | Digesting food | Exchanging gases with the air | Producing urine
+=u سکیلیٹل سسٹم کا اہم فعل کیا ہے؟
+=o جسم کو سہارا دینا | خوراک ہضم کرنا | ہوا سے گیسوں کا تبادلہ کرنا | پیشاب بنانا
+== Subjective Part – Section I
+## Q.2 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define taxonomy.
+=u ٹیکسانومی کی تعریف کریں۔
+- State two characteristics of a scientific hypothesis.
+=u سائنسی ہائپوتھیسس کی دو خصوصیات بیان کریں۔
+- Define immunology.
+=u امیونولوجی کی تعریف کریں۔
+- Distinguish between a scientific law and a scientific theory.
+=u سائنسی قانون اور سائنسی تھیوری میں فرق بیان کریں۔
+- Name the three domains of life.
+=u جانداروں کے تین ڈومینز کے نام لکھیں۔
+- Define a taxonomic rank and give one example.
+=u ٹیکسانومک رینک کی تعریف کریں اور ایک مثال دیں۔
+- State two functions of the cell membrane.
+=u سیل ممبرین کے دو افعال بیان کریں۔
+- State one function of the nucleus and identify the material it contains that carries hereditary information.
+=u نیوکلیئس کا ایک فعل بتائیں اور اس میں موجود وراثتی معلومات والے مادے کا نام لکھیں۔
+## Q.3 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- State two changes that occur during the G2 phase.
+=u G2 فیز میں ہونے والی دو تبدیلیاں بیان کریں۔
+- Define cytokinesis.
+=u سائٹوکائینیسس کی تعریف کریں۔
+- Define a tissue and give one example.
+=u ٹشو کی تعریف کریں اور ایک مثال دیں۔
+- State two functions of roots.
+=u جڑوں کے دو افعال بیان کریں۔
+- State two functions of a stem.
+=u تنے کے دو افعال بیان کریں۔
+- Distinguish between oxidation and reduction in terms of electrons.
+=u الیکٹرانز کے لحاظ سے آکسیڈیشن اور ریڈکشن میں فرق بیان کریں۔
+- Briefly describe the role of DNA.
+=u DNA کا کردار مختصر طور پر بیان کریں۔
+- Define catabolism and give one example.
+=u کیٹابولزم کی تعریف کریں اور ایک مثال دیں۔
+## Q.4 | Answer any five questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Define an enzyme.
+=u اینزائم کی تعریف کریں۔
+- What is an enzyme–substrate complex?
+=u اینزائم اور سبسٹریٹ کا کمپلیکس کیا ہے؟
+- Define competitive inhibition.
+=u مسابقتی انہیبیشن کی تعریف کریں۔
+- What is meant by saturation of enzyme active sites?
+=u اینزائم کی ایکٹو سائٹس کی سیچوریشن سے کیا مراد ہے؟
+- What is bioenergetics?
+=u بائیو انرجیٹکس سے کیا مراد ہے؟
+- Why is chlorophyll important in photosynthesis?
+=u فوٹوسنتھیسس میں کلوروفل کیوں اہم ہے؟
+- Define aerobic respiration.
+=u ایروبک ریسپائریشن کی تعریف کریں۔
+- What is meant by the optimum pH of an enzyme?
+=u اینزائم کے موزوں pH سے کیا مراد ہے؟
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے نمبر یکساں ہیں۔
+## Q.5 |  | 
+a- Describe the seven ranks of Linnaean classification and explain how they relate to one another.
+=u لینیئن کلاسیفیکیشن کے سات درجات اور ان کا باہمی تعلق بیان کریں۔
+a- Write down the structure and functions of cell wall.
+=u سیل وال کی ساخت اور افعال لکھیں۔
+## Q.6 |  | 
+a- Explain the rules for writing scientific names and illustrate them with one correctly written example.
+=u سائنسی نام لکھنے کے اصول بیان کریں اور ایک درست لکھی ہوئی مثال سے وضاحت کریں۔
+a- Describe structure and function of chloroplast.
+=u کلوروپلاسٹ کی ساخت اور افعال بیان کیجیے۔
+## Q.7 |  | 
+a- Define proteins and describe how amino acids form a polypeptide chain.
+=u پروٹینز کی تعریف کریں اور بتائیں کہ امینو ایسڈز سے پولی پیپٹائیڈ چین کیسے بنتی ہے۔
+a- Write four characteristics of enzymes.
+=u اینزائمز کی چار خصوصیات لکھیے۔

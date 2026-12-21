@@ -1,0 +1,118 @@
+@series half
+@sort 17
+@title Test 18 — 2nd Half (Chapters 7–10)
+@syllabus 2nd Half (Chapters 7–10)
+@marks 60
+
+== Objective Part
+## Q.1 | Choose the correct option. | 12
+=u درست جواب کا انتخاب کریں۔
+? Which process results in the loss of water vapour from aerial parts of a plant? | Translocation | Transpiration | Guttation | Absorption
+=u کس عمل کے ذریعے پودے کے ہوائی حصوں سے پانی بخارات کی صورت میں خارج ہوتا ہے؟
+=o ٹرانسلوکیشن | ٹرانسپائریشن | گٹیشن | ابزارپشن
+? Pollen grains develop in the: | Stigma | Ovary | Anther | Sepal
+=u پولن گرینز کہاں بنتے ہیں؟
+=o سٹگما | اووری | اینتھر | سیپل
+? Which of these is a coenzyme? | Iron ions | Magnesium ions | NAD | Haem group
+=u ان میں سے کون سا کو اینزائم ہے؟
+=o آئرن آئنز | میگنیشیم آئنز | NAD | ہیم گروپ
+? What is the loss of an enzyme’s normal three-dimensional shape due to excessive heat called? | Ionisation | Denaturation | Saturation | Hydration
+=u بہت زیادہ گرمی سے اینزائم کی معمول کی سہ جہتی ساخت ختم ہونے کو کیا کہتے ہیں؟
+=o آئنائزیشن | ڈی نیچوریشن | سیچوریشن | ہائیڈریشن
+? What does bioenergetics study? | Inheritance of traits | Energy transformations in organisms | Structure of cells | Classification of organisms
+=u بائیو انرجیٹکس میں کس چیز کا مطالعہ کیا جاتا ہے؟
+=o خصوصیات کی وراثت | جانداروں میں انرجی کی تبدیلیاں | سیلز کی ساخت | جانداروں کی درجہ بندی
+? What products form during alcoholic fermentation in yeast? | Ethanol and carbon dioxide | Lactic acid and oxygen | Glucose and oxygen | Water and oxygen
+=u ییسٹ میں الکوحلک فرمینٹیشن کے دوران کیا بنتا ہے؟
+=o ایتھانول اور کاربن ڈائی آکسائیڈ | لیکٹک ایسڈ اور آکسیجن | گلوکوز اور آکسیجن | پانی اور آکسیجن
+? Which structure allows gas exchange through the bark of woody stems? | Cuticle | Lenticels | Stomata | Xylem
+=u لکڑی والے تنوں کی چھال میں کون سی ساخت گیسوں کے تبادلے میں مدد دیتی ہے؟
+=o کیوٹیکل | لینٹی سیلز | سٹومیٹا | زائلم
+? What is the primary tissue responsible for the translocation of food in plants? | Xylem | Phloem | Cortex | Epidermis
+=u پودوں میں خوراک کی نقل مکانی کے لیے بنیادی ٹشو کون سا ہے؟
+=o زائلم | فلوئم | کارٹیکس | ایپی ڈرمس
+? During the day, plants use carbon dioxide for: | Transpiration | Photosynthesis | Guttation | Dew formation
+=u دن کے وقت پودے کاربن ڈائی آکسائیڈ کا استعمال کرتے ہیں:
+=o ٹرانسپائریشن | فوٹوسنتھیسس | گٹیشن | شبنم بننا
+? Which plant propagates vegetatively through tubers? | Ginger | Onion | Potato | Strawberry
+=u کون سا پودا ٹیوبرز کے ذریعے ویجیٹیٹو پروپیگیشن کرتا ہے؟
+=o ادرک | پیاز | آلو | سٹرابیری
+? Which part of the carpel contains the ovules? | Stigma | Style | Ovary | Filament
+=u کارپل کے کس حصے میں اوویولز ہوتے ہیں؟
+=o سٹگما | سٹائل | اووری | فلامنٹ
+? After fertilisation, the ovule develops into the: | Fruit | Seed | Anther | Stigma
+=u فرٹیلائزیشن کے بعد اوویول کس میں تبدیل ہوتا ہے؟
+=o پھل | بیج | اینتھر | سٹگما
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What are optimum temperature and optimum pH for an enzyme?
+=u اینزائم کے لیے موزوں درجہ حرارت اور موزوں pH سے کیا مراد ہے؟
+- How is oxygen produced during photosynthesis?
+=u فوٹوسنتھیسس کے دوران آکسیجن کیسے پیدا ہوتی ہے؟
+- How do muscles respond to oxygen deficiency during intense exercise?
+=u شدید ورزش کے دوران آکسیجن کی کمی کے جواب میں مسلز کیا کرتے ہیں؟
+- State two environmental factors that affect transpiration.
+=u ٹرانسپائریشن پر اثر انداز ہونے والے دو ماحولیاتی عوامل بیان کریں۔
+- Distinguish between asexual and sexual reproduction.
+=u ایسیکسوئل اور سیکسوئل ریپروڈکشن میں فرق بیان کریں۔
+- Name the male and female gametophytes in flowering plants.
+=u پھول دار پودوں میں نر اور مادہ گیمیٹوفائٹس کے نام لکھیں۔
+- How does water enter a root hair from the soil?
+=u پانی مٹی سے روٹ ہیئر میں کیسے داخل ہوتا ہے؟
+- What is the main function of catabolism?
+=u کیٹابولزم کا بنیادی کام کیا ہے؟
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- What are enzyme cofactors? Give one example.
+=u اینزائم کوفیکٹرز کیا ہیں؟ ایک مثال دیں۔
+- Explain what happens to reaction rate when an enzyme’s active sites are saturated.
+=u جب اینزائم کی ایکٹو سائٹس سیچوریٹ ہو جائیں تو ری ایکشن کی رفتار کا کیا ہوتا ہے؟
+- What is competitive inhibition?
+=u مسابقتی انہیبیشن سے کیا مراد ہے؟
+- Name the three types of components in ATP.
+=u ATP میں موجود تین قسم کے اجزا کے نام لکھیں۔
+- Name two products of the light reactions that are used in the dark reactions.
+=u لائٹ ری ایکشنز کی ان دو پروڈکٹس کے نام لکھیں جو ڈارک ری ایکشنز میں استعمال ہوتی ہیں۔
+- Why does cohesion help water rise through the xylem?
+=u کوہیژن پانی کو زائلم میں اوپر اٹھنے میں کیسے مدد دیتی ہے؟
+- What are root hairs?
+=u روٹ ہیئرز سے کیا مراد ہے؟
+- Distinguish between guttation and transpiration.
+=u گٹیشن اور ٹرانسپائریشن میں فرق بیان کریں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u درج ذیل میں سے کوئی سے پانچ سوالات کے مختصر جوابات لکھیں۔
+- Where does water evaporate from within a leaf, and through which structures does most of the vapour leave?
+=u پتے کے اندر پانی کہاں سے بخارات بنتا ہے اور زیادہ تر بخارات کن ساختوں سے باہر نکلتے ہیں؟
+- What happens to water in the sieve tubes at the sink site?
+=u سنک سائٹ پر سیو ٹیوبز میں پانی کا کیا ہوتا ہے؟
+- Name the three types of transpiration.
+=u ٹرانسپائریشن کی تین اقسام کے نام لکھیں۔
+- How does stomatal closure reduce water loss during dry conditions?
+=u خشک حالات میں سٹومیٹا بند ہونے سے پانی کا اخراج کیسے کم ہوتا ہے؟
+- What is vegetative propagation?
+=u ویجیٹیٹو پروپیگیشن سے کیا مراد ہے؟
+- Name the four whorls of a flower.
+=u پھول کے چاروں وہورلز کے نام لکھیں۔
+- Distinguish between self-pollination and cross-pollination.
+=u سیلف پولینیشن اور کراس پولینیشن میں فرق بیان کریں۔
+- Name the two products of double fertilisation in flowering plants.
+=u پھول دار پودوں میں ڈبل فرٹیلائزیشن کی دو پروڈکٹس کے نام لکھیں۔
+== Subjective Part – Section II
+## Note | Answer any two questions. Each question carries 9 marks. | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں۔
+## Q.5 |  | 
+a- Compare the Lock-and-key and Induced Fit models of enzyme action.
+=u اینزائم ایکشن کے لاک اینڈ کی اور انڈیوسڈ فٹ ماڈلز کا موازنہ کریں۔
+a- Outline the mechanism of aerobic respiration.
+=u ایروبک ریسپائریشن کے میکانزم کا خاکہ بنائیں۔
+## Q.6 |  | 
+a- Explain how water and dissolved mineral salts move from the soil into the root xylem.
+=u وضاحت کریں کہ پانی اور حل شدہ منرل سالٹس مٹی سے جڑ کے زائلم تک کیسے پہنچتے ہیں۔
+a- Define sporophyte and gametophyte. State their roles in the life cycle of plants.
+=u سپوروفائٹ اور گیمیٹوفائٹ کی تعریف لکھیں۔ پودوں کے لائف سائیکل میں ان کا کردار بیان کریں۔
+## Q.7 |  | 
+a- Explain natural vegetative propagation by runners, stem tubers and bulbs. Give one example of each.
+=u رنرز، سٹیم ٹیوبرز اور بلبز کے ذریعے قدرتی ویجیٹیٹو پروپیگیشن کی وضاحت کریں اور ہر ایک کی مثال دیں۔
+a- Describe the light-dependent reactions of photosynthesis and identify their main products.
+=u فوٹوسنتھیسس کے لائٹ پر منحصر ری ایکشنز کی وضاحت کریں اور ان کی اہم پروڈکٹس بتائیں۔

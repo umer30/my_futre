@@ -1,0 +1,53 @@
+@series combined
+@sort 17
+@title Test 18 — Chapters 9, 10
+@syllabus Chapters 9, 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which element belongs to the halogens? | Sodium | Magnesium | Chlorine | Argon
+=u کون سا ایلیمنٹ ہیلوجنز سے تعلق رکھتا ہے؟
+=o سوڈیم | میگنیشیم | کلورین | آرگن
+? Which of the following alkali metals reacts most vigorously with water? | Lithium | Sodium | Potassium | All react equally
+=u درج ذیل میں کون سا الکلی میٹل پانی سے سب سے تیز ری ایکشن کرتا ہے؟
+=o لیتھیم | سوڈیم | پوٹاشیم | سب کا ری ایکشن یکساں ہے
+? What property allows iron to form both Fe²⁺ and Fe³⁺ ions? | Variable oxidation states | Fixed oxidation state | Zero oxidation state only | Full valence shell
+=u آئرن کس خاصیت کی وجہ سے Fe²⁺ اور Fe³⁺ دونوں آئنز بناتا ہے؟
+=o متغیر آکسیڈیشن سٹیٹس | مقررہ آکسیڈیشن سٹیٹ | صرف صفر آکسیڈیشن سٹیٹ | مکمل ویلنس شیل
+? Which noble gas has only two electrons in its valence shell? | Helium | Neon | Argon | Krypton
+=u کس نوبل گیس کے ویلنس شیل میں صرف دو الیکٹرانز ہیں؟
+=o ہیلیم | نیون | آرگن | کرپٹون
+? About what percentage by volume of dry air is carbon dioxide? | 0.04% | 78% | 0.93% | 21%
+=u خشک ہوا کے والیوم کا تقریباً کتنا فیصد کاربن ڈائی آکسائیڈ ہے؟
+? Which of the following is an example of particulate air pollution? | Ozone | Airborne soot | Carbon monoxide | Sulfur dioxide
+=u درج ذیل میں سے کون سی پارٹیکیولیٹ فضائی آلودگی کی مثال ہے؟
+=o اوزون | ہوا میں موجود دھوئیں کے ٹھوس ذرات | کاربن مونو آکسائیڈ | سلفر ڈائی آکسائیڈ
+? Which gas is the second most abundant in dry air? | Nitrogen | Oxygen | Argon | Carbon dioxide
+=u خشک ہوا میں مقدار کے لحاظ سے دوسرے نمبر پر کون سی گیس ہے؟
+=o نائٹروجن | آکسیجن | آرگن | کاربن ڈائی آکسائیڈ
+? Which of the following is a likely effect of acid rain on soil? | It lowers soil pH | It raises soil pH | It converts soil into a gas | It always leaves soil pH unchanged
+=u مٹی پر ایسڈ رین کا کون سا اثر ہو سکتا ہے؟
+=o مٹی کا pH کم ہو جاتا ہے | مٹی کا pH بڑھ جاتا ہے | مٹی گیس میں بدل جاتی ہے | مٹی کا pH ہمیشہ وہی رہتا ہے
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Why do alkali metals become easier to cut down Group 1?
+=u گروپ 1 میں اوپر سے نیچے الکلی میٹلز کو کاٹنا کیوں آسان ہو جاتا ہے؟
+- Why is carbon monoxide harmful when inhaled?
+=u سانس کے ساتھ جسم میں جانے والی کاربن مونو آکسائیڈ نقصان دہ کیوں ہے؟
+- Which group contains the halogens? Give two examples.
+=u ہیلوجنز کس گروپ میں ہیں؟ دو مثالیں دیں۔
+- Why are noble gases generally unreactive?
+=u نوبل گیسز عام طور پر ری ایکشن کیوں نہیں کرتیں؟
+- Define smog and state one harmful effect.
+=u سموگ کی تعریف کریں اور اس کا ایک مضر اثر لکھیں۔
+- Why does the amount of water vapour in air vary?
+=u ہوا میں واٹر ویپر کی مقدار کیوں بدلتی رہتی ہے؟
+- Explain how acid rain can damage buildings made of limestone.
+=u وضاحت کریں کہ ایسڈ رین لائم سٹون سے بنی عمارتوں کو کیسے نقصان پہنچا سکتی ہے۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the sources and harmful effects of carbon monoxide and sulfur dioxide as air pollutants.
+=u فضائی پولیوٹنٹس کے طور پر کاربن مونو آکسائیڈ اور سلفر ڈائی آکسائیڈ کے ذرائع اور مضر اثرات بیان کریں۔
+n- Describe how sodium reacts with water. Write a balanced chemical equation and identify the products.
+=u بیان کریں کہ سوڈیم پانی سے کیسے ری ایکٹ کرتا ہے۔ متوازن کیمیکل ایکویشن لکھیں اور پراڈکٹس کی نشاندہی کریں۔

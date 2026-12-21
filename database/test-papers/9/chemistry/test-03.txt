@@ -1,0 +1,57 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Why do atoms commonly form chemical bonds? | To become less stable | To increase their proton number | To reach a more stable arrangement | To increase their neutron number
+=u ایٹمز عام طور پر کیمیکل بانڈز کیوں بناتے ہیں؟
+=o کم مستحکم ہونے کے لیے | پروٹون نمبر بڑھانے کے لیے | زیادہ مستحکم ترتیب حاصل کرنے کے لیے | نیوٹرون نمبر بڑھانے کے لیے
+? How is an ionic bond formed between sodium and chlorine? | Chlorine transfers an electron to sodium | Sodium transfers an electron to chlorine | The atoms share one electron pair | The atoms share two electron pairs
+=u سوڈیم اور کلورین کے درمیان آئیونک بانڈ کیسے بنتا ہے؟
+=o کلورین سوڈیم کو ایک الیکٹران دیتی ہے | سوڈیم کلورین کو ایک الیکٹران دیتا ہے | ایٹمز ایک الیکٹران پیئر شیئر کرتے ہیں | ایٹمز دو الیکٹران پیئرز شیئر کرتے ہیں
+? What type of bond joins oxygen and hydrogen atoms within a water molecule? | Ionic bond | Hydrogen bond | Nonpolar covalent bond | Polar covalent bond
+=u پانی کے ایک مالیکیول میں آکسیجن اور ہائیڈروجن کے ایٹمز کو کون سا بانڈ ملاتا ہے؟
+=o آئیونک بانڈ | ہائیڈروجن بانڈ | نان پولر کوویلنٹ بانڈ | پولر کوویلنٹ بانڈ
+? Which of the following metals is the most electron positive? | Sodium (Na) | Calcium (Ca) | Aluminum (Al) | Copper (Cu)
+=u مندرجہ ذیل میں سے کون سی میٹل سب سے زیادہ الیکٹرو پازیٹو ہے؟
+=o سوڈیم (Na) | کیلشیم (Ca) | ایلومینیم (Al) | کاپر (Cu)
+? Which element is the most electronegative? | Chlorine | Oxygen | Fluorine | Nitrogen
+=u کون سا ایلیمنٹ سب سے زیادہ الیکٹرو نیگیٹو ہے؟
+=o کلورین | آکسیجن | فلورین | نائٹروجن
+? What holds oppositely charged ions together in an ionic bond? | Electrostatic attraction | Electrostatic repulsion | Gravitational repulsion | Magnetic attraction
+=u آئیونک بانڈ میں مخالف چارج والے آئنز کو کون سی فورس اکٹھا رکھتی ہے؟
+=o الیکٹرو سٹیٹک کشش | الیکٹرو سٹیٹک دفع | گریویٹیشنل دفع | میگنیٹک کشش
+? Which molecule contains a double covalent bond? | H₂ | O₂ | N₂ | Cl₂
+=u کس مالیکیول میں ڈبل کوویلنٹ بانڈ موجود ہے؟
+? How many electron pairs are shared in a triple covalent bond? | One | Two | Three | Four
+=u ٹرپل کوویلنٹ بانڈ میں کتنے الیکٹران پیئرز شیئر ہوتے ہیں؟
+=o ایک | دو | تین | چار
+## Q.2 | Write short answers to any seven of the following questions. | 14
+=u درج ذیل میں سے کوئی سے سات سوالات کے مختصر جوابات لکھیں۔
+- Does a coordinate covalent bond differ from an ordinary covalent bond in strength just because one atom supplies both electrons? Explain briefly.
+=u کیا ایک ہی ایٹم کے دونوں الیکٹران دینے سے کوآرڈینیٹ کوویلنٹ بانڈ کی مضبوطی لازماً عام کوویلنٹ بانڈ سے مختلف ہوتی ہے؟ مختصر وضاحت کریں۔
+- Use a diagram to show how NH₃ donates an electron pair to H⁺ to form NH₄⁺.
+=u ڈایاگرام سے دکھائیں کہ NH₃ ایک الیکٹران پیئر H⁺ کو دے کر NH₄⁺ کیسے بناتا ہے۔
+- Why is water liquid but hydrogen sulfide a gas at room temperature?
+=u کمرے کے ٹمپریچر پر پانی لیکویڈ اور ہائیڈروجن سلفائیڈ گیس کیوں ہے؟
+- What is the Duplet Rule?
+=u ڈوپلٹ اصول کیا ہے؟
+- What is a non-polar covalent bond?
+=u نان پولر کوویلنٹ بانڈ سے کیا مراد ہے؟
+- How does the ease of losing an outer electron relate to a metal’s electropositive character?
+=u بیرونی الیکٹران کھونے کی آسانی کا میٹل کے الیکٹرو پازیٹو کردار سے کیا تعلق ہے؟
+- What types of elements form covalent compounds?
+=u کون سی قسم کے ایلیمنٹس کوویلنٹ کمپاؤنڈز بناتے ہیں؟
+- Explain how a single covalent bond forms in a hydrogen molecule.
+=u ہائیڈروجن مالیکیول میں سنگل کوویلنٹ بانڈ بننے کی وضاحت کریں۔
+- Why do polar HCl molecules attract one another?
+=u پولر HCl مالیکیولز ایک دوسرے کو کیوں کھینچتے ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain why atoms form bonds. Use electron transfer and electron sharing to illustrate two ways of reaching a more stable arrangement.
+=u وضاحت کریں کہ ایٹمز بانڈز کیوں بناتے ہیں۔ الیکٹران کی منتقلی اور شیئرنگ سے واضح کریں کہ ایٹمز دو طریقوں سے زیادہ مستحکم ترتیب کیسے حاصل کرتے ہیں۔
+n- Explain metallic bonding using a diagram that shows positive metal ions and delocalised electrons.
+=u مثبت میٹل آئنز اور ڈیلوکلائزڈ الیکٹرانز کو ڈایاگرام میں دکھا کر میٹیلک بانڈنگ کی وضاحت کریں۔

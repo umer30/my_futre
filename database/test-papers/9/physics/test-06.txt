@@ -1,0 +1,51 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? A stretched spring returns to its original length when the force is removed. What type of deformation occurred? | Elastic | Plastic | Permanent | Fracture
+=u فورس ہٹانے پر کھینچا ہوا سپرنگ اپنی اصل لمبائی پر واپس آ جاتا ہے۔ یہ کس قسم کی ڈیفارمیشن ہے؟
+=o ایلاسٹک | پلاسٹک | مستقل | ٹوٹنا
+? Within its elastic limit, the extension of a spring is directly proportional to the: | Applied force | Square of the force | Mass of the spring | Length of the unstretched spring
+=u ایلاسٹک لمٹ کے اندر سپرنگ کی ایکسٹینشن کس کے براہِ راست متناسب ہے؟
+=o لگائی گئی فورس | فورس کا مربع | سپرنگ کا ماس | کھنچاؤ سے پہلے سپرنگ کی لمبائی
+? The volume of a fixed mass decreases. What happens to its density? | It decreases | It increases | It remains constant | It becomes zero
+=u مستقل ماس کا حجم کم ہو جائے تو اس کی ڈینسٹی میں کیا تبدیلی آتی ہے؟
+=o کم ہوتی ہے | بڑھتی ہے | مستقل رہتی ہے | صفر ہو جاتی ہے
+? A liquid of density 800 kg/m³ is 2 m deep. What pressure does the liquid alone exert at the bottom? Take g = 10 m/s². | 400 Pa | 1600 Pa | 8000 Pa | 16 000 Pa
+=u 800 کلوگرام فی مکعب میٹر ڈینسٹی والے لیکویڈ کی گہرائی 2 میٹر ہے۔ تہہ پر صرف لیکویڈ کی وجہ سے کتنا پریشر پیدا ہوتا ہے؟ g = 10 میٹر فی سیکنڈ مربع لیں۔
+? At the same depth, which liquid exerts the greatest pressure due to the liquid alone? | The liquid with the greatest density | The liquid with the least density | All liquids exert equal pressure | Density does not affect pressure
+=u ایک ہی گہرائی پر صرف لیکویڈ کی وجہ سے سب سے زیادہ پریشر کون سا لیکویڈ ڈالے گا؟
+=o سب سے زیادہ ڈینسٹی والا لیکویڈ | سب سے کم ڈینسٹی والا لیکویڈ | تمام لیکویڈ برابر پریشر ڈالتے ہیں | ڈینسٹی پریشر پر اثر نہیں ڈالتی
+? What is the approximate value of standard atmospheric pressure in pascals? | 101 325 Pa | 10 132 Pa | 1013 Pa | 760 Pa
+=u معیاری فضائی پریشر کی پاسکل میں تقریباً کیا قیمت ہے؟
+? Which principle explains the working of a hydraulic press? | Hooke’s law | Pascal’s law | Ohm’s law | Newton’s first law
+=u ہائیڈرالک پریس کی کارکردگی کس اصول پر مبنی ہے؟
+=o ہک کا قانون | پاسکل کا قانون | اوہم کا قانون | نیوٹن کا پہلا قانون
+? What pressure is produced when a perpendicular force of 60 N acts on an area of 0.20 m²? | 12 Pa | 60 Pa | 120 Pa | 300 Pa
+=u اگر 60 نیوٹن کی عمودی فورس 0.20 مربع میٹر کے ایریا پر عمل کرے تو کتنا پریشر پیدا ہوتا ہے؟
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- How does the pressure in a liquid change with depth?
+=u لیکویڈ کا پریشر گہرائی کے ساتھ کیسے بدلتا ہے؟
+- State Hooke’s law and identify the condition under which it holds.
+=u ہک کا قانون بیان کریں اور وہ شرط بتائیں جس کے تحت یہ درست ہے۔
+- A block has a mass of 250 g and a volume of 50 cm³. Calculate its density in g/cm³.
+=u ایک بلاک کا ماس 250 گرام اور حجم 50 مکعب سینٹی میٹر ہے۔ اس کی ڈینسٹی g/cm³ میں معلوم کریں۔
+- What is meant by the elastic limit of a material?
+=u کسی میٹیریل کی ایلاسٹک لمٹ سے کیا مراد ہے؟
+- Why is it easier to cut with a sharp blade than with a blunt blade when the same force is used?
+=u ایک جیسی فورس لگانے پر کند بلیڈ کی نسبت تیز دھار بلیڈ سے کاٹنا کیوں آسان ہے؟
+- State Pascal’s law.
+=u پاسکل کا قانون بیان کریں۔
+- Name one use of a hydraulic press.
+=u ہائیڈرالک پریس کے ایک استعمال کا نام بتائیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain Pascal’s law and show how a hydraulic press multiplies force. Include a labelled diagram.
+=u پاسکل کا قانون بیان کریں اور وضاحت کریں کہ ہائیڈرالک پریس فورس کیسے بڑھاتا ہے۔ لیبل شدہ ڈایاگرام شامل کریں۔
+n- A hydraulic press has an input piston of area 0.020 m² and an output piston of area 0.20 m². A force of 150 N is applied to the input piston. Calculate the pressure in the fluid and the force on the output piston.
+=u ایک ہائیڈرالک پریس کے ان پٹ پسٹن کا ایریا 0.020 مربع میٹر اور آؤٹ پٹ پسٹن کا ایریا 0.20 مربع میٹر ہے۔ ان پٹ پسٹن پر 150 نیوٹن فورس لگائی جاتی ہے۔ فلوئڈ کا پریشر اور آؤٹ پٹ پسٹن پر لگنے والی فورس معلوم کریں۔

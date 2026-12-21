@@ -1,0 +1,54 @@
+@series combined
+@sort 9
+@title Test 10 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The fetch-decode-execute cycle is part of: | Input devices | CPU operations | Network protocols | None of these
+=u فیچ-ڈی کوڈ-ایگزیکیوٹ سائیکل کس کا حصہ ہے؟
+=o ان پٹ ڈیوائسز | سی پی یو آپریشنز | نیٹ ورک پروٹوکول | ان میں سے کوئی بھی نہیں
+? An example of a simple system is: | A human body | A computer network | A thermostat regulating temperature | The Internet
+=u سادہ سسٹم کی مثال کون سی ہے؟
+=o انسانی جسم | کمپیوٹر نیٹ ورک | درجہ حرارت کو کنٹرول کرنے والا تھرموسٹیٹ | انٹرنیٹ
+? The basic components of a system are: | Users, hardware, software | Objectives, components, environment, communication | Inputs, outputs, processes | Sensors, actuators, controllers
+=u سسٹم کے بنیادی components کون سے ہیں؟
+=o یوزرز، ہارڈویئر، سافٹ ویئر | مقاصد، اجزاء، ماحول، کمیونیکیشن | ان پٹس، آؤٹ پٹس، پروسیسز | سینسرز، ایکچویٹرز، کنٹرولرز
+? Which of the following describes the Von Neumann architecture's main characteristic? | Separate memory for data and instructions | Parallel execution of instructions | Single memory store for both program instructions and data | Multiple CPUs for different tasks
+=u مندرجہ ذیل میں سے کون سا وان نیومین آرکیٹیکچر کی اہم خصوصیت کو بیان کرتا ہے؟
+=o ڈیٹا اور ہدایات کے لیے الگ میموری | ہدایات کا متوازی عمل | پروگرام ہدایات اور ڈیٹا دونوں کے لیے واحد میموری اسٹور | مختلف کاموں کے لیے متعدد CPUs
+? The primary function of a system is: | To work independently | To achieve a common goal | To create new systems | To provide entertainment
+=u سسٹم کا بنیادی کام کیا ہے؟
+=o آزادانہ طور پر کام کرنا | مشترکہ مقصد حاصل کرنا | نئے سسٹم بنانا | تفریح فراہم کرنا
+? Which software is used to enhance system performance and security? | Operating system | Utility software | Application software | Device drivers
+=u سسٹم کی کارکردگی اور سیکیورٹی بہتر بنانے کے لیے کون سا سافٹ ویئر استعمال کیا جاتا ہے؟
+=o آپریٹنگ سسٹم | یوٹیلیٹی سافٹ ویئر | ایپلیکیشن سافٹ ویئر | ڈیوائس ڈرائیورز
+? ASCII stands for: | American Standard Code for Information Interchange | Advanced Standard Code for Information Interchange | American Standard Communication for Information Interchange | Advanced Standard Communication for Information Interchange
+=u ASCII کا مطلب کیا ہے؟
+=o امریکن اسٹینڈرڈ کوڈ فار انفارمیشن انٹرچینج | ایڈوانسڈ اسٹینڈرڈ کوڈ فار انفارمیشن انٹرچینج | امریکن اسٹینڈرڈ کمیونیکیشن فار انفارمیشن انٹرچینج | ایڈوانسڈ اسٹینڈرڈ کمیونیکیشن فار انفارمیشن انٹرچینج
+? One of the fundamental concepts of any system is: | Its size | Its objective | Its age | Its price
+=u کسی بھی نظام کے بنیادی تصورات میں سے ایک یہ ہے:
+=o اس کا حجم | اس کا مقصد | اس کی عمر | اس کی قیمت
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define a system. What are its basic components?
+=u ایک سسٹم کی تعریف کریں۔ اس کے بنیادی components کیا ہیں؟
+- What is a key advantage of the Von Neumann architecture?
+=u وان نیومین آرکیٹیکچر کا ایک اہم فائدہ کیا ہے؟
+- Enlist the main components of the Von Neumann architecture?
+=u وان نیومین آرکیٹیکچر کے اہم اجزاء کی فہرست بنائیں۔
+- Define system software and provide two examples.
+=u سسٹم سافٹ ویئر کی تعریف کریں اور اس کی دو مثالیں دیں۔
+- Differentiate between system software and application software.
+=u سسٹم سافٹ ویئر اور ایپلیکیشن سافٹ ویئر کے درمیان فرق بیان کریں۔
+- Enlist the four main steps in the Von Neumann architecture's instruction cycle?
+=u وان نیومین آرکیٹیکچر کے انسٹرکشن سائیکل کے چار اہم مراحل کی فہرست بنائیں؟
+- Define Unicode.
+=u یونی کوڈ (Unicode) کی تعریف کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Describe the basic concept of a system.
+=u سسٹم کے بنیادی تصور کی وضاحت کریں۔
+n- Explain the working of Von Neumann Architecture.
+=u وان نیومین آرکیٹیکچر کے کام کرنے کے طریقے کی وضاحت کریں۔

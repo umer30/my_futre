@@ -1,0 +1,54 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? A graph of an organized data is an example of: | collecting data | forming a hypothesis | asking question | analyzing data
+=u ایک منظم ڈیٹا کا گراف مثال ہے:
+=o ڈیٹا جمع کرنے کی | مفروضہ قائم کرنے کی | سوال پوچھنے کی | ڈیٹا کا تجزیہ کرنے کی
+? Which step of the scientific method uses experimental results to decide whether a prediction is supported? | Making an observation | Analysing the results | Forming a hypothesis | Identifying the problem
+=u سائنسی طریقے کے کس مرحلے میں تجربے کے نتائج سے طے کیا جاتا ہے کہ پیش گوئی کی تائید ہوتی ہے یا نہیں؟
+=o مشاہدہ کرنا | نتائج کا تجزیہ کرنا | ہائپوتھیسس بنانا | مسئلے کی نشاندہی کرنا
+? Which branch of physics describes matter at atomic and subatomic scales? | Quantum mechanics | Classical mechanics | Both A and B | None of these
+=u فزکس کی کون سی شاخ اٹامک اور سب اٹامک پیمانے پر مادے کی وضاحت کرتی ہے؟
+=o کوانٹم میکینکس | کلاسیکل میکینکس | اے اور بی دونوں | ان میں سے کوئی بھی نہیں
+? Which branch of physics studies sound? | Geophysics | Acoustics | Optics | Mechanics
+=u فزکس کی کون سی شاخ آواز کا مطالعہ کرتی ہے؟
+=o جیو فزکس | اکاؤسٹکس | آپٹکس | میکینکس
+? A student expects that a longer pendulum will take more time for one swing. What is this statement before testing? | An observation | A recorded measurement | A prediction | An experimental result
+=u ایک طالب علم توقع کرتا ہے کہ لمبا پینڈولم ایک جھول مکمل کرنے میں زیادہ وقت لے گا۔ جانچ سے پہلے یہ بیان کیا ہے؟
+=o ایک مشاہدہ | ایک ریکارڈ شدہ پیمائش | ایک پیش گوئی | ایک تجرباتی نتیجہ
+? Who introduced the theory of relativity? | Isaac Newton | Albert Einstein | J. J. Thomson | None of these
+=u ریلیٹیویٹی کی تھیوری کس نے پیش کی؟
+=o آئزک نیوٹن | البرٹ آئن سٹائن | جے جے تھامسن | ان میں سے کوئی بھی نہیں
+? What is a controlled test conducted to collect evidence called? | Experiment | Observation | Hypothesis | Theory
+=u شواہد جمع کرنے کے لیے کیے گئے کنٹرولڈ ٹیسٹ کو کیا کہتے ہیں؟
+=o تجربہ | مشاہدہ | مفروضہ | نظریہ
+? In the scientific method, a testable explanation is called a: | Measurement | Hypothesis | Variable | Observation
+=u سائنٹیفک میتھڈ میں قابلِ آزمائش وضاحت کہلاتی ہے:
+=o پیمائش | ہائپوتھیسس | ویری ایبل | مشاہدہ
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Distinguish between a scientific theory and a scientific law.
+=u سائنسی تھیوری اور سائنسی قانون میں فرق بیان کریں۔
+- Define physics. Name some branches of it.
+=u فزکس کی تعریف کریں۔ اس کی کچھ شاخوں کے نام بتائیں۔
+- Why should scientific results be reproducible?
+=u سائنسی نتائج دوبارہ حاصل کیے جا سکنے کے قابل کیوں ہونے چاہئیں؟
+- Define medical physics.
+=u میڈیکل فزکس کی تعریف کریں۔
+- If repeated findings disagree with a scientific theory, what should scientists do with the theory?
+=u اگر بار بار حاصل ہونے والے نتائج کسی سائنسی تھیوری سے مطابقت نہ رکھیں تو سائنس دانوں کو اس تھیوری کے بارے میں کیا کرنا چاہیے؟
+- What is theory in scientific method?
+=u سائنسی طریقہ کار میں نظریہ سے کیا مراد ہے؟
+- Distinguish between an observation and a hypothesis.
+=u مشاہدے اور ہائپوتھیسس میں فرق بیان کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the main steps of the scientific method. Explain the role of a hypothesis and an experiment.
+=u سائنسی طریقے کے اہم مراحل بیان کریں۔ ہائپوتھیسس اور تجربے کا کردار واضح کریں۔
+n- Explain three branches of physics and describe the type of phenomenon studied in each branch.
+=u فزکس کی تین شاخوں کی وضاحت کریں اور ہر شاخ میں مطالعہ کیے جانے والے عمل کی نوعیت بیان کریں۔

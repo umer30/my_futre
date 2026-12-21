@@ -1,0 +1,112 @@
+@series term
+@sort 18
+@title 1st Term Test — Chapters 1–5
+@syllabus Chapters 1–5
+@marks 60
+@time Objective 15 minutes
+
+## Q.1 | Four possible answers are given to each statement. Tick the best option. | 12
+=u ہر ایک سوال کے ممکنہ چار جوابات دیے گئے ہیں۔ سب سے بہترین جواب پر نشان لگائیں۔
+? One femtometre is equal to: | 10⁻⁹ m | 10⁻¹⁵ m | 10⁹ m | 10¹⁵ m
+=u ایک فیمٹو میٹر کس کے برابر ہے؟
+? Which one is a non-physical quantity? | Distance | Density | Honesty | Temperature
+=u ان میں سے کون سی مقدار نان فزیکل ہے؟
+=o ڈسٹینس | ڈینسٹی | ایمانداری | ٹمپریچر
+? A ball is dropped from rest. How far does it fall in the first second? Neglect air resistance and take g = 10 m/s². | 5 m | 10 m | 50 m | 100 m
+=u ایک گیند ساکن حالت سے گرائی جاتی ہے۔ یہ پہلے سیکنڈ میں کتنا فاصلہ طے کرتی ہے؟ ہوا کی مزاحمت نظر انداز کریں اور g = 10 میٹر فی سیکنڈ مربع لیں۔
+? What does the area under a speed–time graph represent? | Velocity | Uniform velocity | Acceleration | Distance covered
+=u سپیڈ اور وقت کے گراف کے نیچے کا رقبہ کیا ظاہر کرتا ہے؟
+=o ولاسٹی | یونیفارم ولاسٹی | ایکسلریشن | ڈسٹینس کورڈ
+? If a body’s position does not change relative to a fixed reference point, what is its state relative to that point? | Rest | Motion | Uniform motion | Variable motion
+=u اگر کسی جسم کی پوزیشن ایک فکسڈ ریفرنس پوائنٹ سے نہ بدلے تو اس پوائنٹ کے لحاظ سے جسم کس حالت میں ہے؟
+=o ریسٹ | موشن | یونیفارم موشن | ویری ایبل موشن
+? Which of the following is a non-contact force? | Friction | Air resistance | Electrostatic force | Tension in the string
+=u ان میں سے کون سی نان کانٹیکٹ فورس ہے؟
+=o فرکشن | ایئر ریزسٹنس | الیکٹروسٹیٹک فورس | رسی میں ٹینشن
+? A body moving at speed v strikes an identical body at rest in a head-on, perfectly elastic collision. What is the speed of the first body after the collision? | v | 2v | 0 | v/2
+=u v سپیڈ سے حرکت کرتا جسم اسی ماس کے ایک ساکن جسم سے آمنے سامنے مکمل ایلاسٹک ٹکراؤ کرتا ہے۔ ٹکراؤ کے بعد پہلے جسم کی سپیڈ کتنی ہے؟
+? Under what condition is the total linear momentum of a system conserved? | The net external force is increasing | The net external force is constant and nonzero | The net external force is zero | The net external force is decreasing
+=u کس شرط پر کسی سسٹم کا کل لینیئر مومینٹم برقرار رہتا ہے؟
+=o نیٹ بیرونی فورس بڑھ رہی ہو | نیٹ بیرونی فورس مستقل اور غیر صفر ہو | نیٹ بیرونی فورس صفر ہو | نیٹ بیرونی فورس کم ہو رہی ہو
+? What is the turning effect of a force about a pivot called? | Moment arm | Linear momentum | Pressure | Torque
+=u پِوٹ کے گرد فورس کے ٹرننگ ایفیکٹ کو کیا کہتے ہیں؟
+=o مومنٹ آرم | لینیئر مومینٹم | پریشر | ٹارک
+? Two perpendicular forces of 3 N and 4 N act on a particle. What is the magnitude of the resultant? | 1 N | 5 N | 7 N | 12 N
+=u 3 نیوٹن اور 4 نیوٹن کی دو باہم عمودی فورسز ایک ذرّے پر عمل کرتی ہیں۔ ریزلٹنٹ کی مقدار کیا ہے؟
+? A person does 200 J of work pushing a carton 5 m in the direction of a constant force. What is the magnitude of the force? | 1000 N | 0.025 N | 40 N | 200 N
+=u ایک شخص مستقل فورس کی سمت میں کارٹن کو 5 میٹر دھکیلتے ہوئے 200 جول ورک کرتا ہے۔ فورس کی مقدار کیا ہے؟
+? What is the power of a machine that does 600 J of work in 20 s? | 12 W | 30 W | 120 W | 300 W
+=u 20 سیکنڈ میں 600 جول ورک کرنے والی مشین کی پاور کتنی ہے؟
+== Subjective Part – Section I
+## Q.2 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Can a non-physical quantity be measured with an instrument? Explain briefly.
+=u کیا نان فزیکل مقدار کسی آلے سے ماپی جا سکتی ہے؟ مختصر وضاحت کریں۔
+- What is measurement? Name its two parts.
+=u پیمائش کیا ہے؟ اس کے دو حصوں کے نام بتائیں۔
+- Why do we need a standard unit for measurements?
+=u ہمیں پیمائش کے لیے معیاری یونٹ کی ضرورت کیوں ہے؟
+- Write the names and symbols of the seven SI base units.
+=u سات SI بنیادی یونٹس کے نام اور علامات لکھیں۔
+- Differentiate between scalars and vectors with examples.
+=u مثالوں کے ساتھ سکیلرز اور ویکٹرز کے درمیان فرق کریں۔
+- Define velocity. Give its formula for uniform motion and its SI unit.
+=u ولاسٹی کی تعریف کریں۔ یونیفارم موشن کے لیے اس کا فارمولا اور SI یونٹ لکھیں۔
+- Define acceleration. Give its formula and SI unit.
+=u ایکسلریشن کی تعریف کریں۔ اس کا فارمولا اور SI یونٹ لکھیں۔
+- Distinguish between distance and displacement. Use a simple example to illustrate the difference.
+=u فاصلے اور ڈسپلیسمنٹ میں فرق بیان کریں۔ ایک سادہ مثال سے یہ فرق واضح کریں۔
+## Q.3 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- What changes can a net force produce in the motion of a body?
+=u نیٹ فورس جسم کی حرکت میں کون سی تبدیلیاں پیدا کر سکتی ہے؟
+- Give five examples of contact forces.
+=u کانٹیکٹ فورسز کی پانچ مثالیں دیں۔
+- Define impulse and state its SI unit.
+=u امپلس کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Why is it difficult to observe a moving object with zero net force in everyday conditions on Earth?
+=u زمین پر روزمرہ حالات میں کسی حرکت کرتے جسم کا مشاہدہ کرنا کیوں مشکل ہے جس پر نیٹ فورس صفر ہو؟
+- Define terminal velocity.
+=u ٹرمینل ولاسٹی کی تعریف کریں۔
+- A vector of magnitude A makes an angle θ with the positive x-axis. Write its x- and y-components.
+=u مقدار A والا ویکٹر مثبت x ایکسس سے θ زاویہ بناتا ہے۔ اس کے x اور y کمپوننٹس لکھیں۔
+- What is the line of action of a force?
+=u فورس کی لائن آف ایکشن کیا ہے؟
+- Define like and unlike parallel forces.
+=u لائک اور ان لائک پیرالل فورسز کی تعریف کریں۔
+## Q.4 | Write short answers to any five of the following questions. | 10
+=u کوئی سے پانچ سوالات کے مختصر جوابات تحریر کریں۔
+- Why can a body with nonzero linear acceleration not be in translational equilibrium?
+=u غیر صفر لینیئر ایکسلریشن والا جسم ٹرانسلیشنل ایکویلبریم میں کیوں نہیں ہو سکتا؟
+- Define the moment of a force. Explain why its magnitude is rF sin θ when θ is the angle between the position vector and the force.
+=u فورس کے مومنٹ کی تعریف کریں۔ اگر θ پوزیشن ویکٹر اور فورس کے درمیان زاویہ ہو تو واضح کریں کہ مومنٹ کی مقدار rF sin θ کیوں ہے۔
+- Give an example of a moving body in dynamic equilibrium.
+=u ڈائنامک ایکویلبریم میں موجود کسی حرکت کرتے جسم کی مثال دیں۔
+- What does it mean for an object to have 1 J of gravitational potential energy relative to a chosen level?
+=u کسی منتخب سطح کے لحاظ سے جسم کی گریویٹیشنل پوٹینشل انرجی 1 جول ہونے کا کیا مطلب ہے؟
+- Define work and state its SI unit.
+=u ورک کی تعریف کریں اور اس کا SI یونٹ لکھیں۔
+- Write the expression for the kinetic energy of a moving body and identify its symbols.
+=u حرکت کرتے جسم کی کائنیٹک انرجی کی مساوات لکھیں اور اس کی علامات کی وضاحت کریں۔
+- How can a slow-moving car have more kinetic energy than a fast-moving motorcycle?
+=u کم سپیڈ سے چلنے والی کار کی کائنیٹک انرجی زیادہ سپیڈ سے چلنے والی موٹر سائیکل سے کیسے زیادہ ہو سکتی ہے؟
+- Define power and explain what one watt means.
+=u پاور کی تعریف کریں اور واضح کریں کہ ایک واٹ سے کیا مراد ہے۔
+== Subjective Part – Section II
+## Note | Attempt any two questions. Each question carries 9 marks (a: 4 marks, b: 5 marks). | 18
+=u کوئی سے دو سوالات حل کریں۔ ہر سوال کے 9 نمبر ہیں (الف: 4 نمبر، ب: 5 نمبر)۔
+## Q.5 |  |
+a- Define physical quantity. Explain base and derived quantities with examples.
+=u فزیکل مقدار کی تعریف کریں۔ بنیادی اور اخذ شدہ مقداروں کو مثالوں سے واضح کریں۔
+a- A 15 g object moves at 150 m/s east. Calculate its momentum in SI units and state its direction.
+=u 15 گرام ماس کا جسم 150 میٹر فی سیکنڈ سے مشرق کی طرف حرکت کرتا ہے۔ اس کا مومینٹم SI یونٹس میں معلوم کریں اور سمت لکھیں۔
+## Q.6 |  |
+a- Define momentum. Express Newton’s second law in terms of the rate of change of momentum and explain the symbols.
+=u مومینٹم کی تعریف کریں۔ نیوٹن کا دوسرا قانون مومینٹم کی تبدیلی کی شرح کی صورت میں لکھیں اور علامات کی وضاحت کریں۔
+a- A 200 N force acts on a cart at 30° above the positive x-axis. Find its x- and y-components.
+=u کارٹ پر 200 نیوٹن کی فورس مثبت x ایکسس سے 30° اوپر کی سمت میں لگتی ہے۔ اس کے x اور y کمپوننٹس معلوم کریں۔
+## Q.7 |  |
+a- Define kinetic energy, state its SI unit, and derive its expression for a body of mass m moving at speed v.
+=u کائنیٹک انرجی کی تعریف کریں، اس کا SI یونٹ لکھیں اور v سپیڈ سے حرکت کرنے والے m ماس کے جسم کے لیے مساوات اخذ کریں۔
+a- Express a density of 13.6 g/cm³ in kg/m³. Show the unit conversions.
+=u 13.6 گرام فی مکعب سینٹی میٹر ڈینسٹی کو kg/m³ میں تبدیل کریں۔ یونٹس کی تبدیلی کے مراحل دکھائیں۔

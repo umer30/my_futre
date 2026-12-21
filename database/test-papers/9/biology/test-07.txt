@@ -1,0 +1,53 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How does increasing temperature up to the optimum affect enzyme activity? | It increases | It decreases | It stops | It stays the same
+=u درجہ حرارت کو موزوں حد تک بڑھانے سے اینزائم کی سرگرمی پر کیا اثر پڑتا ہے؟
+=o بڑھتی ہے | کم ہوتی ہے | رک جاتی ہے | برقرار رہتی ہے
+? What is produced as a byproduct of photosynthesis? | Carbon dioxide | Glucose | Oxygen | Fatty acids
+=u فوٹوسنتھیسز کے ضمنی پروڈکٹ کے طور پر کیا پیدا ہوتا ہے؟
+=o کاربن ڈائی آکسائیڈ | گلوکوز | آکسیجن | فیٹی ایسڈز
+? Which type of cofactor binds tightly to its enzyme? | Coenzyme | Prosthetic group | Substrate | Product
+=u کون سی قسم کا کوفیکٹر اپنے اینزائم کے ساتھ مضبوطی سے جڑتا ہے؟
+=o کواینزائم | پروستھیٹک گروپ | سبسٹریٹ | پروڈکٹ
+? Which enzyme is used in biological detergents to remove protein stains? | Amylase | Protease | Lipase | Lactase
+=u پروٹین کے داغ دور کرنے کے لیے بائیولوجیکل ڈیٹرجنٹ میں کون سا اینزائم استعمال ہوتا ہے؟
+=o امائلیز | پروٹیز | لائپیز | لیکٹیز
+? According to the induced-fit model, the active site of the enzyme is: | Rigid | Flexible | Non-specific | None of these
+=u انڈیوسڈ فٹ ماڈل کے مطابق اینزائم کی ایکٹو سائٹ کیسی ہوتی ہے؟
+=o سخت | لچک دار | غیر مخصوص | کوئی نہیں
+? What is the optimum pH range for pepsin? | 1.5–2.0 | 5.0–6.0 | 7.0–8.0 | 9.0–10.0
+=u پیپسن کے لیے موزوں pH کی حد کیا ہے؟
+? Where does a competitive inhibitor bind to an enzyme? | At the active site | At another site | At every site | At no site
+=u مسابقتی انہیبیٹر اینزائم پر کہاں جڑتا ہے؟
+=o ایکٹو سائٹ پر | کسی اور سائٹ پر | ہر مقام پر | کسی مقام پر نہیں
+? What happens to the active site in the textbook model of non-competitive inhibition? | It opens wider | It changes shape | It breaks apart | It stays the same
+=u غیر مسابقتی انہیبیشن کے ماڈل میں اینزائم کی ایکٹو سائٹ کو کیا ہوتا ہے؟
+=o زیادہ کھلتی ہے | شکل بدلتی ہے | ٹوٹ جاتی ہے | برقرار رہتی ہے
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define an enzyme. What is its role in metabolism?
+=u اینزائم کی تعریف کریں۔ میٹابولزم میں اس کا کیا کردار ہے؟
+- Name two enzymes and give the optimum pH of each.
+=u دو اینزائمز کے نام لکھیں اور ہر ایک کا موزوں pH بتائیں۔
+- What are the products of lipolysis?
+=u لیپولائسس سے کیا بنتا ہے؟
+- What is the chemical nature of enzymes?
+=u اینزائمز کی کیمیائی نوعیت کیا ہے؟
+- What is an enzyme–substrate complex and when does it form?
+=u اینزائم اور سبسٹریٹ کا کمپلیکس کیا ہے اور یہ کب بنتا ہے؟
+- What is meant by optimum temperature for an enzyme?
+=u اینزائم کے لیے موزوں درجہ حرارت سے کیا مراد ہے؟
+- What is competitive inhibition?
+=u مسابقتی انہیبیشن سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Compare the lock-and-key and induced-fit models of enzyme action.
+=u اینزائم کے عمل کے لاک اینڈ کی اور انڈیوسڈ فٹ ماڈلز کا موازنہ کریں۔
+n- Describe non-competitive inhibition and give one example.
+=u غیر مسابقتی انہیبیشن بیان کریں اور ایک مثال دیں۔

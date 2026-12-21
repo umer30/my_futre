@@ -1,0 +1,50 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a vector quantity? | Displacement | Mass | Time | Length
+=u درج ذیل میں سے کون سی ویکٹر مقدار ہے؟
+=o ڈسپلیسمنٹ | ماس | وقت | لمبائی
+? A body is in motion if it: | Changes position relative to a reference point | Has a greater mass | Changes shape | Stays at rest relative to a reference point
+=u کوئی جسم حرکت میں ہوتا ہے اگر وہ:
+=o ریفرنس پوائنٹ کی نسبت پوزیشن بدلتا ہے | زیادہ ماس رکھتا ہے | شکل بدلتا ہے | ریفرنس پوائنٹ کی نسبت ساکن رہتا ہے
+? Which formula gives the distance travelled at constant speed v in time t? | d = v × t | d = v ÷ t | d = t ÷ v | d = v × t²
+=u مستقل سپیڈ v سے وقت t میں طے کیا گیا فاصلہ کس فارمولے سے معلوم ہوتا ہے؟
+? What is 30 km h⁻¹ in m s⁻¹? | 8.33 m s⁻¹ | 5.00 m s⁻¹ | 20.0 m s⁻¹ | 15.0 m s⁻¹
+=u 30 کلومیٹر فی گھنٹہ کو m s⁻¹ میں تبدیل کرنے سے کیا حاصل ہوتا ہے؟
+? The area under a speed–time graph gives: | Acceleration | Distance travelled | Speed | Time
+=u سپیڈ اور وقت کے گراف کے نیچے کا ایریا کیا ظاہر کرتا ہے؟
+=o ایکسلریشن | طے شدہ فاصلہ | سپیڈ | وقت
+? The y-axis of a speed time graph represents: | Time | Speed | Distance | Velocity
+=u سپیڈ-وقت گراف کا y-ایکسز ظاہر کرتا ہے:
+=o وقت | سپیڈ | فاصلہ | ولاسٹی
+? A cyclist travels at 4 m/s for 5 s. What area lies under the speed–time graph for this interval? | 1 m | 9 m | 20 m | 25 m
+=u ایک سائیکلسٹ 5 سیکنڈ تک 4 میٹر فی سیکنڈ کی سپیڈ سے چلتا ہے۔ اس وقفے کے لیے سپیڈ اور وقت کے گراف کے نیچے کا ایریا کیا ہے؟
+? A ball is dropped from rest. What is its speed after 2 s? Take g = 10 m/s². | 5 m/s | 10 m/s | 20 m/s | 40 m/s
+=u ایک گیند ساکن حالت سے گرائی جاتی ہے۔ 2 سیکنڈ بعد اس کی سپیڈ کیا ہے؟ g = 10 میٹر فی سیکنڈ مربع لیں۔
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define vector quantity with an example.
+=u ویکٹر مقدار کی تعریف کریں اور مثال دیں۔
+- Distinguish between speed and velocity.
+=u سپیڈ اور ولاسٹی میں فرق بیان کریں۔
+- A runner travels 60 m due east and then 20 m due west. Find the runner’s final displacement from the starting point.
+=u ایک رنر 60 میٹر مشرق کی طرف اور پھر 20 میٹر مغرب کی طرف دوڑتا ہے۔ ابتدائی مقام سے رنر کی آخری ڈسپلیسمنٹ معلوم کریں۔
+- Define graph.
+=u گراف کی تعریف کریں۔
+- A body starts from rest and reaches 12 m/s in 4 s with uniform acceleration. Calculate its acceleration.
+=u ایک جسم ساکن حالت سے چلنا شروع کرتا ہے اور یونیفارم ایکسلریشن سے 4 سیکنڈ میں 12 میٹر فی سیکنڈ کی سپیڈ حاصل کرتا ہے۔ اس کی ایکسلریشن معلوم کریں۔
+- What information can be obtained from the area under a speed-time graph?
+=u ایک سپیڈ-وقت گراف کے نیچے ایریا سے کیا معلومات حاصل ہوتی ہیں؟
+- Draw the velocity vector v; a velocity of 300ms⁻¹ at an angle of 60° to the east of the north. (Example 2.1)
+=u نمائندہ لائن کھینچ کر ولاسٹی v ظاہر کریں کہ 300 میٹر فی سیکنڈ ولاسٹی شمال سے مشرق کی طرف 60° کا زاویہ بنا رہی ہے۔ (مثال 2.1)
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain how an arrow drawn to a stated scale represents a vector. Then describe the head-to-tail rule for adding two vectors.
+=u وضاحت کریں کہ مقررہ سکیل پر بنایا گیا تیر ویکٹر کو کیسے ظاہر کرتا ہے۔ پھر دو ویکٹرز کو جمع کرنے کا ہیڈ ٹو ٹیل اصول بیان کریں۔
+n- A car passes a green traffic light at 5 m/s. It then accelerates uniformly at 1.5 m/s² for 5 s. Calculate its final velocity and displacement during those 5 s.
+=u ایک کار 5 میٹر فی سیکنڈ کی ولاسٹی سے سبز ٹریفک سگنل سے گزرتی ہے۔ پھر یہ 5 سیکنڈ تک 1.5 میٹر فی سیکنڈ مربع سے یونیفارم ایکسلریشن کرتی ہے۔ ان 5 سیکنڈ کے دوران اس کی آخری ولاسٹی اور ڈسپلیسمنٹ معلوم کریں۔

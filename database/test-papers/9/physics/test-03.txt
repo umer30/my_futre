@@ -1,0 +1,52 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The SI unit of momentum is: | N kg⁻¹ | kg m s⁻¹ | kg m s⁻² | kg m² s⁻²
+=u مومینٹم کا SI یونٹ ہے:
+? Which property of a body is a measure of its inertia? | Speed | Volume | Mass | Acceleration
+=u جسم کی کون سی خاصیت اس کے انرشیا کی پیمائش ہے؟
+=o سپیڈ | حجم | ماس | ایکسلریشن
+? When the net force on a body is zero, what happens to its velocity? | It increases | It decreases | It remains constant | It reverses direction
+=u جب کسی جسم پر نیٹ فورس صفر ہو تو اس کی ولاسٹی کے ساتھ کیا ہوتا ہے؟
+=o بڑھتی ہے | کم ہوتی ہے | مستقل رہتی ہے | اس کی سمت الٹ جاتی ہے
+? Which property stays the same when the same object is taken from Earth to the Moon? | Mass | Weight | Local gravitational acceleration | Gravitational force on the object
+=u ایک ہی جسم کو زمین سے چاند پر لے جانے سے کون سی خاصیت یکساں رہتی ہے؟
+=o ماس | وزن | مقامی گریوٹیشنل ایکسلریشن | جسم پر گریوٹیشنل فورس
+? A net force of 6 N acts on a mass of 2 kg. What is its acceleration? | 2 m s⁻² | 3 m s⁻² | 6 m s⁻² | 12 m s⁻²
+=u 2 کلوگرام ماس پر 6 نیوٹن کی نیٹ فورس لگتی ہے۔ اس کی ایکسلریشن کتنی ہے؟
+? Which force prevents a shoe from slipping on dry ground when a person takes a step? | Friction | Weight | Air resistance | Magnetic force
+=u چلتے ہوئے خشک زمین پر جوتے کو پھسلنے سے کون سی فورس روکتی ہے؟
+=o فرکشن | وزن | ہوا کی مزاحمت | میگنیٹک فورس
+? The total momentum of an isolated system is: | Constant | Zero in all cases | Always increasing | Always decreasing
+=u آئسولیٹڈ سسٹم کا کل مومینٹم:
+=o مستقل ہوتا ہے | ہر صورت میں صفر ہوتا ہے | ہمیشہ بڑھتا ہے | ہمیشہ کم ہوتا ہے
+? In which collisions is total momentum conserved if the net external force is zero? | Elastic collisions only | Inelastic collisions only | Both types of collision | Neither type of collision
+=u اگر نیٹ بیرونی فورس صفر ہو تو کن ٹکراؤ میں کل مومینٹم برقرار رہتا ہے؟
+=o صرف ایلاسٹک ٹکراؤ | صرف ان ایلاسٹک ٹکراؤ | دونوں اقسام کے ٹکراؤ | کسی بھی قسم کے ٹکراؤ میں نہیں
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State the law of conservation of momentum.
+=u مومینٹم کے قانونِ بقا کو بیان کریں۔
+- Define inertia.
+=u انرشیا کی تعریف کریں۔
+- How does friction help a person walk?
+=u فرکشن چلنے میں کس طرح مدد دیتا ہے؟
+- State Newton’s third law of motion.
+=u نیوٹن کا تیسرا قانونِ حرکت بیان کریں۔
+- What happens to the mechanical energy of a block as it slows down because of friction on a rough horizontal surface?
+=u کھردری افقی سطح پر فرکشن کی وجہ سے بلاک کی سپیڈ کم ہوتی ہے۔ اس کی میکینیکل انرجی کے ساتھ کیا ہوتا ہے؟
+- How is the impulse of the net force on an object related to the change in its momentum?
+=u جسم پر نیٹ فورس کے امپلس کا اس کے مومینٹم میں تبدیلی سے کیا تعلق ہے؟
+- A 10 kg block moves on a frictionless horizontal surface with an acceleration of 2ms⁻². What is the force acting on the block? (Example 3.1)
+=u ایک 10 کلوگرام بلاک 2 میٹر فی سیکنڈ مربع کی ایکسلریشن کے ساتھ ایک بے فرکشن افقی سطح پر حرکت کر رہا ہے۔ بلاک پر عمل کرنے والی فورس معلوم کریں۔ (مثال 3.1)
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe Newton’s laws of motion.
+=u نیوٹن کے قوانینِ حرکت بیان کریں۔
+n- A 2 kg trolley moving at 4 m s⁻¹ collides with a stationary 2 kg trolley. They stick together. Calculate their common velocity.
+=u 4 میٹر فی سیکنڈ سے حرکت کرتی 2 کلوگرام کی ٹرالی ایک ساکن 2 کلوگرام کی ٹرالی سے ٹکراتی ہے۔ دونوں جڑ جاتی ہیں۔ ان کی مشترکہ ولاسٹی معلوم کریں۔

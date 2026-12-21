@@ -1,0 +1,54 @@
+@series combined
+@sort 15
+@title Test 16 — Chapters 9, 10
+@syllabus Chapters 9, 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Inside which structure does the embryo sac form? | Filament | Anther | Style | Ovule
+=u ایمبریو سیک کس ساخت کے اندر بنتا ہے؟
+=o فلامنٹ | اینتھر | سٹائل | اوویول
+? Most water vapour leaves a leaf through the: | Veins | Stomata | Petiole | Xylem vessels
+=u پتے سے زیادہ تر آبی بخارات خارج ہوتے ہیں:
+=o رگوں سے | سٹومیٹا سے | پیٹیول سے | زائلم ویسلز سے
+? What happens to guard cells as stomata close? | They gain water | They lose water | They become turgid | They divide
+=u سٹومیٹا بند ہوتے وقت گارڈ سیلز میں کیا تبدیلی آتی ہے؟
+=o پانی جذب کرتے ہیں | پانی خارج کرتے ہیں | ٹرجڈ ہو جاتے ہیں | تقسیم ہوتے ہیں
+? In which direction does sucrose solution move in the pressure-flow mechanism? | Sink to source | Source to sink | Xylem to phloem | Phloem to xylem
+=u پریشر فلو میکانزم میں سکروز کا محلول کس سمت حرکت کرتا ہے؟
+=o سنک سے سورس | سورس سے سنک | زائلم سے فلوئم | فلوئم سے زائلم
+? Which plants are adapted to habitats that are neither very dry nor very wet? | Hydrophytes | Xerophytes | Mesophytes | Halophytes
+=u کون سے پودے نہ بہت خشک اور نہ بہت گیلے ماحول کے مطابق ڈھلے ہوتے ہیں؟
+=o ہائیڈروفائٹس | زیروفائٹس | میزوفائٹس | ہیلوفائٹس
+? Which plant is commonly grown from stem cuttings? | Sweet potato | Rose | Almond | Wheat
+=u کون سا پودا عام طور پر تنے کی کٹنگ سے اگایا جاتا ہے؟
+=o شکر قندی | گلاب | بادام | گندم
+? After fertilisation, the ovule develops into the: | Fruit | Seed | Anther | Stigma
+=u فرٹیلائزیشن کے بعد اوویول کس میں تبدیل ہوتا ہے؟
+=o پھل | بیج | اینتھر | سٹگما
+? Where does a pollen grain normally land during pollination? | Ovule | Anther | Stigma | Sepal
+=u پولینیشن کے دوران پولن گرین عموماً کہاں پہنچتا ہے؟
+=o اوویول | اینتھر | سٹگما | سیپل
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- State two environmental factors that affect transpiration.
+=u ٹرانسپائریشن پر اثر انداز ہونے والے دو ماحولیاتی عوامل بیان کریں۔
+- Distinguish between natural vegetative propagation and artificial vegetative propagation.
+=u قدرتی اور مصنوعی ویجیٹیٹو پروپیگیشن میں فرق بیان کریں۔
+- How does water enter root hairs from the soil?
+=u پانی مٹی سے روٹ ہیئرز میں کیسے داخل ہوتا ہے؟
+- How does cohesion between water molecules help water move up the xylem?
+=u پانی کے مالیکیولز کے درمیان کوہیژن زائلم میں پانی کو اوپر لے جانے میں کیسے مدد کرتی ہے؟
+- Name the three types of transpiration.
+=u ٹرانسپائریشن کی تین اقسام کے نام لکھیں۔
+- What is a cutting in plant propagation?
+=u پلانٹ پروپیگیشن میں کٹنگ سے کیا مراد ہے؟
+- Distinguish between self-pollination and cross-pollination.
+=u سیلف پولینیشن اور کراس پولینیشن میں فرق بیان کریں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- How do the plants excrete extra water and salts from their bodies?
+=u پودے اپنے جسم سے اضافی پانی اور نمکیات کیسے خارج کرتے ہیں؟
+n- Describe double fertilisation in flowering plants and state what each fusion produces.
+=u پھول دار پودوں میں ڈبل فرٹیلائزیشن بیان کریں اور بتائیں کہ ہر فیوژن سے کیا بنتا ہے۔

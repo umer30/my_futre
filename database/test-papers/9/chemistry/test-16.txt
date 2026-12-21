@@ -1,0 +1,52 @@
+@series combined
+@sort 15
+@title Test 16 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which atmospheric gases react during lightning to form nitric oxide? | N₂ and H₂O | O₂ and H₂O | CO₂ and O₂ | N₂ and O₂
+=u آسمانی بجلی چمکنے پر فضا کی کون سی گیسیں نائٹرک آکسائیڈ بناتی ہیں؟
+=o N₂ اور H₂O | O₂ اور H₂O | CO₂ اور O₂ | N₂ اور O₂
+? What happens to energy when a new chemical bond forms? | It is absorbed | It is released | It is created | It is destroyed
+=u نیا کیمیکل بانڈ بننے پر انرجی پر کیا اثر پڑتا ہے؟
+=o یہ جذب ہوتی ہے | یہ خارج ہوتی ہے | یہ پیدا ہوتی ہے | یہ ختم ہوتی ہے
+? What is the symbol for enthalpy? | H | U | G | S
+=u اینتھالپی کی علامت کیا ہے؟
+? In an energy profile, what is the energy difference between the reactants and the transition state called? | Activation energy | Enthalpy of products | Heat capacity | Internal energy
+=u انرجی پروفائل میں ری ایکٹنٹس اور ٹرانزیشن سٹیٹ کی انرجی کا فرق کیا کہلاتا ہے؟
+=o ایکٹیویشن انرجی | پراڈکٹس کی اینتھالپی | ہیٹ کپیسٹی | انٹرنل انرجی
+? Which metal is used as the catalyst in the hydrogenation of vegetable oils? | Ni | Cu | Zn | Au
+=u ویجیٹیبل آئلز کی ہائیڈروجنیشن میں کون سا میٹل کیٹالسٹ کے طور پر استعمال ہوتا ہے؟
+? Which condition identifies dynamic chemical equilibrium? | The forward and reverse rates are equal and nonzero | Both rates are zero | Only the forward reaction continues | Only the reverse reaction continues
+=u کون سی شرط ڈائنامک کیمیکل ایکویلبریم کو ظاہر کرتی ہے؟
+=o فارورڈ اور ریورس ریٹس برابر اور غیر صفر ہیں | دونوں ریٹس صفر ہیں | صرف فارورڈ ری ایکشن جاری ہے | صرف ریورس ری ایکشن جاری ہے
+? What is the colour of cobalt(II) chloride hexahydrate? | Blue | Pink | Black | White
+=u کوبالٹ (II) کلورائیڈ ہیکسا ہائیڈریٹ کا رنگ کیا ہے؟
+=o نیلا | گلابی | سیاہ | سفید
+? Which pair of processes can reach dynamic equilibrium in a sealed container of water? | Evaporation and condensation | Evaporation and boiling | Melting and condensation | Freezing and condensation
+=u پانی کے بند برتن میں عمل کی کون سی جوڑی ڈائنامک ایکویلبریم تک پہنچ سکتی ہے؟
+=o ایواپوریشن اور کنڈینسیشن | ایواپوریشن اور بوائلنگ | میلٹنگ اور کنڈینسیشن | فریزنگ اور کنڈینسیشن
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Distinguish between static and dynamic equilibrium.
+=u سٹیٹک اور ڈائنامک ایکویلبریم میں فرق بیان کریں۔
+- What is meant by the surroundings of a chemical system? Give one example.
+=u کیمیکل سسٹم کی سراؤنڈنگز سے کیا مراد ہے؟ ایک مثال دیں۔
+- How does enthalpy differ from heat?
+=u اینتھالپی اور حرارت میں کیا فرق ہے؟
+- Why do only some collisions between reactant particles lead to a reaction?
+=u ری ایکٹنٹ ذرات کے صرف کچھ ٹکراؤ سے ری ایکشن کیوں ہوتا ہے؟
+- Define irreversible reaction.
+=u اِرریورسیبل ری ایکشن کی تعریف کریں۔
+- Explain how a reversible reaction reaches dynamic equilibrium in a closed system.
+=u وضاحت کریں کہ بند سسٹم میں ریورسیبل ری ایکشن ڈائنامک ایکویلبریم تک کیسے پہنچتا ہے۔
+- Why does breaking a chemical bond require energy?
+=u کیمیکل بانڈ توڑنے کے لیے انرجی کیوں درکار ہوتی ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Draw the energy profile for an exothermic reaction. Label the axes, reactants, products, activation energy and enthalpy change.
+=u ایکسوتھرمک ری ایکشن کا انرجی پروفائل بنائیں۔ ایکسز، ری ایکٹنٹس، پراڈکٹس، ایکٹیویشن انرجی اور اینتھالپی میں تبدیلی کو لیبل کریں۔
+n- Differentiate between reversible and irreversible reactions. Give one example of each and explain what the arrows in their equations show.
+=u ریورسیبل اور اِرریورسیبل ری ایکشنز میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں اور وضاحت کریں کہ ان کی مساوات میں تیر کیا ظاہر کرتے ہیں۔

@@ -1,0 +1,54 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which process results in the loss of water vapour from aerial parts of a plant? | Translocation | Transpiration | Guttation | Absorption
+=u کس عمل کے ذریعے پودے کے ہوائی حصوں سے پانی بخارات کی صورت میں خارج ہوتا ہے؟
+=o ٹرانسلوکیشن | ٹرانسپائریشن | گٹیشن | جذب
+? Which part of the root is in direct contact with the soil water? | Cortex | Endodermis | Pericycle | Root hairs
+=u جڑ کا کون سا حصہ مٹی کے پانی سے براہِ راست رابطے میں ہے؟
+=o کارٹیکس | اینڈوڈرمس | پیری سائیکل | روٹ ہیئرز
+? What usually happens to stomata in daylight when the plant has enough water? | They close | They open | They disappear | They remain unchanged
+=u جب پودے کو کافی پانی ملے تو دن کی روشنی میں سٹومیٹا عموماً کیا کرتے ہیں؟
+=o بند ہو جاتے ہیں | کھل جاتے ہیں | غائب ہو جاتے ہیں | ویسے ہی رہتے ہیں
+? Which process in leaves creates the pull that lifts water through the xylem? | Photosynthesis | Transpiration | Respiration | Guttation
+=u پتوں میں کون سا عمل کھنچاؤ پیدا کرتا ہے جو زائلم میں پانی کو اوپر کھینچتا ہے؟
+=o فوٹوسنتھیسز | ٹرانسپائریشن | ریسپائریشن | گٹیشن
+? Which cells supply energy for the active loading of sucrose into sieve tubes? | Xylem cells | Companion cells | Epidermal cells | Guard cells
+=u سیو ٹیوبز میں سکروز کی ایکٹو لوڈنگ کے لیے کون سے سیلز انرجی فراہم کرتے ہیں؟
+=o زائلم سیلز | کمپینین سیلز | ایپی ڈرمل سیلز | گارڈ سیلز
+? Through which structure do leaves exchange gases with the environment? | Lenticels | Cuticle | Stomata | Bark
+=u کس ساخت کے ذریعے پتے ماحول کے ساتھ گیسوں کا تبادلہ کرتے ہیں؟
+=o لینٹی سیلز | کیوٹیکل | سٹومیٹا | چھال
+? Which process releases liquid water at the edges of leaves? | Guttation | Dew formation | Transpiration | Photosynthesis
+=u پتوں کے کناروں سے مائع پانی کس عمل کے ذریعے خارج ہوتا ہے؟
+=o گٹیشن | شبنم بننا | ٹرانسپائریشن | فوٹوسنتھیسز
+? Which plant is adapted to a very dry habitat? | Water lily | Cactus | Maize | Rose
+=u کون سا پودا بہت خشک ماحول کے مطابق ڈھلا ہوتا ہے؟
+=o آبی کنول | کیکٹس | مکئی | گلاب
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Which waste does each plant excrete: rubber and keekar?
+=u ربڑ اور کیکر کے پودے کون سا فاضل مادہ خارج کرتے ہیں؟
+- Differentiate between macronutrients and micronutrients.
+=u میکرو نیوٹرینٹس اور مائیکرو نیوٹرینٹس میں فرق بیان کریں۔
+- What are vascular tissues? Name the two types in plants.
+=u ویسکولر ٹشوز کیا ہیں؟ پودوں میں ان کی دو اقسام کے نام لکھیں۔
+- What is transpiration pull?
+=u ٹرانسپائریشن پل سے کیا مراد ہے؟
+- At the sink, where does water from the sieve tubes go and by what process?
+=u سنک پر سیو ٹیوبز کا پانی کہاں جاتا ہے اور کس عمل کے ذریعے جاتا ہے؟
+- How do plants release carbon dioxide at night?
+=u پودے رات کے وقت کاربن ڈائی آکسائیڈ کیسے خارج کرتے ہیں؟
+- How do hydrophytes absorb water?
+=u ہائیڈروفائٹس پانی کیسے جذب کرتے ہیں؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- How do guard cells regulate the opening and closing of stomata?
+=u گارڈ سیلز سٹومیٹا کے کھلنے اور بند ہونے کو کیسے منظم کرتے ہیں؟
+n- Define transpiration and describe its three types.
+=u ٹرانسپائریشن کی تعریف کریں اور اس کی تین اقسام بیان کریں۔

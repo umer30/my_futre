@@ -1,0 +1,51 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which is NOT a common system objective? | Information processing | Supporting other systems | Entertainment creation | None of these
+=u کون سا سسٹم کے مشترکہ مقصد کا حصہ نہیں ہے؟
+=o انفارمیشن پروسیسنگ | دوسرے سسٹمز کو سپورٹ کرنا | انٹرٹینمنٹ کریشن | ان میں سے کوئی بھی نہیں
+? Which of the following is an example of application software? | MS Word | BIOS | Disk Cleanup | Device Manager
+=u مندرجہ ذیل میں سے کون سی ایپلیکیشن سافٹ ویئر کی مثال ہے؟
+=o مائیکروسافٹ ورڈ | بی آئی او ایس | ڈسک کلین اپ | ڈیوائس مینیجر
+? The program counter (PC) stores: | Data | Memory addresses | Control signals | None of these
+=u پروگرام کاؤنٹر (PC) اسٹور کرتا ہے:
+=o ڈیٹا | میموری ایڈریسز | کنٹرول سگنلز | ان میں سے کوئی بھی نہیں
+? One of the fundamental concepts of any system is: | Its size | Its purpose | Its age | Its price
+=u کسی بھی نظام کے بنیادی تصورات میں سے ایک یہ ہے:
+=o اس کا حجم | اس کا مقصد | اس کی عمر | اس کی قیمت
+? How many bits are used in standard ASCII encoding? | 7 bits | 8 bits | 16 bits | 32 bits
+=u معیاری ASCII انکوڈنگ میں کتنے بٹس (bits) استعمال ہوتے ہیں؟
+? Which software is used to enhance system performance and security? | Operating system | Utility software | Application software | Device drivers
+=u سسٹم کی کارکردگی اور سیکیورٹی بہتر بنانے کے لیے کون سا سافٹ ویئر استعمال کیا جاتا ہے؟
+=o آپریٹنگ سسٹم | یوٹیلیٹی سافٹ ویئر | ایپلیکیشن سافٹ ویئر | ڈیوائس ڈرائیورز
+? ASCII stands for: | American Standard Code for Information Interchange | Advanced Standard Code for Information Interchange | American Standard Communication for Information Interchange | Advanced Standard Communication for Information Interchange
+=u ASCII کا مطلب کیا ہے؟
+? What is the ASCII code for the lowercase letter "a"? | 97 | 65 | 101 | 112
+=u چھوٹے حروف "a" کا ASCII کوڈ کیا ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define a system. What are its basic components?
+=u ایک سسٹم کی تعریف کریں۔ اس کے بنیادی components کیا ہیں؟
+- What is a key advantage of the Von Neumann architecture?
+=u وان نیومن آرکیٹیکچر کا ایک اہم فائدہ کیا ہے؟
+- Enlist the main components of the Von Neumann architecture?
+=u وان نیومن آرکیٹیکچر کے اہم اجزاء کی فہرست بنائیں۔
+- Define system software and provide two examples.
+=u سسٹم سافٹ ویئر کی تعریف کریں اور اس کی دو مثالیں دیں۔
+- What is the primary purpose of the ASCII encoding scheme?
+=u ASCII انکوڈنگ اسکیم کا بنیادی مقصد کیا ہے؟
+- Define Unicode.
+=u یونی کوڈ (Unicode) کی تعریف کریں۔
+- Define application software.
+=u ایپلیکیشن سافٹ ویئر کی تعریف کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Explain the Von Neumann Architecture of a computer.
+=u کمپیوٹر کے وان نیومن آرکیٹیکچر پر تفصیلی نوٹ لکھیں۔
+n- Explain the working of Von Neumann Architecture.
+=u وان نیومن آرکیٹیکچر کے کام کرنے کے طریقے کی وضاحت کریں۔

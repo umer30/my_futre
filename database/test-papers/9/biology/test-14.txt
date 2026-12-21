@@ -1,0 +1,54 @@
+@series combined
+@sort 13
+@title Test 14 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which protein transports oxygen in blood? | Insulin | Haemoglobin | Collagen | Keratin
+=u خون میں کون سی پروٹین آکسیجن منتقل کرتی ہے؟
+=o انسولین | ہیموگلوبن | کولیجن | کیراٹین
+? Which of these is an organ system in plants? | Digestive system | Circulatory system | Root system | Respiratory system
+=u ان میں سے کون سا پودوں کا ایک آرگن سسٹم ہے؟
+=o ڈائجسٹو سسٹم | سرکولیٹری سسٹم | روٹ سسٹم | ریسپائریٹری سسٹم
+? Which enzyme is responsible for protein digestion in the stomach? | Amylase | Trypsin | Pepsin | Lipase
+=u معدے میں پروٹین کے عمل انہضام کے لیے کون سا اینزائم ذمہ دار ہے؟
+=o ایمائلیز | ٹرپسن | پیپسن | لائپیز
+? Which stomach secretion helps protect its lining from acid? | Mucus | Pepsin | Hydrochloric acid | Pepsinogen
+=u معدے کی کون سی رطوبت اس کی اندرونی تہہ کو ایسڈ سے بچاتی ہے؟
+=o میوکس | پیپسن | ہائیڈروکلورک ایسڈ | پیپسینوجن
+? Which of these sugars is a disaccharide? | Glucose | Maltose | Fructose | Ribose
+=u ان میں سے کون سی شوگر ڈائی سیکرائیڈ ہے؟
+=o گلوکوز | مالٹوز | فرکٹوز | رائبوز
+? Which functional group is characteristic of an amino acid? | Amino group | Phosphate group | Sulfhydryl group | Aldehyde group
+=u کون سا فنکشنل گروپ امینو ایسڈ کی خاص پہچان ہے؟
+=o امینو گروپ | فاسفیٹ گروپ | سلفہائیڈرل گروپ | ایلڈیہائیڈ گروپ
+? What type of sugar is present in RNA? | Deoxyribose | Ribose | Glucose | Fructose
+=u RNA میں کس قسم کی شوگر موجود ہے؟
+=o ڈی آکسی رائبوز | رائبوز | گلوکوز | فرکٹوز
+? Which RNA carries genetic instructions from DNA to ribosomes? | rRNA | tRNA | Both rRNA and tRNA | mRNA
+=u کون سا RNA جینیاتی ہدایات DNA سے رائبوسومز تک لے جاتا ہے؟
+=o rRNA | tRNA | rRNA اور tRNA دونوں | mRNA
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Differentiate between a monosaccharide and a disaccharide. Give one example of each.
+=u مونو سیکرائیڈ اور ڈائی سیکرائیڈ میں فرق بیان کریں۔ ہر ایک کی ایک مثال دیں۔
+- What is an organ? Give one example from a plant.
+=u آرگن کیا ہے؟ پودے سے ایک مثال دیں۔
+- Name the two vascular tissues in plants.
+=u پودوں کے دو ویسکولر ٹشوز کے نام لکھیں۔
+- Name two organs of the human respiratory system.
+=u انسانی ریسپائریٹری سسٹم کے دو آرگنز کے نام لکھیں۔
+- What is glycogen and where is it stored in the human body?
+=u گلائیکوجن کیا ہے اور انسانی جسم میں کہاں ذخیرہ ہوتا ہے؟
+- What are lipids? Give one example other than a triglyceride.
+=u لپڈز کیا ہیں؟ ٹرائی گلیسرائیڈ کے علاوہ ایک مثال دیں۔
+- What is a gene?
+=u جین کیا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Describe the structure and function of the plant root system.
+=u پودوں کے روٹ سسٹم کی ساخت اور افعال کی وضاحت کریں۔
+n- Define fatty acids and explain the difference between saturated and unsaturated fatty acids.
+=u فیٹی ایسڈز کی تعریف کریں اور سیچوریٹڈ اور اَن سیچوریٹڈ فیٹی ایسڈز میں فرق واضح کریں۔

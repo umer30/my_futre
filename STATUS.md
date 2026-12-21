@@ -115,10 +115,26 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (curl, E2E users, baad mein saaf); smoke 10/10, mt19 38/38, ms24 38/38, pp20 41/41.
 - **Test Papers — Phase 1: English 9th (21 Dec) done** — tafseel neeche "Test Papers" section. **SQL: pehle
   `database/update-test-papers.sql` (table), phir `database/update-test-papers-9-english.sql` (14 papers)** — local import
-  ho chuki, 2 dafa, idempotent. `sw.js` **v77**. Baqi subjects (Phase 2–3) aur 10th abhi **PLANNED**.
+  ho chuki, 2 dafa, idempotent. `sw.js` **v77**.
+- **Test Papers — Phase 2: 9th Physics / Chemistry / Biology / Computer, English + Urdu medium switch (21 Dec) — pending
+  Umer test.** 82 papers (Physics 19, Chemistry 22, Biology 24, Computer 17). **SQL (Phase 1 ki 2 files ke baad):
+  `database/update-test-papers-9-physics.sql`, `…-chemistry.sql`, `…-biology.sql`, `…-computer.sql`** — local import
+  2 dafa, idempotent. `sw.js` **v78** (CSS). Maths 9th, Phase 3 (Urdu, Tarjama, Islamiat) aur 10th abhi **PLANNED**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
-## Test Papers (waqax §22) — Phase 1 English 9th, verified 21 Dec (automated 25/25 `tp22.mjs`; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38, smoke 10/10)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th, verified 21 Dec (Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 2 (21 Dec):** Physics, Chemistry, Biology, Computer 9th — PECTAA PDFs bilingual hain, is liye har heading, MCQ,
+  option aur sawal ke saath Urdu (`=u` / `=o` lines, format `database/test-papers/README.md`). Paper page par **Medium:
+  English / اردو / Dual** switch (`?medium=`, default dual, `.no-print`); Urdu medium mein poora paper RTL, lambe sawal ke
+  hisse (الف)/(ب); Word download usi medium mein (`…-urdu.docx` / `…-dual.docx`). English subject ke papers par switch nahi.
+  Board pattern papers (half/full/term): Objective + Section I (Q2–Q4) + Section II "Answer any two" (`a-` parts).
+  PDF ki Urdu mein spaces/glyphs toote the — converter ke baad har Urdu line English se mila kar proofread hui
+  (spacing, spelling, brackets, ghalat jagah lagi Urdu). Jahan PDF mein Urdu option nahi tha / parhne layak nahi tha wahan
+  hamara tarjuma (kuch MCQ options, Computer ki purane font wali lines) — **Umer / koi teacher ek nazar check kare**.
+  Chemistry: alkane / alkene Urdu mein dono "الکین" — zer/zabar (الکَین / الکِین) se farq.
+  Maths 9th abhi nahi: fractions, roots, powers PDF text se toot jate hain (2ˣ "2𝑥" banta hai) — alag phase, formula
+  support ke faisle ke saath.
+ (automated 25/25 `tp22.mjs`; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38, smoke 10/10)
 - Umer ke faisle (21 Dec): sawal **PECTAA Smart Syllabus 2026–27 ki PDFs** se (Word files nahi hain), hamare paper format
   mein; PECTAA logo aur "waqasnawaz.org" footer **nahi**; paper par user ka apna school naam/logo (Institute profile);
   **free** (login ke baghair bhi dekh / print / Word); **answer key nahi**; teacher **edit nahi** kar sakta; question bank
@@ -134,7 +150,7 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Phase 2 Biology, Chemistry, Computer, Physics, Maths; Phase 3 Urdu, Tarjama-tul-Quran, Islamiat (images se
+- **PLANNED:** Maths 9th (formula support); Phase 3 Urdu, Tarjama-tul-Quran, Islamiat (images se
   type, Umer check); phir 10th (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
   aaye to stored papers se khud match karna.
 

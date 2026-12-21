@@ -1,0 +1,50 @@
+@series chapter
+@sort 12
+@title Test 19 — Chapter 11
+@syllabus Chapter 11
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which molecular formula represents an open-chain alkene? | C₂H₆ | C₃H₈ | C₂H₄ | CH₄
+=u کون سا مالیکیولر فارمولا اوپن چین الکِین کو ظاہر کرتا ہے؟
+? Which hydrocarbon contains a carbon–carbon triple bond? | Ethane | Ethene | Ethyne | Propane
+=u کس ہائیڈروکاربن میں دو کاربن ایٹمز کے درمیان ٹرپل بانڈ ہوتا ہے؟
+=o ایتھین | ایتھین (الکِین) | ایتھائن | پروپین
+? What is the molecular formula of pentane? | C₅H₁₂ | C₅H₁₀ | C₅H₈ | C₅H₁₄
+=u پینٹین کا مالیکیولر فارمولا کیا ہے؟
+? The general formula for open-chain alkanes is: | CₙH₂ₙ₊₂ | CₙH₂ₙ | CₙH₂ₙ₋₂ | CₙHₙ
+=u کھلی چین والے الکَینز کا عمومی فارمولا ہے:
+? Which molecular formula represents butane? | C₃H₈ | C₄H₈ | C₄H₁₀ | C₅H₁₂
+=u کون سا مالیکیولر فارمولا بیوٹین کو ظاہر کرتا ہے؟
+? An open-chain hydrocarbon with one carbon–carbon double bond belongs to which class? | Alkanes | Alkenes | Alkynes | Cycloalkanes
+=u اوپن چین ہائیڈروکاربن جس میں ایک کاربن کاربن ڈبل بانڈ ہو، کس کلاس سے تعلق رکھتا ہے؟
+=o الکَینز | الکِینز | الکائنز | سائیکلو الکَینز
+? What is the IUPAC name of CH₃CH₂CH(CH₃)CH₃? | 2-methylbutane | 3-methylbutane | 2-methylpentane | 2-ethylbutane
+=u CH₃CH₂CH(CH₃)CH₃ کا IUPAC نام کیا ہے؟
+=o 2-میتھائل بیوٹین | 3-میتھائل بیوٹین | 2-میتھائل پینٹین | 2-ایتھائل بیوٹین
+? Which of these pairs are structural isomers? | Butane and 2-methylpropane | Propane and propene | Ethane and ethyne | Methane and ethane
+=u ان میں سے کون سی جوڑی سٹرکچرل آئسومرز پر مشتمل ہے؟
+=o بیوٹین اور 2-میتھائل پروپین | پروپین اور پروپِین | ایتھین اور ایتھائن | میتھین اور ایتھین
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define a saturated hydrocarbon and give one example.
+=u سیچوریٹڈ ہائیڈروکاربن کی تعریف کریں اور ایک مثال دیں۔
+- Write the condensed structural formula of propene.
+=u پروپِین (الکِین) کا کنڈینسڈ سٹرکچرل فارمولا لکھیں۔
+- Distinguish between an alkene and an alkyne by the type of carbon–carbon bond.
+=u کاربن ایٹمز کے درمیان بانڈ کی قسم کی بنیاد پر الکِین اور الکائن میں فرق بیان کریں۔
+- What are structural isomers? Give the two structural formulas of butane.
+=u سٹرکچرل آئسومرز کیا ہیں؟ بیوٹین کے دو سٹرکچرل فارمولے لکھیں۔
+- Give one structural formula each for an alkane and an alkyne.
+=u ایک الکَین اور ایک الکائن کا ایک ایک سٹرکچرل فارمولا لکھیں۔
+- Why can carbon atoms form long chains?
+=u کاربن ایٹمز لمبی چینز کیوں بنا سکتے ہیں؟
+- Name the alkyl group derived from ethane and write its formula.
+=u ایتھین سے حاصل ہونے والے الکائل گروپ کا نام اور فارمولا لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain how hydrocarbons with long carbon chains can be converted into smaller molecules by cracking. State one purpose of this process.
+=u واضح کریں کہ لمبی کاربن چین والے ہائیڈروکاربنز کریکنگ سے چھوٹے مالیکیولز میں کیسے تبدیل ہوتے ہیں۔ اس عمل کا ایک مقصد بیان کریں۔
+n- Explain four ways in which organic compounds are useful in daily life. Give an example for each.
+=u روزمرہ زندگی میں آرگینک کمپاؤنڈز کے چار استعمالات واضح کریں۔ ہر ایک کی ایک مثال دیں۔

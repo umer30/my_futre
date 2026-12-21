@@ -1,0 +1,54 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which colours of light does chlorophyll a absorb most strongly? | Green and blue | Green and red | Red and blue | Only green
+=u کلوروفل a روشنی کے کون سے رنگ سب سے زیادہ جذب کرتا ہے؟
+=o سبز اور نیلا | سبز اور سرخ | سرخ اور نیلا | صرف سبز
+? What is formed during anaerobic respiration in animal muscle cells? | Oxygen | Ethanol | Lactic acid | Carbon dioxide
+=u جانوروں کے مسلز کے سیلز میں اینایروبک ریسپائریشن کے دوران کیا بنتا ہے؟
+=o آکسیجن | ایتھانول | لیکٹک ایسڈ | کاربن ڈائی آکسائیڈ
+? What does ATP stand for? | Adenosine triphosphate | Adenosine diphosphate | Adenosine monophosphate | Adenine triphosphate
+=u ATP کا پورا نام کیا ہے؟
+=o ایڈینوسین ٹرائی فاسفیٹ | ایڈینوسین ڈائی فاسفیٹ | ایڈینوسین مونو فاسفیٹ | ایڈینین ٹرائی فاسفیٹ
+? Which sugar is a component of ATP? | Glucose | Ribose | Fructose | Sucrose
+=u کون سی شوگر ATP کا ایک جزو ہے؟
+=o گلوکوز | رائبوز | فرکٹوز | سکروز
+? Who discovered the details of the dark reactions? | Gregor Mendel | Melvin Calvin | Robert Hooke | Louis Pasteur
+=u ڈارک ری ایکشنز کی تفصیلات کس نے دریافت کیں؟
+=o گریگر مینڈل | میلون کیلون | رابرٹ ہُک | لوئی پاسچر
+? Where do the light reactions of photosynthesis occur? | Thylakoid membranes | Stroma | Cytoplasm | Nucleus
+=u فوٹوسنتھیسز کے لائٹ ری ایکشنز کہاں ہوتے ہیں؟
+=o تھائلاکوائیڈ ممبرینز | سٹروما | سائٹوپلازم | نیوکلیئس
+? What is the final electron acceptor in the electron transport chain of aerobic respiration? | Carbon dioxide | Oxygen | Glucose | NADH
+=u ایروبک ریسپائریشن کی الیکٹران ٹرانسپورٹ چین میں آخر میں الیکٹران کون قبول کرتا ہے؟
+=o کاربن ڈائی آکسائیڈ | آکسیجن | گلوکوز | NADH
+? What forms when oxygen accepts electrons and combines with hydrogen ions in aerobic respiration? | Carbon dioxide | Water | Glucose | Pyruvic acid
+=u ایروبک ریسپائریشن میں آکسیجن الیکٹران قبول کر کے ہائیڈروجن آئنز سے ملتی ہے تو کیا بنتا ہے؟
+=o کاربن ڈائی آکسائیڈ | پانی | گلوکوز | پائرووک ایسڈ
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Explain the importance of oxidation–reduction reactions in cells.
+=u سیلز میں آکسیڈیشن اور ریڈکشن ری ایکشنز کی اہمیت بیان کریں۔
+- How is oxygen produced during photosynthesis?
+=u فوٹوسنتھیسز کے دوران آکسیجن کیسے پیدا ہوتی ہے؟
+- Where does glycolysis occur and what is its main product from glucose?
+=u گلائیکولائسس کہاں ہوتی ہے اور اس میں گلوکوز سے بننے والا اہم مادہ کیا ہے؟
+- What are the two main stages of photosynthesis and where does each occur?
+=u فوٹوسنتھیسز کے دو اہم مراحل کون سے ہیں اور ہر مرحلہ کہاں ہوتا ہے؟
+- What are the products when ATP loses its terminal phosphate group?
+=u جب ATP اپنا آخری فاسفیٹ گروپ کھوتا ہے تو کیا بنتا ہے؟
+- What is the role of NADPH in the dark reactions?
+=u ڈارک ری ایکشنز میں NADPH کا کیا کردار ہے؟
+- Name the two types of fermentation described in cellular respiration.
+=u سیلولر ریسپائریشن میں بیان کی گئی فرمنٹیشن کی دو اقسام کے نام لکھیں۔
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- Explain the process of photosynthesis in detail.
+=u فوٹوسنتھیسز کے عمل کی تفصیل سے وضاحت کریں۔
+n- Outline the three main stages of aerobic respiration and state where each occurs.
+=u ایروبک ریسپائریشن کے تین اہم مراحل کا خلاصہ لکھیں اور بتائیں کہ ہر مرحلہ کہاں ہوتا ہے۔

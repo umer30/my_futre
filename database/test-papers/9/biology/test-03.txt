@@ -1,0 +1,53 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following cell structures is involved in maintaining cell shape? | Cytoskeleton | Centrioles | Nucleus | Lysosome
+=u درج ذیل میں سے کون سی ساخت سیل کی شکل کو برقرار رکھنے میں مددگار ہے؟
+=o سائٹوسکیلیٹن | سینٹریولز | نیوکلیئس | لائسوسوم
+? Which structure encloses the genetic material in a eukaryotic cell? | Nuclear envelope | Cell wall | Vacuole | Ribosome
+=u یوکیریوٹک سیل میں جینیٹک میٹیریل کو کون سی ساخت گھیرے رکھتی ہے؟
+=o نیوکلیئر انویلپ | سیل وال | ویکیول | رائبوسوم
+? In which year did Robert Hooke describe cells in cork? | 1955 | 1665 | 1765 | 1865
+=u رابرٹ ہُک نے کارک میں سیلز کس سال بیان کیے؟
+? Which organelle breaks down worn-out cell components? | Nucleus | Lysosome | Mitochondrion | Golgi apparatus
+=u کون سا آرگنیل سیل کے پرانے اجزا کو توڑتا ہے؟
+=o نیوکلیئس | لائسوسوم | مائٹوکونڈریون | گولجی اپریٹس
+? Cristae are folds in the inner membrane of the: | Nucleus | Mitochondria | Chloroplast | ER
+=u کرسٹی کس آرگنیل کی اندرونی ممبرین کی تہیں ہیں؟
+=o نیوکلیئس | مائٹوکونڈریا | کلوروپلاسٹ | ER
+? Which term describes a long, whip-like projection that can move a cell? | Cilium | Flagellum | Microvillus | Nuclear pore
+=u لمبی کوڑے جیسی ساخت جو سیل کو حرکت دے سکتی ہے، کیا کہلاتی ہے؟
+=o سیلیم | فلیجیلم | مائیکروویلس | نیوکلیئر پور
+? Which organelle contains chlorophyll in a plant cell? | Mitochondrion | Chloroplast | Ribosome | Nucleus
+=u پودے کے سیل میں کلوروفل کس آرگنیل میں ہوتا ہے؟
+=o مائٹوکونڈریون | کلوروپلاسٹ | رائبوسوم | نیوکلیئس
+? What is the single cell formed by fertilisation called? | Gamete | Zygote | Neuron | Spore
+=u فرٹیلائزیشن سے بننے والا ایک سیل کیا کہلاتا ہے؟
+=o گیمیٹ | زائیگوٹ | نیورون | سپور
+## Q.2 | Write short answers to the following questions. | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What could happen if lysosomal enzymes stop working properly?
+=u اگر لائسوسوم کے اینزائمز صحیح طریقے سے کام کرنا بند کر دیں تو کیا ہو سکتا ہے؟
+- Why is a cell called the basic unit of life?
+=u سیل کو زندگی کا بنیادی یونٹ کیوں کہا جاتا ہے؟
+- What are the two types of endoplasmic reticulum?
+=u اینڈوپلازمک ریٹیکولم کی دو قسمیں کیا ہیں؟
+- What does the cytoplasm contain besides its fluid portion? Give one example.
+=u سائٹوپلازم میں اس کے فلوئڈ حصے کے علاوہ کیا ہوتا ہے؟ ایک مثال دیں۔
+- Name two substances that can be stored in the central vacuole.
+=u دو مادوں کے نام لکھیں جو سینٹرل ویکیول میں ذخیرہ ہو سکتے ہیں۔
+- What is the function of stem cells in bone marrow?
+=u بون میرو میں سٹیم سیلز کا کام کیا ہے؟
+- What is a stem cell?
+=u سٹیم سیل کیا ہوتا ہے؟
+## Q.3 | Write detailed answers to the following questions. | 8
+=u درج ذیل سوالات کے تفصیلی جوابات لکھیں۔
+n- How does the Golgi apparatus modify, package and release proteins during secretion?
+=u سیکریشن کے دوران گولجی اپریٹس پروٹینز میں تبدیلی، ان کی پیکنگ اور اخراج کیسے کرتا ہے؟
+n- Describe four components of the nucleus and give one function of each.
+=u نیوکلیئس کے چار اجزا بیان کریں اور ہر ایک کا ایک کام لکھیں۔
