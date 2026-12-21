@@ -1,0 +1,53 @@
+@series chapter
+@sort 4
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? We are living in a world full of ______ | Machines | Data | Books | Electricity
+=u ہم ______ سے بھری دنیا میں جی رہے ہیں۔
+=o مشینوں | ڈیٹا | کتابوں | بجلی
+? Raw data may contain _______. | Errors | Missing values | Wrong entries | All of these
+=u خام ڈیٹا میں ______ ہو سکتی ہیں۔
+=o غلطیاں | چھوٹی ہوئی قیمتیں | غلط اندراجات | یہ تمام
+? Line charts are commonly used to show _______ over time. | Trends | Colors | Pictures | Hardware
+=u لائن چارٹ عام طور پر وقت کے ساتھ ______ کو دکھانے کے لیے استعمال ہوتے ہیں۔
+=o ٹرینڈز | رنگ | تصاویر | ہارڈویئر
+? A well-defined problem should use _______ words. | Difficult | Technical | Clear and simple | Long
+=u ایک اچھی طرح سے طے شدہ مسئلے میں ______ الفاظ استعمال کرنے چاہئیں۔
+=o مشکل | تکنیکی | سادہ اور صاف | لمبے
+? While creating a chart, we must choose a ________. | Chart type | Font type | File type | Image type
+=u چارٹ بناتے وقت، ہمیں ایک ______ کا انتخاب کرنا چاہیے۔
+=o چارٹ کی قسم | فانٹ کی قسم | فائل کی قسم | تصویر کی قسم
+? SQL makes database management more _______. | Efficient | Difficult | Slow | Random
+=u SQL ڈیٹابیس مینجمنٹ کو زیادہ ______ بناتا ہے۔
+=o مؤثر | مشکل | سست | بے ترتیب
+? DBMS stands for _______. | Database Management System | Data Backup Management System | Data Business Management System | Digital Binary Management System
+=u DBMS کا مخفف ہے:
+? After cleaning data, it should be stored in a proper ___. | Format | Picture | Video | Sound
+=u ڈیٹا کو صاف کرنے کے بعد، اسے مناسب ______ میں محفوظ کیا جانا چاہیے۔
+=o فارمیٹ | تصویر | ویڈیو | ساؤنڈ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Name any two methods of collecting data and give one example of each.
+=u ڈیٹا اکٹھا کرنے کے کوئی سے دو طریقے بتائیں اور ہر ایک کی ایک مثال دیں۔
+- How does bias in data affect results?
+=u ڈیٹا میں جانبداری نتائج کو کیسے متاثر کرتی ہے؟
+- What do you know about analyzing data?
+=u آپ ڈیٹا کا تجزیہ کرنے کے بارے میں کیا جانتے ہیں؟
+- What is collecting data step in DSLC?
+=u DSLC میں ڈیٹا اکٹھا کرنے کا مرحلہ کیا ہے؟
+- What is understanding the problem in DSLC?
+=u ڈی ایس ایل سی (DSLC) میں مسئلے کو سمجھنا کیا ہے؟
+- Name ways to organize data.
+=u ڈیٹا کو منظم کرنے کے طریقے بتائیں۔
+- List some of the SQL commands examples used to store and managing data.
+=u SQL کمانڈز کی کچھ مثالیں درج کریں جو ڈیٹا کو سٹور کرنے اور مینیج کرنے کے لیے استعمال ہوتی ہیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a Query in SQL to get all data of a student who’s roll-number is 15 from student table.
+=u SQL میں ایک کیوری (Query) لکھیں جس کے ذریعے student ٹیبل سے ایک طالب علم کا تمام ڈیٹا حاصل کیا جائے جس کا رول نمبر 15 ہے۔
+n- Write a detailed note on database and database management system (DBMS).
+=u ڈیٹابیس اور ڈیٹابیس مینجمنٹ سسٹم (DBMS) پر تفصیلی نوٹ لکھیں۔

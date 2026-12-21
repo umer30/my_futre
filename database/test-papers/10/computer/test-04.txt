@@ -1,0 +1,53 @@
+@series chapter
+@sort 3
+@title Test 4 — Chapter 4
+@syllabus Chapter 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Python provides decision making through: | Conditional statements | Comments | Libraries | Modules
+=u Python فیصلہ سازی .......... کے ذریعے فراہم کرتی ہے۔
+=o کنڈیشنل سٹیٹمنٹس | کمنٹس | لائبریریز | ماڈیولز
+? Nested conditions mean: | Repeating the same code | Placing one condition inside another | Running multiple programs | Using loops
+=u نیسٹڈ کنڈیشنز کا مطلب ہے:
+=o ایک جیسے کوڈ کو بار بار چلانا | ایک شرط کے اندر ایک اور شرط رکھنا | ایک سے زیادہ پروگرامز چلانا | لوپس کا استعمال
+? The keyword used to start a while loop is: | repeat | loop | while | for
+=u while لوپ شروع کرنے کے لیے استعمال ہونے والا کی ورڈ ہے:
+? By default, print() ends with: | space | tab | newline | comma
+=u بطور ڈیفالٹ، print() اس کے ساتھ ختم ہوتا ہے:
+=o سپیس | ٹیب | نئی لائن | کومہ
+? In Python, libraries are like: | Computers | Toolboxes | Keyboards | Monitors
+=u Python میں لائبریریاں ان جیسی ہوتی ہیں:
+=o کمپیوٹرز | ٹول باکسز | کی بورڈز | مانیٹرز
+? A list can contain: | Numbers only | Strings only | Different data types | Boolean values only
+=u ایک لسٹ میں ہو سکتے ہیں:
+=o صرف نمبرز | صرف سٹرنگز | مختلف ڈیٹا ٹائپس | صرف بولین ویلیوز
+? What does the range () function do in Python? | Creates a sequence of numbers | Adds all the numbers | Sorts a list | Imports a library
+=u Python میں range() فنکشن کیا کرتا ہے؟
+=o اعداد کی ایک ترتیب بناتا ہے | تمام اعداد کو جمع کرتا ہے | لسٹ کو ترتیب دیتا ہے | لائبریری کو امپورٹ کرتا ہے
+? The main purpose of debugging is to: | Detect and fix bugs | Delete code | Remove loops | Stop programs
+=u ڈیبگنگ کا بنیادی مقصد یہ ہے:
+=o بگز کا پتہ لگانا اور ٹھیک کرنا | کوڈ کو ڈیلیٹ کرنا | لوپس کو ہٹانا | پروگرامز کو روکنا
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is if-else statement?
+=u if-else سٹیٹمنٹ کے بارے میں آپ کیا جانتے ہیں؟
+- How can we access an element from the list?
+=u ہم لسٹ میں سے ایک عنصر تک رسائی کیسے حاصل کر سکتے ہیں؟
+- How do you import a library in Python?
+=u آپ Python میں ایک لائبریری کو کیسے امپورٹ کرتے ہیں؟
+- What is the end statement?
+=u end سٹیٹمنٹ کیا ہوتا ہے؟
+- What is the use of libraries in Python?
+=u Python میں لائبریریوں کا استعمال کیا ہے؟
+- Discuss some of the operations on lists.
+=u لسٹس کے کچھ آپریشنز کے بارے میں بیان کریں۔
+- What are common debugging techniques?
+=u ڈیبگنگ کی عام تکنیکیں کیا ہیں؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a Python program using a loop that prints all the odd numbers between 1 and 20.
+=u ایک Python پروگرام لکھیں جو ایک لوپ کا استعمال کرتے ہوئے 1 اور 20 کے درمیان تمام طاق اعداد (odd numbers) کو پرنٹ کرے۔
+n- Write a detailed note on testing and debugging in Python.
+=u Python میں ٹیسٹنگ اور ڈیبگنگ پر تفصیلی نوٹ لکھیں۔

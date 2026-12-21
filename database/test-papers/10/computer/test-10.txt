@@ -1,0 +1,51 @@
+@series combined
+@sort 9
+@title Test 10 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The free version of PyCharm is called ________. | Basic Edition | Community Edition | Free Edition | Student Edition
+=u PyCharm کے مفت ورژن کو ______ کہا جاتا ہے۔
+=o بنیادی ایڈیشن | کمیونٹی ایڈیشن | فری ایڈیشن | سٹوڈنٹ ایڈیشن
+? Which of the following is a valid variable name? | 2age | age-2 | @age | age
+=u مندرجہ ذیل میں سے کون سا درست ویری ایبل کا نام ہے؟
+? The exponentiation operator in Python is _______. | ^ | ** | // | %
+=u Python میں ایکسپونینشن آپریٹر ______ ہے۔
+? In the expression (3 + 2) * 4, parentheses are evaluated. | Last | First | Second | Third
+=u expression (3 + 2) * 4 میں، قوسین (parentheses) کا جائزہ لیا جاتا ہے۔
+=o آخر میں | پہلے | دوسرے نمبر پر | تیسرے نمبر پر
+? The keyword used for the alternative condition is: | otherwise | else | then | next
+=u متبادل حالت کے لیے استعمال ہونے والا کی ورڈ ہے:
+? The syntax range(start, stop, step) includes: | starting value | ending value | stop value | All of these
+=u سینٹیکس range(start, stop, step) میں شامل ہے:
+=o شروع کی ویلیو | آخر کی ویلیو | سٹاپ ویلیو | یہ تمام
+? A list in python is a: | Loop | Data structure | Operator | Function
+=u python میں ایک لسٹ یہ ہے:
+=o لوپ | ڈیٹا سٹرکچر | آپریٹر | فنکشن
+? The main purpose of debugging is to: | Detect and fix bugs | Delete code | Remove loops | Stop programs
+=u ڈیبگنگ کا بنیادی مقصد یہ ہے:
+=o بگس کا پتہ لگانا اور ٹھیک کرنا | کوڈ کو ڈیلیٹ کرنا | لوپس کو ہٹانا | پروگرامز کو روکنا
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is operator precedence? Give an example.
+=u آپریٹر کی ترجیح کیا ہے؟ ایک مثال دیں۔
+- List rules for naming variables in python.
+=u python میں ویری ایبلز کو نام دینے کے اصولوں کی لسٹ بنائیں۔
+- What are operators and expressions?
+=u آپریٹرز اور ایکسپریشنز کیا ہیں؟
+- Define debugging.
+=u ڈیبگنگ کی تعریف کریں۔
+- Explain the use of the range() function in for loop?
+=u for لوپ میں range() فنکشن کے استعمال کی وضاحت کریں۔
+- What is lists in python?
+=u python میں لسٹس کیا ہوتی ہیں؟
+- What are common debugging techniques?
+=u ڈیبگنگ کی عام تکنیکیں کیا ہیں؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a Python program using a loop that prints all the odd numbers between 1 and 20.
+=u ایک Python پروگرام لکھیں جو ایک لوپ کا استعمال کرتے ہوئے 1 اور 20 کے درمیان تمام طاق اعداد (odd numbers) کو پرنٹ کرے۔
+n- Write a detailed note on testing and debugging in Python.
+=u Python میں ٹیسٹنگ اور ڈیبگنگ پر تفصیلی نوٹ لکھیں۔

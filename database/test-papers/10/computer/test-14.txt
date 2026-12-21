@@ -1,0 +1,91 @@
+@series half
+@sort 13
+@title Half Book Test 2 — Chapters 5–8
+@syllabus 2nd Half (Chapters 5–8)
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? Removing repeated entries is called _______. | Standardizing | Removing duplicates | Formatting | Sorting
+=u بار بار اندراجات کو ہٹانا ____ کہلاتا ہے۔
+=o سٹینڈرڈائزنگ | ڈپلیکیٹس کو نکالنا | فارمیٹنگ | سارٹنگ
+? SQL stands for _______. | Structured Query Language | Standard Question Language | Structured Question Logic | System Query Language
+=u SQL کا مخفف ہے:
+? Supervised learning is mainly used for: | Prediction and classification | Finding hidden patterns | Random grouping | Data storage
+=u سپروائزڈ لرننگ بنیادی طور پر کس کے لیے استعمال ہوتی ہے؟
+=o پیشن گوئی اور درجہ بندی | چھپے ہوئے نمونوں کو معلوم کرنا | بے ترتیب گروہ بندی | ڈیٹا اسٹوریج
+? Which of the following is a classification performance metric? | Confusion Matrix | Decision Trees | K-Means | Random Forest
+=u درج ذیل میں سے کون سا درجہ بندی کی کارکردگی کا میٹرک ہے؟
+? What is the most important part of AI? | Algorithms | Data | Hardware | Programming language
+=u AI کا سب سے اہم حصہ کیا ہے؟
+=o الگورتھمز | ڈیٹا | ہارڈویئر | پروگرامنگ لینگوئج
+? What is another name for autonomous vehicles? | Manual vehicles | Self-driving vehicles | Electric scooters | Delivery drones
+=u خودکار گاڑیوں کا دوسرا نام کیا ہے؟
+=o دستی گاڑیاں | خود سے چلنے والی گاڑیاں | الیکٹرک سکوٹر | ڈیلیوری ڈرونز
+? AI designers must ensure their systems do NOT: | Hurt people | Spread false information | Treat anyone unfairly | All of the above
+=u AI ڈیزائنرز کو یقینی بنانا چاہیے کہ ان کے سسٹم ایسا نہ کریں:
+=o لوگوں کو تکلیف دینا | غلط معلومات پھیلانا | کسی کے ساتھ غیر منصفانہ سلوک | مندرجہ بالا تمام
+? Structured problem-solving helps to: | Increase confusion | Avoid guesswork | Delay decisions | Reduce planning
+=u ساختی طریقے سے مسئلہ حل کرنے سے مدد ملتی ہے:
+=o الجھن میں اضافہ | قیاس آرائیوں سے گریز | فیصلوں میں تاخیر | منصوبہ بندی کو کم کرنا
+? Which of the following is a CRM tool? | Photoshop | Zoho | Google Maps | Canva
+=u مندرجہ ذیل میں سے کون سا CRM ٹول ہے؟
+=o فوٹو شاپ | زوہو | گوگل میپس | کینوا
+? Automation reduces: | Profit | Costs | Customers | Marketing
+=u آٹومیشن کم کرتی ہے:
+=o نفع | لاگت | کسٹمرز | مارکیٹنگ
+== Subjective
+## Q.2 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What do we mean by 'cleaning' data?
+=u ڈیٹا کی 'صفائی' سے کیا مراد ہے؟
+- Give an example to describe setting objectives in the understanding step of DSLC.
+=u DSLC کے سمجھنے کے مرحلے میں مقاصد کے تعین کو بیان کرنے کے لیے ایک مثال دیں۔
+- What is meant by visualizing and communicating results?
+=u نتائج کو بصری شکل دینے اور ان کی ترسیل سے کیا مراد ہے؟
+- List some examples of SQL commands used to store and manage data.
+=u SQL کمانڈز کی کچھ مثالیں درج کریں جو ڈیٹا کو سٹور کرنے اور مینیج کرنے کے لیے استعمال ہوتی ہیں۔
+- What is AI?
+=u مصنوعی ذہانت (AI) سے کیا مراد ہے؟
+- How AI is helping the business?
+=u AI کس طرح کاروبار کی مدد کر رہا ہے؟
+## Q.3 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What does Accuracy tell us about predictions?
+=u درستگی (Accuracy) ہمیں پیشین گوئیوں کے بارے میں کیا بتاتی ہے؟
+- What is meant by bias in AI systems?
+=u AI سسٹمز میں جانبداری (bias) سے کیا مراد ہے؟
+- What is automatic data collection in AI?
+=u AI میں خودکار ڈیٹا اکٹھا کرنا کیا ہے؟
+- What are the limitations and challenges of AI applications?
+=u AI ایپلیکیشنز کی حدود اور چیلنجز کیا ہیں؟
+- What is privacy and data security in AI?
+=u AI میں رازداری اور ڈیٹا سیکیورٹی کیا ہے؟
+- Explain the purpose of data-driven marketing.
+=u ڈیٹا پر مبنی مارکیٹنگ کا مقصد بیان کریں۔
+## Q.4 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What is SWOT analysis?
+=u SWOT تجزیہ کیا ہے؟
+- How does copyright protect creators in the digital world?
+=u کاپی رائٹ ڈیجیٹل دنیا میں تخلیق کاروں کی حفاظت کیسے کرتا ہے؟
+- Explain the purpose of setting KPIs in marketing.
+=u مارکیٹنگ میں KPIs مقرر کرنے کا مقصد بیان کریں۔
+- Differentiate between a patent and a trademark.
+=u پیٹنٹ اور ٹریڈ مارک میں فرق بیان کریں۔
+- What is Copyright?
+=u کاپی رائٹ کیا ہے؟
+- What is marketing automation?
+=u مارکیٹنگ آٹومیشن کیا ہے؟
+## Note | Write answers to any two questions. Each question carries 8 marks. | 16
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے 8 نمبر ہیں۔
+## Q.5 |  |
+a- What is ML? Explain types of ML.
+=u مشین لرننگ (ML) کی تعریف کریں۔ ML کی اقسام کی وضاحت کریں۔
+## Q.6 |  |
+a- Explain the difference between AI and ML.
+=u AI اور ML میں فرق بیان کریں۔
+## Q.7 |  |
+a- Describe supervised and unsupervised algorithms.
+=u سپروائزڈ اور ان سپروائزڈ الگورتھمز بیان کریں۔

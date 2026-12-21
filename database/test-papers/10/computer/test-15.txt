@@ -1,0 +1,90 @@
+@series full
+@sort 14
+@title Full Book Test
+@syllabus Full Book (Chapters 1–8)
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? Multiple threads can exist within a single ......... | File | Folder | Process | Device
+=u ایک ہی ____ میں ایک سے زیادہ تھریڈز موجود ہو سکتے ہیں۔
+=o فائل | فولڈر | پروسیس | ڈیوائس
+? Which symbol is used for comments in Python? | // | /* | # | --
+=u Python میں کمنٹس کے لیے کون سا نشان استعمال ہوتا ہے؟
+? To configure Python in PyCharm, open ________. | Project Interpreter | File Menu | Run Menu | Help Menu
+=u PyCharm میں Python کو کنفیگر کرنے کے لیے ____ کھولیں۔
+? Python provides decision making through: | Conditional statements | Comments | Libraries | Modules
+=u Python فیصلہ سازی ____ کے ذریعے فراہم کرتی ہے۔
+=o کنڈیشنل سٹیٹمنٹس | کمنٹس | لائبریریز | ماڈیولز
+? Testing and debugging help make code: | Slower | Incorrect | Reliable and efficient | Unreadable
+=u جانچ اور ڈیبگنگ کوڈ کو بنانے میں مدد کرتی ہیں:
+=o سست | غلط | قابل اعتماد اور موثر | ناقابل مطالعہ
+? A database is a/an _______ collection of data. | Random | Organized | Unclear | Temporary
+=u ایک ڈیٹابیس میں ڈیٹا کا ____ مجموعہ ہوتا ہے۔
+=o بے ترتیب | آرگنائزڈ | غیر واضح | عارضی
+? Which of the following is a classification performance metric? | Confusion Matrix | Decision Trees | K-Means | Random Forest
+=u درج ذیل میں سے کون سا درجہ بندی کی کارکردگی کا میٹرک ہے؟
+? AI improves efficiency in which fields? | Agriculture | Banking | Transport | All of the above
+=u AI کن شعبوں میں کارکردگی کو بہتر بناتا ہے؟
+=o زراعت | بینکنگ | ٹرانسپورٹ | مندرجہ بالا تمام
+? Root cause analysis helps to: | Ignore problems | Find the real cause | Increase problems | Delay solutions
+=u بنیادی وجہ کا تجزیہ اس میں مدد کرتا ہے:
+=o مسائل کو نظر انداز کرنے میں | اصل وجہ معلوم کرنے میں | مسائل بڑھانے میں | حل میں تاخیر کرنے میں
+? Businesses collect information for data-driven marketing from: | Customers | Websites | Sales records | All of these
+=u کاروبار ڈیٹا پر مبنی مارکیٹنگ کے لیے معلومات کہاں سے جمع کرتے ہیں؟
+=o کسٹمرز | ویب سائٹس | سیلز ریکارڈز | یہ تمام
+== Subjective
+## Q.2 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- How does an operating system create and manage user accounts?
+=u آپریٹنگ سسٹم یوزر کے اکاؤنٹس کیسے بناتا ہے اور ان کا انتظام کیسے کرتا ہے؟
+- Define a system call.
+=u سسٹم کال کی تعریف کریں۔
+- Write the types of system calls.
+=u سسٹم کالز کی اقسام لکھیں۔
+- Why is it important to validate data before using it?
+=u ڈیٹا کو استعمال کرنے سے پہلے اس کی تصدیق کرنا کیوں اہم ہے؟
+- How does supervised learning work?
+=u سپروائزڈ لرننگ کیسے کام کرتی ہے؟
+- What is the role of Natural Language Processing (NLP)?
+=u نیچرل لینگویج پروسیسنگ (NLP) کا کیا کردار ہے؟
+## Q.3 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What does SWOT analysis help identify?
+=u SWOT تجزیہ کن چیزوں کی نشاندہی کرنے میں مدد کرتا ہے؟
+- What is purpose of print()?
+=u print() کا مقصد کیا ہے؟
+- What are loop constructs?
+=u لوپ کنسٹرکٹس کیا ہوتی ہیں؟
+- What is testing in Python?
+=u Python میں ٹیسٹنگ کیا ہے؟
+- What are data validation techniques?
+=u ڈیٹا کی ویلیڈیشن کی تکنیکیں کیا ہیں؟
+- What is AI?
+=u مصنوعی ذہانت (AI) سے کیا مراد ہے؟
+## Q.4 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What is confusion matrix?
+=u کنفیوژن میٹرکس کیا ہے؟
+- What is speech technology and voice control in AI?
+=u AI میں سپیچ ٹیکنالوجی اور وائس کنٹرول کیا ہے؟
+- Discuss AI and social equity.
+=u AI اور سماجی مساوات پر تبادلہ خیال کریں۔
+- What is meant by responding to change in market or technology?
+=u مارکیٹ یا ٹیکنالوجی میں تبدیلی پر ردعمل سے کیا مراد ہے؟
+- Differentiate between a patent and a trademark.
+=u پیٹنٹ اور ٹریڈ مارک میں فرق بیان کریں۔
+- What is marketing automation?
+=u مارکیٹنگ آٹومیشن کیا ہے؟
+## Note | Write answers to any two questions. Each question carries 8 marks. | 16
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے 8 نمبر ہیں۔
+## Q.5 |  |
+a- Define memory and describe its types.
+=u میموری کی تعریف کریں، نیز اس کی اقسام بیان کریں۔
+## Q.6 |  |
+a- Write a program in Python that prints the numbers from 1 to 10.
+=u Python میں ایک ایسا پروگرام لکھیں جو 1 سے 10 تک گنتی پرنٹ کرے۔
+## Q.7 |  |
+a- Write a program in Python that prints the name of your city ten times.
+=u Python میں ایک ایسا پروگرام لکھیں جو آپ کے شہر کا نام دس بار پرنٹ کرے۔

@@ -1,0 +1,88 @@
+@series half
+@sort 12
+@title Half Book Test 1 — Chapters 1–4
+@syllabus 1st Half (Chapters 1–4)
+@marks 50
+
+== Objective
+## Q.1 | Choose the correct option. | 10
+=u درست جواب کا انتخاب کریں۔
+? When you open a file, who manages the process of reading it from the hard drive? | Shell | Kernel | Browser | Application
+=u جب آپ کوئی فائل کھولتے ہیں تو اسے ہارڈ ڈرائیو سے پڑھنے کے عمل کا انتظام کون کرتا ہے؟
+=o Shell | Kernel | براؤزر | ایپلی کیشن
+? Virtual memory is managed by the ......... | User | Operating system | Printer | Monitor
+=u ورچوئل میموری کا انتظام ......... کے ذریعے کیا جاتا ہے۔
+=o یوزر | آپریٹنگ سسٹم | پرنٹر | مانیٹر
+? RTOS stands for: | Real-Time operating system | Rapid task operating system | Remote task operating system | Real task output system
+=u RTOS کا مخفف ہے:
+? Which shortcut key helps open the Run dialog box? | Windows + R | Ctrl + R | Alt + R | Shift + R
+=u کون سی شارٹ کٹ کلید رن ڈائیلاگ باکس کو کھولنے میں مدد کرتی ہے؟
+? Which system call is used to create a new process? | open | read | write | fork
+=u نیا پروسیس بنانے کے لیے کون سی سسٹم کال استعمال ہوتی ہے؟
+=o اوپن | ریڈ | رائٹ | فورک
+? Example of an integer variable is ________. | age = 17 | name = “Ali” | price = 19.99 | is_student = True
+=u انٹیجر ویری ایبل کی ایک مثال ہے:
+? The expression 11%3 gives _______. | 3 | 2 | 1 | 4
+=u ایکسپریشن 11%3 ......... دیتا ہے۔
+? The keyword used to start a while loop is: | repeat | loop | while | for
+=u while loop شروع کرنے کے لیے استعمال ہونے والا کی ورڈ ہے:
+? List elements are accessed using: | Keys | Index numbers | Functions | Operators
+=u لسٹ کے ایلیمنٹس تک رسائی ......... کو استعمال کرتے ہوئے کی جاتی ہے:
+=o Keys | انڈیکس نمبرز | فنکشنز | آپریٹرز
+? The main purpose of debugging is to: | Detect and fix bugs | Delete code | Remove loops | Stop programs
+=u ڈیبگنگ کا بنیادی مقصد یہ ہے:
+=o بگس کا پتہ لگانا اور ٹھیک کرنا | کوڈ کو ڈیلیٹ کرنا | لوپس کو ہٹانا | پروگرامز کو روکنا
+== Subjective
+## Q.2 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- What is the role of a file system?
+=u فائل سسٹم کا کردار کیا ہے؟
+- What is shell in operating system?
+=u آپریٹنگ سسٹم میں shell کیا ہے؟
+- What is Concurrency?
+=u کنکرنسی (Concurrency) کیا ہے؟
+- What is thread?
+=u تھریڈ کسے کہتے ہیں؟
+- What is Metadata?
+=u میٹا ڈیٹا کیا ہوتا ہے؟
+- Give one example of a system library and its purpose.
+=u سسٹم لائبریری کی ایک مثال دیں اور اس کا مقصد بیان کریں۔
+## Q.3 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Write any three main rules for naming variables in Python.
+=u Python میں ویری ایبلز کے نام رکھنے کے کوئی سے تین اہم اصول لکھیں۔
+- What is the purpose of the print() statement in Python?
+=u Python میں print() سٹیٹمنٹ کا مقصد کیا ہے؟
+- What is the difference between the append and remove methods in Python lists?
+=u Python لسٹس میں append اور remove میتھڈز کے درمیان کیا فرق ہے؟
+- What is the purpose of the end parameter in print()?
+=u print() میں end پیرامیٹر کا مقصد کیا ہے؟
+- What is operator precedence? Give an example.
+=u آپریٹر پریسیڈینس کیا ہے؟ ایک مثال دیں۔
+- How do you get user input in Python?
+=u آپ Python میں صارف کا ان پٹ کیسے حاصل کرتے ہیں؟
+## Q.4 | Write short answers to any four questions. | 8
+=u کوئی سے چار سوالات کے مختصر جوابات لکھیں۔
+- Describe the types of variables.
+=u ویری ایبلز کی اقسام کی وضاحت کریں۔
+- Why logical operators are used?
+=u لاجیکل آپریٹرز کیوں استعمال کیے جاتے ہیں؟
+- What is unit testing and why is it important?
+=u یونٹ ٹیسٹنگ کیا ہے اور یہ کیوں اہم ہے؟
+- Write down purpose and syntax of while loop.
+=u while loop کا سینٹیکس اور مقصد بیان کریں۔
+- How can you create lists in python?
+=u Python میں لسٹس کو کیسے بناتے ہیں؟
+- What are common debugging techniques?
+=u ڈیبگنگ کی عام تکنیکیں کیا ہیں؟
+## Note | Write answers to any two questions. Each question carries 8 marks. | 16
+=u کوئی سے دو سوالات کے جوابات لکھیں۔ ہر سوال کے 8 نمبر ہیں۔
+## Q.5 |  |
+a- Explain the architecture of an operating system.
+=u آپریٹنگ سسٹم کے آرکیٹیکچر کی وضاحت کریں۔
+## Q.6 |  |
+a- Write a program in Python that prints even numbers from 1 to 10.
+=u Python میں ایک ایسا پروگرام لکھیں جو 1 سے 10 تک جفت اعداد پرنٹ کرے۔
+## Q.7 |  |
+a- Write a program in Python that prints the multiplication table of a number.
+=u Python میں ایک ایسا پروگرام لکھیں جو کسی نمبر کا پہاڑا پرنٹ کرے۔

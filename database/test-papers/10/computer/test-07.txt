@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which tool uses AI to understand human voice? | Video player | Translator | Speech recognition | Mouse
+=u کون سا ٹول انسانی آواز کو سمجھنے کے لیے AI کا استعمال کرتا ہے؟
+=o ویڈیو پلیئر | مترجم | آواز کی پہچان | ماؤس
+? Online websites collect user data such as: | Clicks and views | Preferences | Search history | All of the above
+=u آن لائن ویب سائٹیں صارف کا ڈیٹا اکٹھا کرتی ہیں جیسے:
+=o کلکس اور ویوز | ترجیحات | سرچ ہسٹری | مندرجہ بالا تمام
+? AI is used in which areas of daily life? | Businesses and schools | Hospitals and homes | Both A and B | None of the above
+=u AI روزمرہ کی زندگی کے کن شعبوں میں استعمال ہوتا ہے؟
+=o کاروبار اور اسکول | ہسپتال اور گھر | A اور B دونوں | مندرجہ بالا میں سے کوئی نہیں
+? Autonomous vehicles use AI along with: | Smart sensors | Cameras | GPS and radars | All of the above
+=u خود مختار گاڑیاں AI کے ساتھ استعمال کرتی ہیں:
+=o سمارٹ سینسرز | کیمرے | جی پی ایس اور ریڈارز | مندرجہ بالا تمام
+? AI improves efficiency in which fields? | Agriculture | Banking | Transport | All of the above
+=u AI کن شعبوں میں کارکردگی کو بہتر بناتا ہے؟
+=o زراعت | بینکنگ | ٹرانسپورٹ | مندرجہ بالا تمام
+? Fairness is especially important in AI systems that make decisions about: | School admissions | Job interviews | Legal cases | All of the above
+=u انصاف پسندی AI کے ان نظاموں میں خاص طور پر اہم ہے جو درج ذیل کے بارے میں فیصلے کرتے ہیں:
+=o سکول میں داخلے | ملازمت کے انٹرویوز | قانونی مقدمات | مندرجہ بالا تمام
+? The responsibility of AI designers is: | Only technical | Both technical and moral | Only legal | Optional
+=u AI ڈیزائنرز کی ذمہ داری ہے:
+=o صرف تکنیکی | تکنیکی اور اخلاقی دونوں | صرف قانونی | اختیاری
+? Being ethical in AI design includes: | Transparency | Fairness | Safety | All of the above
+=u AI ڈیزائن میں اخلاقی (ethical) ہونے میں شامل ہیں:
+=o شفافیت | انصاف پسندی | حفاظت | مندرجہ بالا تمام
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write some of the key features of AI.
+=u AI کی کچھ اہم خصوصیات لکھیں۔
+- How do recommendation systems work?
+=u سفارشاتی نظام (recommendation systems) کیسے کام کرتے ہیں؟
+- What is the relationship between data and AI?
+=u ڈیٹا اور AI کے درمیان کیا تعلق ہے؟
+- How robotics is collaborating with AI to improve our daily life?
+=u ہماری روزمرہ کی زندگی کو بہتر بنانے کے لیے روبوٹکس کس طرح AI کے ساتھ تعاون کر رہا ہے؟
+- What are the limitations and challenges of AI applications?
+=u AI ایپلیکیشنز کی حدود اور چیلنجز کیا ہیں؟
+- What is privacy and data security in AI?
+=u AI میں رازداری اور ڈیٹا سیکیورٹی کیا ہے؟
+- What is ethics in the context of AI?
+=u AI کے تناظر میں اخلاقیات کیا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Discuss challenges that can be faced because of autonomous vehicles.
+=u ان چیلنجوں پر تبادلہ خیال کریں جن کا سامنا خود مختار گاڑیوں کی وجہ سے کیا جا سکتا ہے۔
+n- Write a note on the responsibility of AI designers.
+=u AI ڈیزائنرز کی ذمہ داری پر ایک نوٹ لکھیں۔

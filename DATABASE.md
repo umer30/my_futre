@@ -314,6 +314,8 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     PECTAA PDFs). `CREATE TABLE IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
 45. `database/update-test-papers-10-biology.sql` — Phase 4d: Biology 10th ke 21 papers (10 chapter + 5 combined
     30 marks, 2 half + 2 full + 2 term 60 marks), English + Urdu. 35 ke baad. Koi naya column nahi. Idempotent.
+46. `database/update-test-papers-10-computer.sql` — Phase 4e: Computer Science 10th ke 14 papers (7 chapter + 4
+    combined 30 marks, 2 half + 1 full 50 marks), English + Urdu. 35 ke baad. Koi naya column nahi. Idempotent.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

@@ -1,0 +1,52 @@
+@series combined
+@sort 10
+@title Test 11 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? DSLC stands for ______ | Data system learning cycle | Data science life cycle | Data storage learning cycle | Data software logic cycle
+=u DSLC کا مخفف ہے:
+? Removing repeated entries is called _______. | Standardizing | Removing duplicates | Formatting | Sorting
+=u بار بار اندراجات کو ہٹانا ________ کہلاتا ہے۔
+=o سٹینڈرڈائزنگ | ڈپلیکیٹس کو نکالنا | فارمیٹنگ | سارٹنگ
+? Which of the following is an example of unsupervised learning? | Predicting student marks | Identifying spam emails | Marking quizzes | Grouping students by interest without labels
+=u مندرجہ ذیل میں سے کون سی غیر نگرانی شدہ لرننگ (unsupervised learning) کی مثال ہے؟
+=o طلباء کے نمبروں کی پیشن گوئی | سپام ای میلز کی شناخت | کوئزز کی مارکنگ | لیبلز کے بغیر طلباء کو دلچسپی کی بنیاد پر گروپ کرنا
+? SQL stands for _______. | Structured Query Language | Standard Question Language | Structured Question Logic | System Query Language
+=u SQL کا مخفف ہے:
+? AI can perform tasks such as: | Recognizing speech | Image recognition | Making decisions | All of the above
+=u AI کام انجام دے سکتا ہے جیسے:
+=o آواز کی شناخت | تصویر کی شناخت | فیصلے کرنا | مندرجہ بالا تمام
+? Supervised learning is mainly used for: | Prediction and classification | Finding hidden patterns | Random grouping | Data storage
+=u سپروائزڈ لرننگ کا بنیادی طور پر استعمال کیا جاتا ہے:
+=o پیشن گوئی اور درجہ بندی | چھپے ہوئے نمونوں کو معلوم کرنا | بے ترتیب گروہ بندی | ڈیٹا سٹوریج
+? AI-powered chatbots use: | Natural language processing | Data storage only | Random guessing | Manual calculation
+=u AI سے چلنے والے چیٹ بوٹس استعمال کرتے ہیں:
+=o نیچرل لینگوئج پروسیسنگ | صرف ڈیٹا سٹوریج | بے ترتیب اندازہ | مینوئل کیلکولیشن
+? Unsupervised learning examples in evaluation include: | Predicting exam results | Grouping people by behavior | Predicting sales | Predicting student scores
+=u تشخیص میں ان سپروائزڈ لرننگ کی مثالیں شامل ہیں:
+=o امتحان کے نتائج کی پیشن گوئی | لوگوں کو طرزِ عمل سے گروپ کرنا | فروخت کی پیشن گوئی | طلباء کے سکور کی پیشن گوئی کرنا
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What do we mean by "cleaning" data?
+=u "ڈیٹا کلیننگ" سے ہمارا کیا مطلب ہے؟
+- What are data validation techniques?
+=u ڈیٹا کی ویلیڈیشن کی تکنیکیں کیا ہیں؟
+- What is included in data science life cycle (DSLC)?
+=u ڈیٹا سائنس لائف سائیکل (DSLC) میں کیا شامل ہے؟
+- List some examples of SQL commands used to store and manage data.
+=u SQL کمانڈز کی کچھ مثالیں درج کریں جو ڈیٹا کو سٹور کرنے اور مینیج کرنے کے لیے استعمال ہوتی ہیں۔
+- Give one example each of a smart assistant and a recommendation system.
+=u ایک سمارٹ معاون اور ایک تجویز کے نظام (recommendation system) کی ایک ایک مثال دیں۔
+- How is AI helping the business?
+=u AI کس طرح کاروبار کی مدد کر رہا ہے؟
+- What does Accuracy tell us about predictions?
+=u درستگی (Accuracy) ہمیں پیشین گوئیوں کے بارے میں کیا بتاتی ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write detailed note on database and database management system (DBMS).
+=u ڈیٹابیس اور ڈیٹابیس مینجمنٹ سسٹم (DBMS) پر تفصیلی نوٹ لکھیں۔
+n- How can you evaluate the model performance?
+=u آپ ماڈل کی کارکردگی کا اندازہ کیسے لگا سکتے ہیں؟

@@ -1,0 +1,52 @@
+@series combined
+@sort 8
+@title Test 9 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The Operating System acts as a ______ between the user and hardware. | Translator | Monitor | Browser | Virus
+=u آپریٹنگ سسٹم صارف اور ہارڈویئر کے درمیان ______ کے طور پر کام کرتا ہے۔
+=o مترجم | مانیٹر | براؤزر | وائرس
+? Process management ensures that each process gets the required .......... | Resources | Keyboard | Mouse | Monitor
+=u پروسیس مینجمنٹ اس بات کو یقینی بناتا ہے کہ ہر عمل کو مطلوبہ ______ مل جائے۔
+=o وسائل | کی بورڈ | ماؤس | مانیٹر
+? Which storage devices can be used for virtual memory? | Hard drives | SSD | NVMe | All of the above
+=u ورچوئل میموری کے لیے کون سے سٹوریج آلات استعمال کیے جا سکتے ہیں؟
+=o ہارڈ ڈرائیوز | SSD | NVMe | مندرجہ بالا تمام
+? A file may contain: | Only text | Only images | Only programs | All of the above
+=u ایک فائل میں ہو سکتا ہے:
+=o صرف ٹیکسٹ | صرف تصاویر | صرف پروگرامز | مندرجہ بالا تمام
+? Which OS type is used in critical systems like air traffic control? | RTOS | Mobile OS | Network OS | Embedded OS
+=u ایئر ٹریفک کنٹرول جیسے اہم نظاموں میں کون سی OS قسم استعمال ہوتی ہے؟
+? Which system call is used to create a new process? | Open | Read | Write | fork
+=u نیا پروسیس بنانے کے لیے کون سی سسٹم کال استعمال ہوتی ہے؟
+? Threads in the same process share the same: | Separate memory spaces | Memory and resources | Different operating systems | Nothing
+=u ایک ہی پروسیس میں تھریڈز ایک ہی ______ شیئر کرتے ہیں:
+=o علیحدہ میموری اسپیسز | میموری اور وسائل | مختلف آپریٹنگ سسٹمز | کچھ نہیں
+? A graphical shell allows the user to: | Type commands only | Click icons and use menus | Access only the BIOS | Write system calls
+=u گرافیکل شیل صارف کو اجازت دیتا ہے کہ وہ:
+=o صرف کمانڈز ٹائپ کرے | آئیکنز پر کلک کرے اور مینیوز استعمال کرے | صرف BIOS تک رسائی حاصل کرے | سسٹم کالز لکھے
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is kernel in operating system?
+=u آپریٹنگ سسٹم میں kernel کیا ہے؟
+- What is Primary Memory (RAM)?
+=u پرائمری میموری (RAM) کیا ہے؟
+- What is File System?
+=u فائل سسٹم سے کیا مراد ہے؟
+- Define a system call.
+=u سسٹم کال کی تعریف کریں۔
+- What is a shell in an operating system?
+=u آپریٹنگ سسٹم میں شیل (Shell) کیا ہے؟
+- Define a process.
+=u پروسیس کی تعریف کریں۔
+- Define multitasking in computer system.
+=u کمپیوٹر سسٹم میں ملٹی ٹاسکنگ کی تعریف کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a detailed note on file and file systems in Operating System.
+=u آپریٹنگ سسٹم میں فائل اور فائل سسٹم پر تفصیلی نوٹ لکھیں۔
+n- Describe system calls, their purpose, and give examples of at least three types.
+=u سسٹم کالز کی وضاحت کریں، ان کا مقصد بیان کریں اور کم از کم تین اقسام کی مثالیں دیں۔

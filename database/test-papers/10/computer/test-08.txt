@@ -1,0 +1,54 @@
+@series chapter
+@sort 7
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is a CRM tool? | Photoshop | Zoho | Google Maps | Canva
+=u مندرجہ ذیل میں سے کون سا CRM ٹول ہے؟
+=o فوٹو شاپ | زوہو | گوگل میپس | کینوا
+? Understanding the main cause of a problem helps in: | Ignoring it | Solving it effectively | Delaying work | Increasing costs
+=u کسی مسئلے کی بنیادی وجہ کو سمجھنے میں مدد ملتی ہے:
+=o اسے نظر انداز کرنا | اسے مؤثر طریقے سے حل کرنا | کام میں تاخیر | اخراجات میں اضافہ
+? SWOT analysis helps businesses: | Ignore problems | Understand their situation | Reduce marketing | Avoid planning
+=u SWOT تجزیہ کاروباروں کی مدد کرتا ہے:
+=o مسائل کو نظر انداز کرنے میں | ان کی حالت کو سمجھنے میں | مارکیٹنگ کو کم کرنے میں | منصوبہ بندی سے بچنے میں
+? In marketing, RoI means: | Return on Investment | Rate of Information | Revenue on Ideas | Reach of Internet
+=u مارکیٹنگ میں RoI کا مطلب ہے:
+=o سرمایہ کاری پر منافع | معلومات کی شرح | خیالات پر آمدنی | انٹرنیٹ کی رسائی
+? An example of intellectual property is: | Shop furniture | Brand logo | Raw materials | Office rent
+=u intellectual property کی ایک مثال ہے:
+=o دکان کا فرنیچر | برانڈ لوگو | خام مال | دفتر کا کرایہ
+? The document required to register a trademark is: | A bank statement | Proof of product purchase | A copy of the logo and business name | Social media profile link
+=u ٹریڈ مارک رجسٹر کرنے کے لیے درکار دستاویز ہے:
+=o بینک اسٹیٹمنٹ | مصنوعات کی خریداری کا ثبوت | لوگو اور کاروبار کے نام کی ایک کاپی | سوشل میڈیا پروفائل لنک
+? In the digital age, businesses use ______ to design better marketing strategies. | Data | Technology | Customer insights | All of these
+=u ڈیجیٹل دور میں، کاروبار بہتر مارکیٹنگ کی حکمتِ عملیوں کو ڈیزائن کرنے کے لیے ______ کا استعمال کرتے ہیں۔
+=o ڈیٹا | ٹیکنالوجی | کسٹمرز کی سوچ | یہ تمام
+? Automation reduces: | Profit | Costs | Customers | Marketing
+=u آٹومیشن کم کرتا ہے:
+=o نفع | لاگت | کسٹمرز | مارکیٹنگ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Explain the purpose of setting KPIs in marketing.
+=u مارکیٹنگ میں KPIs متعین کرنے کا مقصد واضح کریں۔
+- How does copyright protect creators in the digital world?
+=u ڈیجیٹل دنیا میں کاپی رائٹ تخلیق کاروں کی حفاظت کیسے کرتا ہے؟
+- How should a business respond to change in market or technology?
+=u کاروبار کو مارکیٹ یا ٹیکنالوجی میں تبدیلی پر کیسے ردعمل دینا چاہیے؟
+- What does SWOT analysis help identify?
+=u SWOT تجزیہ کن چیزوں کی نشاندہی میں مدد کرتا ہے؟
+- Differentiate between a patent and a trademark.
+=u پیٹنٹ اور ٹریڈ مارک میں فرق بیان کریں۔
+- Explain the purpose of data-driven marketing.
+=u ڈیٹا پر مبنی مارکیٹنگ کا مقصد بیان کریں۔
+- What is marketing automation?
+=u مارکیٹنگ آٹومیشن کیا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a detailed note on problem solving and adaptability in entrepreneurship.
+=u انٹرپرینیورشپ میں مسائل کے حل اور موافقت پر ایک تفصیلی نوٹ لکھیں۔
+n- Write the benefits of marketing automation.
+=u مارکیٹنگ آٹومیشن کے فوائد لکھیں۔

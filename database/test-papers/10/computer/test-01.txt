@@ -1,0 +1,52 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Which of the following is NOT an operating system? | Linux | Android | Windows | Microsoft Excel
+=u مندرجہ ذیل میں سے کون سا آپریٹنگ سسٹم نہیں ہے؟
+? The organization of an operating system is similar to the working of a | Traffic controller | School | Market | Hospital
+=u آپریٹنگ سسٹم کی تنظیم .......... کے کام کی طرح ہے۔
+=o ٹریفک کنٹرولر | سکول | مارکیٹ | ہسپتال
+? Which of the following is a command-line shell? | Windows desktop | Command prompt | Paint | Media player
+=u مندرجہ ذیل میں سے کون سا کمانڈ لائن شیل ہے؟
+=o ونڈوز ڈیسک ٹاپ | کمانڈ پرامپٹ | پینٹ | میڈیا پلیئر
+? Process creation occurs when .......... | A program starts | A computer shuts down | Internet connects | Memory is deleted
+=u پروسیس کریئیشن اس وقت ہوتی ہے جب ..........۔
+=o ایک پروگرام سٹارٹ ہوتا ہے | ایک کمپیوٹر بند ہوتا ہے | انٹرنیٹ کنیکٹ ہوتا ہے | میموری ڈیلیٹ ہوتی ہے
+? Memory stores ........... needed for processing. | Files only | Data and instructions | Pictures only | Hardware parts
+=u میموری ........... کو ذخیرہ کرتی ہے جن کی پروسیسنگ کے لیے ضرورت ہوتی ہے۔
+=o صرف فائلز | ڈیٹا اور ہدایات | صرف تصاویر | ہارڈ ویئر پارٹس
+? Threads in the same process share the same ........... | Memory | Resources | Data | All of the above
+=u ایک ہی پروسیس میں تھریڈز ایک جیسی ........... شیئر کرتے ہیں۔
+=o میموری | وسائل | ڈیٹا | مندرجہ بالا تمام
+? The interface between applications and the kernel is called ____. | Device driver | System call interface | Thread manager | Schedule
+=u ایپلیکیشنز اور کرنل کے درمیان انٹرفیس کو ____ کہا جاتا ہے۔
+=o ڈیوائس ڈرائیور | سسٹم کال انٹرفیس | تھریڈ مینیجر | شیڈول
+? RTOS stands for: | Real-Time operating system | Rapid task operating system | Remote task operating system | Real task output system
+=u RTOS کس کا مخفف ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define operating system.
+=u آپریٹنگ سسٹم کی تعریف کریں۔
+- Define one way to create a new user account in windows.
+=u ونڈوز میں نیا یوزر اکاؤنٹ بنانے کا ایک طریقہ بیان کریں۔
+- Draw a diagram that illustrates the relationship between user, shell and kernel in the operating system.
+=u ڈایاگرام بنائیں جو آپریٹنگ سسٹم میں یوزر، شیل اور کرنل کے درمیان تعلق کو واضح کرتا ہو۔
+- Why is virtual memory slower than RAM?
+=u ورچوئل میموری ریم (RAM) سے سست کیوں ہوتی ہے؟
+- What is thread?
+=u تھریڈ کسے کہتے ہیں؟
+- What is Folder?
+=u فولڈر سے کیا مراد ہے؟
+- What do you know about first personal computer and its storage capacity?
+=u آپ پہلے پرسنل کمپیوٹر اور اس کی سٹوریج کی گنجائش کے بارے میں کیا جانتے ہیں؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a detailed note on architecture of an operating system.
+=u آپریٹنگ سسٹم کے آرکیٹیکچر پر تفصیلی نوٹ لکھیں۔
+n- Define operating system. Explain the types of operating systems
+=u آپریٹنگ سسٹم کی تعریف کریں۔ آپریٹنگ سسٹم کی اقسام کی وضاحت کریں۔

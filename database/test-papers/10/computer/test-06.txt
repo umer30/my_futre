@@ -1,0 +1,49 @@
+@series chapter
+@sort 5
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What does AI stand for? | Automatic Intelligence | Artificial Intelligence | Advanced Instruction | Applied Information
+=u AI کا مخفف کیا ہے؟
+? What does ML stand for? | Modern Learning | Machine Learning | Managed Logic | Macro Language
+=u ML کا مخفف کیا ہے؟
+? In unsupervised learning, the machine is given: | Labeled data | Data without labels | Only a few correct answers | Rules to follow
+=u ان سپروائزڈ لرننگ میں، مشین کو دیا جاتا ہے:
+=o لیبل شدہ ڈیٹا | بغیر لیبل ڈیٹا | صرف چند درست جوابات | پیروی کرنے کے اصول
+? Which of the following is a smart assistant? | Google assistant | Daraz | YouTube | Cheetay
+=u مندرجہ ذیل میں سے کون سا سمارٹ اسسٹنٹ ہے؟
+? Which AI technology is used in banks to answer questions without human agents? | Chatbots | Recommendation systems | Smart assistants | Image recognition
+=u بینکوں میں انسانی ایجنٹوں کے بغیر سوالوں کے جواب دینے کے لیے کون سی AI ٹیکنالوجی استعمال کی جاتی ہے؟
+=o چیٹ بوٹس | سفارشی نظام | سمارٹ اسسٹنٹس | تصویر کی شناخت
+? Supervised learning algorithms require: | Labeled data | Unlabeled data | Random data | No data
+=u سپروائزڈ لرننگ الگورتھم کو درکار ہوتا ہے:
+=o لیبل شدہ ڈیٹا | غیر لیبل شدہ ڈیٹا | بے ترتیب ڈیٹا | کوئی ڈیٹا نہیں
+? Which of the following is a classification performance metric? | Confusion Matrix | Decision Trees | K-Means | Random Forest
+=u درج ذیل میں سے کون سا درجہ بندی کی کارکردگی کا میٹرک ہے؟
+? Which of the following is not a component of confusion matrix? | True Positive | True Negative | False Positive | Accuracy
+=u مندرجہ ذیل میں سے کون سا کنفیوژن میٹرکس کا جزو نہیں ہے؟
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Define confusion matrix.
+=u کنفیوژن میٹرکس کی تعریف کریں۔
+- What kind of data is used in unsupervised learning?
+=u ان سپروائزڈ لرننگ میں کس قسم کا ڈیٹا استعمال ہوتا ہے؟
+- Differentiate between AI and ML.
+=u AI اور ML کے درمیان فرق کریں۔
+- What is unsupervised learning?
+=u ان سپروائزڈ لرننگ کسے کہتے ہیں؟
+- What is smart assistants and recommendations?
+=u سمارٹ اسسٹنٹس اور سفارشات کیا ہیں؟
+- What are unsupervised algorithms?
+=u ان سپروائزڈ الگورتھم کیا ہیں؟
+- Give one example each of a smart assistant and a recommendation system.
+=u سمارٹ اسسٹنٹ اور ریکمنڈیشن سسٹم کی ایک ایک مثال دیں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a detailed note on Artificial Intelligence (AI) and Machine Learning (ML).
+=u مصنوعی ذہانت (AI) اور مشین لرننگ (ML) پر تفصیلی نوٹ لکھیں۔
+n- How can you evaluate the model performance?
+=u آپ ماڈل کی کارکردگی کا اندازہ کیسے لگا سکتے ہیں؟

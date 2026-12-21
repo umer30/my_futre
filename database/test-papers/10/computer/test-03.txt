@@ -1,0 +1,49 @@
+@series chapter
+@sort 2
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Python is famous for its ________. | Complexity | Speed only | Simplicity and readability | Hardware control
+=u Python اپنی ________ کے لیے مشہور ہے۔
+=o پیچیدگی | صرف سپیڈ | سادگی اور پڑھنے کی اہلیت | ہارڈ ویئر کنٹرول
+? PyCharm has ________ editions. | 1 | 2 | 3 | 4
+=u PyCharm کے ________ ایڈیشن ہیں۔
+? Which function is used to display output in python? | Show( ) | Display( ) | print() | Output ( )
+=u Python میں آؤٹ پٹ ظاہر کرنے کے لیے کون سا فنکشن استعمال ہوتا ہے؟
+? Variables are used to ________. | Store data | Delete files | Run programs | Close programs
+=u ویری ایبلز کو ________ کے لیے استعمال کیا جاتا ہے۔
+=o ڈیٹا سٹور کرنے | فائلز ڈیلیٹ کرنے | پروگرامز چلانے | پروگرامز بند کرنے
+? Example of a string variable is ________. | name = “Ali” | age = 17 | price = 10.5 | is_student = False
+=u ایک سٹرنگ ویری ایبل کی مثال ________ ہے۔
+? The exponentiation operator in Python is _______. | ^ | ** | // | %
+=u Python میں ایکسپونینشن آپریٹر _______ ہے۔
+? The operator /= means _______. | Divide and assign | Multiply and assign | Add and assign | Subtract and assign
+=u آپریٹر /= کا مطلب _______ ہے۔
+=o تقسیم کرنا اور اسائن کرنا | ضرب دینا اور اسائن کرنا | جمع کرنا اور اسائن کرنا | تفریق کرنا اور اسائن کرنا
+? The expression 11%3 gives _______. | 3 | 2 | 1 | 4
+=u ایکسپریشن 11%3 _______ دیتا ہے۔
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What steps can be followed to complete the installation of python?
+=u Python کی انسٹالیشن کو مکمل کرنے کے لیے کن مراحل پر عمل کیا جا سکتا ہے؟
+- Write any three main rules for naming variables in Python?
+=u Python میں متغیرات (ویری ایبلز) کے نام رکھنے کے کوئی تین اہم اصول لکھیں۔
+- What are logical operators and name all three?
+=u لاجیکل آپریٹرز کیا ہیں اور تینوں کے نام بتائیں؟
+- How can you handle integer and float inputs in python?
+=u آپ Python میں انٹیجر اور فلوٹ ان پٹ کو کیسے ہینڈل کر سکتے ہیں؟
+- Describe the types of variables.
+=u ویری ایبلز کی اقسام کی وضاحت کریں۔
+- What is purpose of arithmetic operators?
+=u ارتھمیٹک آپریٹرز کا مقصد کیا ہے؟
+- Differentiate between operator and expression.
+=u آپریٹر اور ایکسپریشن کے درمیان فرق کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a program in python that takes two numbers from user and display their sum.
+=u Python میں ایک ایسا پروگرام لکھیں جو صارف سے دو نمبر لے اور ان کا حاصل جمع دکھائے۔
+n- Define operators. Explain types of operators used in Python programming language.
+=u آپریٹرز کی تعریف کریں۔ Python پروگرامنگ زبان میں استعمال ہونے والے آپریٹرز کی اقسام کی وضاحت کریں۔

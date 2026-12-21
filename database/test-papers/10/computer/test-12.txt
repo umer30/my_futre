@@ -1,0 +1,54 @@
+@series combined
+@sort 11
+@title Test 12 — Chapters 7, 8
+@syllabus Chapters 7, 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What kind of data do mobile phones collect automatically? | Location | Usage and search history | Voice data | All of the above
+=u موبائل فون کس قسم کا ڈیٹا خود بخود اکٹھا کرتے ہیں؟
+=o لوکیشن | استعمال اور سرچ ہسٹری | وائس ڈیٹا | مندرجہ بالا تمام
+? Autonomous vehicles use AI along with: | Smart sensors | Cameras | GPS and radars | All of the above
+=u خود مختار گاڑیاں AI کے ساتھ استعمال کرتی ہیں:
+=o سمارٹ سینسرز | کیمرے | جی پی ایس اور ریڈارز | مندرجہ بالا تمام
+? Removing bias in AI is important to: | Make AI more fair and helpful for all | Make AI faster | Reduce data storage | Eliminate transparency
+=u AI میں بائس کو ہٹانا ضروری ہے:
+=o AI کو سب کے لیے زیادہ منصفانہ اور مددگار بنانا | AI کو تیز تر بنانا | ڈیٹا سٹوریج کو کم کرنا | شفافیت کو ختم کرنا
+? Which of the following technologies helps computers understand and process human language? | Natural Language Processing | Robotics | Recommendation Systems | Autonomous Vehicles
+=u مندرجہ ذیل میں سے کون سی ٹیکنالوجی کمپیوٹر کو انسانی زبان سمجھنے اور اس پر عمل کرنے میں مدد دیتی ہے؟
+=o نیچرل لینگوئج پروسیسنگ | روبوٹکس | تجویزی نظام | خود مختار گاڑیاں
+? The main reason behind a problem is called: | Surface cause | Root cause | Minor cause | External cause
+=u ایک مسئلہ کے پیچھے اصل وجہ کو کہا جاتا ہے:
+=o سطحی وجہ | بنیادی وجہ | معمولی وجہ | بیرونی وجہ
+? What is the role of robots in factories? | Watching videos | Making websites | Doing repeated or dangerous tasks | Writing stories
+=u فیکٹریوں میں روبوٹس کا کیا کردار ہے؟
+=o ویڈیوز دیکھنا | ویب سائٹس بنانا | بار بار دہرائے جانے والے یا خطرناک کام کرنا | کہانیاں لکھنا
+? In marketing, RoI means: | Return on Investment | Rate of Information | Revenue on Ideas | Reach of Internet
+=u مارکیٹنگ میں RoI کا مطلب ہے:
+=o ریٹرن آن انویسٹمنٹ | ریٹ آف انفارمیشن | ریونیو آن آئیڈیاز | ریچ آف انٹرنیٹ
+? Automation reduces: | Profit | Costs | Customers | Marketing
+=u آٹومیشن کم کرتی ہے:
+=o نفع | لاگت | کسٹمرز | مارکیٹنگ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Discuss importance of AI in modern computing.
+=u جدید کمپیوٹنگ میں AI کی اہمیت پر تبادلہ خیال کریں۔
+- Discuss some challenges that can be faced by AI applications.
+=u کچھ چیلنجوں پر تبادلہ خیال کریں جن کا AI ایپلیکیشنز کو سامنا کرنا پڑ سکتا ہے۔
+- Explain the purpose of setting KPIs in marketing.
+=u مارکیٹنگ میں KPIs متعین کرنے کا مقصد واضح کریں۔
+- How does copyright protect creators in the digital world?
+=u ڈیجیٹل دنیا میں کاپی رائٹ تخلیق کاروں کی حفاظت کیسے کرتا ہے؟
+- What is SWOT analysis?
+=u SWOT تجزیہ کیا ہے؟
+- What do you know about Trademarks?
+=u آپ ٹریڈ مارکس کے بارے میں کیا جانتے ہیں؟
+- What is marketing automation?
+=u مارکیٹنگ آٹومیشن کیا ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Write a note on the responsibility of AI designers.
+=u AI ڈیزائنرز کی ذمہ داری پر ایک نوٹ لکھیں۔
+n- Write the benefits of the marketing automation.
+=u مارکیٹنگ آٹومیشن کے فوائد لکھیں۔
