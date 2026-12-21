@@ -9,7 +9,7 @@
 | `classes` | 4 classes | `name` (9/10/11/12), `label`, `sort_order` |
 | `subjects` | 39 subjects (Class 9 aur 10 General Science + Class 9 Ethics samet) | `class_id` FK, `name`, `slug` |
 | `chapters` | 476 chapters (Class 9 Computer naye book ke 9 units + General Science 9 ke 6 + General Science 10 ke 5, number 7-11 + Ethics 9 ke 5) | `subject_id` FK, `number`, `title_en`, `title_ur`, `is_free` (pehle 2 = 1), `syllabus_group` (quarter/half/full) |
-| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique, `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url`, `paper_footer` (paper ke neeche apni line, max 150, NULL = kuch nahi), `brand_changes` (Pro par naam/logo kitni dafa badla; had `settings.brand_change_limit`, admin reset) |
+| `users` | Accounts | `role` (institute/teacher/student/admin), `name`, `institute_name`, `email` unique (NULL ho sakta hai: owner ka banaya teacher), `username` unique (NULL = nahi; My Teachers login), `mobile`, `password_hash`, `logo_path`, `email_verified_at`, `google_id` unique (Google Sign-In, NULL = linked nahi), `avatar_url`, `paper_footer` (paper ke neeche apni line, max 150, NULL = kuch nahi), `brand_changes` (Pro par naam/logo kitni dafa badla; had `settings.brand_change_limit`, admin reset) |
 | `questions` | Sawal bank | `chapter_id` FK, `type` (mcq/short/long/composition/grammar/translation), `marks`, `text_en`, `text_ur`, `options_json` (TEXT), `correct_option`, `is_exercise`, `is_active` |
 | `patterns` | Paper patterns | `subject_id`, `category`, mcq/short/long counts, `total_marks`, `time_minutes` |
 | `ready_tests` | Tayyar tests | `subject_id`, `category` (chapter/two_chapter/quarter/half/full/mcq), `title`, `is_free` |
@@ -18,14 +18,14 @@
 | `subscriptions` | Pro access | `user_id`, class/bundle, `starts_at`/`expires_at` **DATETIME**, `status` (active/expired/cancelled) |
 | `generated_papers` | Bane hue papers | `user_id`, `paper_code`, `medium`, `answer_key`, `is_watermarked`; `question_ids_json` paper edit se badalta hai; `pattern_json` mein edit ke liye `text_edits` ({qid: {en, ur}}, sirf is paper ka text) aur `original_ids` ("asal paper wapas") — naya column nahi |
 | `downloads` | Word limit count | `user_id`, `format` (pdf/docx/zip), `created_at` |
-| `schedules` | Test schedules | `user_id`, `title`, `start_date`, `skip_sundays`, `holidays_json`/`subject_ids_json`/`schedule_json` (TEXT) |
+| `schedules` | Test schedules | `user_id`, `title`, `start_date`, `skip_sundays`, `holidays_json`/`subject_ids_json`/`schedule_json` (TEXT; har row: date, day, subject, test, category, aur 21 Dec se `ready_test_id`, `subject_id` — My Ready Schedule PDF ke liye) |
 | `settings` | Key-value settings | `setting_key` PK, `setting_value` — prices (`price_*`), `wallet_number`, `pro_valid_until`, Word daily limit |
 | `login_attempts` | Login throttling | `email`, `ip`, `attempted_at` DATETIME (email+ip lock 5/15min, ip-only 20/15min) |
 | `rate_limits` | Rate limit hits (anti-bot/brute force) | `action` (register_ok/coupon_check/join_code_fail/...), `subject_key` (`ip:...` / `user:N`), `created_at` DATETIME; 2 din purani rows khud saaf |
 | `support_threads` | Support chat | `user_id` FK, `subject`, `status` (open/closed), `last_message_at` DATETIME |
 | `support_messages` | Chat messages | `thread_id` FK, `sender_id` FK, `is_admin`, `body`, `image_path`, `is_read` |
 | `institutes` | Academy plan | `owner_user_id` FK, `plan` (institute/institute_plus), `teacher_limit` (owner count nahi), `join_code` unique, `status` (pending/active/expired), `starts_at`/`expires_at` DATETIME |
-| `institute_members` | Institute ↔ user | `institute_id` FK, `user_id` FK, `role` (owner/teacher), unique pair |
+| `institute_members` | Institute ↔ user | `institute_id` FK, `user_id` FK, `role` (owner/teacher), unique pair, `class_ids_json` (`[1,3]`, NULL = saari classes), `subject_ids_json` (`{"1":[1,2]}`: is class mein sirf ye subjects; jo class map mein nahi us ke saare), `created_by_owner` (1 = owner ne banaya, owner password badal sakta hai) |
 | `institute_leads` | Academy lead form | `academy_name`, `owner_name`, `phone`, `city`, `teacher_count`, `classes_wanted`, `status` (new/contacted/converted/rejected) |
 | `referrals` | Teacher referral | `referrer_id` FK, `referred_user_id` FK unique, `status` (pending/paid/rewarded/cancelled), `payment_id` FK, `reward_amount`, `rewarded_at` DATETIME |
 | `coupons` | Discount codes | `code` unique UPPERCASE, `discount_type` (percent/fixed), `discount_value`, `applies_to` (all/class/institute), `max_uses` NULL=unlimited, `used_count` (sirf approval par barhta hai, refund par kam), `per_user_limit`, `starts_at`/`expires_at` DATETIME, `is_active` |
@@ -278,6 +278,9 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     (PECTAA ne nahi di — estimated fallback). Step 24 ke baad.
 33. `database/update-institute-profile.sql` — `users` par `paper_footer` + `brand_changes` (Institute profile:
     footer line, Pro par naam/logo badalne ki had). `ADD COLUMN IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
+34. `database/update-my-teachers.sql` — My Teachers (waqax #19): `users.email` NULL ho sakta hai, `users.username`
+    (unique index), `institute_members` par `class_ids_json`, `subject_ids_json`, `created_by_owner`.
+    `IF NOT EXISTS`, purana data wahi. Kisi bhi step ke baad.
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

@@ -45,7 +45,7 @@ $subject = fetch_subject($pdo, (int)$paper['subject_id']);
 if (!$subject) word_blocked('Subject nahi mila.');
 
 // Server-side Pro entitlement for this paper's class — never trust the form.
-if (!has_active_subscription($user, (int)$subject['class_id'])) {
+if (!has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id'])) {
     word_blocked('Word download sirf Pro ke liye hai aur aapke account par ' . $subject['class_label']
         . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.', (int)$subject['class_id']);
 }

@@ -26,7 +26,7 @@ function past_papers_table_ready(?PDO $pdo): bool {
 /** Server-side entitlement: Pro paper us class ki subscription par. */
 function can_access_past_paper(?array $user, array $paper): bool {
     if (empty($paper['is_pro'])) return true;
-    return has_active_subscription($user, (int)$paper['class_id']);
+    return has_active_subscription($user, (int)$paper['class_id'], (int)($paper['subject_id'] ?? 0));
 }
 
 /** Free account ki lifetime past-paper limit (Admin > Settings, default 5). */
@@ -61,7 +61,7 @@ function past_paper_already_downloaded(?PDO $pdo, ?array $user, int $paperId): b
  */
 function past_paper_download_state(?PDO $pdo, ?array $user, array $paper): string {
     if (!$user) return 'login';
-    if (has_active_subscription($user, (int)$paper['class_id'])) return 'open';
+    if (has_active_subscription($user, (int)$paper['class_id'], (int)($paper['subject_id'] ?? 0))) return 'open';
     if (!empty($paper['is_pro'])) return 'pro';
     if (past_paper_already_downloaded($pdo, $user, (int)$paper['id'])) return 'open';
     return past_paper_free_used($pdo, $user) < past_paper_free_limit() ? 'open' : 'limit';
@@ -74,7 +74,7 @@ function past_paper_download_state(?PDO $pdo, ?array $user, array $paper): strin
  */
 function past_paper_preview_state(?array $user, array $paper): string {
     if (!$user) return 'login';
-    if (!empty($paper['is_pro']) && !has_active_subscription($user, (int)$paper['class_id'])) return 'pro';
+    if (!empty($paper['is_pro']) && !has_active_subscription($user, (int)$paper['class_id'], (int)($paper['subject_id'] ?? 0))) return 'pro';
     return 'open';
 }
 

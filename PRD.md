@@ -48,10 +48,22 @@ print ya Word mein.
 - Paper Save + History (21 Dec): paper par Save (sidebar, toolbar, phone bar) — isi browser mein aakhri 5 tests
   (localStorage, account-wise); account menu > History popup mein class-wise cards, wahan se paper dobara kholo
   ya hatao. Server par kuch save nahi hota (DB wali list Dashboard > Mere papers).
+- Past Papers flow (21 Dec): board/group chunne par "Paper ban raha hai" loader phir paper; paper page par
+  board/group badalne ka dropdown, Save (History), "Back to Boards" = popup board step.
+- Pairing Scheme viewer (21 Dec): subject chunte hi poori sheet (official marks/time, MCQ chapter table, short
+  question cards, totals bar), neeche sticky Back · Download PDF; PECTAA scheme na ho to "Estimated".
 - MCQ Bank single (15) / multi chapter (up to 30), OMR-style grid.
 - Syllabus Division (quarter/half/full chapter groups).
 - Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 10 (General Science samet; Ethics mein sirf "kuch nahi nikala" note), Class 10 ke 10 (General Science samet), 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch — teeno 20 Dec se default on (teacher band kar sakta hai); poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.
-- Test Schedule generator (dates, Sunday skip), printable E-Sheet.
+- Test Schedule (21 Dec): Ready (poora session) | Manual (start/end) → dates (Sunday/Saturday off, sarkari chhuttiyan,
+  vacation) → 4 patterns ("needs N days") → subjects → live preview; sirf asal ready tests, save + saare tests PDF.
+- My Teachers (21 Dec, Institute Plan owner): teacher account khud banao (naam + username + password, email zaroori
+  nahi), har teacher ki classes/subjects, access badlo, password badlo, remove; teacher limit; login "Email ya
+  username"; teacher ki hadd server-side.
+- My Ready Schedule (21 Dec, Pro): apni dates wale saved schedules class-wise (sirf Pro classes), har schedule ke
+  saare tests ek PDF (cover + har test ka paper us din ki date ke saath), delete; free = "No class yet" + Go Pro.
+- E-Sheet builder (21 Dec): Maths (34 pages) / Science (26 pages) answer book, title page (roll no / paper code
+  bubbles, date, hidayat English + Urdu), 9 colour themes, header preview, Download PDF; Free = site mark, Pro = institute.
 - Word download Pro-only, rozana limit (default 5, Admin > Settings `word_daily_limit`; `downloads` table se count).
 - Manual payment + screenshot (private storage), duplicate transaction check.
 - Support chat threads, image attach, unread badges, admin close/reopen; har page par chat panel (20 Dec).

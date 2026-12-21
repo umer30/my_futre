@@ -102,17 +102,19 @@ if ($showAnnounce) {
       <a<?= $base === '' && $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
       <a class="plan-pill<?= $hdrFree ? ' is-free' : '' ?>" href="<?= e($base . ($hdrIsAdmin ? 'admin/index.php' : 'plans.php')) ?>"><span class="plan-dot" aria-hidden="true"></span><span class="plan-text"><?= e($hdrPlanText) ?></span><?php if ($hdrFree): ?><span class="plan-up">Upgrade</span><?php endif; ?></a>
       <span class="nav-more nav-acct">
-        <button class="nav-acct-btn<?= in_array($currentPage, ['institute.php', 'support.php', 'e-sheet.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Account menu: <?= e($hdrName) ?>" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">
+        <button class="nav-acct-btn<?= in_array($currentPage, ['institute.php', 'support.php', 'e-sheet.php', 'my-schedule.php', 'schedule-pdf.php', 'my-teachers.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" aria-label="Account menu: <?= e($hdrName) ?>" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">
           <span class="acct-av"><?php if (!empty($user['logo_path'])): ?><img src="<?= e($base . $user['logo_path']) ?>" alt=""><?php else: ?><?= e(mb_strtoupper(mb_substr($hdrName, 0, 1))) ?><?php endif; ?></span>
           <span class="acct-name"><?= e($hdrName) ?></span><?php if ($supportUnread > 0): ?><span class="acct-dot" aria-hidden="true"></span><?php endif; ?>
           <svg class="acct-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
         <span class="nav-more-menu acct-menu">
-          <span class="acct-head"><b><?= e($user['name']) ?></b><small><?= e($user['email'] ?? '') ?></small></span>
+          <span class="acct-head"><b><?= e($user['name']) ?></b><small><?= e($user['email'] ?? (!empty($user['username']) ? '@' . $user['username'] : '')) ?></small></span>
           <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
           <a href="<?= e($base) ?>dashboard.php#acc-branding" data-acc-tab="branding">Institute profile</a>
           <a href="<?= e($base) ?>dashboard.php#acc-papers" data-acc-tab="papers">Mere papers</a>
           <a href="#saved-tests" data-history-open role="button" aria-haspopup="dialog" aria-controls="hist-pop">History (saved tests)</a>
+          <a<?= in_array($currentPage, ['my-schedule.php', 'schedule-pdf.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>my-schedule.php">My Ready Schedule</a>
+          <?php if (has_institute_pro($user)): ?><a<?= $currentPage === 'my-teachers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>my-teachers.php">My Teachers</a><?php endif; ?>
           <a<?= $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
           <a<?= $currentPage === 'e-sheet.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>e-sheet.php">E-Sheet</a>

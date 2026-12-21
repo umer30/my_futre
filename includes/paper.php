@@ -33,7 +33,123 @@ function fetch_chapters(PDO $pdo, int $subjectId): array {
 /** Server-side entitlement for a ready test: free test open to all, Pro test needs active subscription for that class. */
 function can_access_ready_test(?array $user, array $test, int $classId): bool {
     if (!empty($test['is_free'])) return true;
-    return has_active_subscription($user, $classId);
+    return has_active_subscription($user, $classId, (int)($test['subject_id'] ?? 0));
+}
+
+/**
+ * Ready test ka paper: sawal, marks, waqt, attempt note, Smart Syllabus. Koi DB write nahi.
+ * ready-test.php aur schedule-pdf.php (waqax #24) dono yahi use karte hain, is liye paper dono jagah ek jaisa.
+ * $smartRequested = false sirf jab teacher ne ?smart=0 se switch band kiya ho.
+ */
+function ready_test_build(PDO $pdo, array $test, array $subject, bool $smartRequested = true): array {
+    $warnings = [];
+    $chapterIds = json_decode($test['chapter_ids_json'] ?? '[]', true);
+    $chapterIds = is_array($chapterIds) ? array_map('intval', $chapterIds) : [];
+    // Only chapters of THIS subject may feed the paper (guards bad admin data).
+    if ($chapterIds) {
+        $in = implode(',', array_fill(0, count($chapterIds), '?'));
+        $st = $pdo->prepare("SELECT id FROM chapters WHERE subject_id = ? AND id IN ($in)");
+        $st->execute(array_merge([(int)$subject['id']], $chapterIds));
+        $valid = array_map('intval', array_column($st->fetchAll(), 'id'));
+        if (count($valid) < count($chapterIds)) $warnings[] = 'Kuch chapters is subject ke nahi thay, woh paper mein shamil nahi hue.';
+        $chapterIds = array_values(array_intersect($chapterIds, $valid));
+    }
+
+    // Smart Syllabus: test ke chapters mein koi poora nikala gaya chapter ho to switch dikhta hai.
+    $smart = smart_syllabus($pdo, (int)$subject['id']);
+    $smartKept = smart_filter_chapter_ids($smart, $chapterIds);
+    $smartHit = $smart !== null && $chapterIds && count($smartKept) < count($chapterIds);
+    $smartAll = $smartHit && !$smartKept;
+    $smartDrop = count($chapterIds) - count($smartKept);
+    // Smart default on (20 Dec): sirf ?smart=0 par band (switch se).
+    $smartOn = $smartHit && !$smartAll && $smartRequested;
+    if ($smartOn) $chapterIds = $smartKept;
+    $smartQs = ($smartHit && !$smartAll && !$smartOn) ? '&smart=0' : '';
+
+    // Chapters of this test must also pass chapter entitlement unless the test itself is free.
+    // (A free two-chapter/quarter test covering free chapters is fine; a free test pointing at
+    //  Pro chapters is an admin choice, so the test-level flag above is the gate. Pro tests
+    //  already required a subscription. Locked chapters are therefore not silently dropped here.)
+
+    // 1) Assigned questions, in order, if any.
+    $st = $pdo->prepare('SELECT question_id FROM ready_test_questions WHERE ready_test_id = ? ORDER BY sort_order, question_id');
+    $st->execute([(int)$test['id']]);
+    $assignedIds = array_map('intval', array_column($st->fetchAll(), 'question_id'));
+
+    if ($assignedIds) {
+        $questions = questions_by_ids($pdo, $assignedIds);
+        // Assigned questions must belong to this subject too.
+        if ($questions) {
+            $qChapterIds = array_values(array_unique(array_map(fn($q) => (int)$q['chapter_id'], $questions)));
+            $in = implode(',', array_fill(0, count($qChapterIds), '?'));
+            $st = $pdo->prepare("SELECT id FROM chapters WHERE subject_id = ? AND id IN ($in)");
+            $st->execute(array_merge([(int)$subject['id']], $qChapterIds));
+            $validChapters = array_map('intval', array_column($st->fetchAll(), 'id'));
+            $before = count($questions);
+            $questions = array_values(array_filter($questions, fn($q) => in_array((int)$q['chapter_id'], $validChapters, true)));
+            if (count($questions) < $before) $warnings[] = 'Kuch assigned sawal is subject ke nahi thay, woh shamil nahi hue.';
+            if ($smartOn) {
+                $questions = array_values(array_filter($questions, fn($q) => !smart_is_excluded($smart, (int)$q['chapter_id'])));
+            }
+        }
+        if (count($questions) < count($assignedIds) && !$smartOn) {
+            $warnings[] = 'Kuch assigned sawal ab active nahi hain, woh paper mein shamil nahi hue.';
+        }
+    } else {
+        // 2) Fallback: generate deterministically from pattern + chapter_ids.
+        $mcqCount   = (int)($test['mcq_count'] ?? 10);
+        $shortCount = (int)($test['short_total'] ?? 0) ?: (int)($test['short_attempt'] ?? 5);
+        $longCount  = (int)($test['long_total'] ?? 0) ?: (int)($test['long_attempt'] ?? 2);
+        if (!$test['pattern_id']) { $mcqCount = 10; $shortCount = 5; $longCount = 2; }
+        $questions = array_merge(
+            pick_questions($pdo, $chapterIds, 'mcq', $mcqCount, $warnings, true),
+            pick_questions($pdo, $chapterIds, 'short', $shortCount, $warnings, true),
+            pick_questions($pdo, $chapterIds, 'long', $longCount, $warnings, true)
+        );
+    }
+
+    $parts = split_questions_by_type($questions);
+    // Effective marks: with choice (attempt < total) only the attempted share counts,
+    // so the header matches what a student can actually score.
+    $sectionMarks = function (array $list, int $attempt, int $total): float {
+        $sum = 0; foreach ($list as $q) $sum += (float)$q['marks'];
+        if ($total > 0 && $attempt > 0 && $attempt < $total && count($list) > $attempt) {
+            return round($sum * $attempt / max(1, count($list)));
+        }
+        return $sum;
+    };
+    $sumMarks = $sectionMarks($parts['mcqs'], 0, 0)
+        + $sectionMarks($parts['shorts'], (int)($test['short_attempt'] ?? 0), (int)($test['short_total'] ?? 0))
+        + $sectionMarks($parts['longs'], (int)($test['long_attempt'] ?? 0), (int)($test['long_total'] ?? 0))
+        + $sectionMarks($parts['others'], 0, 0);
+    $totalMarks = $sumMarks > 0 ? $sumMarks : (float)($test['pattern_marks'] ?? 0);
+    $time = !empty($test['pattern_time']) ? (int)$test['pattern_time'] : 40;
+
+    $attemptNote = '';
+    if (!empty($test['short_attempt']) && !empty($test['short_total']) && (int)$test['short_attempt'] < (int)$test['short_total']) {
+        $attemptNote .= 'Short questions: attempt any ' . (int)$test['short_attempt'] . ' of ' . (int)$test['short_total'] . '. ';
+    }
+    if (!empty($test['long_attempt']) && !empty($test['long_total']) && (int)$test['long_attempt'] < (int)$test['long_total']) {
+        $attemptNote .= 'Long questions: attempt any ' . (int)$test['long_attempt'] . ' of ' . (int)$test['long_total'] . '.';
+    }
+    return ['questions' => $questions, 'parts' => $parts, 'total_marks' => $totalMarks, 'time' => $time,
+        'attempt_note' => $attemptNote, 'chapter_ids' => $chapterIds, 'warnings' => $warnings,
+        'smart' => $smart, 'smart_hit' => $smartHit, 'smart_all' => $smartAll, 'smart_drop' => $smartDrop,
+        'smart_on' => $smartOn, 'smart_qs' => $smartQs];
+}
+
+/** Ready test row + pattern (ready-test.php, schedule-pdf.php). */
+function ready_test_row(PDO $pdo, int $id): ?array {
+    $st = $pdo->prepare(
+        'SELECT rt.*, s.class_id, p.name AS pattern_name, p.mcq_count, p.short_total, p.short_attempt,
+                p.long_total, p.long_attempt, p.total_marks AS pattern_marks, p.time_minutes AS pattern_time
+         FROM ready_tests rt
+         JOIN subjects s ON s.id = rt.subject_id
+         LEFT JOIN patterns p ON p.id = rt.pattern_id
+         WHERE rt.id = ?'
+    );
+    $st->execute([$id]);
+    return $st->fetch() ?: null;
 }
 
 /**
@@ -602,7 +718,7 @@ function saved_paper_view(PDO $pdo, array $paper, ?array $user, string $medium, 
         'mcqs' => $parts['mcqs'], 'shorts' => $parts['shorts'], 'longs' => $parts['longs'], 'others' => $parts['others'],
         'time' => $time, 'medium' => $medium, 'answer_key' => $answerKey,
         'code' => (string)$paper['paper_code'],
-        'watermarked' => !has_active_subscription($user, (int)$subject['class_id']),
+        'watermarked' => !has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id']),
         'bubble_sheet' => true, 'editable' => true,
     ];
     $kind = 'make';

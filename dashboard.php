@@ -193,7 +193,8 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <a class="dash-tool" href="past-papers.php"><span class="dash-tool-ic t-emerald" aria-hidden="true">&#128196;</span><span><h3>Past Papers <span class="dash-tag">New</span></h3><p>Punjab Boards ke puranay papers — board, saal aur group ke hisaab se.</p></span></a>
   <a class="dash-tool" href="pairing-scheme.php"><span class="dash-tool-ic t-violet" aria-hidden="true">&#128202;</span><span><h3>Pairing Scheme <span class="dash-tag">New</span></h3><p>Har subject ki estimated chapter weightage, institute ke naam ke saath.</p></span></a>
   <a class="dash-tool" href="schedule.php"><span class="dash-tool-ic t-teal" aria-hidden="true">&#128197;</span><span><h3>Test Schedule</h3><p>Poori dated test schedule ek saath banao aur print karo.</p></span></a>
-  <a class="dash-tool" href="e-sheet.php"><span class="dash-tool-ic t-pink" aria-hidden="true">&#128203;</span><span><h3>E-Sheet <span class="badge free">Free</span></h3><p>Mock test answer sheet — free demo print.</p></span></a>
+  <a class="dash-tool" href="my-schedule.php"><span class="dash-tool-ic t-violet" aria-hidden="true">&#128467;</span><span><h3>My Ready Schedule <span class="badge pro">Pro</span></h3><p>Apni dates wali schedules class-wise, har schedule ke saare tests ek PDF mein.</p></span></a>
+  <a class="dash-tool" href="e-sheet.php"><span class="dash-tool-ic t-pink" aria-hidden="true">&#128203;</span><span><h3>E-Sheet <span class="badge free">Free</span></h3><p>Maths / Science answer book — title page, 9 rang, PDF.</p></span></a>
   <a class="dash-tool" href="support.php"><span class="dash-tool-ic t-amber" aria-hidden="true">&#128172;</span><span><h3>Support chat</h3><p>Koi masla ho to seedha humein likhein.</p></span></a>
 </div>
 <?php if (($user['role'] ?? '') === 'admin'): ?>
@@ -276,9 +277,10 @@ if ($error) echo '<div class="alert err">' . e($error) . '</div>';
   <?php if (!empty($instMembership['expires_at'])): ?>· expiry <?= e(date('d M Y', strtotime($instMembership['expires_at']))) ?><?php endif; ?></p>
   <?php if (($instMembership['member_role'] ?? '') === 'owner'): ?>
   <p>Teachers ko ye join code dein: <b class="join-code"><?= e($instMembership['join_code']) ?></b><br>
-  Teachers joined: <b><?= $pdo ? institute_teacher_count($pdo, (int)$instMembership['id']) : 0 ?> / <?= (int)$instMembership['teacher_limit'] ?></b> (owner is limit mein count nahi hota)</p>
+  Teachers joined: <b><?= $pdo ? institute_teacher_count($pdo, (int)$instMembership['id']) : 0 ?> / <?= (int)$instMembership['teacher_limit'] ?></b> (owner is limit mein count nahi hota)<br>
+  <a class="btn small" href="my-teachers.php">My Teachers — account banao, classes chuno</a></p>
   <?php else: ?>
-  <p>Aap is institute ke teacher member hain. Jab tak plan active hai, saray chapters aur Word download khulay hain.</p>
+  <p>Aap is institute ke teacher member hain. Jab tak plan active hai, institute ki di hui classes/subjects ke chapters aur Word download khulay hain. <a href="my-teachers.php">Meri access dekho</a></p>
   <?php endif; ?>
 <?php else: ?>
   <p style="margin-top:0">Academy ka <b>join code</b> hai to yahan lagao, saari classes Pro khul jayengi. Academy owner ho to <a href="institute.php">Institute Plan</a> mein saaray teachers ek package mein aa jate hain.</p>

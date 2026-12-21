@@ -80,11 +80,11 @@ Misal: Physics 9th — 9 chapters, waqax par **31 ready tests**, hamare **16**:
 
 | # | Requirement | Hum |
 |---|---|---|
-| 6.1 | **4 patterns**: (a) chapter-wise → half → full, (b) 2 chapters → half → full, (c) quarter ×4 → half → full, (d) half & full (send-up) | ⚠️ hamare paas ek category chuno, ya "Mixed sequence" (chapter → two-chapter → quarter → half → full ka cycle) — ye 4 patterns nahi |
+| 6.1 | **4 patterns**: (a) chapter-wise → half → full, (b) 2 chapters → half → full, (c) quarter ×4 → half → full, (d) half & full (send-up) | ✅ 21 Dec: 4 patterns (Chapter-wise / Two chapters / Quarter → Half → Full, Half & Full send-up), "needs N days" — quarter abhi har subject ka 1 |
 | 6.2 | Subjects groups ke hisaab se tick (Compulsory/Science/Tech/Arts) | ❌ (groups nahi) |
 | 6.3 | **Board date sheet ke same din wale** Science/Tech/Arts subjects ek hi din share karein | ❌ |
-| 6.4 | First test date, **Sunday off, Saturday off**, holidays list (Quaid Day, Christmas…) | ⚠️ start date + Sunday skip + holidays (khud dates likhni) — Saturday off aur tayyar holiday list nahi |
-| 6.5 | Live preview: "105 tests · Mon 21 Dec 2026 to Wed 21 Apr 2027" | ❌ |
+| 6.4 | First test date, **Sunday off, Saturday off**, holidays list (Quaid Day, Christmas…) | ✅ 21 Dec: Sunday / Saturday off, 7 fixed sarkari chhuttiyan (tick), vacation se/tak, aur dates (Eid wagaira) |
+| 6.5 | Live preview: "105 tests · Mon 21 Dec 2026 to Wed 21 Apr 2027" | ✅ 21 Dec: neeche bar mein "4 tests · Mon 4 Jan 2027 – Thu 7 Jan 2027" |
 | 6.6 | Schedule PDF free, **Word Pro** | ⚠️ print/PDF hai, Word nahi |
 
 ## 7. Doosre tools

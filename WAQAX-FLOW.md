@@ -99,6 +99,10 @@ Pehle chooser: **Ready schedule** (4 patterns, poora session, PDF + Word) | **Ma
 apni start/end date). Manual: 1 Dates (start, end = Full Book din, Sunday/Saturday/doosri chhuttiyan,
 "78 test days · 90 days, 12 holidays") → har pattern ke "needs N days" → 2 Subjects → 3 Schedule.
 
+**Hum (21 Dec, done):** chooser Ready | Manual, Dates (Sunday/Saturday off, 7 sarkari chhuttiyan, vacation, aur dates;
+manual mein test days ginti), 4 patterns "needs N days", subjects, live preview, sirf asal ready tests. Farq: PDF hai,
+Word nahi; quarter ek hi (×4 nahi); subject groups abhi nahi.
+
 ## 11. Popups (dashboard se)
 
 - **Past Papers**: class → subject → board/group (9th, 1st Year).
@@ -155,7 +159,7 @@ Alag saaf layout: "Back to website" · breadcrumb Home › Help · title · "Las
 pill aur logo/naam wala account menu (naam + email · Dashboard · Institute profile · Mere papers · Past Papers ·
 Pairing Scheme · E-Sheet · Complete Files · Institute Plan · Support · Plans & upgrade · Log out). Farq: computer
 par jagah kam, is liye account button par sirf logo + teer (naam menu ke andar; phone menu mein poora naam);
-alag "Plans" link nahi (pill + menu). My Teachers / History abhi nahi (alag kaam). Dashboard banner pehle hi
+alag "Plans" link nahi (pill + menu). My Teachers / History abhi nahi (alag kaam) — dono 21 Dec tak ban gaye (#18, #19). Dashboard banner pehle hi
 isi tarteeb par tha; ab teeno stats ke neeche aaj ki ginti ("None today").
 
 ## 17. Institute profile `#profile`
@@ -182,6 +186,11 @@ aakhri 5 isi browser mein (account-wise); guest ke liye More > Saved tests. Doba
 Free par Go Pro popup: "Add teacher Pro users ke liye; har teacher ko **username** do, sirf us ki
 classes/subjects". Login par "Email ya username".
 
+**Hum (21 Dec, done):** `my-teachers.php` sirf **Institute Plan** owner ke liye (Umer ka faisla; free / class Pro =
+Institute Plan card). Owner naam + username + password se teacher banata hai, classes aur har class ke subjects
+chunta hai, access badalna / password badalna / remove; limit form + server dono par. Login "Email ya username".
+Teacher ki hadd server-side har subject wale page par lagti hai.
+
 ## 20. Past Papers — poora flow
 
 Popup: **Choose the class** (9th · 1st Year, "N subjects ready") → **Choose the subject** (2-letter tile,
@@ -195,6 +204,8 @@ PRE-BOARD PAPER", board naam, answer sheet bubbles, MCQ table). Free par "WAQAX 
 "Back to Boards" → popup wapas board step par. Footer: "Free account: 5 past papers PDF … Pro unlimited".
 
 **Hum:** flow same hai (past-paper-view). Farq: "Back to Boards" step par wapas aur loader check karo.
+**Hum (21 Dec, done):** loader (sheet + scan line) board/group ke baad, Back to Boards = board step, paper page par
+board/group dropdown aur Save. "1/3" pages counter nahi (HTML paper).
 
 ## 21. Pairing Scheme — viewer
 
@@ -211,6 +222,9 @@ Popup: class (4) → subject (har card: "60 marks · 2 hours", English/Urdu "2 p
 - Neeche sticky: **Back** · **Download PDF** (red).
 
 **Hum:** pairing sheet maujood hai — is layout (Q-cards, totals bar, sticky Back/Download) se milao.
+**Hum (21 Dec, done):** viewer page (patli bar, info patti, A4 sheet, sticky Back · Download PDF), MCQ chapter table,
+S.Q cards, totals bar, cards par official marks · waqt. Farq: "Page 1 of 1" nahi; site header upar rehta hai (poora
+full-screen nahi); jo rule text saaf parse na ho wahan table ki jagah asal text.
 
 ## 22. PECTAA Test Papers
 
@@ -235,8 +249,15 @@ Paper Code bubble grids, instructions English + Urdu, Name/Father's name/Roll in
 neeche sticky **Download PDF**.
 
 **Hum:** hamara e-sheet ek simple page hai — builder (Maths/Science, 9 colours, preview) banana (IP-7.10).
+**Hum (21 Dec, done):** chooser (Maths 34 · Science 26 pages), builder (toggle, header preview, Free/Pro note, 9 rang,
+page preview, sticky Download PDF), title page (date, bubbles, Roll No + Paper Code grids, English + Urdu hidayat).
+Farq: site header upar rehta hai (poora full-screen nahi), × ki jagah ‹ back; screen par 3 sample pages, PDF mein saaray.
 
 ## 24. My Ready Schedule (Pro)
 
 Free par: "No class yet — Pro for a class opens its schedules here" + Go Pro. Pro: apni dates se
 schedule, class-wise save, us ke saare tests ek PDF mein.
+
+**Hum (21 Dec, done):** `my-schedule.php` (Pro classes ke cards, "+ New schedule", saved list: Schedule · Saare tests
+PDF · delete), `schedule-pdf.php` (cover + har test ka paper, date ke saath; medium, answer key). Free = "No class yet"
++ Go Pro. Schedule banana `schedule.php` ke naye chooser (§10) se.

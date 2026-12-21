@@ -177,6 +177,16 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
         <div class="pp-board-grid" id="pp-boards"></div>
         <p class="modal-hint">Har paper mein objective aur subjective dono hisay hain (PDF admin ne jaisa upload kiya).</p>
       </section>
+
+      <!-- Board/group chunne ke baad chhota loader, phir paper page (Back = board step) -->
+      <section class="pp-step pp-making" data-step="4" hidden aria-live="polite">
+        <div class="pp-making-sheet" aria-hidden="true">
+          <i class="pp-making-head"></i><i></i><i class="short"></i><i></i><i></i><i class="short"></i><i></i>
+          <span class="pp-making-scan"></span>
+        </div>
+        <b class="pp-making-title">Paper ban raha hai&hellip;</b>
+        <small class="pp-making-sub" id="pp-making-sub"></small>
+      </section>
     </div>
 
     <div class="pairing-foot"><span class="pairing-info">i</span>
@@ -203,7 +213,9 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
   var pillClass = document.getElementById('pp-pill-class');
   var pillSubject = document.getElementById('pp-pill-subject');
   var step = <?= $initialStep ?>, classId = <?= $classId ?>, subjectId = <?= $subjectId ?>;
-  var titles = {1: 'Choose the class', 2: 'Choose the subject', 3: 'Choose board and group'};
+  var titles = {1: 'Choose the class', 2: 'Choose the subject', 3: 'Choose board and group', 4: 'Paper ban raha hai'};
+  var goTimer = 0;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function renderBoards() {
     var wrap = document.getElementById('pp-boards');
@@ -230,13 +242,31 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
         a.className = 'btn small' + (p.state === 'open' ? '' : p.state === 'login' ? ' ghost' : ' amber');
         a.href = 'past-paper-view.php?id=' + p.id;
         a.textContent = label;
+        a.setAttribute('data-pp-paper', board + ' Board ' + p.year + (p.group ? ' \u00b7 ' + p.group : ''));
         btns.appendChild(a);
       });
       card.appendChild(btns);
       wrap.appendChild(card);
     });
   }
+  // Board/group tap: pehle loader (sheet + scan line), phir wahi link dobara (nav.js soft navigation).
+  document.getElementById('pp-boards').addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-pp-paper]');
+    if (!a || a.hasAttribute('data-pp-go') || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    document.getElementById('pp-making-sub').textContent =
+      [pillSubject.textContent, pillClass.textContent].filter(Boolean).join(' \u00b7 ') + ' \u00b7 ' + a.getAttribute('data-pp-paper');
+    show(4);
+    goTimer = setTimeout(function () {
+      goTimer = 0;
+      if (modal.hidden || step !== 4) return;
+      a.setAttribute('data-pp-go', '');
+      a.click();
+      a.removeAttribute('data-pp-go');
+    }, reduce ? 250 : 700);
+  });
   function show(n) {
+    if (n !== 4 && goTimer) { clearTimeout(goTimer); goTimer = 0; }
     step = n; title.textContent = titles[n];
     modal.querySelectorAll('.pp-step').forEach(function (el) {
       el.hidden = parseInt(el.getAttribute('data-step'), 10) !== n;
@@ -250,7 +280,13 @@ Free account par <?= $freeLimit ?> papers milte hain, Pro par unlimited.</p>
   }
   var lastFocus = null;
   function open() { lastFocus = document.activeElement; modal.hidden = false; show(step); document.getElementById('pp-close').focus(); }
-  function close() { modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus(); }
+  function close() {
+    if (goTimer) { clearTimeout(goTimer); goTimer = 0; }
+    if (step === 4) show(3);
+    modal.hidden = true; if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  // Paper se Back (bfcache) par loader na dikhe: board step par wapas.
+  window.addEventListener('pageshow', function (e) { if (e.persisted && step === 4) show(3); });
   document.getElementById('pp-close').addEventListener('click', close);
   document.getElementById('pp-back').addEventListener('click', function () { if (step > 1) show(step - 1); else close(); });
   modal.addEventListener('click', function (e) { if (e.target === modal) close(); });

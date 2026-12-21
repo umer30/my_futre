@@ -172,7 +172,7 @@ include __DIR__ . '/../includes/header.php';
   <?php if (empty($membersByInst[(int)$inst['id']])): ?><p>Koi member nahi.</p>
   <?php else: ?><table><tr><th>Naam</th><th>Email</th><th>Role</th><th>Joined</th><th>Action</th></tr>
   <?php foreach ($membersByInst[(int)$inst['id']] as $m): ?>
-  <tr><td><?= e($m['name']) ?></td><td><?= e($m['email']) ?></td><td><?= e(ucfirst($m['role'])) ?></td><td><?= e($m['joined_at']) ?></td>
+  <tr><td><?= e($m['name']) ?></td><td><?= $m['email'] !== null ? e($m['email']) : '<span class="hint">username account (My Teachers)</span>' ?></td><td><?= e(ucfirst($m['role'])) ?></td><td><?= e($m['joined_at']) ?></td>
   <td><?php if ($m['role'] === 'teacher'): ?>
     <form method="post" style="display:inline" onsubmit="return confirm('Teacher remove karun? Uska institute Pro band ho jayega.')"><?= csrf_field() ?><input type="hidden" name="action" value="remove_member"><input type="hidden" name="member_id" value="<?= (int)$m['id'] ?>"><button class="btn small ghost btn-delete" type="submit">Remove</button></form>
   <?php else: ?>—<?php endif; ?></td></tr>

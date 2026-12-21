@@ -75,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['generate']) && $pdo &
         } else {
             $totalMarks = 0;
             foreach ($mcqs as $q) $totalMarks += (float)$q['marks'];
-            $watermarked = !has_active_subscription($user, (int)$subject['class_id']);
+            $watermarked = !has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id']);
             $time = $mode === 'single' ? 20 : 40;
             $code = save_generated_paper($pdo, $user, $subject, $allowed,
                 ['mcq_bank' => true, 'mode' => $mode, 'mcq_count' => $count, 'time_minutes' => $time]

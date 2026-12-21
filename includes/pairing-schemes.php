@@ -104,6 +104,95 @@ function pairing_group_rows(array $rows): array {
     return $groups;
 }
 
+/** Row ki qisam: mcq | short | long | other (label/section ke alfaaz se). */
+function pairing_row_kind(array $row): string {
+    $label = (string)($row['question_label'] ?? '');
+    $section = (string)($row['section'] ?? '');
+    if (stripos($label, 'mcq') !== false) return 'mcq';
+    if (stripos($label, 'short') !== false || stripos($section, 'short') !== false) return 'short';
+    if (preg_match('/detailed|long/i', $label . ' ' . $section)) return 'long';
+    return 'other';
+}
+
+/** "1, 2, 5-7" jaisi numeric list -> [1,2,5,6,7]; koi ghair-number ho to null. */
+function pairing_num_list(string $text): ?array {
+    $text = trim(preg_replace('/\b(?:Ch|Chapters?|Units?|Baab)\b\.?/i', '', $text));
+    $text = preg_replace('/\s+(?:aur|and|&)\s+/i', ',', $text);
+    if ($text === '') return null;
+    $out = [];
+    foreach (preg_split('/\s*,\s*/', $text) as $part) {
+        if (preg_match('/^(\d+)\s*-\s*(\d+)$/', $part, $m) && (int)$m[1] <= (int)$m[2] && (int)$m[2] - (int)$m[1] < 60) {
+            for ($i = (int)$m[1]; $i <= (int)$m[2]; $i++) $out[] = $i;
+        } elseif (preg_match('/^\d+$/', $part)) {
+            $out[] = (int)$part;
+        } else {
+            return null;
+        }
+    }
+    return $out ?: null;
+}
+
+/**
+ * Attempt rule ka text chapter-wise ginti mein: "8 mein se 5 karo · Ch 1: 3 · 2: 2" ya
+ * "Ch 3, 4, 6 se 2-2 · baqi se 1-1". Returns ['head' => [total, attempt]|null,
+ * 'map' => [chapter => count]|null, 'unit' => 'Ch'|'Unit'|'Baab']. Koi hissa samajh na aaye ya
+ * jor (head ka total / $expect) na mile to map = null — view asal text dikhata hai, andaza nahi.
+ */
+function pairing_rule_parse(string $rule, string $chaptersText, ?int $expect = null): array {
+    $out = ['head' => null, 'map' => null, 'unit' => 'Ch'];
+    $clean = trim(preg_replace('/\([^)]*\)/', '', $rule));
+    if ($clean === '') return $out;
+    $rowCh = pairing_num_list($chaptersText) ?? [];
+    $explicit = []; $har = null; $baqi = null; $ok = true; $unit = null;
+    $segs = [];
+    foreach (preg_split('/\s*·\s*/u', $clean) as $seg) {
+        foreach (preg_split('/\s*,\s*(?=(?:baqi|har|ch|units?|baab)\b)/i', $seg) as $s) if (trim($s) !== '') $segs[] = trim($s);
+    }
+    foreach ($segs as $seg) {
+        if (preg_match('/^(\d+)\s+mein\s+se\s+(\d+)(?:\s+karo)?$/i', $seg, $m)) { $out['head'] = [(int)$m[1], (int)$m[2]]; continue; }
+        if (preg_match('/^har\s+(chapter|unit|baab)\s+se\s+(\d+)(?:-\d+)?(?:\s+MCQs?)?$/i', $seg, $m)) {
+            $har = (int)$m[2];
+            if (!$unit && strtolower($m[1]) !== 'chapter') $unit = ucfirst(strtolower($m[1]));
+            continue;
+        }
+        if (preg_match('/^har\s+sawal\s+\d+(?:\s+marks?)?$/i', $seg)) continue; // marks ki baat, ginti nahi
+        if (preg_match('/^baqi(?:\s+har\s+(?:chapter|unit|baab))?\s+se\s+(\d+)(?:-\d+)?$/i', $seg, $m)) { $baqi = (int)$m[1]; continue; }
+        if (preg_match('/^((?:Ch|Chapters?|Units?|Baab)\b)?\s*(.+?)\s*(?:\bse|:)\s*(\d+)(?:-(\d+))?(?:\s+MCQs?)?$/iu', $seg, $m)) {
+            $list = pairing_num_list($m[2]);
+            if ($list === null || (isset($m[4]) && $m[4] !== '' && $m[4] !== $m[3])) { $ok = false; break; }
+            if (!empty($m[1])) {
+                $p = strtolower($m[1]);
+                $unit = str_starts_with($p, 'unit') ? 'Unit' : (str_starts_with($p, 'baab') ? 'Baab' : 'Ch');
+            }
+            foreach ($list as $c) $explicit[$c] = (int)$m[3];
+            continue;
+        }
+        $ok = false; break;
+    }
+    if ($unit) $out['unit'] = $unit;
+    if (!$ok || ($har === null && $baqi === null && !$explicit)) return $out;
+    if (($har !== null || $baqi !== null) && !$rowCh) return $out;
+    $map = [];
+    if ($har !== null) foreach ($rowCh as $c) $map[$c] = $har;
+    foreach ($explicit as $c => $n) $map[$c] = $n;
+    if ($baqi !== null) foreach ($rowCh as $c) if (!isset($explicit[$c])) $map[$c] = $baqi;
+    ksort($map);
+    $sum = array_sum($map);
+    if ($out['head'] && $sum !== $out['head'][0]) return $out;
+    if ($expect !== null && $expect > 0 && $sum !== $expect) return $out;
+    $out['map'] = $map;
+    return $out;
+}
+
+/** "2 hours (Objective 15 min + Subjective 1:45)" -> ['2 hours', '15 min', '1:45']. */
+function pairing_duration_parts(string $duration): array {
+    $duration = trim($duration);
+    if (preg_match('/^(.*?)\s*\(\s*(?:Objective|MCQs?)\s+(.+?)\s*\+\s*Subjective\s+(.+?)\s*\)\s*$/i', $duration, $m)) {
+        return [trim($m[1]), trim($m[2]), trim($m[3])];
+    }
+    return [$duration, '', ''];
+}
+
 /** Structured fields se calculated total: MCQ marks + short attempt*each + long attempt*each. */
 function pairing_calculated_total(array $scheme): float {
     return (float)($scheme['mcq_marks'] ?? 0)

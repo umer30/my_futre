@@ -27,7 +27,7 @@
     try { var d = JSON.parse(btn.getAttribute('data-save-paper')); return d && d.k && d.u ? d : null; } catch (e) { return null; }
   }
   // Sirf apni site ke paper links (localStorage mein koi javascript: wagera na chale)
-  function safeUrl(u) { return /^(ready-test|paper-edit)\.php\?[^\s<>"']*$/.test(u) ? base + u : null; }
+  function safeUrl(u) { return /^(ready-test|paper-edit|past-paper-view)\.php\?[^\s<>"']*$/.test(u) ? base + u : null; }
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -80,7 +80,7 @@
     if (!items.length) {
       var e = el('div', 'hist-empty');
       e.appendChild(el('b', null, 'Abhi koi saved test nahi'));
-      e.appendChild(el('p', null, 'Koi bhi paper banao (ready test, apna test ya MCQ bank) aur "Save" dabao — yahan mil jayega.'));
+      e.appendChild(el('p', null, 'Koi bhi paper kholo (ready test, apna test, MCQ bank ya past paper) aur "Save" dabao — yahan mil jayega.'));
       list.appendChild(e);
     } else {
       // Class-wise cards (Class 9 · 3 saved), class ke andar naya pehle

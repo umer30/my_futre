@@ -37,7 +37,7 @@ $pageTitle = $heading;
 $freeLimit = past_paper_free_limit();
 $freeUsed = past_paper_free_used($pdo, $user);
 $freeLeft = max(0, $freeLimit - $freeUsed);
-$isProClass = $user && has_active_subscription($user, (int)$paper['class_id']);
+$isProClass = $user && has_active_subscription($user, (int)$paper['class_id'], (int)($paper['subject_id'] ?? 0));
 $downloadState = past_paper_download_state($pdo, $user, $paper);
 $previewState = past_paper_preview_state($user, $paper);
 $already = past_paper_already_downloaded($pdo, $user, (int)$paper['id']);
@@ -58,6 +58,25 @@ $bubble = !isset($_GET['bubble']) || !empty($_GET['bubble']);
 $layout = in_array($_GET['layout'] ?? '', ['normal', 'fit'], true) ? $_GET['layout'] : 'normal';
 $autoPrint = !empty($_GET['print']) && $hasData && $previewState === 'open';
 
+// Isi class + subject ke baaqi papers (board / group / saal badalne wala dropdown)
+$siblings = [];
+try {
+    $st = $pdo->prepare('SELECT id, board, year, group_name FROM past_papers WHERE class_id = ? AND subject_id = ?
+        ORDER BY year DESC, board, group_name, id DESC LIMIT 200');
+    $st->execute([(int)$paper['class_id'], (int)$paper['subject_id']]);
+    $siblings = $st->fetchAll();
+} catch (Throwable $ex) { $siblings = []; }
+
+// Save (History): sirf jab paper dikh raha ho
+$saveBtn = static function (string $class, bool $pb) use ($paper, $previewState, $medium, $answerKey, $boardLabel, $groupLabel, $hasData, $counts): string {
+    if ($previewState !== 'open') return '';
+    $url = 'past-paper-view.php?' . http_build_query(['id' => (int)$paper['id'], 'medium' => $medium, 'answer_key' => $answerKey ? 1 : 0]);
+    $title = trim($boardLabel . ' ' . (int)$paper['year'] . ($groupLabel !== '' ? ' · ' . $groupLabel : '')) . ' · Past paper';
+    $subject = ['name' => $paper['subject_name'], 'class_id' => (int)$paper['class_id'], 'class_label' => $paper['class_label']];
+    return paper_save_button($subject, $title, $url, $hasData ? (float)$counts['marks'] : 0.0,
+        $hasData ? $medium : '', 'pp' . (int)$paper['id'] . '-' . $medium . ($answerKey ? '-k' : ''), $class, $pb);
+};
+
 include __DIR__ . '/includes/header.php';
 ?>
 <nav class="ppv-crumbs no-print" aria-label="Breadcrumb">
@@ -76,6 +95,17 @@ include __DIR__ . '/includes/header.php';
   <?php else: ?><span class="ppv-pill ppv-pill-green">Board paper · jaisa admin ne upload kiya</span><?php endif; ?>
   <?php if (!empty($paper['is_pro'])): ?><span class="badge lock">Pro paper</span><?php else: ?><span class="badge free">Free paper</span><?php endif; ?>
 </div>
+<?php if (count($siblings) > 1): ?>
+<form method="get" action="past-paper-view.php" class="ppv-switch no-print" id="ppv-switch">
+  <label for="ppv-switch-id">Board / group badlo</label>
+  <select id="ppv-switch-id" name="id">
+    <?php foreach ($siblings as $sp): ?>
+    <option value="<?= (int)$sp['id'] ?>" <?= (int)$sp['id'] === (int)$paper['id'] ? 'selected' : '' ?>><?= e(trim((string)$sp['group_name']) !== '' ? $sp['group_name'] . ' · ' : '') ?><?= e(trim((string)$sp['board']) !== '' ? $sp['board'] . ' Board' : 'Board') ?> <?= (int)$sp['year'] ?></option>
+    <?php endforeach; ?>
+  </select>
+  <button class="btn small ghost ppv-switch-go" type="submit">Kholo</button>
+</form>
+<?php endif; ?>
 
 <div class="ppv-layout">
   <?= paper_opts_start() ?><aside class="ppv-side no-print"><?= paper_opts_head() ?>
@@ -226,6 +256,8 @@ include __DIR__ . '/includes/header.php';
         </div>
       <?php endif; ?>
 
+      <?php if ($sv = $saveBtn('btn ghost ppv-save', true)): ?><div class="ppv-save-row"><?= $sv ?></div><?php endif; ?>
+
       <div class="ppv-limit">
         <?php if (!$user): ?>
           <b>Free account:</b> <?= $freeLimit ?> past papers PDF mein.
@@ -302,6 +334,7 @@ include __DIR__ . '/includes/header.php';
         <?php elseif ($hasData): ?>
         <a class="btn ghost small" href="<?= e(go_pro_url((int)$paper['class_id'])) ?>" data-pb-word>Download Word — Pro</a>
         <?php endif; ?>
+        <?= $saveBtn('btn small ghost ppv-tool-save', false) ?>
       </span>
     </div>
 
@@ -410,6 +443,15 @@ include __DIR__ . '/includes/header.php';
   document.getElementById('ppv-zoom-out').addEventListener('click', function () {
     zoom = Math.max(50, zoom - 25); applyZoom();
   });
+
+  // Board / group dropdown: badalte hi wahi form submit (nav.js soft navigation), button sirf bina JS
+  var sw = document.getElementById('ppv-switch');
+  if (sw) {
+    var go = sw.querySelector('.ppv-switch-go'); if (go) go.hidden = true;
+    sw.querySelector('select').addEventListener('change', function () {
+      if (sw.requestSubmit) sw.requestSubmit(); else sw.submit();
+    });
+  }
 
   // Sidebar controls badalte hi page reload (medium/answer key/bubble/layout).
   var controls = document.getElementById('ppv-controls');

@@ -13,7 +13,7 @@
   // chalte hain (IP-6.2). Login/register/checkout/support/downloads hamesha normal reload.
   var NAV_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'ready-test.php', 'syllabus.php', 'policy.php',
     'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
-    'past-paper-view.php', 'pairing-scheme.php', 'plans.php', 'referral.php', 'dashboard.php'];
+    'past-paper-view.php', 'pairing-scheme.php', 'plans.php', 'referral.php', 'dashboard.php', 'my-schedule.php'];
   // Prefetch sirf side-effect free GET pages ka (ready-test.php paper record banata hai, is liye nahi).
   var PREFETCH_PAGES = ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
     'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php', 'pairing-scheme.php'];

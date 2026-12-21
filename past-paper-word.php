@@ -39,7 +39,7 @@ if (!$questions) {
 }
 
 // Pro entitlement is class ke liye (server-side, form par bharosa nahi).
-if (!has_active_subscription($user, (int)$paper['class_id'])) {
+if (!has_active_subscription($user, (int)$paper['class_id'], (int)($paper['subject_id'] ?? 0))) {
     pp_word_blocked('Word download sirf Pro ke liye hai aur aapke account par ' . $paper['class_label']
         . ' ki active subscription nahi hai. Plans se Go Pro karo, payment approve hone ke baad Word khul jayega.', (int)$paper['class_id']);
 }

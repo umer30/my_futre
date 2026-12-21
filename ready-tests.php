@@ -65,7 +65,7 @@ if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; e
     <?php endforeach; ?>
   </select>
 </form>
-<?php else: $hasPro = has_active_subscription($user, (int)$subject['class_id']); ?>
+<?php else: $hasPro = has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id']); ?>
 <h2 style="font-size:30px;margin-top:6px"><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?></h2>
 <div class="meta-pills"><span class="meta-pill"><?= array_sum($counts) ?> ready tests</span><span class="meta-pill">Chapter-wise se full book tak</span><span class="meta-pill">Answer key ke saath</span></div>
 <div class="tabs">

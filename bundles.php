@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($subjectId <= 0) bundle_blocked('Word file sirf subject complete file ki milti hai. Poori class ke liye Print / PDF use karo.');
         if (!$user) bundle_blocked('Word complete file sirf Pro users ke liye hai. Pehle log in karo.', (int)$subjects[0]['class_id']);
         $subject = $subjects[0];
-        if (!has_active_subscription($user, (int)$subject['class_id'])) {
+        if (!has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id'])) {
             bundle_blocked('Word complete file sirf Pro ke liye hai aur aapke account par ' . $subject['class_label'] . ' ki active subscription nahi hai. Plans se Go Pro karo.', (int)$subject['class_id']);
         }
         if (!class_exists('ZipArchive')) bundle_blocked('Server par PHP ZipArchive extension on nahi hai. XAMPP php.ini mein extension=zip enable karke Apache restart karo.');
@@ -123,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo '<h2 class="bundle-subject">' . e($subject['class_label']) . ' — ' . e($subject['name']) . '</h2>';
         // Entitlement ek dafa per subject (can_access_chapter jaisa rule: free chapter ya class ki subscription),
         // aur khule chapters ke sawal ek hi query mein.
-        $subjectPro = has_active_subscription($user, (int)$subject['class_id']);
+        $subjectPro = has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id']);
         $subjectChapters = fetch_chapters($pdo, (int)$subject['id']);
         $openIds = [];
         foreach ($subjectChapters as $ch) if (!empty($ch['is_free']) || $subjectPro) $openIds[] = (int)$ch['id'];

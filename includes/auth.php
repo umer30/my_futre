@@ -30,32 +30,71 @@ function require_admin(string $base = '../'): array {
 }
 
 /**
- * Institute Plan: active (non-expired) institute ka member = Pro, saari classes.
- * Tables na hon (SQL import pending) to chup chaap false — site nahi tootti.
+ * Institute Plan: active (non-expired) institute ki membership ka scope (waqax #19 My Teachers).
+ * null = member nahi / institute active nahi. Warna ['classes' => ?int[], 'subjects' => ?array<int,int[]>]:
+ * classes null = saari classes; subjects = {class_id: [subject_id...]} (jo class map mein nahi, us ke saare subjects).
+ * Owner hamesha bina hadd. update-my-teachers.sql import na ho to purana rawaiya (member = saari classes).
+ * Tables na hon (SQL import pending) to chup chaap null — site nahi tootti.
  */
-function has_institute_pro(?array $user): bool {
-    if (!$user) return false;
+function institute_scope(?array $user): ?array {
+    if (!$user) return null;
+    static $cache = [];
+    $uid = (int)$user['id'];
+    if (array_key_exists($uid, $cache)) return $cache[$uid];
     $pdo = db();
-    if (!$pdo) return false;
-    try {
-        $st = $pdo->prepare(
-            "SELECT COUNT(*) FROM institute_members m
-             JOIN institutes i ON i.id = m.institute_id
-             WHERE m.user_id = ? AND i.status = 'active'
+    if (!$pdo) return null;
+    $where = "m.user_id = ? AND i.status = 'active'
                AND (i.starts_at IS NULL OR i.starts_at <= NOW())
-               AND (i.expires_at IS NULL OR i.expires_at > NOW())"
-        );
-        $st->execute([(int)$user['id']]);
-        return (int)$st->fetchColumn() > 0;
+               AND (i.expires_at IS NULL OR i.expires_at > NOW())";
+    $row = false;
+    try {
+        $st = $pdo->prepare("SELECT m.role, m.class_ids_json, m.subject_ids_json FROM institute_members m
+             JOIN institutes i ON i.id = m.institute_id WHERE $where ORDER BY (m.role = 'owner') DESC, m.id LIMIT 1");
+        $st->execute([$uid]);
+        $row = $st->fetch();
     } catch (Throwable $ex) {
-        return false;
+        try {
+            $st = $pdo->prepare("SELECT m.role FROM institute_members m JOIN institutes i ON i.id = m.institute_id WHERE $where
+                 ORDER BY (m.role = 'owner') DESC, m.id LIMIT 1");
+            $st->execute([$uid]);
+            $row = $st->fetch();
+        } catch (Throwable $ex2) { $row = false; }
     }
+    if (!$row) return $cache[$uid] = null;
+    if (($row['role'] ?? '') === 'owner') return $cache[$uid] = ['classes' => null, 'subjects' => null];
+    $classes = null;
+    $c = json_decode((string)($row['class_ids_json'] ?? ''), true);
+    if (is_array($c)) $classes = array_values(array_map('intval', $c));
+    $subjects = null;
+    $s = json_decode((string)($row['subject_ids_json'] ?? ''), true);
+    if (is_array($s)) {
+        $subjects = [];
+        foreach ($s as $cid => $list) if (is_array($list)) $subjects[(int)$cid] = array_values(array_map('intval', $list));
+    }
+    return $cache[$uid] = ['classes' => $classes, 'subjects' => $subjects];
 }
 
-function has_active_subscription(?array $user, int $classId): bool {
+/** Scope mein ye class (aur subject, agar diya) aata hai? */
+function institute_scope_allows(array $scope, int $classId, int $subjectId = 0): bool {
+    if ($scope['classes'] !== null && !in_array($classId, $scope['classes'], true)) return false;
+    if ($subjectId > 0 && $scope['subjects'] !== null && isset($scope['subjects'][$classId])
+        && !in_array($subjectId, $scope['subjects'][$classId], true)) return false;
+    return true;
+}
+
+function has_institute_pro(?array $user): bool {
+    return institute_scope($user) !== null;
+}
+
+/**
+ * Class (aur jahan pata ho, subject) ka Pro access. $subjectId sirf institute teacher ki subject hadd ke liye;
+ * apni class subscription poori class kholti hai.
+ */
+function has_active_subscription(?array $user, int $classId, int $subjectId = 0): bool {
     if (!$user) return false;
     if (($user['role'] ?? '') === 'admin') return true;
-    if (has_institute_pro($user)) return true;
+    $scope = institute_scope($user);
+    if ($scope !== null && institute_scope_allows($scope, $classId, $subjectId)) return true;
     $pdo = db();
     if (!$pdo) return false;
     $st = $pdo->prepare("SELECT COUNT(*) FROM subscriptions WHERE user_id = ? AND class_id = ? AND status = 'active' AND expires_at > NOW()");
@@ -66,7 +105,7 @@ function has_active_subscription(?array $user, int $classId): bool {
 /** Server-side entitlement: free chapter = open to all; Pro chapter needs active subscription for that class. */
 function can_access_chapter(?array $user, array $chapter, int $classId): bool {
     if (!empty($chapter['is_free'])) return true;
-    return has_active_subscription($user, $classId);
+    return has_active_subscription($user, $classId, (int)($chapter['subject_id'] ?? 0));
 }
 
 function is_pro_user(?array $user): bool {

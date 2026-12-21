@@ -100,7 +100,134 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `database/update-institute-profile.sql`** (local import ho chuki, 2 dafa, idempotent). `sw.js` **v69**.
 - **Paper Save + History popup (21 Dec) done** — tafseel neeche "Paper Save + History" section. **Koi SQL nahi**
   (browser storage). `sw.js` **v70**.
+- **Past Papers poora flow (21 Dec) done** — tafseel neeche "Past Papers flow" section. **Koi SQL nahi**. `sw.js` **v71**.
+- **Pairing Scheme viewer (21 Dec) done** — tafseel neeche "Pairing Scheme viewer" section. **Koi SQL nahi**. `sw.js` **v72**.
+- **E-Sheet builder (21 Dec) done** — tafseel neeche "E-Sheet builder" section. **Koi SQL nahi**. `sw.js` **v73**.
+- **My Ready Schedule (21 Dec) done** — tafseel neeche "My Ready Schedule" section. **Koi SQL nahi**. `sw.js` **v74**.
+- **Test schedule chooser (21 Dec) done** — tafseel neeche "Test schedule chooser" section. **Koi SQL nahi**. `sw.js` **v75**.
+- **My Teachers (21 Dec) done** — tafseel neeche "My Teachers" section. **SQL: `database/update-my-teachers.sql`**
+  (local import ho chuki, 2 dafa, idempotent). `sw.js` **v76**.
+- Past Papers + Pairing viewer + E-Sheet + My Ready Schedule + Schedule chooser + My Teachers abhi **commit/push nahi** hue (Umer ki approval baqi).
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)
+- `my-teachers.php` (account menu + dashboard Institute tab se): institute **owner** naam + **username** + password se
+  teacher account banata hai (email zaroori nahi), har teacher ki **classes** aur har class ke **subjects** chunta hai,
+  baad mein "Access badlo", **Password badlo** (sirf owner ke banaye accounts) aur **Remove** (membership khatam,
+  account free reh jata hai, papers mehfooz). Teacher limit (`teacher_limit`) form aur server dono par; join code wala
+  purana tareeqa bhi chalta hai (un teachers ki access bhi yahin badalti hai).
+- Teacher member ko isi page par apni khuli classes/subjects nazar aati hain; free / class subscriber = Institute Plan
+  card; guest = log in card.
+- **Entitlement server-side:** `includes/auth.php` `institute_scope()` (`class_ids_json`, `subject_ids_json`);
+  `has_active_subscription($user, $classId, $subjectId)` — subject wale saare checks (chapters, ready tests, MCQ bank,
+  make test, Word, past papers, complete files, schedule PDF) ab subject bhi dete hain. Owner = koi hadd nahi; apni
+  class subscription poori class kholti hai.
+- Login: "Email ya username" (`@` ho to email, warna username, chhote huroof mein).
+- **SQL: `database/update-my-teachers.sql`** — `users.email` NULL ho sakta hai, `users.username` (unique),
+  `institute_members.class_ids_json / subject_ids_json / created_by_owner`. Import se pehle page "database update baqi"
+  batata hai aur login/entitlement purane tareeqe se chalte hain.
+- Files: `my-teachers.php` (naya), `login.php`, `includes/auth.php`, `includes/paper.php`, `includes/header.php`,
+  `dashboard.php`, `schedule-pdf.php`, subject-aware checks (`bundles`, `download-word`, `make-test`, `mcq-bank`,
+  `pairing-scheme`, `ready-test(s)`, `subject`, `includes/past-papers`, `past-paper-view/word`), `style.css` (`mt-*`), `sw.js` v76.
+- **Live test Umer ke XAMPP par:** phpMyAdmin mein `database/update-my-teachers.sql` import → institute owner se
+  login → account menu "My Teachers" → teacher banao (sirf Class 9 + 2 subjects) → logout → us username se login →
+  Class 9 ka doosra subject / Class 10 Pro par band dikhe.
+
+## Test schedule chooser (waqax #10) — verified 21 Dec (automated 35/35 `sg10.mjs`: Pro 1280, guest 390, dark; JS preview aur server dates 3 cases mein barabar (Sunday, Saturday + vacation, 5 Feb chhutti); manual kam din par button band + server bhi rokta hai; my schedule 38/38, e-sheet 38/38, past papers 41/41, pairing 39/39, smoke 10/10)
+- `schedule.php?class_id=` = chooser: **Ready schedule** (poora session, aaj se) | **Manual schedule** (apni start/end
+  date). Upar 4 class pills.
+- Wizard: **1 Dates** (pehla test; manual mein aakhri din; Sunday off (default) / Saturday off; chhuttiyan: 7 fixed
+  sarkari (25 Dec, 5 Feb, 23 Mar, 1 May, 28 May, 14 Aug, 9 Nov — untick ho sakti hain), vacation se/tak, aur dates
+  (Eid wagaira); manual mein "24 test days · 28 din, 4 chhuttiyan") → **2 Pattern** (Chapter-wise → Half → Full ·
+  Two chapters → Half → Full · Quarter → Half → Full · Half & Full send-up; har ek par "needs N days", manual mein
+  hara/laal) → **3 Subjects** (sab default, "Sab / koi nahi") + naam → sticky bar live preview
+  "4 tests · Mon 4 Jan 2027 – Thu 7 Jan 2027" + **Schedule banao**.
+- Har din ek test; har stage mein subjects bari bari. **Sirf asal ready tests** (har row ka `ready_test_id`) — jis
+  subject ke tests na hon woh bahar, note ke saath. Manual mein din kam hon to server bhi mana karta hai (values wapas).
+- Natija: table (phone par side scroll), Print / PDF, log in ho to save → "Saare tests ek PDF" + My Ready Schedule;
+  guest = sirf print. `schedules.category` mein pattern (`chapter|two_chapter|quarter|sendup`), `holidays_json` =
+  `{preset, saturday, dates}`.
+- Abhi nahi: "Quarter ×4" (har subject ka abhi 1 quarter test hai), subject groups (IP-7.1 ke baad), schedule Word.
+- Purana "category + rounds + mixed" form hata diya; purane saved schedules waise hi khulte hain.
+- Files: `schedule.php`, `style.css` (`sg-*`), `sw.js` v75.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): Schedule (header) → class → Ready → pattern/subjects → Schedule banao;
+  Manual mein chhoti end date de kar "needs" laal dekho; phone par neeche bar.
+
+## My Ready Schedule (waqax #24) — verified 21 Dec (automated 38/38 `ms24.mjs`: Pro 1280 + 390, free 390, guest, schedule banana → list → saare tests PDF (medium, answer key, Making PDF, print, A4), purana schedule, delete apna / doosre ka nahi; ready test refactor ke baad 19 tests × 3 variants = 57 pages pehle jaise; e-sheet 38/38, past papers 41/41, pairing 39/39, smoke 10/10)
+- Naya page `my-schedule.php` (account menu "My Ready Schedule", dashboard card "Pro"): sirf woh classes jin ki active
+  subscription ho (admin / institute = saari). Har class: "+ New schedule" (`schedule.php?class_id=`), saved schedules
+  (title, dates, tests, subjects) → **Schedule** · **Saare tests PDF** · delete (POST + CSRF, sirf apna).
+  Free / guest: "No class yet — Pro for a class opens its schedules here" + Go Pro (guest ko Log in bhi).
+- Naya page `schedule-pdf.php?id=`: cover (institute naam/logo, title, dates ki table) + schedule ka **har test ek paper**
+  (wahi paper jo `ready-test.php` deta hai, upar us din ki date), har paper naye page se. Medium Dual/English/Urdu,
+  answer key, sticky Download PDF ("Making PDF" → print). Owner/admin + us class ki subscription server-side; doosre ka
+  schedule = "nahi mila". **Koi `generated_papers` row nahi banti.**
+- `schedule.php` ab har row mein `ready_test_id` + `subject_id` bhi save karta hai (`schedule_json`, column naya nahi).
+  Purane saved schedules (bina id) class + subject naam + test title se match hote hain; jis row ka ready test na mile
+  (sirf naam) woh PDF se bahar, upar note.
+- Refactor: `ready-test.php` ka paper banane wala hissa `includes/paper.php` mein `ready_test_build()` + `ready_test_row()`
+  (output bilkul wahi — 57 pages ka before/after diff 0).
+- Files: `my-schedule.php`, `schedule-pdf.php` (naye), `schedule.php`, `ready-test.php`, `includes/paper.php`,
+  `includes/header.php` (account menu), `dashboard.php` (card; E-Sheet card ka text bhi naya), `assets/js/nav.js`,
+  `style.css`, `sw.js` v74.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): account menu > My Ready Schedule; "+ New schedule" se schedule banao →
+  wapas list → Saare tests PDF → Download PDF; free account se "No class yet".
+
+## E-Sheet builder (waqax #23) — verified 21 Dec (automated 38/38 `es23.mjs`: guest, free 1280, Pro, phone 390, print, Making PDF + Cancel, theme yaad; A4 PDF Maths = 34 pages; past papers 41/41 + pairing 39/39 + smoke 10/10 dobara)
+- `e-sheet.php` (bina `type`) = chooser "Which E-Sheet do you want?": **Maths** (34 pages, aakhir mein 2 graph pages) |
+  **Science** (Physics · Chemistry · Biology · Computer, 26 pages, aakhri page rough work / diagram). Log in zaroori nahi.
+- `e-sheet.php?type=maths|science` = builder: upar ‹ + title, Maths/Science toggle, **Header preview** (har page ka upar),
+  description, Free/Pro note, **9 colour themes** (radio, arrow keys), daayein page preview (title page, answer page,
+  aakhri page), neeche sticky **Download PDF** ("Making PDF" loader → print, Cancel chalta hai).
+- Title page: date boxes, Exam/Part/Annual/Morning-Evening bubbles, Roll No + Paper Code bubble grids, hidayat English +
+  Urdu, Name / Father's name / Roll in words / signatures. Answer pages: lines + daayein "Rough work" column (Maths).
+- Rang: `?theme=1..9` URL mein (share ho sakta hai), warna isi browser mein pichla rang (`localStorage ps_esheet_theme`).
+  Ghalat `type` = chooser, ghalat theme = 1.
+- Free = PaperSetter.pk naam, "PS" logo, halka watermark, foot "PaperSetter.pk · Free E-Sheet".
+  Pro (`is_pro_user`) = institute naam, logo, address · phone, koi site mark nahi.
+- Print: saaray pages (screen par sirf 3 sample), bars/labels chhupte hain, har page alag A4, rang print hote hain.
+- Purana 30-MCQ practice sheet hata diya (ye answer book hai). Files: `e-sheet.php`, `style.css` (E-Sheet block), `sw.js` v73.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): E-Sheet → Maths → koi rang → Download PDF (34 pages); Science; phone par
+  neeche bar; Pro account se institute naam.
+
+## Pairing Scheme viewer (waqax #21) — verified 21 Dec (automated 39/39 `pv21.mjs`: saaray 39 subject viewers bina PHP error, free 1280, phone 390, Pro, print, dark; A4 PDF Physics 9 = 2 pages; past papers 41/41 + smoke 10/10 dobara)
+- Popup: class → subject; subject card par **official** marks · waqt (`pairing_schemes` se, maslan "60 marks · 2 hours"),
+  jis subject ki PECTAA scheme nahi (Tarjuma-tul-Quran 4, Ethics 9) us par "Estimated". Popup ka purana step 3 hata diya.
+- Subject = **viewer page** `pairing-scheme.php?subject_id=` (purane `class_id&subject_id` link aur POST form bhi yahin):
+  upar patli bar (‹ · "9TH CLASS · PAIRING SCHEME 2027" · subject · Official PECTAA / Estimated tag), info patti
+  (Free = site mark + Go Pro, Pro = institute naam), A4 sheet, neeche sticky **‹ Back · Download PDF** (Colour / B&W popup).
+- Sheet: institute header, title band, SUBJECT pill, "For all Punjab boards (BISE) · Annual Examination 2027", 4 stat
+  boxes (Total marks · Total time · Objective marks + waqt · Subjective marks + waqt, `duration` text se),
+  **Q-1 MCQ table** (3 column pairs Ch | MCQs, "Total MCQs from 9 chapters = 12"), **short cards** (Ch | S.Q table,
+  "Attempt any 5 out of 8", "5 × 2 = 10"), long cards (chapters + rule), note, totals bar (Objective · Short · Long · TOTAL).
+- Tables `attempt_rule` text se banti hain (`pairing_rule_parse()` in `includes/pairing-schemes.php`): jor head ke total /
+  scheme ke `mcq_count` se na mile ya text samajh na aaye (English/Urdu topics, "sab ch 8 se") to card mein **asal text**
+  — andaza nahi. Abhi 26/36 MCQ aur 67/76 short rows table banti hain.
+- Print: bars chhupte hain, short cards 3 ek line mein, chhota section page par nahi toot'ta. "Page 1 of 1" nahi likha
+  (lambi scheme 2-3 pages).
+- Back = popup subjects step (`?class_id=`); viewer bina refresh khulta hai.
+- Files: `pairing-scheme.php` (viewer, purane `pairing_render_admin_table`/`pairing_admin_line` hataye),
+  `includes/pairing-schemes.php` (`pairing_row_kind`, `pairing_num_list`, `pairing_rule_parse`, `pairing_duration_parts`),
+  `style.css`, `sw.js` v72.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): Pairing Scheme > 9th Class > Physics → sheet; Download PDF (colour + B&W);
+  ‹ Back; phone par neeche bar; English 9 (text cards) aur Ethics 9 (Estimated).
+
+## Past Papers flow (waqax #20) — verified 21 Dec (automated 41/41 `pp20.mjs`: free 1280, phone 390, reduced motion, dark, Pro; smoke 10/10 baqi pages + ready test Save)
+- Popup ka flow pehle se tha (class → subject → board/group → `past-paper-view.php`). Naya:
+- **Loader:** board/group button dabate hi popup mein "Paper ban raha hai" (sheet + scan line, subject · class ·
+  board saal · group), ~0.7s baad paper page (bina refresh). Loader ke dauran Back / ‹ = board step, Escape / X =
+  band — paper nahi khulta. Reduced motion: scan line ruki hui, 0.25s.
+- **Back to Boards** (paper page) = popup board step par (pehle se tha, test hua); browser Back par loader atka nahi rehta.
+- **Board / group badlo** dropdown paper page par (isi class + subject ke saaray papers: group · board saal),
+  badalte hi wo paper khulta hai (bina refresh); bina JS "Kholo" button.
+- **Save** past paper par bhi (sidebar Download card, toolbar, phone bar) — History mein link
+  `past-paper-view.php?id=..&medium=..&answer_key=..`; sirf jab paper dikh raha ho (login + Pro paper par Pro).
+  Phone par toolbar wala Save chhupa (neeche bar mein hai); toolbar ab wrap hota hai (pehle Word button kat jata tha).
+- Jo nahi kiya: waqax jaisa "1/3" pages counter — hamara paper HTML hai, page ginti print par hi pakki hoti hai
+  (toolbar sawal ginti dikhata hai).
+- Files: `past-papers.php`, `past-paper-view.php`, `assets/js/history.js`, `style.css`, `sw.js` v71.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): Admin > Past Papers se 2 paper (ek subject, 2 group) daalo → Past Papers >
+  class > subject > Group I (loader) → paper; dropdown se Group II; Save → History; "Back to Boards".
 
 ## Paper Save + History popup (waqax #18) — verified 21 Dec (automated 32/32 `hs.mjs`: Pro 1280, phone 390, guest, print, XSS; regression ip67 26/26 (bar mein ab Save), ip65 31/31, ip64 37/37, sc 28/28, pe20 28/28, hd 27/27)
 - **Save** button paper ke sidebar / toolbar mein (ready test, apna test, MCQ bank, paper edit) aur phone paper bar

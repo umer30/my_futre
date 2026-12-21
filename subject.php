@@ -22,7 +22,7 @@ $pageTitle = $subject ? $subject['name'] : 'Subject';
 include __DIR__ . '/includes/header.php';
 if (!$pdo) { echo db_setup_notice(); include __DIR__ . '/includes/footer.php'; exit; }
 if (!$subject) { echo '<div class="alert err">Subject nahi mila.</div>'; include __DIR__ . '/includes/footer.php'; exit; }
-$hasPro = has_active_subscription($user, (int)$subject['class_id']);
+$hasPro = has_active_subscription($user, (int)$subject['class_id'], (int)$subject['id']);
 ?>
 <?php
 $subjStyle = [

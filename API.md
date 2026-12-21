@@ -27,7 +27,11 @@
 `coupon-check.php` (plans popup coupon AJAX, JSON, login + CSRF),
 `make-test.php` (paper generate), `support.php` / `admin/support.php`
 (message send, close/reopen), `dashboard.php` (profile/logo),
-`schedule.php`, aur admin pages ke CRUD forms. Sab par CSRF token lazmi hai.
+`schedule.php`, `my-schedule.php` (apna schedule delete, sirf owner),
+`my-teachers.php` (`action` = `add` | `access` | `reset` | `remove`, `member_id`; sirf active Institute Plan ka owner,
+sirf apne institute ke teacher members; `reset` sirf owner ke banaye accounts), aur admin pages ke CRUD forms.
+`login.php` ka `email` field email ya username dono leta hai (`@` = email).
+`schedule-pdf.php?id=` GET page hai (owner/admin + class subscription), koi DB write nahi. Sab par CSRF token lazmi hai.
 
 ## Conventions
 - **Auth:** PHP session cookie. Authorization hamesha server-side
