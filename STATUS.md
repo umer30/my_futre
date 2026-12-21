@@ -107,7 +107,12 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Test schedule chooser (21 Dec) done** — tafseel neeche "Test schedule chooser" section. **Koi SQL nahi**. `sw.js` **v75**.
 - **My Teachers (21 Dec) done** — tafseel neeche "My Teachers" section. **SQL: `database/update-my-teachers.sql`**
   (local import ho chuki, 2 dafa, idempotent). `sw.js` **v76**.
-- Past Papers + Pairing viewer + E-Sheet + My Ready Schedule + Schedule chooser + My Teachers abhi **commit/push nahi** hue (Umer ki approval baqi).
+- Past Papers + Pairing viewer + E-Sheet + My Ready Schedule + Schedule chooser + My Teachers **push ho gaye** (commit `32f331a`, 21 Dec).
+- **Go Pro banner fix (21 Dec)** — upar wala "Pro offer … Go Pro" banner ab sirf un ko jin ke paas saari classes ka Pro
+  nahi (free, guest, kuch classes wale). Saari classes wale subscriber, institute owner (ya saari classes wala teacher)
+  aur admin ko nahi. `includes/header.php` (`$hdrAllPro`). **Koi SQL nahi**, CSS nahi (sw wahi v76). Checked 21 Dec:
+  free / guest / Pro 4 classes / admin / institute owner / sirf Class 9 teacher × dashboard, schedule, past papers
+  (curl, E2E users, baad mein saaf); smoke 10/10, mt19 38/38, ms24 38/38, pp20 41/41.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)

@@ -27,7 +27,9 @@ if ($user && !$isAdminArea && function_exists('db') && ($hdrPdo = db())) {
     $hdrClassCount = count($hdrClasses);
     foreach ($hdrClasses as $hc) { if (has_active_subscription($user, (int)$hc['id'])) $hdrPro++; }
 }
-$showAnnounce = ($base === '' && !in_array($currentPage, ['index.php', 'ready-test.php', 'make-test.php', 'mcq-bank.php', 'past-paper-view.php', 'login.php', 'register.php', 'forgot-password.php', 'reset-password.php'], true));
+// Jis ke paas pehle se saari classes ka Pro hai (class subscriber, institute owner/teacher, admin) us ko "Go Pro" offer nahi.
+$hdrAllPro = $user && $hdrClassCount > 0 && $hdrPro >= $hdrClassCount;
+$showAnnounce = (!$hdrAllPro && $base === '' && !in_array($currentPage, ['index.php', 'ready-test.php', 'make-test.php', 'mcq-bank.php', 'past-paper-view.php', 'login.php', 'register.php', 'forgot-password.php', 'reset-password.php'], true));
 $announceChips = [];
 if ($showAnnounce) {
     $validUntil = function_exists('setting') ? setting('pro_valid_until', '') : '';
