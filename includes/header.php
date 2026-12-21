@@ -13,7 +13,7 @@ $currentPage = basename($_SERVER['PHP_SELF'] ?? 'index.php');
 if (!$user && $base === '' && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET' && empty($_SESSION['flash'])
     && in_array($currentPage, ['index.php', 'class.php', 'subject.php', 'ready-tests.php', 'syllabus.php', 'policy.php',
         'schedule.php', 'e-sheet.php', 'bundles.php', 'institute.php', 'make-test.php', 'mcq-bank.php', 'past-papers.php',
-        'pairing-scheme.php', 'plans.php', 'test-papers.php', 'smart-syllabus.php', 'model-papers.php'], true)
+        'pairing-scheme.php', 'plans.php', 'test-papers.php', 'smart-syllabus.php', 'model-papers.php', 'passing-tips.php'], true)
     && !headers_sent()) {
     header('X-TS-Offline: public');
 }
@@ -129,6 +129,7 @@ if ($showAnnounce) {
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
           <a<?= $currentPage === 'smart-syllabus.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>smart-syllabus.php">Smart Syllabus</a>
           <a<?= $currentPage === 'model-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>model-papers.php">Model Papers</a>
+          <a<?= in_array($currentPage, ['passing-tips.php', 'passing-tips-pdf.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>passing-tips.php">Passing Tips</a>
           <a<?= $currentPage === 'e-sheet.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
           <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
@@ -142,13 +143,14 @@ if ($showAnnounce) {
       <a<?= $base === '' && $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
       <a<?= $base === '' && in_array($currentPage, ['test-papers.php', 'test-paper.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>test-papers.php">Test Papers</a>
       <span class="nav-more">
-        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php','smart-syllabus.php','model-papers.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
+        <button class="nav-more-btn<?= in_array($currentPage, ['institute.php','bundles.php','pairing-scheme.php','smart-syllabus.php','model-papers.php','passing-tips.php','passing-tips-pdf.php'], true) ? ' active' : '' ?>" type="button" aria-expanded="false" aria-haspopup="true" onclick="var m=this.parentNode;var open=m.classList.toggle('open');this.setAttribute('aria-expanded',open?'true':'false');">More &#9662;</button>
         <span class="nav-more-menu">
           <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
           <a<?= $currentPage === 'smart-syllabus.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>smart-syllabus.php">Smart Syllabus</a>
           <a<?= $currentPage === 'model-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>model-papers.php">Model Papers</a>
+          <a<?= in_array($currentPage, ['passing-tips.php', 'passing-tips-pdf.php'], true) ? ' class="active"' : '' ?> href="<?= e($base) ?>passing-tips.php">Passing Tips</a>
           <a href="#saved-tests" data-history-open role="button" aria-haspopup="dialog" aria-controls="hist-pop">Saved tests</a>
         </span>
       </span>

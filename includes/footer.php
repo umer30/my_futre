@@ -28,6 +28,7 @@
         <a href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
         <a href="<?= e($base) ?>smart-syllabus.php">Smart Syllabus 2027</a>
         <a href="<?= e($base) ?>model-papers.php">Model Papers 2027</a>
+        <a href="<?= e($base) ?>passing-tips.php">Passing Tips 2027</a>
         <a href="<?= e($base) ?>referral.php">Referral — commission kamao</a>
         <?php if (function_exists('current_user') && current_user()): ?>
         <a href="<?= e($base) ?>dashboard.php">Dashboard</a>

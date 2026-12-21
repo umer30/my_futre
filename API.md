@@ -29,6 +29,8 @@
 | `model-papers.php` | GET `?class=9th-class\|10th-class\|1st-year\|2nd-year` (optional) | Model Papers 2027: class cards (count folder scan se) → subjects (View PDF / Download, search); ghalat class 404 | Public (free) |
 | `model-paper-file.php` | GET `?class=<slug>&file=<naam>.pdf` (`&dl=1` = download) | Official PECTAA model paper PDF, `uploads/Model-Paper-2027/` se; naam scan list mein + realpath guard + mime check, warna 404 | Public (free) |
 | `admin/model-papers.php` | GET | Model Papers folder ka read-only status (ginti, files, size, masle) | Admin only |
+| `passing-tips.php` | GET `?class=<slug>` (optional) `&subject=<slug>` (optional) | Passing Tips 2027: class cards → subjects → 3 plan (Weak / Average / Topper; `#weak\|#average\|#topper`) ya tips mode; ghalat slug 404 | Public (free) |
+| `passing-tips-pdf.php` | GET `?class=&subject=&plan=weak\|average\|topper` (`&dl=1` = popup khud) | Plan ki A4 sheet (Save as PDF); Pro = institute naam / logo, free / guest = locked + Go Pro; tips subject / ghalat plan 404 | Public (print/PDF Pro) |
 | `test-paper-word.php?id=` | GET (`&medium=` jaisa upar) | Test paper ki .docx (koi quota nahi); 404 agar nahi, 500 agar ZipArchive nahi | Public (free) |
 
 ## Form POST endpoints (pages khud handle karte hain)

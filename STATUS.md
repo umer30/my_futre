@@ -184,6 +184,10 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
   **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
   1st Year 9, 2nd Year 8 = **56**. `sw.js` **v86**. Tafseel neeche.
+- **22 Dec — Passing Tips 2027 (`PASSING-TIPS-MODULE.md` ke mutabiq) — pending Umer test.** `passing-tips.php`
+  (class → subjects → har subject ke 3 plan Weak / Average / Topper) + `passing-tips-pdf.php` (A4 sheet, sirf Pro).
+  **SQL (isi tarteeb se): `database/update-passing-tips.sql` phir `database/update-passing-tips-seed.sql`.**
+  §3 acceptance (2nd Year Computer Science): **32 / 59 / 75** ✔. `sw.js` **v87**. Tafseel neeche.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
 
 ## Smart Syllabus module (public) — verified 22 Dec (Claude ke Linux test server par: PHP 8 built-in server + MariaDB 10.11, repo ka saara SQL import; Umer ke XAMPP par user-check pending)
@@ -217,6 +221,42 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `application/pdf`, chhupi file 404. Test data baad mein saaf.
 - **Umer ke steps:** `git pull` → phpMyAdmin `database/update-smart-syllabus-files.sql` → Admin > Smart Syllabus se
   PECTAA ki official PDFs upload (class-wise, subject ke page number ke saath) → `/smart-syllabus.php` dekho.
+
+## Passing Tips 2027 (public; PDF sirf Pro) — verified 22 Dec (Umer ke XAMPP par Claude ne: CLI `database/tools/test-passing-tips.php` 11/11, headless `pt22.mjs` 18/18, regression 412/412 sab 18 suites (pt22 naya; mp25 ka sw-version check v86 → "v86+" kiya, dobara 22/22))
+- **Kya hai:** har science / maths / Pak Studies subject ke liye pairing scheme 2027 se 3 plan — **Weak** (sirf pass:
+  pass marks 33% + thori gunjaish, kam se kam chapters), **Average** (~2/3 marks), **Topper** (poore marks). Har plan:
+  bara score + bar (pass line), MCQ / short / long split, chapter cards (Smart Syllabus ke "topics bahar" link ke saath),
+  "Exam mein kya karo" lines, aur neeche "Marks kahan se aate hain" table (Smart Syllabus se bahar chapter grey).
+  Language / Islamiyat / Tarjuma / Ethics (15 subjects) = **tips mode**: paper ka naqsha (pairing rows) + subject tips.
+  Jis subject ki pairing nahi = "Pairing scheme jald".
+- **URLs:** `passing-tips.php`, `?class=9th-class|10th-class|1st-year|2nd-year`, `&subject=<slug>` (tabs:
+  `#weak` / `#average` / `#topper`, arrow keys; JS band ho to teeno plan neeche-neeche dikhte hain). Ghalat slug = 404.
+- **Data:** 2 nayi tables `passing_groups` (sawal ka group: MCQ / short Q-2..Q-4 / long Q-5..Q-9, kitne karne) aur
+  `passing_items` (har item: chapter, marks, kis long sawal ka hissa). Seed `database/tools/build-passing-tips.php` ne
+  `pairing_scheme_rows.attempt_rule` parse karke banaya (+ 4 mushkil rows `passing-tips-manual.php` se) — 24 subjects,
+  120 groups, 636 items; seed khud validate karta hai (MCQ / short / long ginti = scheme). Subjects `classes.name` +
+  `subjects.slug` se milte hain (id nahi), is liye kisi bhi DB par chalta hai.
+- **Hisaab:** `includes/passing-tips.php` — Smart Syllabus ke excluded chapters bahar, phir chapters ke har subset ka
+  total (bitmask, saare 24 subjects < 0.5 s), sab se kam chapters jo target tak pohanchein; barabri par zyada marks, kam
+  "topics bahar", chhote chapter number. Note: spec "scheme 23" kehta hai, local DB mein 2nd Year CS **scheme 51**
+  (subject 31) hai — test id nahi, class + slug se dhoondta hai.
+- **Test fixture:** `database/tools/passing-tips-expected.json` (Umer ka bheja 24 subjects ka expected weak / average /
+  topper) — `php database/tools/test-passing-tips.php` saare 24 + §3 table + 9th physics / chemistry / maths check karta hai.
+- **PDF (Pro):** `passing-tips-pdf.php?class=&subject=&plan=weak|average|topper` — A4, institute naam / logo / address,
+  colour / B&W popup, `&dl=1` par popup khud. Guest / free: "Download PDF — Go Pro" + print par lock (Smart Syllabus
+  PDF jaisa). Tips-mode subject / ghalat plan = 404.
+- **Links:** header guest "More" + account menu, footer, home tool row, dashboard tile, Smart Syllabus subject page
+  ("Is subject ka passing plan"); `nav.js` NAV / PREFETCH + offline list. Refactor: `ss_share_html()` ab
+  `includes/smart-syllabus.php` mein, `pairing_render_viewer_rows()` ab `includes/pairing-schemes.php` mein (pages
+  pehle jaise — ss22 / pv21 regression pass).
+- **Checks (22 Dec, XAMPP):** `php -l`; seed 2 dafa import (120 / 636 dono dafa); 44 URLs (home + 4 class + 39 subject)
+  200 bina PHP warning; 4 ghalat input 404; tabs click + `#average` + ArrowRight + nav.js swap ke baad; 1280 + 390
+  (7 views) overflow nahi, mobile dark (stats 2×2, table wrapper mein scroll, sticky tabs); JS errors nahi; guest vs
+  Pro PDF; koi waqasnawaz text nahi.
+- **Umer ke steps:** `git pull` → phpMyAdmin: `database/update-passing-tips.sql` phir
+  `database/update-passing-tips-seed.sql` → `localhost/my_futre/passing-tips.php` phone + laptop. 2nd Year →
+  Computer Science par 32 / 59 / 75 aane chahiyen.
+- **Phase 2 (optional, nahi bana):** `admin/passing-tips.php` (groups / items edit).
 
 ## Model Papers 2027 (public, free) — verified 22 Dec (Umer ke XAMPP par Claude ne: `mp25.mjs` 22/22, regression 394/394 sab 17 suites (mt19 ka "wrong password" phir timing se ek dafa fail, akela dobara 38/38))
 - **Kya hai:** PECTAA ke official model papers (annual exam 2027) PDF jaisi hai waisi — koi OCR / parse / sawal

@@ -318,6 +318,11 @@ Note: JSON columns asal mein TEXT hain (MariaDB compatibility); PHP mein
     combined 30 marks, 2 half + 1 full 50 marks), English + Urdu. 35 ke baad. Koi naya column nahi. Idempotent.
 47. `database/update-test-papers-10-urdu.sql` — Phase 4f: Urdu 10th ke 11 papers poora RTL (8 chapter 40 marks +
     3 full book 75 marks). 35 ke baad. Koi naya column nahi. Idempotent.
+48. `database/update-passing-tips.sql` phir `database/update-passing-tips-seed.sql` — Passing Tips 2027: 2 nayi tables
+    `passing_groups` (subject_id, session_year, q_label (unique saath), kind mcq/short/long, total_q / attempt_q,
+    marks_each) aur `passing_items` (group_id FK, chapter_number, q_count, long_q / part / part_marks, needs). Seed 24 subjects (120 groups,
+    636 items) `classes.name` + `subjects.slug` se jodta hai; generator `database/tools/build-passing-tips.php`
+    (pairing scheme rows se). Pairing tables (#33+) aur Smart Syllabus ke baad. Idempotent (dobara import = wahi ginti).
 
 Saari files idempotent hain (dobara import se duplicate nahi banta).
 MCQ seeds `NOT EXISTS (chapter_id + text_en)` guard use karte hain.

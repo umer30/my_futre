@@ -113,6 +113,12 @@ $chev = '<svg class="ico-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M
       <span class="badge free">Free</span>
       <?= $chev ?>
     </a>
+    <a class="tool-row" href="passing-tips.php">
+      <span class="tool-ico t-emerald"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6M15.5 4.5 18 6l1.5 2.5"/></svg></span>
+      <span class="tool-text"><b>Passing Tips 2027</b><small>Har subject: kaun se chapters parh kar pass — Weak, Average aur Topper plan.</small></span>
+      <span class="badge free">Free</span>
+      <?= $chev ?>
+    </a>
     <a class="tool-row" href="institute.php">
       <span class="tool-ico t-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 20.5V9.5l7-5 7 5v11"/><path d="M9.5 20.5v-5h5v5M9 11.5h.01M15 11.5h.01"/></svg></span>
       <span class="tool-text"><b>Institute Plan</b><small>Academy ke saaray teachers ek package mein, join code se sab ko Pro.</small></span>

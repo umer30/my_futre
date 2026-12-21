@@ -255,3 +255,17 @@ function ss_pdf_url(array $class, ?array $subject = null): string {
     return 'smart-syllabus-pdf.php?class=' . rawurlencode(ss_class_slug($class))
         . ($subject ? '&subject=' . rawurlencode(strtolower((string)$subject['slug'])) : '');
 }
+
+/** Share buttons (page ka link share hota hai, PDF ka nahi). */
+function ss_share_html(string $url, string $text): string {
+    $wa = 'https://wa.me/?text=' . rawurlencode($text . ' ' . $url);
+    $fb = 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode($url);
+    return '<div class="ss-share" data-ss-share data-url="' . e($url) . '" data-text="' . e($text) . '">'
+        . '<span class="ss-share-h">Share karo</span>'
+        . '<button type="button" class="btn small ss-share-native" data-ss-native hidden>Share</button>'
+        . '<a class="ss-share-btn ss-wa" href="' . e($wa) . '" target="_blank" rel="noopener" aria-label="WhatsApp par share karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M8.8 8.2c.2-.4.4-.4.7-.4h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.1-.2.3 0 .5.4.7 1 1.3 1.6 1.7.4.3.7.4 1 .5.2.1.4 0 .5-.1l.6-.7c.2-.2.4-.2.6-.1l1.5.7c.2.1.4.2.4.4 0 .5-.2 1.2-.7 1.5-.5.4-1.2.5-1.8.3a8 8 0 0 1-3.4-2 8.4 8.4 0 0 1-2.2-3.2c-.2-.7-.1-1.6.4-2.2z"/></svg></a>'
+        . '<a class="ss-share-btn ss-fb" href="' . e($fb) . '" target="_blank" rel="noopener" aria-label="Facebook par share karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h2.5V4.5H14A3.5 3.5 0 0 0 10.5 8v2H8v3.5h2.5V21H14v-7.5h2.5L17 10h-3V8.5c0-.3.2-.5.5-.5z"/></svg></a>'
+        . '<button type="button" class="ss-share-btn ss-copy" data-ss-copy aria-label="Link copy karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></button>'
+        . '<span class="ss-copied" data-ss-copied hidden role="status">Link copy ho gaya</span>'
+        . '</div>';
+}

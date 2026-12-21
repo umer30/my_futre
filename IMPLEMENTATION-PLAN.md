@@ -96,6 +96,14 @@ error aaye to exact message → AI sirf wahi fix kare.
 - [x] **SS-3** Links (header, footer, home, dashboard, admin nav), nav.js, offline list, sw v79, docs.
 - [ ] **SS-4** Umer: SQL import + PECTAA official PDFs upload + XAMPP par check (phone bhi).
 
+### Passing Tips 2027 (22 Dec 2026, `PASSING-TIPS-MODULE.md`)
+- [x] **PT-1** Tables `update-passing-tips.sql` + seed generator `database/tools/build-passing-tips.php` → `update-passing-tips-seed.sql` (24 subjects).
+- [x] **PT-2** `includes/passing-tips.php` plan hisaab + CLI test (§3: 2nd Year CS 32 / 59 / 75, fixture 24/24).
+- [x] **PT-3** `passing-tips.php` (class → subject → 3 plan tabs / tips mode) + `passing-tips-pdf.php` (Pro A4).
+- [x] **PT-4** Links (header, footer, home, dashboard, Smart Syllabus), nav.js, offline list, sw v87, docs.
+- [ ] **PT-5** Umer: 2 SQL import + XAMPP par check (phone bhi).
+- [ ] **PT-6** *(optional)* `admin/passing-tips.php` — groups / items edit.
+
 ## Stage 6 — Mobile app jaisa experience (Umer ki list, 19 Dec 2026)
 
 > Har task alag phase: build → automated test (headless Edge 390 + 1280, light/dark) → STATUS →
