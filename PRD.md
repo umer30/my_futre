@@ -45,6 +45,9 @@ print ya Word mein.
   line** (max 150; paper + Word ke aakhir mein, print par page nahi barhta), live preview. Pro par naam/logo kul
   3 dafa badal sakte hain (Admin > Settings `brand_change_limit`, 0 = had nahi; pehli dafa lagana count nahi;
   free par had nahi; server-side check); Admin > Users se ginti reset.
+- Paper Save + History (21 Dec): paper par Save (sidebar, toolbar, phone bar) — isi browser mein aakhri 5 tests
+  (localStorage, account-wise); account menu > History popup mein class-wise cards, wahan se paper dobara kholo
+  ya hatao. Server par kuch save nahi hota (DB wali list Dashboard > Mere papers).
 - MCQ Bank single (15) / multi chapter (up to 30), OMR-style grid.
 - Syllabus Division (quarter/half/full chapter groups).
 - Smart Syllabus (PECTAA ALP, 20 Dec, Class 9 ke 10 (General Science samet; Ethics mein sirf "kuch nahi nikala" note), Class 10 ke 10 (General Science samet), 1st Year ke 8 aur 2nd Year ke 8 subjects / Exam 2027; Tarjuma-tul-Quran ka PECTAA ne nahi diya; Class 9 Computer naye book ke 9 units par): Syllabus page par nikale chapters/topics, Make Test + MCQ Bank mein "Smart Syllabus 2027" button, Ready Test par switch — teeno 20 Dec se default on (teacher band kar sakta hai); poore nikale chapters paper se server-side hat-te hain, topic-level sirf dikhaya jata hai.

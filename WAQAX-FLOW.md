@@ -174,6 +174,9 @@ doosra phone aur "phone print karo" toggle abhi nahi.
 Paper toolbar mein **Save** button. Account menu → History popup: "Your saved tests", class-wise cards
 (Class 9 · 3 saved). Aakhri 5 tests **isi device par** (browser storage).
 
+**Hum (21 Dec, done):** Save (sidebar, toolbar, phone bar) + account menu > History popup, class-wise cards,
+aakhri 5 isi browser mein (account-wise); guest ke liye More > Saved tests. Dobara Save dabao = hatao.
+
 ## 19. My Teachers (Pro)
 
 Free par Go Pro popup: "Add teacher Pro users ke liye; har teacher ko **username** do, sirf us ki

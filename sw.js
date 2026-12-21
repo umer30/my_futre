@@ -12,7 +12,7 @@
  *  - Static assets (css/js/icons/images): cache-first
  *  - POST, login/logout, admin/, support-poll, support-chat, payment/upload: kabhi cache nahi
  */
-var CACHE_VERSION = 'v69';
+var CACHE_VERSION = 'v70';
 var CACHE_NAME = 'test-series-' + CACHE_VERSION;
 // Offline pages ka alag cache: SW update par nahi mitta (sirf logout par, ya PAGE_MAX se purane).
 var PAGE_CACHE = 'test-series-pages';
@@ -33,6 +33,7 @@ var PRECACHE = [
   'assets/js/nav.js',
   'assets/js/sheet.js',
   'assets/js/support-chat.js',
+  'assets/js/history.js',
   'assets/js/print-flow.js',
   'assets/js/paper-fit.js',
   'assets/js/dashboard.js',

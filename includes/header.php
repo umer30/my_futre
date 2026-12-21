@@ -112,6 +112,7 @@ if ($showAnnounce) {
           <a href="<?= e($base) ?>dashboard.php">Dashboard</a>
           <a href="<?= e($base) ?>dashboard.php#acc-branding" data-acc-tab="branding">Institute profile</a>
           <a href="<?= e($base) ?>dashboard.php#acc-papers" data-acc-tab="papers">Mere papers</a>
+          <a href="#saved-tests" data-history-open role="button" aria-haspopup="dialog" aria-controls="hist-pop">History (saved tests)</a>
           <a<?= $currentPage === 'past-papers.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>past-papers.php">Past Papers</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
           <a<?= $currentPage === 'e-sheet.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>e-sheet.php">E-Sheet</a>
@@ -131,6 +132,7 @@ if ($showAnnounce) {
           <a<?= $currentPage === 'institute.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>institute.php">Institute Plan</a>
           <a<?= $currentPage === 'bundles.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>bundles.php">Complete Files</a>
           <a<?= $currentPage === 'pairing-scheme.php' ? ' class="active"' : '' ?> href="<?= e($base) ?>pairing-scheme.php">Pairing Scheme</a>
+          <a href="#saved-tests" data-history-open role="button" aria-haspopup="dialog" aria-controls="hist-pop">Saved tests</a>
         </span>
       </span>
       <a class="btn small ghost" href="<?= e($base) ?>login.php">Log in</a>

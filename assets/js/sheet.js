@@ -195,7 +195,7 @@
   function pbSync() {
     var bar = document.getElementById('paperbar');
     if (!bar) return;
-    ['pdf', 'word'].forEach(function (k) {
+    ['pdf', 'word', 'save'].forEach(function (k) {
       var b = bar.querySelector('[data-pb="' + k + '"]');
       if (b) b.hidden = !document.querySelector('[data-pb-' + k + ']');
     });

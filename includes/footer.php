@@ -120,6 +120,17 @@ $tbItems = [
   </section>
 </div>
 <?php endif; ?>
+<!-- History popup (waqax #18): saved tests isi browser mein (localStorage, aakhri 5) — assets/js/history.js -->
+<div class="modal-backdrop hist-pop no-print" id="hist-pop" hidden data-uid="<?= (int)($tbUser['id'] ?? 0) ?>" data-base="<?= e($base) ?>">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="hist-title">
+    <button type="button" class="modal-close" data-hist-close aria-label="Band karo">&times;</button>
+    <p class="class-pick-eyebrow">History &middot; isi device par</p>
+    <h2 id="hist-title">Your saved tests</h2>
+    <div class="hist-list" id="hist-list"></div>
+    <p class="hist-foot" id="hist-foot"></p>
+  </div>
+</div>
+<div class="pe-toast hist-toast no-print" id="hist-toast" role="status" aria-live="polite" hidden></div>
 <!-- PWA -->
 <div id="pwa-install" class="pwa-install no-print" hidden>
   <span class="pwa-install-mark">PS</span>
@@ -152,6 +163,7 @@ $tbItems = [
 <?php endif; ?>
 <script src="<?= e($base) ?>assets/js/pwa.js" defer></script>
 <script src="<?= e($base) ?>assets/js/paper-fit.js" defer></script>
+<script src="<?= e($base) ?>assets/js/history.js" defer></script>
 <!-- /PWA -->
 </body>
 </html>

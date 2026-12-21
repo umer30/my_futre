@@ -217,7 +217,26 @@ function word_download_form(?array $user, int $classId, string $code, string $me
         . '<button class="btn ghost" type="submit" data-pb-word>Download Word (Pro)</button></form>';
 }
 
-/** Phone par neeche paper bar (IP-6.7): PDF · Word · Options. Bar ke button page ke asal buttons
+/** Paper Save (waqax #18): paper isi browser mein yaad (localStorage, aakhri 5) — JS: assets/js/history.js.
+ *  $url = paper dobara kholne ka link: ready test ka apna URL (sawal fixed), baqi paper-edit.php?code=.
+ *  $key = ek hi paper do dafa save na ho. $pb = phone paper bar ka "Save" isi button ko dabata hai. */
+function paper_save_button(array $subject, string $title, string $url, float $marks, string $medium, string $key, string $class = 'btn ghost', bool $pb = true): string {
+    $data = [
+        'k' => $key, 'u' => $url, 't' => $title,
+        's' => (string)($subject['name'] ?? ''), 'c' => (int)($subject['class_id'] ?? 0),
+        'cl' => (string)($subject['class_label'] ?? ''),
+        'm' => rtrim(rtrim(number_format($marks, 2, '.', ''), '0'), '.'), 'md' => $medium,
+    ];
+    return '<button type="button" class="' . e($class) . ' save-paper-btn" data-save-paper="' . e(json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)) . '"'
+        . ($pb ? ' data-pb-save' : '') . ' aria-pressed="false"><span class="sp-ico" aria-hidden="true">&#9734;</span> <span class="sp-txt">Save</span></button>';
+}
+/** Saved paper ka link (make-test / MCQ bank / paper edit): khali ya RT- code par null (Save nahi dikhta). */
+function paper_saved_url(string $code, string $medium, bool $answerKey): ?string {
+    if ($code === '' || str_starts_with($code, 'RT-')) return null;
+    return 'paper-edit.php?' . http_build_query(['code' => $code, 'medium' => $medium] + ($answerKey ? ['answer_key' => 1] : []));
+}
+
+/** Phone par neeche paper bar (IP-6.7): PDF · Word · Save · Options. Bar ke button page ke asal buttons
  *  ([data-pb-pdf], [data-pb-word]) dabate hain — Pro check, CSRF, limits wahi rehte hain.
  *  Options = #paper-opts (sidebar/toolbar) phone par bottom sheet. JS: assets/js/sheet.js. */
 function paper_action_bar(): string {
@@ -227,6 +246,7 @@ function paper_action_bar(): string {
     return '<nav class="paperbar no-print" id="paperbar" aria-label="Paper actions">'
         . '<button type="button" data-pb="pdf">' . $i('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/>') . '<span>PDF</span></button>'
         . '<button type="button" data-pb="word">' . $i('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m8.5 12 1.2 5 2.3-4 2.3 4 1.2-5"/>') . '<span>Word</span></button>'
+        . '<button type="button" data-pb="save" hidden>' . $i('<path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/>') . '<span>Save</span></button>'
         . '<button type="button" data-pb="options" aria-controls="paper-opts" aria-expanded="false">' . $i('<path d="M4 7h10"/><path d="M18 7h2"/><circle cx="16" cy="7" r="2"/><path d="M4 17h4"/><path d="M12 17h8"/><circle cx="10" cy="17" r="2"/>') . '<span>Options</span></button>'
         . '</nav>';
 }

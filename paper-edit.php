@@ -209,6 +209,7 @@ foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
   <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
   <button class="btn red" type="button" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
+  <?= paper_save_button($subject, (string)$view['title'], (string)paper_saved_url($code, $medium, $answerKey), (float)$view['opts']['total_marks'], $medium, 'pe' . $code) ?>
   <?= word_download_form($user, $classId, $code, $medium, $answerKey) ?>
   <div class="lbl">Edit</div>
   <button class="btn ghost" type="button" id="pe-reset" <?= $edited ? '' : 'hidden' ?>>&#8634; Asal paper wapas</button>
@@ -222,6 +223,7 @@ foreach (fetch_chapters($pdo, (int)$subject['id']) as $ch) {
     <?php if ($limit !== null): ?><span class="meta-pill" id="pe-free">Free edit <b id="pe-used"><?= (int)$used ?></b>/<?= (int)$limit ?></span><?php endif; ?>
     <span class="meta-pill"><b id="pe-marks"><?= e(rtrim(rtrim(number_format((float)$view['opts']['total_marks'], 2), '0'), '.')) ?></b> marks</span>
     <span class="spacer"></span>
+    <?= paper_save_button($subject, (string)$view['title'], (string)paper_saved_url($code, $medium, $answerKey), (float)$view['opts']['total_marks'], $medium, 'pe' . $code, 'btn small ghost', false) ?>
     <button class="btn small red" type="button" onclick="window.print()">Print</button>
   </div>
 <?php render_paper($view['opts']); ?>

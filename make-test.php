@@ -246,6 +246,7 @@ foreach ($warnings as $w) echo '<div class="alert no-print">' . e($w) . '</div>'
 <?php if ($paper && $subject): ?>
 <?= paper_opts_start() ?><div class="toolbar no-print"><?= paper_opts_head() ?><b>Paper tayyar hai</b>
   <button class="btn" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
+  <?php if ($svUrl = paper_saved_url((string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key'])): ?><?= paper_save_button($subject, 'Apna test', $svUrl, (float)$paper['total_marks'], (string)$paper['medium'], 'pe' . $paper['code']) ?><?php endif; ?>
   <?= paper_code_switch() ?>
   <?= word_download_form($user, (int)$subject['class_id'], (string)$paper['code'], (string)$paper['medium'], (bool)$paper['answer_key']) ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode('Mera test paper tayyar hai — ' . $subject['class_label'] . ' ' . $subject['name'] . ' (' . $paper['code'] . ')')) ?>">WhatsApp share</a>

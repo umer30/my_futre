@@ -1,7 +1,7 @@
 # STATUS.md — SAB SE PEHLE YE PARHO (AI / Developer)
 
 > **Rule:** Har phase ya fix ke saath ye file usi commit mein update karo.
-> Last updated: **20 Dec 2026**
+> Last updated: **21 Dec 2026**
 
 ## Ye site kya hai
 Punjab Board test-series / paper-generator site (WAQAX-style flow, apna naam **PaperSetter.pk** — 20 Dec se, pehle "Test Series",
@@ -98,7 +98,27 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   `sw.js` **v68**.
 - **Institute profile (20 Dec) done** — tafseel neeche "Institute profile" section. **SQL:
   `database/update-institute-profile.sql`** (local import ho chuki, 2 dafa, idempotent). `sw.js` **v69**.
+- **Paper Save + History popup (21 Dec) done** — tafseel neeche "Paper Save + History" section. **Koi SQL nahi**
+  (browser storage). `sw.js` **v70**.
 - Agla: file ke aakhir wali **Pending checklist** ya IMPLEMENTATION-PLAN Stage 3 (docs sync).
+
+## Paper Save + History popup (waqax #18) — verified 21 Dec (automated 32/32 `hs.mjs`: Pro 1280, phone 390, guest, print, XSS; regression ip67 26/26 (bar mein ab Save), ip65 31/31, ip64 37/37, sc 28/28, pe20 28/28, hd 27/27)
+- **Save** button paper ke sidebar / toolbar mein (ready test, apna test, MCQ bank, paper edit) aur phone paper bar
+  mein (PDF · Word · **Save** · Options). Dabao = "Save ho gaya · History dekho" toast, button "★ Saved";
+  dobara dabao = history se hatao.
+- **Isi browser mein** (localStorage `ps_saved_v1_<user id>`, guest = 0) — har account ki alag list, **aakhri 5**;
+  chhata save sab se purana hata deta hai. Server / DB mein kuch nahi (DB wali list "Mere papers" pehle se hai).
+- **History popup:** account menu > "History (saved tests)" (guest: More > "Saved tests"). "Your saved tests",
+  class-wise cards (Class 9 · 2 saved), har test: subject — title, marks · medium · waqt, × se hatao. Link se paper
+  khulta hai (bina refresh, ek Back = pichla page); Back / Escape / X / backdrop = band.
+- Link: ready test = usi page ka URL (sawal fixed); apna test / MCQ bank / edit = `paper-edit.php?code=` (malik
+  check wahi). Guest ka apna test / MCQ paper sirf usi session tak khulta hai (popup mein likha hai).
+- localStorage ka data sirf text ke tor par dikhta hai; link sirf `ready-test.php?` / `paper-edit.php?`.
+- Files: `includes/paper.php` (`paper_save_button`, `paper_saved_url`, paper bar), `ready-test.php`, `make-test.php`,
+  `mcq-bank.php`, `paper-edit.php`, `includes/header.php` (menu link), `includes/footer.php` (popup + toast),
+  `assets/js/history.js` (naya), `sheet.js` (bar ka Save), `style.css`, `sw.js` v70.
+- **Live test Umer ke XAMPP par** (Ctrl+F5): koi ready test kholo > Save; account menu > History; phone par neeche
+  Save; Print preview mein Save button nahi chhapta.
 
 ## Institute profile (waqax #17) — verified 20 Dec (automated `pf.mjs`: Pro, free, admin, screen + print PDF, Word)
 - **SQL `database/update-institute-profile.sql`:** `users` par `paper_footer` (VARCHAR 150, NULL) aur `brand_changes`

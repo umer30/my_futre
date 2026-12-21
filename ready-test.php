@@ -152,6 +152,9 @@ if ($questions && $canPersist) {
         }
     }
 }
+// Save (waqax #18): ready test ke sawal fixed hain, is liye isi page ka link dobara wahi paper deta hai.
+$rtSelf = 'ready-test.php?id=' . (int)$test['id'] . '&medium=' . rawurlencode((string)$medium) . ($answerKey ? '&answer_key=1' : '') . $smartQs;
+$rtKey = 'rt' . (int)$test['id'] . '-' . $medium . ($answerKey ? '-k' : '') . $smartQs;
 ?>
 <a class="back-pill no-print" href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>"><small>&larr; Back</small><b><?= e($subject['class_label']) ?> — <?= e($subject['name']) ?> tests</b></a>
 <nav class="breadcrumb no-print"><a href="index.php">Home</a><span class="sep">/</span><a href="class.php?id=<?= (int)$subject['class_id'] ?>"><?= e($subject['class_label']) ?></a><span class="sep">/</span><a href="subject.php?id=<?= (int)$subject['id'] ?>"><?= e($subject['name']) ?></a><span class="sep">/</span><a href="ready-tests.php?subject_id=<?= (int)$subject['id'] ?>&category=<?= e($test['category']) ?>">Ready Tests</a><span class="sep">/</span><span class="here"><?= e($test['title']) ?></span></nav>
@@ -183,6 +186,7 @@ if ($questions && $canPersist) {
   <?= paper_code_switch() ?>
   <div class="lbl">Download / Print</div>
   <button class="btn red" type="button" onclick="window.print()" data-pb-pdf>Print / Save as PDF</button>
+  <?php if ($questions): ?><?= paper_save_button($subject, (string)$test['title'], $rtSelf, (float)$totalMarks, (string)$medium, $rtKey) ?><?php endif; ?>
   <?php if ($questions): ?><?= word_download_form($user, (int)$subject['class_id'], (string)$code, (string)$medium, (bool)$answerKey) ?><?php endif; ?>
   <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text=<?= e(urlencode($test['title'] . ' — ' . $subject['class_label'] . ' ' . $subject['name'] . ' test paper')) ?>">WhatsApp share</a>
   <p class="hint">Word download Pro feature hai (rozana limit ke saath). PDF ke liye Print mein &ldquo;Save as PDF&rdquo; chuno.</p>
@@ -194,6 +198,7 @@ if ($questions && $canPersist) {
     <span class="meta-pill"><?= (int)$time ?> min</span>
     <?php if ($smartOn): ?><span class="meta-pill smart-pill"><?= e(smart_label($smart)) ?></span><?php endif; ?>
     <span class="spacer"></span>
+    <?php if ($questions): ?><?= paper_save_button($subject, (string)$test['title'], $rtSelf, (float)$totalMarks, (string)$medium, $rtKey, 'btn small ghost', false) ?><?php endif; ?>
     <button class="btn small red" type="button" onclick="window.print()">Print</button>
     <button class="btn small" type="button" onclick="window.print()">PDF</button>
   </div>
