@@ -1,0 +1,52 @@
+@series combined
+@sort 17
+@title Test 17 — Chapters 9, 10
+@syllabus Chapters 9, 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? A tangent and the radius drawn to its point of contact are: | Parallel | Equal | Perpendicular | Zero
+=u مماس اور نقطۂ تماس پر کھینچا گیا رداس ایک دوسرے پر ............ ہوتے ہیں۔
+=o متوازی | مساوی | عمودی | صفر
+? What is the measure of an angle inscribed in a semi-circle? | $45^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$
+=u نصف دائرہ میں بننے والے زاویہ کی پیمائش کیا ہوتی ہے؟
+? If $r = 6$ cm and $\theta = 2$ radians, then arc length is: | $12$ cm | $8$ cm | $6$ cm | $3$ cm
+=u اگر $r = 6$ cm اور $\theta = 2$ ریڈین ہوں تو قوس کی لمبائی ہے:
+? At least how many chords are needed to locate the centre of the circle? | $1$ | $2$ | $3$ | $4$
+=u دائرہ کا مرکز معلوم کرنے کے لیے کم از کم کتنے وتروں کی ضرورت ہوتی ہے؟
+? What do two tangent segments form where they meet outside the circle? | A semicircle | A diameter | A radius | An angle
+=u دائرے کے باہر دو مماس قطعے اپنے نقطۂ تقاطع پر کیا بناتے ہیں؟
+=o نصف دائرہ | قطر | رداس | ایک زاویہ
+? There are ............ types of arcs. | $2$ | $3$ | $4$ | $5$
+=u قوسیں ............ قسم کی ہوتی ہیں۔
+## Q.2 | Write short answers (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write the condition for two circles to touch internally.
+=u دو دائروں کے اندرونی طور پر چھونے کی شرط لکھیں۔
+- How many tangents can be drawn to a circle from a point on the circle?
+=u دائرے پر موجود کسی نقطے سے دائرے پر کتنے مماس (tangents) کھینچے جا سکتے ہیں؟
+- Find $r$, when: $l = 5.5$ cm, $\theta = 40^\circ 20'$
+=u $r$ معلوم کریں، جب: $l = 5.5$ cm، $\theta = 40^\circ 20'$
+- Convert $75^\circ$ to radians.
+=u $75$ ڈگری کو ریڈینز میں تبدیل کریں۔
+- A circle has radius $10$ m. Find the area of a sector with central angle $72^\circ$.
+=u ایک دائرے کا رداس $10$ میٹر ہے۔ $72$ ڈگری کے مرکزی زاویے والے سیکٹر کا رقبہ معلوم کریں۔
+- Draw an arc $ABC$ and complete a circle by finding its centre.
+=u ایک قوس $ABC$ کھینچیں اور اس کا مرکز معلوم کر کے دائرہ مکمل کیجیے۔
+- What is a right bisector of a line segment?
+=u خطی قطعے کا عمودی ناصف کیا ہوتا ہے؟
+- How many tangents can be drawn to a circle from an external point?
+=u کسی بیرونی نقطے سے دائرے پر کتنے مماس (tangents) کھینچے جا سکتے ہیں؟
+- Can a tangent be drawn to a circle from a point inside the circle? Why?
+=u کیا دائرے کے اندر واقع کسی نقطے سے دائرے پر مماس (tangent) کھینچا جا سکتا ہے؟ کیوں؟
+- Draw a circle of radius $1.5$ cm and draw a tangent to circle from point $P$, when $P$ is at a distance of $8$ cm from its centre.
+=u $1.5$ cm رداس کا ایک دائرہ کھینچیں اور نقطہ $P$ سے ایک مماس کھینچیں، جب $P$ اس کے مرکز سے $8$ cm کے فاصلے پر ہو۔
+## Q.3 | Write detailed answers (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A minor sector has perimeter $14$ cm and area $10$ cm². Find the radius and central angle in radians.
+=u ایک چھوٹے سیکٹر کا محیط $14$ cm اور رقبہ $10$ cm² ہے۔ رداس اور مرکزی زاویہ ریڈین میں معلوم کیجیے۔
+n- In cyclic quadrilateral $ABCD$, $\angle A = 3x$ and $\angle C = 2x + 10^\circ$. Find $x$ and both angles.
+=u دائروی چوکور $ABCD$ میں $\angle A = 3x$ اور $\angle C = 2x + 10^\circ$ ہیں۔ $x$ اور دونوں زاویے معلوم کیجیے۔
+n- From a pulley point, construct two tangents to a machine wheel having $r = 2.1$ cm, such that the angle between them is $30^\circ$.
+=u ایک پُلی سے $r = 2.1$ cm رداس والی ایک مشین کے پہیے پر دو مماس بنائیں، اس طرح کہ ان کا درمیانی زاویہ $30^\circ$ ہو۔

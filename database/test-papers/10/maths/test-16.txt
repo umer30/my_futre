@@ -1,0 +1,53 @@
+@series combined
+@sort 16
+@title Test 16 — Chapters 7, 8
+@syllabus Chapters 7, 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? $\sin(90^\circ + \theta) = ?$ | $\sin\theta$ | $-\sin\theta$ | $\cos\theta$ | $-\cos\theta$
+=u $\sin(90^\circ + \theta)$ برابر ہے:
+? Which expression gives $\cos\gamma$ according to the law of cosines? | $\cos\alpha = \frac{b^2 + a^2 - c^2}{2ab}$ | $\cos\beta = \frac{b^2 + a^2 - c^2}{2ab}$ | $\cos\gamma = \frac{b^2 + a^2 - c^2}{2ab}$ | $\cos\gamma = \frac{a^2 + b^2 + c^2}{2ab}$
+=u کوسائن کے قانون کے مطابق $\cos\gamma$ کے لیے درست جملہ کون سا ہے؟
+? Find the exact value of $\cos 120^\circ$. | $\frac{-1}{2}$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$
+=u $\cos 120^\circ$ کی درست قدر معلوم کیجیے۔
+? Perpendicular bisector of a chord always passes through the ............ of circle. | Arc | Radius | Centre | Circumference
+=u دائرہ کے وتر کا عمودی ناصف دائرہ کے ............ سے گزرتا ہے۔
+=o قوس | رداس | مرکز | محیط
+? A chord passing through the centre of the circle is called: | Radius | Diameter | Secant | Circumference
+=u دائرہ کے مرکز سے گزرنے والے وتر کو کہتے ہیں:
+=o رداس | قطر | قاطع | محیط
+? The radii of a circle are: | All unequal | All equal | Half of each chord | Double of the diameter
+=u ایک جیسے دائروں کے رداس ہوتے ہیں:
+=o سب نابرابر | سب برابر | کسی وتر کا آدھا | قطر کا دگنا
+## Q.2 | Write short answers (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Without using calculator, find the exact value of the following trigonometric function: $\sin 135^\circ$
+=u کیلکولیٹر کا استعمال کیے بغیر، درج ذیل تکونیاتی تفاعل کی درست قدر معلوم کریں: $\sin 135^\circ$
+- Find the sign of the following: $\cosec 88^\circ$
+=u درج ذیل کی علامت معلوم کریں: $\cosec 88^\circ$
+- Calculate the area of the following triangle $ABC$: $a = 6.12$ cm, $b = 8.34$ cm, $c = 7.12$ cm
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $a = 6.12$ cm، $b = 8.34$ cm، $c = 7.12$ cm
+- Calculate the area of the following triangle $ABC$: $c = 4$ cm, $\beta = 36^\circ,\ \gamma = 80^\circ$
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $c = 4$ cm، $\beta = 36^\circ,\ \gamma = 80^\circ$
+- Solve the triangle $ABC$: $\alpha = 32^\circ,\ \gamma = 48^\circ$, $c = 81$ cm
+=u $\Delta ABC$ معلوم کریں، جس میں: $\alpha = 32^\circ,\ \gamma = 48^\circ$، $c = 81$ cm
+- Find the radius of a circle if a chord of length $16$ cm is at a distance of $6$ cm from the centre.
+=u دائرے کا رداس معلوم کریں اگر $16$ سینٹی میٹر لمبائی والا وتر مرکز سے $6$ سینٹی میٹر کے فاصلے پر ہو۔
+- Chord $AB$ of $24$ m is across a circular arch of radius $13$ m. Find the height of the chord from the centre. (Example 4)
+=u $13$ میٹر رداس کے دائروی محراب میں ایک $24$ میٹر کا وتر $AB$ ہے۔ مرکز سے وتر تک اونچائی معلوم کریں۔
+- What is a secant?
+=u قاطع (secant) کیا ہے؟
+- A chord of length $12$ cm is $8$ cm from the centre of a circle. Find its radius.
+=u ایک دائرے کے مرکز سے $12$ cm لمبا وتر $8$ cm دور ہے۔ دائرے کا رداس معلوم کیجیے۔
+- A chord of a circle is $8$ cm long and is at a distance of $3$ cm from the centre. Find the radius.
+=u دائرے کے ایک وتر کی لمبائی $8$ سینٹی میٹر ہے اور وہ مرکز سے $3$ سینٹی میٹر کے فاصلے پر ہے۔ دائرے کا رداس معلوم کریں۔
+## Q.3 | Write detailed answers (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- From a point on level ground $60$ m from the base of a tower, the angle of elevation to its top is $28^\circ$. Find the height of the tower.
+=u ہموار زمین پر ٹاور کے قاعدے سے $60$ m دور ایک نقطے سے ٹاور کی چوٹی کا زاویۂ صعود $28^\circ$ ہے۔ ٹاور کی اونچائی معلوم کیجیے۔
+n- A boat crosses a river $80$ m wide, at a $60^\circ$ angle to the current. What distance does the boat actually travel?
+=u ایک کشتی $80$ میٹر چوڑے دریا کو روانی سے $60^\circ$ کے زاویہ پر عبور کرتی ہے۔ کشتی حقیقت میں کتنا فاصلہ طے کرتی ہے؟
+n- A line from the centre of a circle cuts a $10$ cm chord at right angle where radius of the circle is $6$ cm. What is the length from the centre to the chord?
+=u دائرہ کے مرکز سے ایک خط قائمہ زاویہ پر $10$ cm کے وتر کو قطع کرتا ہے جہاں دائرہ کا رداس $6$ cm ہے۔ مرکز سے وتر کا فاصلہ کیا ہے؟

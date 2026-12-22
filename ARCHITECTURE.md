@@ -10,6 +10,8 @@
 - **PWA:** `manifest.webmanifest` + `sw.js` + `assets/js/pwa.js` + `offline.html`.
 - Word download: PHP `ZipArchive` se .docx haath se banta hai (`includes/docx.php`),
   Composer nahi chahiye.
+- Maths formulas (Test Papers): `includes/math.php` — `$…$` TeX subset server par MathML (browser khud draw karta
+  hai, koi JS library nahi) aur Word equation (OMML) banta hai.
 
 ## Folder structure (actual)
 ```text

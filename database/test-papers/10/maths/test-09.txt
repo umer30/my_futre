@@ -1,0 +1,50 @@
+@series chapter
+@sort 9
+@title Test 9 — Chapter 9
+@syllabus Chapter 9
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? Tangent is a line that touches the circumference of the circle at: | Many points | Three points | Two points | One point
+=u مماس ایک ایسا خط ہے جو دائرہ کے محیط کو ............ پر مس کرتا ہے۔
+=o بہت سے نقاط | تین نقاط | دو نقاط | ایک نقطہ
+? ........... tangents can be drawn to a circle from the centre of the circle. | Zero | One | Two | Three
+=u دائرہ کے مرکز سے دائرہ پر ........... مماس کھینچے جا سکتے ہیں۔
+=o صفر | ایک | دو | تین
+? A tangent and the radius drawn to its point of contact are ........ . | Parallel | Equal | Perpendicular | Zero
+=u مماس اور نقطۂ تماس پر کھینچا گیا رداس ایک دوسرے پر ........ ہوتے ہیں۔
+=o متوازی | مساوی | عمودی | صفر
+? The angle subtended by the arc at the centre of the circle is called: | Acute angle | Central angle | Right angle | Complete angle
+=u دائرہ کے مرکز پر قوس سے بننے والا زاویہ کہلاتا ہے:
+=o حادہ زاویہ | مرکزی زاویہ | قائمہ زاویہ | مکمل زاویہ
+? What is the measure of an angle inscribed in a semi-circle? | $45^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$
+=u نصف دائرہ میں بننے والے زاویہ کی پیمائش کیا ہوتی ہے؟
+? If $r = 6$ cm and $\theta = 2$ radians, then arc length is: | $12$ cm | $8$ cm | $6$ cm | $3$ cm
+=u اگر $r = 6$ cm اور $\theta = 2$ ریڈین ہوں تو قوس کی لمبائی ہے:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find $\theta$, when: $l = 3$ cm, $r = 2.2$ cm
+=u $\theta$ معلوم کریں، جب: $l = 3$ cm، $r = 2.2$ cm
+- Find $l$ and area of sector, when: $r = 3$ cm, $\theta = 45^\circ$
+=u $l$ اور سیکٹر کا رقبہ معلوم کریں، جب: $r = 3$ cm، $\theta = 45^\circ$
+- A radar antenna scans an arc subtending $90^\circ$ at the centre. What is the angle subtended by the arc at the edge of its circular path?
+=u ایک ریڈار اینٹینا ایک قوس کا تجزیہ کرتا ہے جو مرکز پر $90^\circ$ کا زاویہ بناتا ہے۔ یہ قوس اپنے دائروی راستے کے کنارے پر کیا زاویہ بناتی ہے؟
+- If $l$ is the arc length and $r$ is the radius of the circle where $l = 14$ m, $r = 4$ m then find the central angle. Also find the area of the sector of the circle.
+=u اگر $l = 14$ m قوس کی لمبائی اور $r = 4$ m دائرہ کا رداس ہوں تو مرکزی زاویہ اور دائرے کے سیکٹر کا رقبہ بھی معلوم کیجیے۔
+- A circle has radius $5$ cm. Find the length of the tangent from a point $13$ cm from the centre.
+=u ایک دائرے کا رداس $5$ سینٹی میٹر ہے۔ مرکز سے $13$ سینٹی میٹر کے فاصلے پر واقع ایک نقطے سے کھینچے گئے مماس (tangent) کی لمبائی معلوم کریں۔
+- Convert $75^\circ$ to radians.
+=u $75^\circ$ ڈگری کو ریڈینز میں تبدیل کریں۔
+- Express $\frac{2\pi}{5}$ radians in degrees.
+=u $\frac{2\pi}{5}$ کو ڈگریوں میں ظاہر کریں۔
+- Find the arc length when $r = 2.5$ cm and $\theta = 0.6$ rad.
+=u قوس کی لمبائی معلوم کریں جب $r = 2.5$ سینٹی میٹر اور $\theta = 0.6$ ریڈین ہو۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Find the arc length when $r = 6.5$ cm and $\theta = 30^\circ$.
+=u قوس کی لمبائی معلوم کریں جب $r = 6.5$ سینٹی میٹر اور $\theta = 30^\circ$ ہو۔
+n- Uzma cut a pizza of radius $14$ cm into $8$ equal slices. What is the area of one slice (sector)?
+=u عظمیٰ نے $14$ cm رداس کا ایک پیزا $8$ برابر ٹکڑوں میں کاٹا۔ ایک ٹکڑے (سیکٹر) کا رقبہ معلوم کیجیے۔
+n- A sector has radius $6$ cm and central angle $120^\circ$. Find its arc length and area in terms of $\pi$.
+=u ایک سیکٹر کا رداس $6$ cm اور مرکزی زاویہ $120^\circ$ ہے۔ اس کی قوس کی لمبائی اور رقبہ $\pi$ کی صورت میں معلوم کیجیے۔

@@ -1,0 +1,50 @@
+@series chapter
+@sort 12
+@title Test 12 — Chapter 12
+@syllabus Chapter 12
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? The probability of impossible event is: | $0$ | $1$ | $2$ | $-1$
+=u ناممکن واقعہ کا احتمال ہے:
+? What is the probability of getting a head when a fair coin is tossed once? | $0$ | $0.25$ | $0.5$ | $1$
+=u ایک سکے کو ایک بار اچھالنے پر ہیڈ حاصل کرنے کا احتمال کیا ہے؟
+? The sum of probabilities of all possible outcomes of an experiment is: | $0.5$ | $0.25$ | $1$ | $0.4$
+=u کسی تجربہ میں تمام ممکنہ نتائج کے احتمالات کا مجموعہ ہوتا ہے:
+? If one coin is tossed and one die is rolled, how many sample points are there? | $3$ | $6$ | $2$ | $12$
+=u اگر ایک سکہ اچھالا جائے اور ایک ڈائس پھینکا جائے تو سیمپل پوائنٹس کی تعداد کیا ہوگی؟
+? ............ outcomes are possible when we draw a card from deck of cards. | $13$ | $1$ | $52$ | $26$
+=u تاش کی گڈی کے پتوں میں سے ایک پتا نکالنے کے .............. ممکنہ نتائج ہوتے ہیں۔
+? If $P(E) = 0.07$, then the probability of 'not $E$' is: | $0.95$ | $0.89$ | $0.93$ | $0.90$
+=u اگر $P(E) = 0.07$ ہو تو $E$ نہ ہونے کا احتمال ہے:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find the sample space for tossing three coins using tree diagram.
+=u تین سکے اچھالنے کے لیے شجری خاکہ کا استعمال کرتے ہوئے سیمپل اسپیس معلوم کیجیے۔
+- A fair coin is tossed three times. By listing outcomes, find the probability of at least one pair of consecutive tails. Include the outcome $TTT$.
+=u ایک غیر جانب دار سکہ تین مرتبہ اچھالا جاتا ہے۔ نتائج لکھ کر کم از کم دو مسلسل ٹیل آنے کا احتمال معلوم کیجیے۔ نتیجہ $TTT$ بھی شامل کیجیے۔
+- Find the probability of getting a sum of $5$ or $7$ in a throw of two dice.
+=u دو ڈائس کے ایک بار پھینکنے پر مجموعہ $5$ یا $7$ حاصل کرنے کا احتمال معلوم کیجیے۔
+- Express the sample space for rolling two dice using tree diagram.
+=u شجری خاکہ استعمال کرتے ہوئے دو ڈائس کو پھینکنے کی سیمپل اسپیس معلوم کیجیے۔
+- Hashim rolled a die and tossed a coin simultaneously. Draw a possibility diagram.
+=u ہاشم نے ایک ڈائس اور ایک سکہ بیک وقت اچھالا۔ امکانی خاکہ بنائیے۔
+- Two dice are rolled. Find the probability that the sum of outcomes is (i) equal to $4$ (ii) greater than $10$ (iii) less than $13$.
+=u دو ڈائس پھینکے جاتے ہیں۔ احتمال معلوم کریں کہ نتائج کا مجموعہ ہے: (i) $4$ کے برابر (ii) $10$ سے زیادہ (iii) $13$ سے کم۔
+- A die is rolled and a coin is tossed together. List the equally likely outcomes and find the probability of an odd number and a head.
+=u ایک ڈائس اور ایک سکہ ایک ساتھ اچھالے جاتے ہیں۔ یکساں احتمال والے نتائج لکھیے، پھر طاق عدد اور ہیڈ حاصل ہونے کا احتمال معلوم کیجیے۔
+- Two fair coins are tossed. Find the probability of getting either two heads or two tails.
+=u دو غیر جانب دار سکے اچھالے جاتے ہیں۔ دونوں پر ہیڈ یا دونوں پر ٹیل آنے کا احتمال معلوم کیجیے۔
+- Select a card at random from cards numbered $1$ through $15$. Find the probability that its number is a multiple of $5$ or $7$.
+=u $1$ سے $15$ تک نمبر والے پتوں میں سے ایک پتہ تصادفی طور پر منتخب کیجیے۔ منتخب پتے کے نمبر کے $5$ یا $7$ کا مضرب ہونے کا احتمال معلوم کیجیے۔
+- Arshia selects a day from (Tuesday, Wednesday) and a time from (Morning, Evening). Draw a possibility diagram. Also sketch a tree diagram.
+=u عرشیہ منگل اور بدھ میں سے ایک دن اور صبح اور شام میں سے ایک وقت منتخب کرتی ہے۔ امکانی خاکہ بنائیے۔ شجری خاکہ بھی بنائیے۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- At an intersection, $50\%$ of vehicles turn right and $30\%$ turn left. Find the probability that a vehicle selected at random turns left or right.
+=u ایک چوراہے پر $50\%$ گاڑیاں دائیں اور $30\%$ بائیں مڑتی ہیں۔ تصادفی طور پر منتخب گاڑی کے بائیں یا دائیں مڑنے کا احتمال معلوم کیجیے۔
+n- If $A$ and $B$ are two mutually exclusive events of a random experiment and $P(\text{not } A) = 0.45$, $P(A \cup B) = 0.65$, then find $P(B)$.
+=u اگر $A$ اور $B$ ایک بلا ترتیب تجربے کے دو باہمی متنافی واقعات ہوں اور $P(\text{not } A) = 0.45$ اور $P(A \cup B) = 0.65$ ہو تو $P(B)$ معلوم کیجیے۔
+n- Two dice are rolled. Find the probability that the sum of outcomes is (i) equal to $5$ (ii) greater than $9$ (iii) less than $16$.
+=u دو ڈائس پھینکے جاتے ہیں۔ احتمال معلوم کریں کہ نتائج کا مجموعہ ہے: (i) $5$ کے برابر (ii) $9$ سے زیادہ (iii) $16$ سے کم۔

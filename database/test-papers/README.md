@@ -54,7 +54,7 @@ Board pattern ka Section II: `## Note | Answer any two questions. Each question 
 Jis paper mein `=u` / `=o` lines hon us ke page par **English / اردو / Dual** switch aata hai (`?medium=english|urdu|dual`,
 default dual); Word download bhi usi medium mein. English subject ke papers (koi `=u` nahi) hamesha English.
 Physics / Chemistry / Biology / Computer 9th: PDFs se convert + Urdu proofread (spacing, toote glyphs, brackets).
-Maths abhi nahi (fractions / roots / powers PDF se toot jate hain).
+Maths: neeche "Maths formulas" (PDF text layer toota hai — page images se type karo).
 
 ## Urdu (RTL) papers (Phase 3)
 `@dir rtl` wala paper poora Urdu hai: `=u` / `=o` nahi likhte, medium switch nahi aata. Render: options (الف)–(د),
@@ -70,3 +70,24 @@ hawale se harf ba harf mile. Page par sirf text dikhta hai (Naskh, `.tp-ar`), Wo
 line mein bhi chal jata hai (andar ka `|` split nahi hota).
 Ahadith / dua (Quran ke ilawa Arabic): `[[h|…]]` — tasveer se airaab samet type (tasdeeq shuda source nahi), hawala
 `(صحیح مسلم: 817)` saada text mein. Inhein PDF text layer se check karo aur teacher se check karwao.
+
+## Maths formulas (Phase 4i)
+Formula `$...$` ke andar chhota TeX subset (`includes/math.php`): page par MathML (browser khud draw karta hai, koi JS
+nahi), Word mein asli equation. `$...$` MCQ / heading / `=u` line mein bhi chalta hai (andar ka `|` split nahi hota).
+Check: `php database/tools/check-math.php database/test-papers/10/maths` (0 problems lazmi).
+
+| Likho | Banta hai |
+|---|---|
+| `$x^2$`, `$x^{-19}$`, `$z_1$`, `$x_1^2$` | power / subscript (ek se zyada cheez ho to `{}`) |
+| `$\frac{x+2}{x^2-x-12}$` | fraction |
+| `$\sqrt{41}$`, `$\root{3}{8}$` | √41, ∛8 |
+| `$\begin{bmatrix} 3 & 5 \\ 5 & 6 \end{bmatrix}$` | matrix `[ ]` (`pmatrix` ( ), `vmatrix` determinant \| \|) |
+| `$|z|$`, `$\left( \frac{a}{b} \right)^2$` | modulus, bara bracket |
+| `$\theta$`, `$\pi$`, `$30^\circ$` ya `$30°$`, `$(f \circ g)(x)$` | θ π 30° (akela `\circ` = composition ∘) |
+| `$\times \div \pm \neq \le \ge \cdot \infty \to \therefore \angle \cup \cap \in$` | × ÷ ± ≠ ≤ ≥ · ∞ → ∴ ∠ ∪ ∩ ∈ |
+| `$\sin^2\theta$`, `$\log x$` | sin, cos, tan, log … seedhe |
+| `$\vec{v}$`, `$\hat{i}$`, `$\overline{AB}$`, `$\overrightarrow{AB}$` | vector / unit vector / line segment |
+| `$\text{and}$` | formula ke andar saada lafz |
+
+Qaide: ikaiyan aur lafz formula se bahar (`$r = 6$ cm`, `$\theta = 0.6$ rad`); minus `-` likho (− khud banta hai);
+spaces formula mein ginay nahi jate (`$x = 0,\ y \neq 0$` mein `\ ` = chhota space). Asal dollar: `\$`.

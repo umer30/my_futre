@@ -1,0 +1,53 @@
+@series combined
+@sort 18
+@title Test 18 — Chapters 11, 12
+@syllabus Chapters 11, 12
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? Second quartile represents: | Mean | Mode | Median | Variance
+=u دوسرا چہارمی حصہ ظاہر کرتا ہے:
+=o اوسط | عادہ | وسطانیہ | تغیریت
+? Scatter diagram represents a relationship between ............ variables. | Five | Two | Three | Four
+=u انتشاری خاکہ ............ متغیرات کے درمیان تعلق کو ظاہر کرتا ہے۔
+=o پانچ | دو | تین | چار
+? ............ is not measure of dispersion. | Range | Arithmetic mean | Variance | Standard deviation
+=u ............ انتشار کا پیمانہ نہیں ہے۔
+=o سعت | حسابی اوسط | تغیریت | معیاری انحراف
+? If $P(E) = 0.07$, then the probability of 'not $E$' is: | $0.95$ | $0.89$ | $0.93$ | $0.90$
+=u اگر $P(E) = 0.07$ ہو تو $E$ نہ ہونے کا احتمال ہے:
+? What is the probability of a certain event? | $1$ | $0$ | $\frac{2}{3}$ | $\frac{4}{5}$
+=u یقینی واقعہ کا احتمال کیا ہوتا ہے؟
+? If $P(A) = 0.6$, then the probability of event $A$ not happening is: | $0.4$ | $0.6$ | $1$ | $1.6$
+=u اگر $P(A) = 0.6$ ہو تو واقعہ $A$ وقوع پذیر نہ ہونے کا احتمال ہے:
+## Q.2 | Write short answers (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find the range of the following data set: $63, 89, 98, 125, 79, 108, 117, 60$
+=u درج ذیل مواد کی سعت معلوم کریں: $63, 89, 98, 125, 79, 108, 117, 60$
+- Find the range of the following data set: $43.5, 13.6, 18.9, 38.4, 61.4, 29.4$
+=u درج ذیل مواد کی سعت معلوم کریں: $43.5, 13.6, 18.9, 38.4, 61.4, 29.4$
+- Calculate the variance of the numbers $2, 4, 6, 8, 10$ using the alternative formula.
+=u متبادل فارمولے کا استعمال کرتے ہوئے اعداد $2, 4, 6, 8, 10$ کا ویریئنس معلوم کریں۔
+- Find the range for the given data: $25, 30, 35, 40, 50, 60, 65, 75$
+=u مواد $25, 30, 35, 40, 50, 60, 65, 75$ کی سعت معلوم کیجیے۔
+- The sum of $5$ numbers is $45$ and the sum of their squares is $421$. Find the mean and standard deviation of the data.
+=u $5$ اعداد کا مجموعہ $45$ ہے اور ان کے مربعوں کا مجموعہ $421$ ہے۔ مواد کے سیٹ کا اوسط اور معیاری انحراف معلوم کیجیے۔
+- A fair coin is tossed three times. Find the probability of getting exactly two tails that are consecutive. List the outcomes.
+=u ایک غیر جانب دار سکہ تین مرتبہ اچھالا جاتا ہے۔ نتائج لکھ کر صرف دو مسلسل ٹیل آنے کا احتمال معلوم کیجیے۔
+- In a single throw of two dice, find the probability of having sum of $7$ or $11$.
+=u دو ڈائس کے ایک ہی بار پھینکنے پر، مجموعہ $7$ یا $11$ حاصل کرنے کا احتمال معلوم کیجیے۔
+- Find the probability of getting a sum of $5$ or $7$ in a throw of two dice.
+=u دو ڈائس کے ایک بار پھینکنے پر مجموعہ $5$ یا $7$ حاصل کرنے کا احتمال معلوم کیجیے۔
+- Arshia selects a day from (Tuesday, Wednesday) and a time from (Morning, Evening). Draw a possibility diagram. Also sketch a tree diagram.
+=u عرشیہ منگل اور بدھ میں سے ایک دن اور صبح اور شام میں سے ایک وقت منتخب کرتی ہے۔ امکانی خاکہ بنائیے۔ شجری خاکہ بھی بنائیے۔
+- If $P(E) = 0.07$, then the probability of 'not $E$' is:
+=u اگر $P(E) = 0.07$ ہو تو $E$ نہ ہونے کا احتمال ہے۔
+## Q.3 | Write detailed answers (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Find the median, lower and upper quartiles, range and interquartile range. Draw a box-and-whisker plot for $102, 98, 95, 100, 93, 110, 108, 104, 97, 96, 92, 101, 99, 105, 107$.
+=u وسطانیہ، زیریں اور بالائی چہارمی حصے، سعت اور اندرونی چہارمی سعت معلوم کیجیے۔ درج ذیل مواد کا باکس اور وسکر پلاٹ بنائیے: $102, 98, 95, 100, 93, 110, 108, 104, 97, 96, 92, 101, 99, 105, 107$۔
+n- Compare the performance and consistency of the two machines. Machine $A$: $98, 100, 102, 101, 99$. Machine $B$: $95, 100, 105, 90, 110$.
+=u دونوں مشینوں کی کارکردگی اور مستقل مزاجی کا موازنہ کیجیے۔ مشین $A$: $98, 100, 102, 101, 99$۔ مشین $B$: $95, 100, 105, 90, 110$۔
+n- A die is rolled and a coin is tossed together. Draw a tree diagram and find the probability of getting a tail and an even number.
+=u ایک ڈائس پھینکا اور ایک سکہ اچھالا جاتا ہے۔ شجری خاکہ بنائیے اور ٹیل اور جفت عدد حاصل ہونے کا احتمال معلوم کیجیے۔

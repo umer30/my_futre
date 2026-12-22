@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 require_once __DIR__ . '/auth.php';
+require_once __DIR__ . '/math.php';
 
 /**
  * Test Papers (waqax §22): PECTAA-style series. Har paper ka matan `test_papers.body` mein
@@ -67,6 +68,7 @@ function test_paper_medium(array $paper, ?string $want): string {
  *  =o a | b | c | d      pichle MCQ ke options ka Urdu tarjuma
  *  __word__              underline (MCQ ya kisi bhi line mein)
  *  [[19:31 w7|text]]     Quran ki ayat / lafz (tasdeeq shuda text, hawala sirf source ke liye; [[|lafz]] = bina hawala)
+ *  $\frac{a}{b}$          formula (TeX subset, includes/math.php; MathML / Word equation)
  */
 function test_paper_parse(string $body): array {
     $blocks = [];
@@ -80,6 +82,8 @@ function test_paper_parse(string $body): array {
         if (trim($line) === '') continue;
         // [[ref|text]] ke andar wala | split na kare (MCQ / heading / words list)
         if (str_contains($line, '[[')) $line = preg_replace_callback('/\[\[[^\]]*\]\]/u', static fn($m) => str_replace('|', "\x1F", $m[0]), $line) ?? $line;
+        // $...$ formula ke andar wala | (|z|, determinant) bhi split na kare
+        if (str_contains($line, '$')) $line = preg_replace_callback('/(?<!\\\\)\$[^$]*(?<!\\\\)\$/u', static fn($m) => str_replace('|', "\x1E", $m[0]), $line) ?? $line;
         if (str_starts_with($line, '=u ') || str_starts_with($line, '=o ')) {
             $val = trim(substr($line, 3));
             $isOpts = $line[1] === 'o';
@@ -128,8 +132,12 @@ function test_paper_parse(string $body): array {
     return $blocks;
 }
 
-/** Escape + __underline__. */
+/** Escape + __underline__ + [[ayat]] + $formula$. */
 function tp_inline(string $s): string {
+    return math_html($s, 'tp_inline_text');
+}
+
+function tp_inline_text(string $s): string {
     $h = preg_replace('/__([^_][^_]*?)__/u', '<u>$1</u>', e($s)) ?? e($s);
     // [[19:31 w7|ayat]] = Quran ka tasdeeq shuda text (hawala sirf source file ke liye, dikhta nahi)
     return preg_replace('/\[\[[^|\x1F\]]*[|\x1F]([^\]]+)\]\]/u', '<span class="tp-ar" lang="ar" dir="rtl">$1</span>', $h) ?? $h;
@@ -270,14 +278,14 @@ function test_paper_docx(array $paper, ?array $user, string $medium = 'english')
     $showUr = $medium !== 'english';
     // Poora Urdu paper (@dir rtl): har paragraph RTL, dayen taraf (center wale waise hi)
     $rtlDoc = ($paper['direction'] ?? 'ltr') === 'rtl';
-    $para = static fn(string $t, array $o = []): string => docx_para($t, $rtlDoc ? (['rtl' => true] + $o + ['align' => 'right']) : $o);
+    $para = static fn(string $t, array $o = []): string => docx_para($t, ($rtlDoc ? (['rtl' => true] + $o + ['align' => 'right']) : $o) + ['math' => true]);
     // Ek line: English (agar medium mein) + Urdu (agar ho aur medium mein); Urdu-only medium mein Urdu na ho to English.
     $bi = static function (string $prefix, string $en, string $ur, array $o = []) use ($plain, $showEn, $showUr, $para): string {
         $x = '';
         $useEn = $showEn || $ur === '';
         if ($useEn) $x .= $para($prefix . $plain($en), $o);
         if ($showUr && $ur !== '') {
-            $x .= docx_para(($useEn ? '' : $prefix) . $plain($ur), ['rtl' => true, 'align' => 'right', 'size' => (int)($o['size'] ?? 21) + 3, 'after' => (int)($o['after'] ?? 60)]);
+            $x .= docx_para(($useEn ? '' : $prefix) . $plain($ur), ['rtl' => true, 'align' => 'right', 'size' => (int)($o['size'] ?? 21) + 3, 'after' => (int)($o['after'] ?? 60), 'math' => true]);
         }
         return $x;
     };

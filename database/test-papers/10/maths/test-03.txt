@@ -1,0 +1,52 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? If $\begin{bmatrix} a + 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 7 \\ 3 \end{bmatrix}$ then $a = ?$ | $3$ | $5$ | $6$ | $7$
+=u اگر $\begin{bmatrix} a + 2 \\ 3 \end{bmatrix} = \begin{bmatrix} 7 \\ 3 \end{bmatrix}$ ہو تو $a$ برابر ہے:
+? $B = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$ is a ............ matrix. | Identity | Square | Row | Column
+=u $B = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$ ایک ............ قالب ہے۔
+=o وحدانی | مربع | قطاری | کالمی
+? If $A^T = -A$, then $A$ is a ............ matrix. | Symmetric | Row | Rectangular | Skew-symmetric
+=u اگر $A^T = -A$ ہو تو $A$ ایک ............ قالب ہے۔
+=o سمیٹرک | قطاری | مستطیلی | سکیو سمیٹرک
+? If $A = \begin{bmatrix} 3 & 4 \end{bmatrix}, B = \begin{bmatrix} 7 & 8 \end{bmatrix}$, then $B - A = ?$ | $\begin{bmatrix} 10 & 12 \end{bmatrix}$ | $\begin{bmatrix} 11 & 11 \end{bmatrix}$ | $\begin{bmatrix} 4 & 4 \end{bmatrix}$ | $\begin{bmatrix} -4 & -4 \end{bmatrix}$
+=u اگر $A = \begin{bmatrix} 3 & 4 \end{bmatrix}$ اور $B = \begin{bmatrix} 7 & 8 \end{bmatrix}$ ہوں تو $B - A$ برابر ہے:
+? If $A = \begin{bmatrix} 3 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}$ then order of $A^T$ is: | $3$-by-$2$ | $2$-by-$3$ | $3$-by-$3$ | $2$-by-$2$
+=u اگر $A = \begin{bmatrix} 3 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}$ ہو تو $A^T$ کا مرتبہ ہے:
+? $\begin{vmatrix} 3 & 1 \\ 0 & 4 \end{vmatrix} = ?$ | $11$ | $12$ | $13$ | $-11$
+=u $\begin{vmatrix} 3 & 1 \\ 0 & 4 \end{vmatrix}$ برابر ہے:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write the order of the following matrix: $C = \begin{bmatrix} 3 & 5 \\ 5 & 6 \end{bmatrix}$
+=u درج ذیل قالب کا مرتبہ لکھیں: $C = \begin{bmatrix} 3 & 5 \\ 5 & 6 \end{bmatrix}$
+- Write the order of the following matrix. $E = \begin{bmatrix} 6 & 1 \\ 4 & 2 \\ 8 & 3 \end{bmatrix}$
+=u درج ذیل قالب کا مرتبہ لکھیے۔ $E = \begin{bmatrix} 6 & 1 \\ 4 & 2 \\ 8 & 3 \end{bmatrix}$
+- Identify the type of the following matrix. $E = \begin{bmatrix} 6 \\ 0 \\ 8 \end{bmatrix}$
+=u درج ذیل قالب کی قسم بتائیے۔ $E = \begin{bmatrix} 6 \\ 0 \\ 8 \end{bmatrix}$
+- Classify the following matrix as a row, column, square or rectangular matrix: $G = \begin{bmatrix} 3 & 0 & 1 \\ 1 & 3 & 4 \\ 5 & 2 & -3 \end{bmatrix}$.
+=u بتائیے کہ درج ذیل قالب قطاری، کالمی، مربعی یا مستطیلی ہے: $G = \begin{bmatrix} 3 & 0 & 1 \\ 1 & 3 & 4 \\ 5 & 2 & -3 \end{bmatrix}$۔
+- Find the transpose of the following matrix: $B = \begin{bmatrix} 3 \\ 7 \\ 6 \end{bmatrix}$
+=u درج ذیل قالب کا ٹرانسپوز معلوم کریں: $B = \begin{bmatrix} 3 \\ 7 \\ 6 \end{bmatrix}$
+- Is the following matrix conformable for addition with a $2 \times 3$ matrix? Give a reason. $D = \begin{bmatrix} 11 & 7 \\ 2 & 5 \end{bmatrix}$
+=u کیا درج ذیل قالب $2 \times 3$ کے قالب کے ساتھ جمع کے لیے موافق ہے؟ وجہ بتائیے۔ $D = \begin{bmatrix} 11 & 7 \\ 2 & 5 \end{bmatrix}$
+- If $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $Z = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$ then find: $Y + 7Z$
+=u اگر $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ اور $Z = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$ ہو تو درج ذیل معلوم کریں: $Y + 7Z$
+- Find the additive inverse of the following matrix: $S = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$
+=u درج ذیل قالب کا جمعی معکوس معلوم کریں: $S = \begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix}$
+- Find whether the following matrix are singular or non-singular: $B = \begin{bmatrix} 7 & 21 \\ 2 & 6 \end{bmatrix}$
+=u معلوم کریں کہ درج ذیل قالب نادر ہیں یا غیر نادر: $B = \begin{bmatrix} 7 & 21 \\ 2 & 6 \end{bmatrix}$
+- If $A = \begin{bmatrix} 4 & 2 \\ 7 & 6 \end{bmatrix}, B = \begin{bmatrix} 5 & 5 \\ 8 & 8 \end{bmatrix}$ then find: $2A + 3B$
+=u اگر $A = \begin{bmatrix} 4 & 2 \\ 7 & 6 \end{bmatrix}$ اور $B = \begin{bmatrix} 5 & 5 \\ 8 & 8 \end{bmatrix}$ ہوں تو معلوم کیجیے: $2A + 3B$
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Solve by matrix inversion method, if possible: $\begin{matrix} X - 2y = 9 \\ 2X + 7y = -4 \end{matrix}$
+=u اگر ممکن ہو تو معکوس قالب کے طریقہ سے حل کریں: $\begin{matrix} X - 2y = 9 \\ 2X + 7y = -4 \end{matrix}$
+n- Use Cramer's rule to solve the following pair of linear equations, if possible: $\begin{matrix} X + 4y = 4 \\ 2X - y = 5 \end{matrix}$
+=u اگر ممکن ہو تو درج ذیل یک درجی مساوات کے جوڑوں کو کریمر کے قانون کی مدد سے حل کریں: $\begin{matrix} X + 4y = 4 \\ 2X - y = 5 \end{matrix}$
+n- Use Cramer's rule to solve the following pair of linear equations, if possible: $\begin{matrix} 3x + 2y = -1 \\ 5x + 6y = 5 \end{matrix}$
+=u اگر ممکن ہو تو درج ذیل یک درجی مساوات کے جوڑوں کو کریمر کے قانون کی مدد سے حل کریں: $\begin{matrix} 3x + 2y = -1 \\ 5x + 6y = 5 \end{matrix}$

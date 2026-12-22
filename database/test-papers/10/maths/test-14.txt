@@ -1,0 +1,52 @@
+@series combined
+@sort 14
+@title Test 14 — Chapters 3, 4
+@syllabus Chapters 3, 4
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? $B = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$ is a ............ matrix. | Identity | Square | Row | Column
+=u $B = \begin{bmatrix} 2 \\ 3 \end{bmatrix}$ ایک ............ قالب ہے۔
+=o وحدانی | مربعی | قطاری | کالمی
+? If $A = \begin{bmatrix} 3 & 4 \end{bmatrix},\ B = \begin{bmatrix} 7 & 8 \end{bmatrix}$ then $A + B = ?$ | $\begin{bmatrix} 21 & 32 \end{bmatrix}$ | $\begin{bmatrix} 24 & 28 \end{bmatrix}$ | $\begin{bmatrix} 10 & 12 \end{bmatrix}$ | $\begin{bmatrix} 11 & 11 \end{bmatrix}$
+=u اگر $A = \begin{bmatrix} 3 & 4 \end{bmatrix}$ اور $B = \begin{bmatrix} 7 & 8 \end{bmatrix}$ ہوں تو $A + B$ برابر ہے:
+? If $A = \begin{bmatrix} 3 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}$ then order of $A^t$ is: | $3$-by-$2$ | $2$-by-$3$ | $3$-by-$3$ | $2$-by-$2$
+=u اگر $A = \begin{bmatrix} 3 & 1 & 3 \\ 2 & 0 & 2 \end{bmatrix}$ ہو تو $A^t$ کا مرتبہ ہے:
+? A function $f$ from $X$ to $Y$ is represented by: | $f : XY$ | $f : Y \to X$ | $f : X \to Y$ | $f : \frac{x}{y}$
+=u $X$ سے $Y$ تک تفاعل $f$ کو ............ سے ظاہر کیا جاتا ہے:
+? If $f(x) = 5x + 2,\ h(x) = 2x - 2$, then $f(x) - h(x) = ?$ | $3x$ | $5x^2 - 4$ | $3x + 4$ | $-3x - 4$
+=u اگر $f(x) = 5x + 2$ اور $h(x) = 2x - 2$ ہوں تو $f(x) - h(x)$ برابر ہے:
+? What is the shape of the graph of $f(x) = |x|$? | $U$-shaped | $V$-shaped | $L$-shaped | $M$-shaped
+=u $f(x) = |x|$ کے گراف کی شکل کیا ہے؟
+=o $U$ کی شکل | $V$ کی شکل | $L$ کی شکل | $M$ کی شکل
+## Q.2 | Write short answers (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- If $\begin{bmatrix} a + 2 & c - 3 \\ b - 1 & d + 4 \end{bmatrix} = \begin{bmatrix} 5 & 8 \\ 6 & 4 \end{bmatrix}$ then find the values of $a, b, c$ and $d$.
+=u اگر $\begin{bmatrix} a + 2 & c - 3 \\ b - 1 & d + 4 \end{bmatrix} = \begin{bmatrix} 5 & 8 \\ 6 & 4 \end{bmatrix}$ ہو تو $a$، $b$، $c$ اور $d$ کی قیمتیں معلوم کیجیے۔
+- Identify type of the given matrix as row, column, square and rectangular matrix: $B = \begin{bmatrix} 1 & 6 \\ 4 & 1 \end{bmatrix}$
+=u درج ذیل قالب میں سے قطاری، کالمی، مربعی اور مستطیلی قالب کی شناخت کریں: $B = \begin{bmatrix} 1 & 6 \\ 4 & 1 \end{bmatrix}$
+- Find the transpose of the following matrix: $A = \begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix}$
+=u درج ذیل قالب کا ٹرانسپوز معلوم کریں: $A = \begin{bmatrix} 2 & 3 \\ 4 & 5 \end{bmatrix}$
+- If $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$ and $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ then find: $X + Y$
+=u اگر $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$ اور $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ ہوں تو درج ذیل معلوم کریں: $X + Y$
+- Find $AB$ and $BA$, if possible: $A = \begin{bmatrix} 1 & 2 \\ -1 & 0 \end{bmatrix},\ B = \begin{bmatrix} 3 & 2 \\ 1 & -1 \end{bmatrix}$
+=u اگر ممکن ہو تو $AB$ اور $BA$ معلوم کریں: $A = \begin{bmatrix} 1 & 2 \\ -1 & 0 \end{bmatrix},\ B = \begin{bmatrix} 3 & 2 \\ 1 & -1 \end{bmatrix}$
+- If $A = \begin{bmatrix} 4 & 2 \\ 7 & 6 \end{bmatrix},\ B = \begin{bmatrix} 5 & 5 \\ 8 & 8 \end{bmatrix}$ then find: $(A - B)^t$
+=u اگر $A = \begin{bmatrix} 4 & 2 \\ 7 & 6 \end{bmatrix}$ اور $B = \begin{bmatrix} 5 & 5 \\ 8 & 8 \end{bmatrix}$ ہوں تو معلوم کیجیے: $(A - B)^t$
+- If $f(x) = 2x + 5,\ g(x) = 3x - 2$, then find: $f(x) + g(x)$
+=u اگر $f(x) = 2x + 5$ اور $g(x) = 3x - 2$ ہوں تو معلوم کریں: $f(x) + g(x)$
+- Find $f^{-1}(x)$ of the following: $f(x) = 2x - 3$
+=u درج ذیل ہر ایک کا $f^{-1}(x)$ معلوم کریں: $f(x) = 2x - 3$
+- Without finding $f^{-1}(x)$, find domain and range of $f^{-1}(x)$: $f(x) = \sqrt{x - 2},\ x \ge 2$
+=u $f^{-1}(x)$ معلوم کیے بغیر $f^{-1}(x)$ کی ڈومین اور رینج معلوم کریں: $f(x) = \sqrt{x - 2},\ x \ge 2$
+- If $f(x) = x^3$ and $g(x) = 14 + 2x$, find $(f ∘ g)(x)$.
+=u اگر $f(x) = x^3$ اور $g(x) = 14 + 2x$ ہوں تو $(f ∘ g)(x)$ معلوم کیجیے۔
+## Q.3 | Write detailed answers (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Use Cramer's rule to solve the following pair of linear equations, if possible: $\begin{matrix} 3x + 2y = -1 \\ 5x + 6y = 5 \end{matrix}$
+=u اگر ممکن ہو تو درج ذیل یک درجی مساوات کے جوڑوں کو کریمر کے قانون کی مدد سے حل کریں: $\begin{matrix} 3x + 2y = -1 \\ 5x + 6y = 5 \end{matrix}$
+n- Solve and express the solution on number line: $|4x - 9| = 3$
+=u حل کریں اور حل کو عددی خط پر ظاہر کریں: $|4x - 9| = 3$
+n- Express the solution of $40|2x - 5| + 1 > 201$ on a number line.
+=u $40|2x - 5| + 1 > 201$ کے حل کو عددی خط پر ظاہر کیجیے۔

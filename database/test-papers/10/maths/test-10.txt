@@ -1,0 +1,53 @@
+@series chapter
+@sort 10
+@title Test 10 — Chapter 10
+@syllabus Chapter 10
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? There are ............. types of arcs. | $2$ | $3$ | $4$ | $5$
+=u قوسیں .............. قسم کی ہوتی ہیں۔
+? A circle has only one: | Chord | Centre | Diameter | Secant
+=u دائرہ کا صرف ایک ہوتا ہے:
+=o وتر | مرکز | قطر | قاطع
+? What do two tangent segments form where they meet outside the circle? | A semicircle | A diameter | A radius | An angle
+=u دائرے کے باہر دو مماس قطعے اپنے نقطۂ تقاطع پر کیا بناتے ہیں؟
+=o نصف دائرہ | قطر | رداس | ایک زاویہ
+? Two equal tangents from a point to a circle can be drawn when the point is .............. the circle. | On | Inside | Outside | At centre of
+=u ایک نقطے سے دائرہ پر دو مساوی مماس کھینچے جا سکتے ہیں جب نقطہ .............. ہو۔
+=o دائرہ کے اوپر | دائرہ کے اندر | دائرہ کے باہر | دائرہ کے مرکز میں
+? At least how many chords are needed to locate the centre of the circle? | $1$ | $2$ | $3$ | $4$
+=u دائرہ کا مرکز معلوم کرنے کے لیے کم از کم کتنے وتروں کی ضرورت ہوتی ہے؟
+? The angle between the radius and a tangent at the point of contact is: | $30^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$
+=u رداس اور مماس کے درمیان نقطہ مماس پر زاویہ ہوتا ہے:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Construct a circle with the help of given radius and verify its centre by construction: $r = 1.5$ cm
+=u دیے گئے رداس کی مدد سے دائرہ بنائیں اور بناوٹ سے اس کے مرکز کی تصدیق کریں: $r = 1.5$ cm
+- Draw an arc $ABC$ and complete a circle by finding its centre.
+=u ایک قوس $ABC$ کھینچیں اور اس کا مرکز معلوم کر کے دائرہ مکمل کیجیے۔
+- Draw a tangent at any point on a circular part of a track of radius $2$ cm.
+=u $2$ cm رداس کے ٹریک کے دائروی حصے کے کسی بھی نقطے پر مماس کھینچیے۔
+- Define non-collinear points.
+=u غیر ہم خط نقاط کی تعریف کریں۔
+- Define a tangent to a circle.
+=u دائرے کے مماس کی تعریف کریں۔
+- What is a right bisector of a line segment?
+=u خطی قطعے کا عمودی ناصف کیا ہوتا ہے؟
+- What is the difference between a chord and a secant?
+=u کورڈ (chord) اور سیکینٹ (secant) کے درمیان کیا فرق ہے؟
+- How many points uniquely determine a circle?
+=u کتنے نقاط ایک دائرے کا منفرد طور پر تعین کرتے ہیں؟
+- State the tangent-secant theorem.
+=u مماسی-قاطعہ کا مسئلہ (tangent-secant theorem) بیان کریں۔
+- Define a common tangent.
+=u مشترک مماس کی تعریف کریں۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Draw a circle of radius $1.6$ cm. Construct two tangents that meet at $30^\circ$.
+=u $1.6$ cm رداس کا دائرہ کھینچیے اور دو مماس بنائیے جو $30^\circ$ کے زاویے پر ملیں۔
+n- Draw a circle of radius $1.5$ cm and draw a tangent from point $P$, when $P$ is at a distance of $8$ cm from its centre.
+=u $1.5$ cm رداس کا ایک دائرہ کھینچیں اور نقطہ $P$ سے ایک مماس کھینچیں، جب $P$ اس کے مرکز سے $8$ cm کے فاصلے پر ہو۔
+n- From a pulley point, construct two tangents to a machine wheel having $r = 2.1$ cm, such that the angle between them is $30^\circ$.
+=u ایک پُلی سے $r = 2.1$ cm رداس والی ایک مشین کے پہیے پر دو مماس بنائیں، اس طرح کہ ان کا درمیانی زاویہ $30^\circ$ ہو۔

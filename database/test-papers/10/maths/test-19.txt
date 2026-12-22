@@ -1,0 +1,134 @@
+@series half
+@sort 19
+@title Test 19 — 1st Half (Chapters 1–6)
+@syllabus 1st Half (Chapters 1–6)
+@marks 75
+
+== Objective
+## Q.1 | Choose the correct option. | 15
+=u درست جواب کا انتخاب کریں۔
+? When is $x + iy$ a nonzero purely imaginary number? | $y = 0$ | $x = 0,\ y \neq 0$ | $x \neq 0,\ y = 0$ | $x = 0,\ y = 0$
+=u $x + iy$ کب ایک غیر صفری خالص خیالاتی عدد ہوتا ہے؟
+? Imaginary part of $(2 - i)(2 + i)$ is: | $0$ | $1$ | $7$ | $9$
+=u $(2 - i)(2 + i)$ کا خیالاتی حصہ ہے:
+? The type of the equation $2x^2 - x + 1 = 0$ is: | Quadratic | Linear | Third degree | Pure quadratic
+=u مساوات $2x^2 - x + 1 = 0$ کی قسم ہے:
+=o دو درجی | یک درجی | سہ درجی | خالص دو درجی
+? $3$ and $2$ are the roots of: | $x^2 + 5x + 6 = 0$ | $x^2 + 6x + 5 = 0$ | $x^2 - 5x + 6 = 0$ | $x^2 + 6x - 5 = 0$
+=u $3$ اور $2$ .......... کے روٹس ہیں:
+? What are the roots of $(x - 3)(x + 3) = 0$? | $3, -3$ | $3, 3$ | $-3, -3$ | $9, 0$
+=u $(x - 3)(x + 3) = 0$ کے روٹس ہیں:
+? If $A = \begin{bmatrix} 3 & 4 \end{bmatrix}$, $B = \begin{bmatrix} 7 & 8 \end{bmatrix}$ then $B - A = ?$ | $\begin{bmatrix} 10 & 12 \end{bmatrix}$ | $\begin{bmatrix} 11 & 11 \end{bmatrix}$ | $\begin{bmatrix} 4 & 4 \end{bmatrix}$ | $\begin{bmatrix} -4 & -4 \end{bmatrix}$
+=u اگر $A = \begin{bmatrix} 3 & 4 \end{bmatrix}$ اور $B = \begin{bmatrix} 7 & 8 \end{bmatrix}$ ہوں تو $B - A$ برابر ہے:
+? $M = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ is a/an .......... matrix. | Rectangular | Identity | Column | Row
+=u $M = \begin{bmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ ایک .......... قالب ہے۔
+=o مستطیلی | وحدانی | کالمی | قطاری
+? If $f(x) = x^3$, then $f(-2) = ?$ | $-8$ | $8$ | $4$ | $-6$
+=u اگر $f(x) = x^3$ ہو تو $f(-2)$ برابر ہے:
+? If $f(x) = 5x + 2$, $h(x) = 2x - 2$, then $f(x) - h(x) = ?$ | $3x$ | $5x^2 - 4$ | $3x + 4$ | $-3x - 4$
+=u اگر $f(x) = 5x + 2$ اور $h(x) = 2x - 2$ ہوں تو $f(x) - h(x)$ برابر ہے:
+? If $f(x) = 3x + 1$, $g(x) = 2x$, then $g(x) \times f(x) = ?$ | $6x + 2x$ | $5x^2 + 1$ | $x + 1$ | $6x^2 + 2x$
+=u اگر $f(x) = 3x + 1$ اور $g(x) = 2x$ ہوں تو $g(x) \times f(x)$ برابر ہے:
+? What is the simplified form of $\frac{x^2 - 4}{x - 2}$, where $x \neq 2$? | $x - 2$ | $x^2 + 2$ | $x + 2$ | $2x$
+=u اگر $x \neq 2$ ہو تو $\frac{x^2 - 4}{x - 2}$ کی مختصر صورت کیا ہے؟
+? Lowest form of $\frac{18a^2bc^2}{12ac}$ is: | $\frac{9ac}{6}$ | $\frac{3abc}{2}$ | $\frac{18bc}{12}$ | $\frac{3}{2}$
+=u $\frac{18a^2bc^2}{12ac}$ کی مختصر ترین شکل ہے:
+? $P(4, -4)$ lies in .......... quadrant. | First | Second | Third | Fourth
+=u نقطہ $P(4, -4)$ .......... ربع میں واقع ہے:
+=o پہلا | دوسرا | تیسرا | چوتھا
+? If $\overrightarrow{OA} = \vec{a}$, $\overrightarrow{OB} = \vec{b}$ then $\overrightarrow{AB}$ is | $\vec{b} - \vec{a}$ | $\vec{a} - \vec{b}$ | $\vec{a} + \vec{b}$ | $\vec{a} - 2\vec{b}$
+=u اگر $\overrightarrow{OA} = \vec{a}$، $\overrightarrow{OB} = \vec{b}$ ہو تو $\overrightarrow{AB}$ ہے:
+? Vector from point $P(3, 4)$ to origin is: | $3\hat{i} + 4\hat{j}$ | $-3\hat{i} + 4\hat{j}$ | $-3\hat{i} - 4\hat{j}$ | $3\hat{i} - 4\hat{j}$
+=u نقطہ $P(3, 4)$ سے مبداء تک ویکٹر ہے:
+== Subjective (Part-I)
+## Q.2 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Simplify and write in the form $a + bi$: $(3 + 4i)(2 - 3i)$
+=u مختصر کریں اور $a + bi$ کی شکل میں لکھیں: $(3 + 4i)(2 - 3i)$
+- Find the modulus of the following complex number: $-\sqrt{2} - \sqrt{3}i$
+=u درج ذیل کمپلیکس عدد کا ماڈیولس معلوم کریں: $-\sqrt{2} - \sqrt{3}i$
+- Simplify: $(3 - 4i)(5 - 6i)$
+=u مختصر کریں: $(3 - 4i)(5 - 6i)$
+- Solve the following quadratic equation by factorization: $x^2 - x - 6 = 0$
+=u درج ذیل دو درجی مساوات کو تجزی کے طریقے سے حل کریں: $x^2 - x - 6 = 0$
+- Use the quadratic formula to solve the following equation: $x^2 + 11 = 7x$
+=u درج ذیل مساوات کو دو درجی کلیہ کی مدد سے حل کریں: $x^2 + 11 = 7x$
+- Solve the following system of linear equation graphically: $\begin{matrix} y = 2x + 2 \\ 3x + 2y = 4 \end{matrix}$
+=u درج ذیل یک درجی مساوات کے جوڑوں کو بذریعہ گراف حل کیجیے: $\begin{matrix} y = 2x + 2 \\ 3x + 2y = 4 \end{matrix}$
+- Use the quadratic formula to solve the following equation. $2x^2 + 7x = 15$
+=u درج ذیل مساوات کو دو درجی کلیے کی مدد سے حل کیجیے۔ $2x^2 + 7x = 15$
+- Solve by factorization. $6x^2 + 13x - 5 = 0$
+=u درج ذیل دو درجی مساوات کو تجزی کے طریقے سے حل کیجیے۔ $6x^2 + 13x - 5 = 0$
+- Make "$a$" the subject of the formula $S = 2a + (n - 1)d$.
+=u "$a$" کو کلیہ $S = 2a + (n - 1)d$ کا سبجیکٹ بنائیے۔
+## Q.3 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Simplify each entry of the following matrix: $C = \begin{bmatrix} 2 \times 3 & 2 - 1 \\ 2 \times 2 & 4 - 2 \\ 4 + 4 & 3 + 0 \end{bmatrix}$.
+=u درج ذیل قالب کے ہر اندراج کو مختصر کیجیے: $C = \begin{bmatrix} 2 \times 3 & 2 - 1 \\ 2 \times 2 & 4 - 2 \\ 4 + 4 & 3 + 0 \end{bmatrix}$۔
+- Classify the following matrix as a row, column, square or rectangular matrix: $C = \begin{bmatrix} 3 & 5 & 8 \\ 0 & 4 & -2 \end{bmatrix}$.
+=u بتائیے کہ درج ذیل قالب قطاری، کالمی، مربعی یا مستطیلی ہے: $C = \begin{bmatrix} 3 & 5 & 8 \\ 0 & 4 & -2 \end{bmatrix}$۔
+- Find the transpose of the following matrix: $D = \begin{bmatrix} 2 & 5 \\ 3 & 6 \\ 4 & 7 \end{bmatrix}$
+=u درج ذیل قالب کا ٹرانسپوز معلوم کیجیے: $D = \begin{bmatrix} 2 & 5 \\ 3 & 6 \\ 4 & 7 \end{bmatrix}$۔
+- If $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$ and $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ then find: $X + Y$
+=u اگر $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$ اور $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ ہو تو درج ذیل معلوم کریں: $X + Y$
+- Find the value of the following determinant: $\begin{vmatrix} 3 & 8 \\ 0 & 2 \end{vmatrix}$
+=u درج ذیل مقطع کی قیمت معلوم کریں: $\begin{vmatrix} 3 & 8 \\ 0 & 2 \end{vmatrix}$
+- If $A = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix}$, $B = \begin{bmatrix} 5 & 3 \\ 2 & 4 \end{bmatrix}$ then find: $|B|$
+=u اگر $A = \begin{bmatrix} 7 & 3 \\ 2 & 1 \end{bmatrix}$ اور $B = \begin{bmatrix} 5 & 3 \\ 2 & 4 \end{bmatrix}$ ہوں تو معلوم کیجیے: $|B|$
+- Given that $f(x) = 3x + 2$ and $g(x) = 2x + 3$. Find: $f(g(3))$
+=u اگر $f(x) = 3x + 2$ اور $g(x) = 2x + 3$ ہوں تو معلوم کریں: $f(g(3))$
+- Plot graph for the following absolute valued function: $f(x) = |x - 2|$
+=u درج ذیل مطلق قدر والے تفاعل کا گراف بنائیے: $f(x) = |x - 2|$
+- If $f(x) = x^3$, find $(f ∘ f)(x)$.
+=u اگر $f(x) = x^3$ ہو تو $(f ∘ f)(x)$ معلوم کیجیے۔
+## Q.4 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Reduce the following rational expression to lowest form: $\frac{abX + bX^2}{acX + cX^2}$
+=u درج ذیل ناطق جملے کو مختصر ترین شکل میں لکھیں: $\frac{abX + bX^2}{acX + cX^2}$
+- Reduce the following rational expression to lowest form: $\frac{x^2 + xy - 2y^2}{x^3 - y^3}$
+=u درج ذیل ناطق جملے کو مختصر ترین شکل میں لکھیں: $\frac{x^2 + xy - 2y^2}{x^3 - y^3}$
+- Simplify: $\frac{x + y}{12x - 6y} + \frac{x - y}{18x - 9y}$
+=u مختصر کریں: $\frac{x + y}{12x - 6y} + \frac{x - y}{18x - 9y}$
+- Solve the following equation. $4x^4 - 27x^2 + 18 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $4x^4 - 27x^2 + 18 = 0$
+- Solve the following equation: $x^4 - 16x^2 + 63 = 0$
+=u درج ذیل مساوات کو حل کریں: $x^4 - 16x^2 + 63 = 0$
+- Find a unit vector in the direction of the vector of the following: $\vec{a} = -4\hat{i} + 5\hat{j}$
+=u درج ذیل ویکٹر کی سمت میں یونٹ ویکٹر معلوم کریں: $\vec{a} = -4\hat{i} + 5\hat{j}$
+- Write the vector $\overrightarrow{AB}$ in the form of $x\hat{i} + y\hat{j}$: $A(1, -7)$, $B(-2, 4)$
+=u ویکٹر $\overrightarrow{AB}$ کو $x\hat{i} + y\hat{j}$ کی شکل میں لکھیں: $A(1, -7)$، $B(-2, 4)$
+- If $\vec{a} = 7\hat{i} - 3\hat{j}$ and $\vec{b} = \hat{i} + 5\hat{j}$ then find the following vector: $\vec{a} + \vec{b}$
+=u اگر $\vec{a} = 7\hat{i} - 3\hat{j}$ اور $\vec{b} = \hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $\vec{a} + \vec{b}$
+- If $\vec{a} = 2\hat{i} - \hat{j}$, $\vec{b} = 3\hat{i} + \hat{j}$ and $\vec{c} = 4\hat{i} + \hat{j}$ then find the following vector: $5\vec{b} - \vec{a} + \vec{c}$
+=u اگر $\vec{a} = 2\hat{i} - \hat{j}$، $\vec{b} = 3\hat{i} + \hat{j}$ اور $\vec{c} = 4\hat{i} + \hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $5\vec{b} - \vec{a} + \vec{c}$
+== Subjective (Part-II)
+## Note | Attempt any two questions. | 16
+=u کوئی دو سوال حل کیجیے۔
+## Q.5 |  |
+a- Simplify: $\frac{x^2 - x - 6}{x^2 - x - 20} \div \left\{ \frac{x^3 - 3x^2}{x^2 + 4x} \times \frac{x^3 - 5x^2 - 14x}{x^2 - 12x + 35} \right\}$
+=u مختصر کریں: $\frac{x^2 - x - 6}{x^2 - x - 20} \div \left\{ \frac{x^3 - 3x^2}{x^2 + 4x} \times \frac{x^3 - 5x^2 - 14x}{x^2 - 12x + 35} \right\}$
+a- Solve the following equation. $5x^4 - 19x^2 + 12 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $5x^4 - 19x^2 + 12 = 0$
+## Q.6 |  |
+a- Reduce the following rational expression to lowest form: $\frac{15a^2b^2c}{100(a^2 - a^2b)}$
+=u درج ذیل ناطق جملے کو مختصر ترین شکل میں لکھیں: $\frac{15a^2b^2c}{100(a^2 - a^2b)}$
+a- Simplify: $\frac{x + 2}{x^2 - x - 12} - \frac{x}{x^2 + 3x + 2}$
+=u مختصر کریں: $\frac{x + 2}{x^2 - x - 12} - \frac{x}{x^2 + 3x + 2}$
+## Q.7 |  |
+a- Solve the following equation. $5x^4 - 22x^2 + 8 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $5x^4 - 22x^2 + 8 = 0$
+a- Simplify: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+=u مختصر کریں: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+== Subjective (Part-III)
+## Note | Attempt any one question. | 8
+=u کوئی ایک سوال حل کیجیے۔
+## Q.8 |  |
+a- If $5\hat{i} - 3\hat{j} = m(\hat{i} - 10\hat{j}) + n(4\hat{i} - 3\hat{j})$ then find the values of $m$ and $n$.
+=u اگر $5\hat{i} - 3\hat{j} = m(\hat{i} - 10\hat{j}) + n(4\hat{i} - 3\hat{j})$ ہو تو $m$ اور $n$ کی قیمتیں معلوم کیجیے۔
+a- Find the values of $x$ and $y$ of the following equation: $(x\hat{i} + y\hat{j}) + (2\hat{i} + 3\hat{j}) = 7\hat{i} + 6\hat{j}$
+=u درج ذیل مساوات میں $x$ اور $y$ کی قیمت معلوم کریں: $(x\hat{i} + y\hat{j}) + (2\hat{i} + 3\hat{j}) = 7\hat{i} + 6\hat{j}$
+## Q.9 |  |
+a- If $\vec{a} = \hat{i} + 3\hat{j}$, $\vec{c} = 2\hat{i} + \hat{j}$ and $\vec{a} + 2\vec{b} = \vec{c}$ then find $|\vec{b}|$
+=u اگر $\vec{a} = \hat{i} + 3\hat{j}$، $\vec{c} = 2\hat{i} + \hat{j}$ اور $\vec{a} + 2\vec{b} = \vec{c}$ ہوں تو $|\vec{b}|$ معلوم کیجیے۔
+a- If $\vec{a} = 7\hat{i} - 3\hat{j}$ and $\vec{b} = \hat{i} + 5\hat{j}$ then find the following vector: $\vec{b} - \vec{a}$
+=u اگر $\vec{a} = 7\hat{i} - 3\hat{j}$ اور $\vec{b} = \hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $\vec{b} - \vec{a}$

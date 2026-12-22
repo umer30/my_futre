@@ -1,0 +1,139 @@
+@series full
+@sort 21
+@title Test 21 — Full Book
+@syllabus Full Book (Chapters 1–12)
+@marks 75
+
+== Objective
+## Q.1 | Choose the correct option. | 15
+=u درست جواب کا انتخاب کریں۔
+? Conjugate of $9 - 4i$ | $-9 - 4i$ | $9 + 4i$ | $9 + 9i$ | $4 - 9i$
+=u $9 - 4i$ کا کانجوگیٹ ہے:
+? Sum of the roots of $3x^2 + 5x - 12 = 0$ is: | $\frac{5}{3}$ | $-\frac{5}{3}$ | $\frac{12}{3}$ | $\frac{3}{5}$
+=u $3x^2 + 5x - 12 = 0$ کے روٹس کا مجموعہ ہے:
+? If $A^T = -A$, then $A$ is a ... matrix. | Symmetric | Row | Rectangular | Skew-symmetric
+=u اگر $A^T = -A$ ہو تو $A$ ایک .............. قالب ہے۔
+=o سمیٹرک | قطاری | مستطیلی | سکیو سمیٹرک
+? A function $f$ from $X$ to $Y$ is represented by: | $f : XY$ | $f : Y \to X$ | $f : X \to Y$ | $f : \frac{X}{Y}$
+=u $X$ سے $Y$ تفاعل $f$ کو .............. سے ظاہر کیا جاتا ہے:
+? The expression $\frac{2x-1}{x^2+4}$ is: | A polynomial | An algebraic fraction | A numerical fraction | An equation
+=u جملہ $\frac{2x-1}{x^2+4}$ .............. ہے۔
+=o کثیر رقمی | الجبری کسر | عددی کسر | مساوات
+? $P(4, -4)$ lies in ............. quadrant. | First | Second | Third | Fourth
+=u نقطہ $P(4, -4)$ ربع میں واقع ہے:
+=o پہلا | دوسرا | تیسرا | چوتھا
+? Which expression gives the area of $\triangle ABC$, where $\beta$ is the included angle between sides $a$ and $c$? | $\frac{1}{2}ab\sin\alpha$ | $\frac{1}{2}bc\sin\beta$ | $\frac{1}{2}\sin\gamma$ | $\frac{1}{2}ac\sin\beta$
+=u اگر $a$ اور $c$ کے درمیان زاویہ $\beta$ ہو تو کون سا جملہ $\triangle ABC$ کا رقبہ ظاہر کرتا ہے؟
+? Any part of a circumference is called: | Chord | Diameter | Radius | Arc
+=u محیط کا کوئی حصہ کہلاتا ہے:
+=o وتر | قطر | رداس | قوس
+? ............... tangents can be drawn to a circle from a point outside the circle. | One | Two | Three | Many
+=u دائرہ کے بیرونی نقطہ سے دائرہ پر .............. مماس کھینچے جا سکتے ہیں۔
+=o ایک | دو | تین | بہت سے / کئی
+? What is the area of a sector of radius $r$ and central angle $\theta$ measured in radians? | $\frac{1}{2}r\theta$ | $\frac{3}{2}r^2\theta$ | $\frac{1}{2}r^2\theta$ | $\frac{3}{2}r\theta$
+=u رداس $r$ اور مرکزی زاویہ $\theta$ ریڈین والے سیکٹر کا رقبہ کیا ہے؟
+? A circle has only one: | Chord | Centre | Diameter | Secant
+=u دائرہ کا صرف ایک ہوتا ہے:
+=o وتر | مرکز | قطر | قاطع
+? ............... is measure of dispersion. | Mean | Median | Mode | Variance
+=u .............. انتشار کا پیمانہ ہے۔
+=o اوسط | وسطانیہ | عادہ | تغیریت
+? The square root of the variance is called: | Mean | Median | Standard deviation | Range
+=u تغیریت کا جذر المربع کہلاتا ہے:
+=o اوسط | وسطانیہ | معیاری انحراف | سعت
+? If $P(A) = 0.6$, then the probability of event $A$ not happening is: | $0.4$ | $0.6$ | $1$ | $1.6$
+=u اگر $P(A) = 0.6$ ہو تو واقعہ $A$ وقوع پذیر نہ ہونے کا احتمال ہے:
+? The probability of getting a number greater than $6$ on dice is: | $0.33$ | $1$ | $0$ | $0.5$
+=u ایک ڈائس پر $6$ سے بڑا عدد حاصل کرنے کا احتمال ہے:
+== Subjective (Part-I)
+## Q.2 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find the multiplicative inverse of $7 - 3i$.
+=u $7 - 3i$ کا ضربی معکوس معلوم کیجیے۔
+- Find the real and imaginary parts of the following complex number. $(8 - 3i)^2$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کیجیے۔ $(8 - 3i)^2$
+- Use the quadratic formula to solve the following equation: $x^2 + 11 = 7x$
+=u درج ذیل مساوات کو دو درجی کلیہ کی مدد سے حل کریں: $x^2 + 11 = 7x$
+- Find the quadratic equation with new roots is greater than by $2$ than those of roots $x^2 + 9x + 20 = 0$.
+=u دو درجی مساوات معلوم کیجیے جس کے روٹس مساوات $x^2 + 9x + 20 = 0$ کے روٹس سے $2$ زیادہ ہوں۔
+- Make $x$ the subject of $y = mx + c$, where $m \neq 0$.
+=u $y = mx + c$ میں $x$ کو سبجیکٹ بنائیے، جہاں $m \neq 0$ ہے۔
+- If $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$, $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ and $Z = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$ then find: $4X - Z$
+=u اگر $X = \begin{bmatrix} 1 & -1 \\ -2 & 2 \end{bmatrix}$، $Y = \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}$ اور $Z = \begin{bmatrix} 3 & 0 \\ 0 & -2 \end{bmatrix}$ ہو تو درج ذیل معلوم کریں: $4X - Z$
+- Find the value of the following determinant: $\begin{vmatrix} 10 & 5 \\ 4 & 6 \end{vmatrix}$
+=u درج ذیل مقطع کی قیمت معلوم کریں: $\begin{vmatrix} 10 & 5 \\ 4 & 6 \end{vmatrix}$
+- If $f(x) = x + 2$ and $g(x) = 2x + 4$, simplify $g(x)/f(x)$ and state the excluded value of $x$.
+=u اگر $f(x) = x + 2$ اور $g(x) = 2x + 4$ ہوں تو $g(x)/f(x)$ کو مختصر کیجیے اور $x$ کی خارج شدہ قدر لکھیے۔
+- If $f(x) = x^3$, find $(f \circ f)(x)$.
+=u اگر $f(x) = x^3$ ہو تو $(f \circ f)(x)$ معلوم کیجیے۔
+## Q.3 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Simplify: $\frac{4x}{x^2-3x+2} - \frac{4}{1-x} - \frac{5}{x-2}$
+=u مختصر کریں: $\frac{4x}{x^2-3x+2} - \frac{4}{1-x} - \frac{5}{x-2}$
+- Solve the following equation: $5x^4 - 19x^2 + 12 = 0$
+=u درج ذیل مساوات کو حل کریں: $5x^4 - 19x^2 + 12 = 0$
+- In which quadrant does the point $(-6, 2)$ lie?
+=u نقطہ $(-6, 2)$ کس ربع میں واقع ہے؟
+- Find the magnitude of the $\vec{a}$: $\vec{a} = -3\hat{i} + 2\hat{j}$
+=u $\vec{a}$ کی عددی قیمت معلوم کریں: $\vec{a} = -3\hat{i} + 2\hat{j}$
+- Find the sign of the following: $\cos 145^\circ$
+=u درج ذیل کی علامت معلوم کریں: $\cos 145^\circ$
+- Solve the following triangle $ABC$: $a = 6$ cm, $\alpha = 55^\circ$, $\gamma = 60^\circ$
+=u درج ذیل مثلث $ABC$ کو حل کریں: $a = 6$ cm، $\alpha = 55^\circ$، $\gamma = 60^\circ$
+- Find the area of $\Delta ABC$: $\alpha = 32^\circ$, $\gamma = 48^\circ$, $c = 81$ cm
+=u $\Delta ABC$ کا رقبہ معلوم کریں، جس میں: $\alpha = 32^\circ$، $\gamma = 48^\circ$، $c = 81$ cm
+- Calculate the length of a chord which stands at a distance of $5$ cm from the centre of a circle whose radius is $13$ cm.
+=u ایک وتر کی لمبائی معلوم کیجیے جو ایک دائرے کے مرکز سے $5$ cm کے فاصلے پر ہے، جس کا رداس $13$ cm ہے۔
+- A chord $6$ cm long is at a distance of $4$ cm from the centre. Calculate the radius of the circle.
+=u ایک وتر کی لمبائی $6$ cm ہے جو مرکز سے $4$ cm کے فاصلے پر ہے۔ دائرے کا رداس معلوم کیجیے۔
+## Q.4 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find $r$, when: $l = 5.5$ cm, $\theta = 40^\circ 20'$
+=u $r$ معلوم کریں، جب: $l = 5.5$ cm، $\theta = 40^\circ 20'$
+- Find $\theta$, when: $l = 3$ cm, $r = 2.2$ cm
+=u $\theta$ معلوم کریں، جب: $l = 3$ cm، $r = 2.2$ cm
+- Draw an arc $ABC$ and complete a circle by finding its centre.
+=u ایک قوس $ABC$ کھینچیں اور اس کا مرکز معلوم کر کے دائرہ مکمل کیجیے۔
+- Construct a circle with the help of given radius and verify its centre by construction: $r = 2$ cm
+=u دیے گئے رداس کی مدد سے دائرہ بنائیں اور بناوٹ سے اس کے مرکز کی تصدیق کریں: $r = 2$ cm
+- Draw a circle of radius $1.5$ cm. Draw a tangent from a point $P$ at a distance of $8$ cm from its centre.
+=u $1.5$ cm رداس کا دائرہ بنائیں۔ مرکز سے $8$ cm کے فاصلے پر واقع نقطہ $P$ سے دائرے کا مماس کھینچیں۔
+- Find the standard deviation of the dataset: $7, 7, 7, 7, 7, 7$.
+=u ڈیٹا سیٹ: $7, 7, 7, 7, 7, 7$ کا معیاری انحراف معلوم کریں۔
+- Find the range of the following data set: $43.5, 13.6, 18.9, 38.4, 61.4, 29.4$
+=u درج ذیل مواد کی سعت معلوم کریں: $43.5, 13.6, 18.9, 38.4, 61.4, 29.4$
+- In a single throw of two dice, find the probability of having sum of $7$ or $11$.
+=u دو ڈائس ایک ساتھ پھینکے جائیں تو مجموعہ $7$ یا $11$ حاصل ہونے کا احتمال معلوم کیجیے۔
+- Arshia selects a day from (Tuesday, Wednesday) and a time from (Morning, Evening). Draw a possibility diagram. Also sketch a tree diagram.
+=u عرشیہ منگل اور بدھ میں سے ایک دن اور صبح اور شام میں سے ایک وقت منتخب کرتی ہے۔ امکانی خاکہ بنائیے۔ شجری خاکہ بھی بنائیے۔
+== Subjective (Part-II)
+## Note | Attempt any two questions. | 16
+=u کوئی دو سوال حل کیجیے۔
+## Q.5 |  |
+a- If $z_1 = 2 + 5i$, $z_2 = 1 - 3i$ and $z_3 = 2 + i$ then verify that: $(z_1 + z_2) + z_3 = z_1 + (z_2 + z_3)$
+=u اگر $z_1 = 2 + 5i$، $z_2 = 1 - 3i$ اور $z_3 = 2 + i$ ہو تو تصدیق کریں کہ: $(z_1 + z_2) + z_3 = z_1 + (z_2 + z_3)$
+a- The formula for the volume of a cone is $V = \frac{1}{3}\pi r^2 h$. Make $h$ the subject of the formula, assuming $r > 0$.
+=u مخروط کے حجم کا کلیہ $V = \frac{1}{3}\pi r^2 h$ ہے۔ اگر $r > 0$ ہو تو $h$ کو کلیے کا سبجیکٹ بنائیے۔
+## Q.6 |  |
+a- Use matrix inversion method and Cramer's rule to solve the following pair of linear equations, if possible: $\begin{matrix} x - 6y = -15 \\ 2x + 6y = -3 \end{matrix}$
+=u اگر ممکن ہو تو درج ذیل یک درجی مساوات کے جوڑے کو معکوس قالب کے طریقے اور کریمر کے قانون کی مدد سے حل کیجیے: $\begin{matrix} x - 6y = -15 \\ 2x + 6y = -3 \end{matrix}$
+a- Solve and express the solution on number line: $1 - 2\left|\frac{3}{2}x - 5\right| > -3$
+=u حل کریں اور حل کو عددی خط پر ظاہر کریں: $1 - 2\left|\frac{3}{2}x - 5\right| > -3$
+## Q.7 |  |
+a- Solve the following equation. $4x^4 - 27x^2 + 18 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $4x^4 - 27x^2 + 18 = 0$
+a- A surveyor spots the top of a tower at an elevation angle of $28^\circ$. He is standing $60$ metres from the base. Find the height of the tower.
+=u ایک سرویئر ایک ٹاور کی چوٹی کو $28^\circ$ کے زاویہ صعود پر دیکھتا ہے وہ قاعدہ سے $60$ میٹر کے فاصلہ پر کھڑا ہے، ٹاور کی اونچائی معلوم کیجیے۔
+== Subjective (Part-III)
+## Note | Attempt any one question. | 8
+=u کوئی ایک سوال حل کیجیے۔
+## Q.8 |  |
+a- If $\vec{a} = \hat{i} + 3\hat{j}$, $\vec{c} = 2\hat{i} + \hat{j}$ and $\vec{a} + 2\vec{b} = \vec{c}$ then Find $|\vec{b}|$
+=u اگر $\vec{a} = \hat{i} + 3\hat{j}$، $\vec{c} = 2\hat{i} + \hat{j}$ اور $\vec{a} + 2\vec{b} = \vec{c}$ ہوں تو $|\vec{b}|$ معلوم کیجیے۔
+a- Chord $AB$ of $24$ m is across a circular arch of radius $13$ m. Find the height of the chord from the centre.
+=u $13$ میٹر رداس کے دائروی محراب میں ایک $24$ میٹر کا وتر $AB$ ہے۔ مرکز سے وتر تک اونچائی معلوم کریں۔
+## Q.9 |  |
+a- Draw a circle of radius $1.6$ cm and construct two tangents that meet at an angle of $30^\circ$.
+=u $1.6$ cm رداس کا دائرہ کھینچیے اور دو مماس بنائیے جو $30^\circ$ کے زاویے پر ملیں۔
+a- A card is drawn from a standard deck of $52$ cards. Find the probability of drawing a king or a jack, and the probability of drawing neither.
+=u $52$ تاش کے پتوں میں سے ایک پتہ نکالا جاتا ہے۔ بادشاہ یا غلام اور ان دونوں میں سے کوئی بھی نہ نکلنے کا احتمال معلوم کیجیے۔

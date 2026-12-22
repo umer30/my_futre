@@ -1,0 +1,51 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? If $b^2 - 4ac = 0$, what can be said about the roots of $ax^2 + bx + c = 0,\ a \neq 0$? | Unequal | Irrational | Imaginary | Equal
+=u اگر $b^2 - 4ac = 0$ ہو تو $ax^2 + bx + c = 0,\ a \neq 0$ کے روٹس کیسے ہوں گے؟
+=o غیر مساوی | غیر ناطق | خیالاتی | مساوی
+? The product of the roots of $3x^2 + 5x - 12 = 0$ is: | $-4$ | $3$ | $4$ | $5$
+=u $3x^2 + 5x - 12 = 0$ کے روٹس کا حاصل ضرب ہے:
+? The sum of the roots of $3x^2 + 5x - 12 = 0$ is: | $\frac{5}{3}$ | $-\frac{5}{3}$ | $\frac{12}{3}$ | $\frac{3}{5}$
+=u $3x^2 + 5x - 12 = 0$ کے روٹس کا مجموعہ ہے:
+? The solution set of $3x^2 - 9 = 0$ is: | $\{3\}$ | $\{\pm 3\}$ | $\{\pm \sqrt{3}\}$ | $\{\sqrt{3}\}$
+=u $3x^2 - 9 = 0$ کا حل سیٹ ہے:
+? What is the discriminant of $x^2 + 5x - 5 = 0$? | $-20$ | $20$ | $25$ | $45$
+=u $x^2 + 5x - 5 = 0$ کا فرق کنندہ کیا ہے؟
+? What are the roots of $(x - 3)(x + 3) = 0$? | $3, -3$ | $3, 3$ | $-3, -3$ | $9, 0$
+=u $(x - 3)(x + 3) = 0$ کے روٹس کیا ہیں؟
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Solve by factorization. $x^2 + 3x - 28 = 0$
+=u درج ذیل دو درجی مساوات کو تجزی کے طریقے سے حل کیجیے۔ $x^2 + 3x - 28 = 0$
+- Solve by completing the square. $\frac{1}{(1 + x)} - \frac{1}{(3 - x)} = \frac{6}{35},\ x \neq -1, 3$
+=u درج ذیل دو درجی مساوات کو تکمیل مربع کے طریقے سے حل کیجیے۔ $\frac{1}{(1 + x)} - \frac{1}{(3 - x)} = \frac{6}{35},\ x \neq -1, 3$
+- Solve the following quadratic equation by factorization: $x^2 - x - 6 = 0$
+=u درج ذیل دو درجی مساوات کو تجزی کے طریقے سے حل کریں: $x^2 - x - 6 = 0$
+- Solve the following quadratic equation by completing the square: $12x^2 + 7x = 12$
+=u درج ذیل دو درجی مساوات کو تکمیل مربع کے طریقہ سے حل کریں: $12x^2 + 7x = 12$
+- Find the points of intersection of the following linear equation with coordinate axes graphically: $5x - 5y = 1$
+=u درج ذیل یک درجی مساوات اور محدداتی محوروں کے تقاطع کے نقاط بذریعہ گراف معلوم کریں: $5x - 5y = 1$
+- Find the condition for the roots of $ax^2 + bx + c = 0$ to be reciprocals of each other.
+=u شرط معلوم کیجیے کہ $ax^2 + bx + c = 0$ کے روٹس ایک دوسرے کے ضربی معکوس ہوں۔
+- Find a quadratic equation whose roots are twice the corresponding roots of $x^2 - px + q = 0$.
+=u وہ دو درجی مساوات معلوم کیجیے جس کا ہر روٹ $x^2 - px + q = 0$ کے متعلقہ روٹ سے دو گنا ہو۔
+- Form a quadratic equation with the following roots: $-4, 9$.
+=u وہ دو درجی مساوات بنائیے جس کے روٹس درج ذیل ہوں: $-4, 9$۔
+- Examine the nature of roots of the following quadratic equation: $2x^2 + 4x + 5 = 0$
+=u درج ذیل دو درجی مساوات کے روٹس کی نوعیت کا جائزہ لیں: $2x^2 + 4x + 5 = 0$
+- Make "$a$" the subject of the formula $S = 2a + (n - 1)d$.
+=u "$a$" کو کلیہ $S = 2a + (n - 1)d$ کا سبجیکٹ بنائیے۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Find the value of $m$ for which the quadratic equation $mx^2 - 8x + 1 = 0$ has real and equal roots.
+=u $m$ کی قیمت معلوم کیجیے تاکہ دو درجی مساوات $mx^2 - 8x + 1 = 0$ کے روٹس حقیقی اور مساوی ہوں۔
+n- Use the quadratic formula to solve the following equation. $\frac{(x + 4)}{(x - 4)} + \frac{(x - 2)}{(x - 3)} = \frac{19}{3},\ x \neq 4, 3$
+=u درج ذیل مساوات کو دو درجی کلیے کی مدد سے حل کیجیے۔ $\frac{(x + 4)}{(x - 4)} + \frac{(x - 2)}{(x - 3)} = \frac{19}{3},\ x \neq 4, 3$
+n- If the equation $x^2 + 2(1 + k)x + k^2 = 0$ has equal roots, then find the value of $k$.
+=u اگر مساوات $x^2 + 2(1 + k)x + k^2 = 0$ کے روٹس مساوی ہوں تو $k$ کی قیمت معلوم کیجیے۔

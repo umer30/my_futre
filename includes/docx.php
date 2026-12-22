@@ -24,7 +24,18 @@ function docx_para(string $text, array $o = []): string {
     $runs = '';
     foreach ($parts as $i => $part) {
         if ($i > 0) $runs .= '<w:r>' . $rPr . '<w:br/></w:r>';
-        if ($part !== '') $runs .= '<w:r>' . $rPr . '<w:t xml:space="preserve">' . docx_xml_escape($part) . '</w:t></w:r>';
+        if ($part === '') continue;
+        // 'math' => true: $...$ tukre asli Word equation (includes/math.php); ghalat formula saada text
+        $segs = [['t', $part]];
+        if (!empty($o['math']) && str_contains($part, '$') && function_exists('math_split')) {
+            try { $segs = math_split($part); } catch (MathError) { $segs = [['t', $part]]; }
+        }
+        foreach ($segs as [$k, $v]) {
+            if ($k === 'm') {
+                try { $runs .= math_omml($v, $size); continue; } catch (MathError) {}
+            }
+            if ($v !== '') $runs .= '<w:r>' . $rPr . '<w:t xml:space="preserve">' . docx_xml_escape($v) . '</w:t></w:r>';
+        }
     }
     return '<w:p>' . $pPr . $runs . '</w:p>';
 }
@@ -144,7 +155,7 @@ function build_paper_docx(array $opts): ?string {
     }
 
     $document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+        . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
         . $body
         . '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
         . '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>'
@@ -191,7 +202,7 @@ function build_paper_docx(array $opts): ?string {
 /** Package document body XML into .docx binary (shared by bundle builder). */
 function docx_package(string $body): ?string {
     $document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-        . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
+        . '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"><w:body>'
         . $body
         . '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>'
         . '<w:pgMar w:top="720" w:right="720" w:bottom="720" w:left="720"/></w:sectPr>'

@@ -1,0 +1,54 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? $X$-axis and $y$-axis divide a coordinate plane into ........... parts. | One | Two | Three | Four
+=u $x$ محور اور $y$ محور محدداتی مستوی کو ........... حصوں میں تقسیم کرتے ہیں۔
+=o ایک | دو | تین | چار
+? $P(4, -4)$ lies in ............ quadrant. | First | Second | Third | Fourth
+=u نقطہ $P(4, -4)$ ............ ربع میں واقع ہے:
+=o پہلا | دوسرا | تیسرا | چوتھا
+? What is the value of $|3\hat{i} + 4\hat{j}|$? | $3$ | $4$ | $5$ | $7$
+=u $|3\hat{i} + 4\hat{j}|$ کی قیمت کیا ہے؟
+? A vector with magnitude $1$ is called: | Zero vector | Parallel vector | Unit vector | Equal vector
+=u $1$ عددی قیمت والا ویکٹر ........... کہلاتا ہے۔
+=o صفری ویکٹر | متوازی ویکٹر | اکائی ویکٹر | مساوی ویکٹر
+? Sum of two vectors is: | A triangle | A vector | A scalar | A length
+=u دو ویکٹر کا حاصل جمع ہوتا ہے:
+=o ایک مثلث | ایک ویکٹر | ایک سکیلر | ایک لمبائی
+? The position vector of point $P(3, -2)$ with respect to $O$ is: | $3\hat{i} + 2\hat{j}$ | $3\hat{i} - 2\hat{j}$ | $-3\hat{i} + 2\hat{j}$ | $2\hat{i} - 3\hat{j}$
+=u نقطہ $P(3, -2)$ کا $O$ کے لحاظ سے پوزیشن ویکٹر ہے:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- In which quadrant does the point $(-4, -4)$ lie?
+=u نقطہ $(-4, -4)$ کس ربع میں واقع ہے؟
+- Plot the following point on the coordinate plane: $D(-2, -4)$
+=u محدداتی مستوی پر درج ذیل نقطہ کو مرتسم کریں: $D(-2, -4)$
+- Write the vector $AB$ in the form of $x\hat{i} + y\hat{j}$: $A(8, 9),\ B(12, 3)$
+=u ویکٹر $AB$ کو $x\hat{i} + y\hat{j}$ کی شکل میں لکھیں: $A(8, 9),\ B(12, 3)$
+- Find a unit vector in the direction of the vector of the following: $\vec{a} = -4\hat{i} + 5\hat{j}$
+=u درج ذیل ویکٹر کی سمت میں یونٹ ویکٹر معلوم کریں: $\vec{a} = -4\hat{i} + 5\hat{j}$
+- If $\vec{a} = 5\hat{i} - 7\hat{j}$, $\vec{b} = -\hat{i} - 5\hat{j}$ and $\vec{c} = 2\hat{i} + 3\hat{j}$, then find unit vector parallel to $\vec{a} + \vec{b} - 3\vec{c}$.
+=u اگر $\vec{a} = 5\hat{i} - 7\hat{j}$، $\vec{b} = -\hat{i} - 5\hat{j}$ اور $\vec{c} = 2\hat{i} + 3\hat{j}$ ہوں تو $\vec{a} + \vec{b} - 3\vec{c}$ کے متوازی یونٹ ویکٹر معلوم کیجیے۔
+- Determine whether $a = 5i - 4j$ and $b = 6i - 3j$ are parallel.
+=u معلوم کیجیے کہ $a = 5i - 4j$ اور $b = 6i - 3j$ متوازی ہیں یا نہیں۔
+- If $\vec{a} = 7\hat{i} - 3\hat{j}$ and $\vec{b} = \hat{i} + 5\hat{j}$, then find the following vector: $\vec{b} - \vec{a}$
+=u اگر $\vec{a} = 7\hat{i} - 3\hat{j}$ اور $\vec{b} = \hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $\vec{b} - \vec{a}$
+- If $\vec{a} = 6\hat{i} - \hat{j}$, $\vec{b} = \hat{i} + 5\hat{j}$ and $\vec{c} = 3\hat{i} + 5\hat{j}$, then find the magnitude of the following vector: $\vec{a} - 2\vec{b} + \vec{c}$
+=u اگر $\vec{a} = 6\hat{i} - \hat{j}$، $\vec{b} = \hat{i} + 5\hat{j}$ اور $\vec{c} = 3\hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر کی مقدار معلوم کریں: $\vec{a} - 2\vec{b} + \vec{c}$
+- Find a unit vector in the direction of $\vec{a} = \frac{5}{3}\hat{i} + \frac{1}{3}\hat{j}$
+=u $\vec{a} = \frac{5}{3}\hat{i} + \frac{1}{3}\hat{j}$ کی سمت میں یونٹ ویکٹر معلوم کریں۔
+- If $a = 2i - j$, $b = 3i + j$ and $c = 4i + j$, find $c + b - 4a$.
+=u اگر $a = 2i - j$، $b = 3i + j$ اور $c = 4i + j$ ہوں تو $c + b - 4a$ معلوم کیجیے۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- If $\vec{a} = 6\hat{i} - \hat{j}$, $\vec{b} = \hat{i} + 5\hat{j}$ and $\vec{c} = 3\hat{i} + 5\hat{j}$, then find the magnitude of the following vector: $\vec{a} - 2\vec{b} + \vec{c}$
+=u اگر $\vec{a} = 6\hat{i} - \hat{j}$، $\vec{b} = \hat{i} + 5\hat{j}$ اور $\vec{c} = 3\hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر کی مقدار معلوم کریں: $\vec{a} - 2\vec{b} + \vec{c}$
+n- If $\vec{a} = \hat{i} + 3\hat{j}$, $\vec{c} = 2\hat{i} + \hat{j}$ and $\vec{a} + 2\vec{b} = \vec{c}$, then find $|\vec{b}|$
+=u اگر $\vec{a} = \hat{i} + 3\hat{j}$، $\vec{c} = 2\hat{i} + \hat{j}$ اور $\vec{a} + 2\vec{b} = \vec{c}$ ہو تو $|\vec{b}|$ معلوم کیجیے۔
+n- If $\vec{a} = \hat{i} + 3\hat{j}$ and $\vec{b} = 2\hat{i} + \hat{j}$, then find $|\vec{a} + \vec{b}|$
+=u اگر $\vec{a} = \hat{i} + 3\hat{j}$ اور $\vec{b} = 2\hat{i} + \hat{j}$ ہوں تو $|\vec{a} + \vec{b}|$ معلوم کیجیے۔

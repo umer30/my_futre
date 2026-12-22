@@ -1,0 +1,22 @@
+@series chapter
+@sort 11
+@title Test 11 — Chapter 11
+@syllabus Chapter 11
+@marks 5
+
+## Q.1 | Choose the correct option. | 5
+=u درست جواب کا انتخاب کریں۔
+? Second quartile represents: | Mean | Mode | Median | Variance
+=u دوسرا چہارمی حصہ ظاہر کرتا ہے:
+=o اوسط | عادہ | وسطانیہ | تغیریت
+? Difference between the highest and the lowest values is called: | Mean | Variance | Range | Standard deviation
+=u سب سے بڑی اور سب سے چھوٹی قدر کے درمیان فرق کہلاتا ہے:
+=o اوسط | تغیریت | سعت | معیاری انحراف
+? ............... is measure of dispersion. | Mean | Median | Mode | Variance
+=u .............. انتشار کا پیمانہ ہے۔
+=o اوسط | وسطانیہ | عادہ | تغیریت
+? ................ is not measure of dispersion. | Range | Arithmetic mean | Variance | Standard deviation
+=u .............. انتشار کا پیمانہ نہیں ہے۔
+=o سعت | حسابی اوسط | تغیریت | معیاری انحراف
+? Range of first $20$ natural numbers is: | $20$ | $10$ | $19$ | $30$
+=u پہلے $20$ قدرتی اعداد کی سعت ہے:

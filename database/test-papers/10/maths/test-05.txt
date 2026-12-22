@@ -1,0 +1,51 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? The expression $\frac{2x - 1}{x^2 + 4}$ is: | A polynomial | An algebraic fraction | A numerical fraction | An equation
+=u جملہ $\frac{2x - 1}{x^2 + 4}$ ............ ہے۔
+=o کثیر رقمی | الجبری کسر | عددی کسر | مساوات
+? Lowest form of $\frac{15xyz}{10}$ is: | $\frac{3xyz}{2}$ | $\frac{3}{2}$ | $xyz$ | $\frac{xyz}{2}$
+=u $\frac{15xyz}{10}$ کی مختصر ترین شکل ہے:
+? $(x^3 - y^3) \div (x - y)$ in simplified form is: | $x^2 - xy + y^2$ | $x^2 + xy + y^2$ | $x^2 - y^2$ | $x^2 + y^2$
+=u $(x^3 - y^3) \div (x - y)$ کی مختصر ترین شکل ہے:
+? Which equation is biquadratic? | $5x^4 - 19x^2 + 12 = 0$ | $x^2 - 4 = 0$ | $x^3 - 8 = 0$ | $2x + 1 = 0$
+=u کون سی مساوات دو مربعی ہے؟
+? Roots of $y^2 - 24y + 128 = 0$ are: | $8, -16$ | $8, 16$ | $-8, 16$ | $-8, -16$
+=u $y^2 - 24y + 128 = 0$ کے روٹس ہیں:
+? Linear factors of $3x^2 + 10x + 3 = 0$ are: | $(x + 3), (3x + 1)$ | $(x + 3), (3x - 1)$ | $(x - 3), (3x + 1)$ | $(x - 3), (3x - 1)$
+=u $3x^2 + 10x + 3 = 0$ کے اجزائے ضربی ہیں:
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Reduce the following rational expression to lowest form: $\frac{15a^2b^2c}{100(a^2 - a^2b)}$
+=u درج ذیل ناطق جملے کو مختصر ترین شکل میں لکھیں: $\frac{15a^2b^2c}{100(a^2 - a^2b)}$
+- Reduce the following rational expression to lowest form: $\frac{x^2 - 5x}{x^2 - 4x - 5}$
+=u درج ذیل ناطق جملے کو مختصر ترین شکل میں لکھیں: $\frac{x^2 - 5x}{x^2 - 4x - 5}$
+- Simplify: $\frac{3}{X - y} + \frac{1}{y - X}$
+=u مختصر کریں: $\frac{3}{X - y} + \frac{1}{y - X}$
+- Simplify: $\frac{1}{X + 1} - \frac{1}{x + 2} - \frac{2x + 3}{x^2 + 3x + 2}$
+=u مختصر کریں: $\frac{1}{X + 1} - \frac{1}{x + 2} - \frac{2x + 3}{x^2 + 3x + 2}$
+- Simplify: $\frac{x + 2}{x^2 - x - 12} - \frac{x}{x^2 + 3x + 2}$
+=u مختصر کریں: $\frac{x + 2}{x^2 - x - 12} - \frac{x}{x^2 + 3x + 2}$
+- Simplify: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+=u مختصر کریں: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+- Solve the following equation: $5x^4 - 22x^2 + 8 = 0$
+=u درج ذیل مساوات کو حل کریں: $5x^4 - 22x^2 + 8 = 0$
+- Reduce the following to the lowest form: $\frac{x^2 - 7x + 12}{x^2 - 6x + 9}$
+=u مختصر ترین شکل میں لکھیں: $\frac{x^2 - 7x + 12}{x^2 - 6x + 9}$
+- Solve the following equation: $x^4 - 16x^2 + 63 = 0$
+=u درج ذیل مساوات کو حل کریں: $x^4 - 16x^2 + 63 = 0$
+- Solve the following equation. $4x^4 - 27x^2 + 18 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $4x^4 - 27x^2 + 18 = 0$
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Simplify: $\frac{x^2 - x - 6}{x^2 - x - 20} \div \left\{ \frac{x^3 - 3x^2}{x^2 + 4x} \times \frac{x^3 - 5x^2 - 14x}{x^2 - 12x + 35} \right\}$
+=u مختصر کریں: $\frac{x^2 - x - 6}{x^2 - x - 20} \div \left\{ \frac{x^3 - 3x^2}{x^2 + 4x} \times \frac{x^3 - 5x^2 - 14x}{x^2 - 12x + 35} \right\}$
+n- Simplify: $\frac{1}{X + 1} - \frac{1}{x + 2} - \frac{2x + 3}{x^2 + 3x + 2}$
+=u مختصر کریں: $\frac{1}{X + 1} - \frac{1}{x + 2} - \frac{2x + 3}{x^2 + 3x + 2}$
+n- Solve the following equation. $5x^4 - 19x^2 + 12 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $5x^4 - 19x^2 + 12 = 0$

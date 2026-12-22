@@ -1,0 +1,136 @@
+@series half
+@sort 20
+@title Test 20 — 2nd Half (Chapters 7–12)
+@syllabus 2nd Half (Chapters 7–12)
+@marks 75
+
+== Objective
+## Q.1 | Choose the correct option. | 15
+=u درست جواب کا انتخاب کریں۔
+? $\tan(180^\circ - \theta) = ?$ | $\tan\theta$ | $\cot\theta$ | $-\cot\theta$ | $-\tan\theta$
+=u $\tan(180^\circ - \theta)$ برابر ہے:
+? Find the exact value of $\sin 150^\circ$. | $\frac{-1}{2}$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$
+=u $\sin 150^\circ$ کی درست قدر معلوم کیجیے۔
+? What is the sum of the central angles that together make one complete turn? | $90^\circ$ | $180^\circ$ | $270^\circ$ | $360^\circ$
+=u ایک مکمل چکر بنانے والے مرکزی زاویوں کا مجموعہ کیا ہے؟
+? Any part of a circumference is called: | Chord | Diameter | Radius | Arc
+=u محیط کا کوئی حصہ کہلاتا ہے:
+=o وتر | قطر | رداس | قوس
+? A chord passing through the centre of the circle is called: | Radius | Diameter | Secant | Circumference
+=u دائرہ کے مرکز سے گزرنے والے وتر کو کہتے ہیں:
+=o رداس | قطر | قاطع | محیط
+? Any two angles in the same segment of the circle are: | Supplementary | Complementary | Equal | Zero
+=u دائرہ کے ایک ہی قطعہ میں کوئی بھی دو زاویے ہوتے ہیں:
+=o سپلیمنٹری | کمپلیمنٹری | مساوی | صفر
+? .............. tangents can be drawn to a circle from the centre of the circle. | Zero | One | Two | Three
+=u دائرہ کے مرکز سے دائرہ پر .............. مماس کھینچے جا سکتے ہیں۔
+=o صفر | ایک | دو | تین
+? The angle between the radius and a tangent at the point of contact is: | $30^\circ$ | $60^\circ$ | $90^\circ$ | $120^\circ$
+=u رداس اور مماس کے درمیان نقطہ مماس پر زاویہ ہوتا ہے:
+? What do two tangent segments form where they meet outside the circle? | A semicircle | A diameter | A radius | An angle
+=u دائرے کے باہر دو مماس قطعے اپنے نقطۂ تقاطع پر کیا بناتے ہیں؟
+=o نصف دائرہ | قطر | رداس | ایک زاویہ
+? There are .............. types of arcs. | $2$ | $3$ | $4$ | $5$
+=u قوسیں .............. قسم کی ہوتی ہیں۔
+? The square root of the variance is called: | Mean | Median | Standard deviation | Range
+=u تغیریت کا جذر المربع کہلاتا ہے:
+=o اوسط | وسطانیہ | معیاری انحراف | سعت
+? Quartiles divide an ordered data set into how many equal parts? | Two | Three | Four | Ten
+=u چہارمی حصے مرتب مواد کو کتنے برابر حصوں میں تقسیم کرتے ہیں؟
+=o دو | تین | چار | دس
+? What is the probability of getting a head when a fair coin is tossed once? | $0$ | $0.25$ | $0.5$ | $1$
+=u ایک سکے کو ایک بار اچھالنے پر ہیڈ حاصل کرنے کا احتمال کیا ہے؟
+? If one coin is tossed and one die is rolled, how many sample points are there? | $3$ | $6$ | $2$ | $12$
+=u اگر ایک سکہ اچھالا جائے اور ایک ڈائس پھینکا جائے تو سیمپل پوائنٹس کی تعداد کیا ہو گی؟
+? If $P(E) = 0.07$, then the probability of 'not $E$' is: | $0.95$ | $0.89$ | $0.93$ | $0.90$
+=u اگر $P(E) = 0.07$ ہو تو $E$ نہ ہونے کا احتمال ہے:
+== Subjective (Part-I)
+## Q.2 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Without using calculator, find the exact value of the following trigonometric function: $\cot 120^\circ$
+=u کیلکولیٹر کا استعمال کیے بغیر، درج ذیل تکونیاتی تفاعل کی درست قدر معلوم کریں: $\cot 120^\circ$
+- Fill in the blank: $\cosec(180^\circ - \theta) =$ ........ $\cosec\theta$
+=u خالی جگہ پُر کریں: $\cosec(180^\circ - \theta) =$ ........ $\cosec\theta$
+- Fill in the blank: $\sin(180^\circ - \theta) =$ ........ $\sin\theta$
+=u خالی جگہ پُر کریں: $\sin(180^\circ - \theta) =$ ........ $\sin\theta$
+- Calculate the area of the following triangle $ABC$: $c = 6.6$ cm, $\alpha = 23^\circ$, $\gamma = 89^\circ$
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $c = 6.6$ cm، $\alpha = 23^\circ$، $\gamma = 89^\circ$
+- Solve the following triangle $ABC$: $b = 12$ cm, $\alpha = 92^\circ$, $\beta = 77^\circ$
+=u درج ذیل مثلث $ABC$ کو حل کریں: $b = 12$ cm، $\alpha = 92^\circ$، $\beta = 77^\circ$
+- Solve the following triangle $ABC$: $a = 6.1$ cm, $b = 8.4$ cm, $\alpha = 42^\circ$. Find both possible solutions.
+=u درج ذیل مثلث $ABC$ کو حل کریں: $a = 6.1$ cm، $b = 8.4$ cm، $\alpha = 42^\circ$۔ دونوں ممکنہ حل معلوم کیجیے۔
+- Solve the triangle $ABC$: $\alpha = 32^\circ$, $\gamma = 48^\circ$, $c = 81$ cm
+=u $\Delta ABC$ کو حل کریں، جس میں: $\alpha = 32^\circ$، $\gamma = 48^\circ$، $c = 81$ cm
+- Calculate the length of a chord which stands at a distance of $5$ cm from the centre of a circle whose radius is $13$ cm.
+=u ایک وتر کی لمبائی معلوم کیجیے جو ایک دائرے کے مرکز سے $5$ cm کے فاصلے پر ہے، جس کا رداس $13$ cm ہے۔
+- A chord $6$ cm long is at a distance of $4$ cm from the centre. Calculate the radius of the circle.
+=u ایک وتر کی لمبائی $6$ cm ہے جو مرکز سے $4$ cm کے فاصلے پر ہے۔ دائرے کا رداس معلوم کیجیے۔
+## Q.3 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is the measure of an angle in a semi-circle?
+=u نیم دائرے میں زاویے کی پیمائش کیا ہوتی ہے؟
+- In a cyclic quadrilateral $ABCD$, if $\angle A = 2x$ and $\angle C = 3x$, find $x$.
+=u ایک دائرہ نما چار اضلاعی شکل ($ABCD$) میں، اگر $\angle A = 2x$ اور $\angle C = 3x$ ہو، تو $x$ معلوم کریں۔
+- Find the area of a sector of radius $4$ cm with central angle $\frac{\pi}{2}$ rad.
+=u $4$ سینٹی میٹر رداس اور $\pi/2$ ریڈین مرکزی زاویہ والے سیکٹر کا رقبہ معلوم کریں۔
+- The perimeter of a sector is $18$ cm and radius $5$ cm. Find the arc length.
+=u ایک سیکٹر کا محیط $18$ سینٹی میٹر اور رداس $5$ سینٹی میٹر ہے۔ قوس کی لمبائی معلوم کریں۔
+- Write the number of circles that can pass through three non-collinear points.
+=u ان دائروں کی تعداد لکھیں جو تین غیر ہم خط (non-collinear) نقطوں سے گزر سکتے ہیں۔
+- Write the steps to locate the centre of a circle when its circumference is given.
+=u جب کسی دائرے کا محیط معلوم ہو تو اس کا مرکز معلوم کرنے کے مراحل تحریر کریں۔
+- Write the steps to draw a tangent from an external point to a circle.
+=u دائرے کے باہر کسی نقطے سے دائرے پر مماس (tangent) کھینچنے کے مراحل تحریر کریں۔
+- What is the angle between the two tangents drawn from an external point if the chord of contact subtends $100^\circ$ at the centre?
+=u اگر بیرونی نقطے سے کھینچے گئے دو مماسوں (tangents) کے درمیان بننے والا 'تماسی وتر' (chord of contact) مرکز پر $100$ ڈگری کا زاویہ بناتا ہو، تو ان مماسوں کے درمیان زاویہ کیا ہو گا؟
+## Q.4 | Answer any six questions. | 12
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- A die is rolled and a coin is tossed together. List the equally likely outcomes and find the probability of an odd number and a head.
+=u ایک ڈائس اور ایک سکہ ایک ساتھ اچھالے جاتے ہیں۔ یکساں احتمال والے نتائج لکھیے، پھر طاق عدد اور ہیڈ حاصل ہونے کا احتمال معلوم کیجیے۔
+- If the median is closer to $Q_1$ than to $Q_3$, which half of the middle half of the data has the wider spread?
+=u اگر وسطانیہ $Q_3$ کی نسبت $Q_1$ کے زیادہ قریب ہو تو مواد کے درمیانی نصف کے کس حصے میں پھیلاؤ زیادہ ہے؟
+- Define range and write its formula.
+=u سعت کی تعریف کیجیے اور اس کا کلیہ لکھیے۔
+- Which measure of dispersion is determined solely by the smallest and largest values?
+=u پھیلاؤ کا کون سا پیمانہ صرف کم سے کم اور زیادہ سے زیادہ قدروں سے معلوم ہوتا ہے؟
+- A card is drawn from a deck of $52$ cards. Find the probability that it is a heart.
+=u $52$ پتوں کی گڈی میں سے ایک پتہ نکالا جاتا ہے۔ اس بات کا امکان (احتمال) معلوم کریں کہ وہ 'پان' (heart) کا پتہ ہو۔
+- If $P(A) = 0.3,\ P(B) = 0.6$ and the events $A$ and $B$ are mutually exclusive, find $P(A \cup B)$.
+=u اگر $P(A) = 0.3,\ P(B) = 0.6$ ہوں اور واقعات $A$ اور $B$ باہمی متنافی ہوں تو $P(A \cup B)$ معلوم کیجیے۔
+- Why does $P(A \cup B) = P(A) + P(B)$ for mutually exclusive events?
+=u باہمی متنافی (mutually exclusive) واقعات کے لیے $P(A \cup B) = P(A) + P(B)$ کیوں ہوتا ہے؟
+- Two fair dice are rolled. List the ordered pairs that have sum $11$, then find the probability of this event.
+=u دو غیر جانب دار ڈائس پھینکے جاتے ہیں۔ وہ مرتب جوڑے لکھیے جن کا مجموعہ $11$ ہے اور اس واقعے کا احتمال معلوم کیجیے۔
+- A coin is tossed and a die is rolled. List the equally likely outcomes and find the probability of a tail and a number greater than $3$.
+=u ایک سکہ اچھالا اور ایک ڈائس پھینکا جاتا ہے۔ یکساں امکان والے نتائج لکھیے اور ٹیل اور $3$ سے بڑا عدد حاصل ہونے کا احتمال معلوم کیجیے۔
+== Subjective (Part-II)
+## Note | Attempt any two questions. | 16
+=u کوئی دو سوال حل کیجیے۔
+## Q.5 |  |
+a- Calculate the area of the following triangle $ABC$: $a = 5.3$ cm, $b = 4.7$ cm, $c = 8.2$ cm
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $a = 5.3$ cm، $b = 4.7$ cm، $c = 8.2$ cm
+a- A line from the centre of a circle cuts a $10$ cm chord at right angle where radius of the circle is $6$ cm. What is the length from the centre to the chord?
+=u دائرہ کے مرکز سے ایک خط قائمہ زاویہ پر $10$ cm کے وتر کو قطع کرتا ہے یہاں دائرہ کا رداس $6$ cm ہے۔ مرکز سے وتر کا فاصلہ کیا ہے؟
+## Q.6 |  |
+a- Two holes are drilled $12$ cm apart on a circular tabletop of radius $10$ cm. Find the perpendicular distance from the centre to the chord joining the holes.
+=u $10$ cm رداس کی دائروی میز پر دو سوراخ $12$ cm کے فاصلے پر ہیں۔ مرکز سے دونوں سوراخوں کو ملانے والے وتر کا عمودی فاصلہ معلوم کیجیے۔
+a- Find $\theta$, when: $l = 5.6$ cm, $r = 2$ cm
+=u $\theta$ معلوم کریں، جب: $l = 5.6$ cm، $r = 2$ cm
+## Q.7 |  |
+a- A sector cut from a circle of radius $5$ cm has a perimeter of $16$ cm. Find the area of this sector.
+=u ایک دائرہ کے $5$ cm رداس سے قطع کیے ہوئے ایک سیکٹر کا محیط $16$ cm ہے۔ اس سیکٹر کا رقبہ معلوم کیجیے۔
+a- Draw a circle of radius $1.6$ cm and construct two tangents that meet at an angle of $30^\circ$.
+=u $1.6$ cm رداس کا دائرہ کھینچیے اور دو مماس بنائیے جو $30^\circ$ کے زاویے پر ملیں۔
+== Subjective (Part-III)
+## Note | Attempt any one question. | 8
+=u کوئی ایک سوال حل کیجیے۔
+## Q.8 |  |
+a- A librarian recorded $120, 135, 130, 125, 140$ visitors over five days. Find the variance and standard deviation.
+=u ایک لائبریرین نے پانچ دنوں میں آنے والے افراد کی تعداد $120, 135, 130, 125, 140$ ریکارڈ کی۔ تغیریت اور معیاری انحراف معلوم کیجیے۔
+a- List the sample space for three fair coin tosses. Find the probabilities of all tails, exactly one head, and exactly two heads.
+=u تین غیر جانب دار سکے اچھالنے کا سیمپل اسپیس لکھیے۔ تمام ٹیل، صرف ایک ہیڈ اور صرف دو ہیڈ آنے کے احتمالات معلوم کیجیے۔
+## Q.9 |  |
+a- If $A$ and $B$ are mutually exclusive and $P(\text{not } A) = 0.45,\ P(A \cup B) = 0.65$, find $P(B)$.
+=u اگر $A$ اور $B$ باہمی متنافی واقعات ہوں اور $P(\text{not } A) = 0.45,\ P(A \cup B) = 0.65$ ہو تو $P(B)$ معلوم کیجیے۔
+a- The probabilities that a team wins and loses a match are $\frac{3}{10}$ and $\frac{2}{10}$, respectively. Find the probability that the team wins or loses, and the probability that it does neither.
+=u ایک ٹیم کے میچ جیتنے اور ہارنے کے احتمالات بالترتیب $\frac{3}{10}$ اور $\frac{2}{10}$ ہیں۔ ٹیم کے جیتنے یا ہارنے اور نہ جیتنے نہ ہارنے کے احتمالات معلوم کیجیے۔

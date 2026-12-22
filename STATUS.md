@@ -188,6 +188,12 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   1st Term Test (نصف اول, 100 marks) **sirf Urdu, poora RTL** (PDF hi Urdu medium ka hai). **SQL:
   `database/update-test-papers-10-pakistan-studies.sql`** — local import 2 dafa, idempotent (14 papers, 700 marks).
   Koi code/CSS change nahi (sw wahi v88). Tafseel neeche "Phase 4h".
+- **Test Papers — Phase 4i: Mathematics 10th + formula support (22 Dec) — pending Umer test.** 21 papers English + Urdu
+  (medium switch): Test 1–12 chapter-wise (30 marks; Test 11 = sirf 5 MCQs, 5 marks — PDF aisa hi), Test 13–18 do-chapter
+  (30), Test 19 1st Half + Test 20 2nd Half + Test 21 Full Book (75). **Naya: formulas** — source mein `$\frac{a}{b}$`
+  (chhota TeX), `includes/math.php` page par MathML (browser khud draw karta hai, koi JS / CDN nahi) aur Word mein asli
+  equation banata hai. **SQL: `database/update-test-papers-10-maths.sql`** — local import 2 dafa, idempotent (21 papers,
+  740 marks). CSS + `sw.js` **v89**. Tafseel neeche "Phase 4i".
 - **22 Dec — Model Papers 2027 (official PECTAA PDFs) — pending Umer test.** `model-papers.php` (4 class cards →
   subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
   **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
@@ -306,7 +312,22 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - **Live server par:** `uploads/` GitHub par nahi jata — website online karte waqt `uploads/Model-Paper-2027/` folder
   server par **alag se upload** karna hoga (wahi folder naam).
 
-## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology + 4e Computer + 4f Urdu + 4g Tarjuma + 4h Pakistan Studies 10th, verified 22 Dec (Pakistan Studies 10th: `tp22p10.mjs` 13/13, regression 435/435 sab 20 suites (tp22p10 naya; mt19 ka purana "wrong password" flake ki asal wajah mili — login form ka 1-second bot-guard ("Form bohat jaldi submit hua"); test mein submit se pehle 1.2s wait, ab 38/38 do dafa); Tarjuma 10th: `tp22q10.mjs` 10/10, regression 422/422 sab 19 suites (tp22q10 naya; mt19 ka "wrong password" phir timing se ek dafa fail, akela dobara 38/38); Urdu 10th: `tp22u10.mjs` 10/10, regression 372/372 sab 16 suites (tp22u10 naya); Computer 10th: `tp22s10.mjs` 21/21 (Physics + Chemistry + Biology + Computer), regression 362/362 sab 15 suites (mt19 ka "wrong password" phir ek dafa timing se fail, akela dobara 38/38); Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+## Test Papers (waqax §22) — Phase 1 English 9th + Phase 2 science 9th + Phase 3 Urdu + Tarjuma + Islamiyat 9th + Phase 4a English 10th, + Phase 4b Physics + 4c Chemistry + 4d Biology + 4e Computer + 4f Urdu + 4g Tarjuma + 4h Pakistan Studies + 4i Maths 10th, verified 22 Dec (Maths 10th: `tp22m10.mjs` 13/13 — 21 papers, har `$…$` = drawn `<math>`, Urdu line mein LTR, marks / MCQ / Urdu, 3 mediums, print, Word asli equations (matrix bhi), mobile 390; regression 448/448 sab 21 suites; Pakistan Studies 10th: `tp22p10.mjs` 13/13, regression 435/435 sab 20 suites (tp22p10 naya; mt19 ka purana "wrong password" flake ki asal wajah mili — login form ka 1-second bot-guard ("Form bohat jaldi submit hua"); test mein submit se pehle 1.2s wait, ab 38/38 do dafa); Tarjuma 10th: `tp22q10.mjs` 10/10, regression 422/422 sab 19 suites (tp22q10 naya; mt19 ka "wrong password" phir timing se ek dafa fail, akela dobara 38/38); Urdu 10th: `tp22u10.mjs` 10/10, regression 372/372 sab 16 suites (tp22u10 naya); Computer 10th: `tp22s10.mjs` 21/21 (Physics + Chemistry + Biology + Computer), regression 362/362 sab 15 suites (mt19 ka "wrong password" phir ek dafa timing se fail, akela dobara 38/38); Biology 10th: `tp22s10.mjs` 19/19 (Physics + Chemistry + Biology), regression 360/360 sab 15 suites (ss22 ka admin check `smart_syllabus_files` import ke baad upload form dekhta hai); Chemistry 10th: `tp22s10.mjs` 17/17 (Physics + Chemistry), regression 343/343 (mt19 ka "wrong password" ek dafa timing se fail, dobara 38/38); Physics 10th: automated 15/15 `tp22s10.mjs`, regression 341/341; English 10th: automated 10/10 `tp22e10.mjs`, regression 316/316; Islamiyat: automated 10/10 `tp22i.mjs`, regression 306/306; Tarjuma: automated 10/10 `tp22q.mjs`, regression 296/296; Phase 3 Urdu: automated 11/11 `tp22u.mjs`, regression 285/285 sab suites; Phase 2: automated 21/21 `tp22s.mjs`; tp22 25/25, smoke 10/10, sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38)
+- **Phase 4i Mathematics 10th + formulas (22 Dec):** Umer ka faisla: server-side MathML. `includes/math.php` = TeX subset
+  parser (fraction, √ / ∛, power / subscript, matrix / determinant, `\left( \right)`, vector `\vec` / `\hat`, overline,
+  Greek, ≠ ≤ ≥ × ÷ ±, sin / cos / log …) → MathML (page / print) + OMML (Word equation) + saada text. `tp_inline` aur
+  `docx_para(['math' => true])` ise use karte hain; ghalat formula par page nahi tootta (saada text). Paper parser `$…$`
+  ke andar ka `|` split nahi karta (`|z|`, determinant). Syntax: `database/test-papers/README.md` "Maths formulas";
+  check: `php database/tools/check-math.php database/test-papers/10/maths` (1856 formulas, 0 problems).
+  PDF ka text layer bekaar (math letters + saari Urdu gayab) — 21 papers page images se type hue. Edge viewer wali
+  aakhri-page image lambe PDFs mein page ka nichla hissa nahi dikhati thi — Windows PDF renderer se har aakhri page
+  poora render kar ke aakhri sawal mila (Test 20 Q.9, Test 21 Q.8b–Q.9 isi se). Vectors PDF mein underline hain —
+  yahan `\vec{a}` / `\hat{i}` (kitaab jaisa). PDF ki ghaltiyan theek kin: "Diameter" ka Urdu نصف دائرہ → قطر,
+  مزکر → مرکز, کیثر رقمی → کثیر رقمی, multiple ka Urdu جزوِ ضربی → مضرب, Test 21 MCQ 12 ke chaaron options "Mean" chhape
+  the → Test 11 wale (Mean / Median / Mode / Variance), Test 19 `√(3i)` → `√3 i`, `½ab sin ∝` → `sin α`. Jahan Urdu line
+  mein formula nahi tha wahan English wala formula joda. Chand PDF ki baatein waisi hi: Test 3 / 5 / 19 mein capital X,
+  Test 8 mein 6 cm radius par 10 cm chord, kuch sawal paper mein do dafa. **Teacher ek nazar formulas + Urdu check kare.**
+  Word: Test 1 ki .docx asal Word (desktop) mein khol kar dekhi — 82 equations sahi.
 - **Phase 4h Pakistan Studies 10th (22 Dec):** science 10th wala tareeqa — PDF text se draft (English theek, Urdu
   tooti hui), phir har paper page images se check: Urdu `=u` / `=o` theek, Q.2 / Q.3 ke marks (PDF mein beech wale
   khaane mein, converter nahi pakadta) bhare, chhoote items / `=u` jode. PDF ke aakhri page ki image neeche se kat'ti thi
@@ -399,8 +420,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (spacing, spelling, brackets, ghalat jagah lagi Urdu). Jahan PDF mein Urdu option nahi tha / parhne layak nahi tha wahan
   hamara tarjuma (kuch MCQ options, Computer ki purane font wali lines) — **Umer / koi teacher ek nazar check kare**.
   Chemistry: alkane / alkene Urdu mein dono "الکین" — zer/zabar (الکَین / الکِین) se farq.
-  Maths 9th abhi nahi: fractions, roots, powers PDF text se toot jate hain (2ˣ "2𝑥" banta hai) — alag phase, formula
-  support ke faisle ke saath.
+  Maths 9th abhi nahi: fractions, roots, powers PDF text se toot jate hain (2ˣ "2𝑥" banta hai). Formula support
+  Phase 4i (Maths 10th) mein ban gaya — 9th ke papers usi tareeqe se image se type honge.
  (automated 25/25 `tp22.mjs`; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, mt19 38/38, smoke 10/10)
 - Umer ke faisle (21 Dec): sawal **PECTAA Smart Syllabus 2026–27 ki PDFs** se (Word files nahi hain), hamare paper format
   mein; PECTAA logo aur "waqasnawaz.org" footer **nahi**; paper par user ka apna school naam/logo (Institute profile);
@@ -417,9 +438,8 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
 - Checks: 14 papers × (marks ka jod = total, MCQ 1…n har ek ke 4 options, Urdu lines, koi PECTAA/waqasnawaz text nahi),
   list (tab, chip, sections, 14 cards), guest placeholder header + login tip, institute user ka naam + logo, print media
   (toolbar chhupa), Word (headers, naam, Urdu, MCQ, markup saaf, 404), 390px overflow nahi, JS errors nahi.
-- **PLANNED:** Maths 9th (formula support); 10th ke baqi subjects —
-  Maths (PDFs `Desktop\New folder (3)\Test-Papers-2027\10th-Class` mein hain). Naya PECTAA notice
-  aaye to stored papers se khud match karna.
+- **PLANNED:** Maths 9th (formula support ab mojood — `includes/math.php`, sirf papers type karne hain). Naya PECTAA
+  notice aaye to stored papers se khud match karna.
 
 ## My Teachers (waqax #19, sirf Institute Plan) — verified 21 Dec (automated 38/38 `mt19.mjs`: owner 1280 + 390, teacher banana (username, classes/subjects), duplicate/ghalat username, limit (form + server), doosre institute ka member / join-code teacher ka password nahi, access badalna, password reset, remove, username login (bara/chhota) + ghalat password, teacher ki hadd server-side (ready test khula/band), free / class subscriber / guest; ready test 19 × 3 pages pehle jaise; sg10 35/35, ms24 38/38, es23 38/38, pp20 41/41, pv21 39/39, smoke 10/10)
 - `my-teachers.php` (account menu + dashboard Institute tab se): institute **owner** naam + **username** + password se

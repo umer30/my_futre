@@ -1,0 +1,51 @@
+@series combined
+@sort 13
+@title Test 13 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? Find the imaginary part of $(2 - i)(2 + i)$. | $0$ | $1$ | $7$ | $9$
+=u $(2 - i)(2 + i)$ کا خیالاتی حصہ معلوم کیجیے۔
+? What is the multiplicative inverse of $z = 1 + i$? | $1 - i$ | $i$ | $\frac{1}{2} - \frac{1}{2}i$ | $-\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}i$
+=u $z = 1 + i$ کا ضربی معکوس کیا ہے؟
+? If $z = 4 + 4i$, find $z + \overline{z}$. | $8$ | $8 + 8i$ | $8i$ | $0$
+=u اگر $z = 4 + 4i$ ہو تو $z + \overline{z}$ معلوم کیجیے۔
+? What is the discriminant of $x^2 + 5x - 5 = 0$? | $-20$ | $20$ | $25$ | $45$
+=u $x^2 + 5x - 5 = 0$ کا فرق کنندہ کیا ہے؟
+? Product of the roots of $3x^2 + 5x - 12 = 0$ is: | $-4$ | $3$ | $4$ | $5$
+=u $3x^2 + 5x - 12 = 0$ کے روٹس کا حاصل ضرب ہے:
+? If $b^2 - 4ac > 0$ and is a perfect square, then the roots of $ax^2 + bx + c = 0$ are: | Equal | Unequal | Imaginary | Irrational
+=u اگر $b^2 - 4ac > 0$ اور مکمل مربع ہو تو $ax^2 + bx + c = 0$ کے روٹس ہیں:
+=o مساوی | غیر مساوی | خیالاتی | غیر ناطق
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Simplify and write in the form $a + bi$: $(16 - 3i) + (9 + 2i)$
+=u مختصر کریں اور $a + bi$ کی شکل میں لکھیں: $(16 - 3i) + (9 + 2i)$
+- Find the multiplicative inverse of the following complex number: $6 + 2i$
+=u دیے گئے ہر کمپلیکس عدد کا ضربی معکوس معلوم کریں: $6 + 2i$
+- Find the real and imaginary parts of the following number: $(4 - 3i)^{-2}$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کریں: $(4 - 3i)^{-2}$
+- Find the real and imaginary parts of the following complex number: $(5 + 3i)^{-1}$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کیجیے: $(5 + 3i)^{-1}$
+- Solve the following quadratic equation by factorization: $x^2 - x - 6 = 0$
+=u درج ذیل دو درجی مساوات کو تجزی کے طریقے سے حل کریں: $x^2 - x - 6 = 0$
+- Use the quadratic formula to solve the following equation: $2x^2 - 5x + 3 = 0$
+=u درج ذیل مساوات کو دو درجی کلیہ کی مدد سے حل کریں: $2x^2 - 5x + 3 = 0$
+- Find the points of intersection of the following linear equation with coordinate axes graphically: $x - 2y = 1$
+=u درج ذیل یک درجی مساوات اور محدداتی محوروں کے تقاطع کے نقاط بذریعہ گراف معلوم کریں: $x - 2y = 1$
+- Form a quadratic equation with the following roots: $\frac{-7}{5}, \frac{-6}{5}$.
+=u وہ دو درجی مساوات بنائیے جس کے روٹس درج ذیل ہوں: $\frac{-7}{5}, \frac{-6}{5}$۔
+- Find the value of $k$, given that one root of $x^2 - (2k + 4)x + (7k + 1) = 0$ is $3$.
+=u $k$ کی قیمت معلوم کیجیے جب کہ مساوات $x^2 - (2k + 4)x + (7k + 1) = 0$ کا ایک روٹ $3$ ہو۔
+- Use the quadratic formula to solve the following equation: $2x^2 - 7x - 15 = 0$
+=u درج ذیل مساوات کو دو درجی کلیے کی مدد سے حل کیجیے: $2x^2 - 7x - 15 = 0$
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Find the real and imaginary parts of the following complex number: $\left( \frac{3 + 2i}{4 + 3i} \right)^{-1}$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کیجیے: $\left( \frac{3 + 2i}{4 + 3i} \right)^{-1}$
+n- Use the quadratic formula to solve the following equation: $\frac{3x - 3}{x + 1} = \frac{2x - 1}{x - 1},\ x \neq -1, 1$
+=u درج ذیل مساوات کو دو درجی کلیے کی مدد سے حل کیجیے: $\frac{3x - 3}{x + 1} = \frac{2x - 1}{x - 1},\ x \neq -1, 1$
+n- If $z_1 = 2 + 5i$ and $z_2 = 1 - 3i$, then verify that: $z_1 + z_2 = z_2 + z_1$
+=u اگر $z_1 = 2 + 5i$ اور $z_2 = 1 - 3i$ ہو تو تصدیق کریں کہ: $z_1 + z_2 = z_2 + z_1$

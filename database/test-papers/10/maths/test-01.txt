@@ -1,0 +1,50 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? $i^2 + i^4 = ?$ | $-1$ | $0$ | $1$ | $2$
+=u $i^2 + i^4 = ?$
+? When is $x + iy$ a nonzero purely imaginary number? | $y = 0$ | $x = 0,\ y \neq 0$ | $x \neq 0,\ y = 0$ | $x = 0,\ y = 0$
+=u $x + iy$ کب ایک غیر صفری خالص خیالاتی عدد ہوتا ہے؟
+? What is the additive inverse of $5 - 2i$? | $-5 - 2i$ | $-5 + 2i$ | $5 + 2i$ | $5 - 2i$
+=u $5 - 2i$ کا جمعی معکوس کیا ہے؟
+? What is the multiplicative inverse of $z = 1 + i$? | $1 + i$ | $1$ | $\frac{1}{2} - \frac{1}{2}i$ | $-\frac{1}{\sqrt{2}} + \frac{1}{\sqrt{2}}i$
+=u $z = 1 + i$ کا ضربی معکوس کیا ہے؟
+? What is the conjugate of $9 - 4i$? | $-9 - 4i$ | $9 + 4i$ | $9 + 9i$ | $4 - 9i$
+=u $9 - 4i$ کا کانجوگیٹ کیا ہے؟
+? If $z = 5 + 4i$, then $|z| = ?$ | $9$ | $25$ | $41$ | $\sqrt{41}$
+=u اگر $z = 5 + 4i$ ہو تو $|z| = ?$ برابر ہے:
+## Q.2 | Write short answers to the following questions: (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Express $3 - \sqrt{-7}$ in the form $a + bi$.
+=u $3 - \sqrt{-7}$ کو $a + bi$ کی شکل میں لکھیے۔
+- Simplify: $(-i)^{-19}$
+=u مختصر کریں: $(-i)^{-19}$
+- Find the multiplicative inverse of the following complex number: $4 + 5i$
+=u دیے گئے کمپلیکس عدد کا ضربی معکوس معلوم کریں: $4 + 5i$
+- Simplify $(5 + 2i) \div (6 - 3i)$ and write the result in the form $a + bi$.
+=u $(5 + 2i) \div (6 - 3i)$ کو مختصر کیجیے اور حاصل کو $a + bi$ کی شکل میں لکھیے۔
+- Simplify $(16 - 3i) + (9 + 2i)$ and write the result in the form $a + bi$.
+=u $(16 - 3i) + (9 + 2i)$ کو مختصر کیجیے اور حاصل کو $a + bi$ کی شکل میں لکھیے۔
+- Find the modulus of the following complex number: $\frac{3}{5} - \frac{4}{5}i$
+=u درج ذیل کمپلیکس عدد کا ماڈیولس معلوم کریں: $\frac{3}{5} - \frac{4}{5}i$
+- Find the real and imaginary parts of the following number: $(4 - 5i)^{-1}$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کریں: $(4 - 5i)^{-1}$
+- If $z_1 = 5 + 4i$ and $z_2 = 3 + 2i$, then find: $z_1 z_2$
+=u اگر $z_1 = 5 + 4i$ اور $z_2 = 3 + 2i$ ہوں تو معلوم کیجیے: $z_1 z_2$
+- Find the additive and multiplicative inverses of $z = 8 + 9i$.
+=u $z = 8 + 9i$ کے جمعی اور ضربی معکوس معلوم کیجیے۔
+- Simplify: $i^{37}$
+=u مختصر کریں: $i^{37}$
+## Q.3 | Write detailed answers to the following questions: (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Find the values of $x$ and $y$: $(2x + 5) + (y - 3)i = 1 + 2i$
+=u $x$ اور $y$ کی قیمت معلوم کریں: $(2x + 5) + (y - 3)i = 1 + 2i$
+n- Find the values of $a$ and $b$ if $(a + bi)(1 + 3i) = 8 + 11i$
+=u اگر $(a + bi)(1 + 3i) = 8 + 11i$ ہو تو $a$ اور $b$ کی قیمت معلوم کیجیے۔
+n- Find the real and imaginary parts of the following complex number: $(3 + 2i)^{-1}$
+=u درج ذیل کمپلیکس عدد کے حقیقی اور خیالاتی حصے معلوم کیجیے: $(3 + 2i)^{-1}$

@@ -1,0 +1,51 @@
+@series combined
+@sort 15
+@title Test 15 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? Lowest form of $\frac{15xyz}{10}$ is: | $\frac{3xyz}{2}$ | $\frac{3}{2}$ | $xyz$ | $\frac{xyz}{2}$
+=u $\frac{15xyz}{10}$ کی مختصر ترین شکل ہے:
+? $(x^3 - y^3) \div (x - y)$ in simplified form is: | $x^2 - xy + y^2$ | $x^2 + xy + y^2$ | $x^2 - y^2$ | $x^2 + y^2$
+=u $(x^3 - y^3) \div (x - y)$ کی مختصر ترین شکل ہے:
+? Roots of $y^2 - 24y + 128 = 0$ are: | $8, -16$ | $8, 16$ | $-8, 16$ | $-8, -16$
+=u $y^2 - 24y + 128 = 0$ کے روٹس ہیں:
+? Vector from point $P(3, 4)$ to origin is: | $3\hat{i} + 4\hat{j}$ | $-3\hat{i} + 4\hat{j}$ | $-3\hat{i} - 4\hat{j}$ | $3\hat{i} - 4\hat{j}$
+=u نقطہ $P(3, 4)$ سے مبداء تک ویکٹر ہے:
+? A vector with magnitude $1$ is called a ............ . | Zero vector | Parallel vector | Unit vector | Equal vector
+=u $1$ عددی قیمت والا ویکٹر ............ کہلاتا ہے۔
+=o صفری ویکٹر | متوازی ویکٹر | اکائی ویکٹر | مساوی ویکٹر
+? What is the value of $|3\hat{i} + 4\hat{j}|$? | $3$ | $4$ | $5$ | $7$
+=u $|3\hat{i} + 4\hat{j}|$ کی قیمت کیا ہے؟
+## Q.2 | Write short answers (any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Reduce $\frac{3x^2 + 6x}{x^2 + 4x + 4}$ to lowest terms.
+=u $\frac{3x^2 + 6x}{x^2 + 4x + 4}$ کو مختصر ترین صورت میں لکھیے۔
+- Simplify: $\frac{5}{x^2 + x - 6} - \frac{1}{2x^2 - 7x + 6}$
+=u مختصر کریں: $\frac{5}{x^2 + x - 6} - \frac{1}{2x^2 - 7x + 6}$
+- Simplify: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+=u مختصر کریں: $\frac{(a + b)^2 - c^2}{(a + c)^2 - b^2} \times \frac{a^2 - (b - c)^2}{(a + c)^2 - c^2}$
+- Solve the following equation. $5x^4 - 22x^2 + 8 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $5x^4 - 22x^2 + 8 = 0$
+- Solve the following equation: $4x^4 - 16x^2 + 15 = 0$
+=u درج ذیل مساوات کو حل کریں: $4x^4 - 16x^2 + 15 = 0$
+- If $\vec{a} = 5\hat{i} - 7\hat{j},\ \vec{b} = -\hat{i} - \hat{j}$ and $\vec{c} = 2\hat{i} - 3\hat{j}$ then find unit vector parallel to $\vec{a} + \vec{b} - 3\vec{c}$
+=u اگر $\vec{a} = 5\hat{i} - 7\hat{j},\ \vec{b} = -\hat{i} - \hat{j}$ اور $\vec{c} = 2\hat{i} - 3\hat{j}$ ہوں تو $\vec{a} + \vec{b} - 3\vec{c}$ کے متوازی یونٹ ویکٹر معلوم کیجیے۔
+- In which quadrant does the point $(5, -4)$ lie?
+=u نقطہ $(5, -4)$ کس ربع میں واقع ہے؟
+- If $\vec{a} = 7\hat{i} - 3\hat{j}$ and $\vec{b} = \hat{i} + 5\hat{j}$ then find the following vector: $\frac{3}{2}\vec{a} - \vec{b}$
+=u اگر $\vec{a} = 7\hat{i} - 3\hat{j}$ اور $\vec{b} = \hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $\frac{3}{2}\vec{a} - \vec{b}$
+- If $\vec{a} = 7\hat{i} - 3\hat{j}$ and $\vec{b} = \hat{i} + 5\hat{j}$ then find the following vector: $\vec{a} + 3\vec{b}$
+=u اگر $\vec{a} = 7\hat{i} - 3\hat{j}$ اور $\vec{b} = \hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر معلوم کریں: $\vec{a} + 3\vec{b}$
+- If $\vec{a} = 2\hat{i} - \hat{j},\ \vec{b} = 3\hat{i} + \hat{j}$ and $\vec{c} = 4\hat{i} + \hat{j}$ then find the following vector: $8\vec{a} + \vec{b} + 5\vec{c}$
+=u اگر $\vec{a} = 2\hat{i} - \hat{j},\ \vec{b} = 3\hat{i} + \hat{j}$ اور $\vec{c} = 4\hat{i} + \hat{j}$ ہوں تو درج ذیل کا ویکٹر معلوم کریں: $8\vec{a} + \vec{b} + 5\vec{c}$
+## Q.3 | Write detailed answers (any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- Solve the following equation. $4x^4 - 27x^2 + 18 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $4x^4 - 27x^2 + 18 = 0$
+n- Solve the following equation. $5x^4 - 19x^2 + 12 = 0$
+=u درج ذیل مساوات کو حل کیجیے۔ $5x^4 - 19x^2 + 12 = 0$
+n- If $\vec{a} = 6\hat{i} - \hat{j},\ \vec{b} = \hat{i} + 5\hat{j}$ and $\vec{c} = 3\hat{i} + 5\hat{j}$ then find the magnitude of the following vector: $\vec{a} - 2\vec{b} + \vec{c}$
+=u اگر $\vec{a} = 6\hat{i} - \hat{j},\ \vec{b} = \hat{i} + 5\hat{j}$ اور $\vec{c} = 3\hat{i} + 5\hat{j}$ ہوں تو درج ذیل ویکٹر کی مقدار معلوم کریں: $\vec{a} - 2\vec{b} + \vec{c}$

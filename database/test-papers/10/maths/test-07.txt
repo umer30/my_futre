@@ -1,0 +1,51 @@
+@series chapter
+@sort 7
+@title Test 7 — Chapter 7
+@syllabus Chapter 7
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? What is the value of $\cot 60^\circ$? | $0$ | $1$ | $\sqrt{3}$ | $\frac{1}{\sqrt{3}}$
+=u $\cot 60^\circ$ کی قیمت ہے:
+? All trigonometric ratios are positive in: | I-quadrant | II-quadrant | III-quadrant | IV-quadrant
+=u تمام تکونیاتی نسبتیں مثبت ہوتی ہیں:
+=o پہلا ربع | دوسرا ربع | تیسرا ربع | چوتھا ربع
+? $\sin(90^\circ + \theta) = ?$ | $\sin\theta$ | $-\sin\theta$ | $\cos\theta$ | $-\cos\theta$
+=u $\sin(90^\circ + \theta)$ برابر ہے:
+? $\tan(180^\circ - \theta) = ?$ | $\tan\theta$ | $\cot\theta$ | $-\cot\theta$ | $-\tan\theta$
+=u $\tan(180^\circ - \theta)$ برابر ہے:
+? Find the exact value of $\sin 150^\circ$. | $\frac{-1}{2}$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$
+=u $\sin 150^\circ$ کی درست قدر معلوم کیجیے۔
+? Find the exact value of $\cos 120^\circ$. | $\frac{-1}{2}$ | $\frac{1}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$
+=u $\cos 120^\circ$ کی درست قدر معلوم کیجیے۔
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Find the sign of the following: $\tan 111^\circ$
+=u درج ذیل کی علامت معلوم کریں: $\tan 111^\circ$
+- Fill in the blank: $\sin(180^\circ - \theta) =$ ........ $\sin\theta$
+=u خالی جگہ پُر کریں: $\sin(180^\circ - \theta) =$ ........ $\sin\theta$
+- Fill in the blank: $\sec(90^\circ - \theta) =$ ........ $\cosec\theta$
+=u خالی جگہ پُر کریں: $\sec(90^\circ - \theta) =$ ........ $\cosec\theta$
+- Without using a calculator, find the exact value of $\cosec 120^\circ$.
+=u کیلکولیٹر استعمال کیے بغیر $\cosec 120^\circ$ کی درست قدر معلوم کیجیے۔
+- Without using calculator, find the exact value of the following trigonometric function: $\sec 135^\circ$
+=u کیلکولیٹر کا استعمال کیے بغیر، درج ذیل تکونیاتی تفاعل کی درست قدر معلوم کریں: $\sec 135^\circ$
+- Solve the following triangle $ABC$: Find both possible solutions. $b = 5.2$ cm, $c = 5$ cm, $\gamma = 48^\circ$
+=u درج ذیل مثلث $ABC$ کو حل کریں: $b = 5.2$ cm، $c = 5$ cm، $\gamma = 48^\circ$ دونوں ممکنہ حل معلوم کیجیے۔
+- Solve the following triangle $ABC$: $c = 7$ cm, $\beta = 34^\circ$, $\gamma = 64^\circ$
+=u درج ذیل مثلث $ABC$ کو حل کریں: $c = 7$ cm، $\beta = 34^\circ$، $\gamma = 64^\circ$
+- Calculate the area of the following triangle $ABC$: $b = 3$ cm, $c = 9$ cm, $\alpha = 78^\circ$
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $b = 3$ cm، $c = 9$ cm، $\alpha = 78^\circ$
+- Calculate the area of the following triangle $ABC$: $a = 5.3$ cm, $b = 4.7$ cm, $c = 8.2$ cm
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $a = 5.3$ cm، $b = 4.7$ cm، $c = 8.2$ cm
+- Calculate the area of $\triangle ABC$: $c = 3.1$ cm, $\gamma = 44^\circ$, $\alpha = 36^\circ$
+=u $\triangle ABC$ کا رقبہ معلوم کریں، جس میں: $c = 3.1$ cm، $\gamma = 44^\circ$، $\alpha = 36^\circ$
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A boat crosses a river $80$ m wide, at a $60^\circ$ angle to the current. What distance does the boat actually travel?
+=u ایک کشتی $80$ میٹر چوڑے دریا کو روانی سے $60^\circ$ کے زاویہ پر عبور کرتی ہے۔ کشتی حقیقت میں کتنا فاصلہ طے کرتی ہے؟
+n- A surveyor spots the top of a tower at an elevation angle of $28^\circ$. He is standing $60$ metres from the base. Find the height of the tower.
+=u ایک سرویئر ایک ٹاور کی چوٹی کو $28^\circ$ کے زاویہ صعود پر دیکھتا ہے، وہ قاعدہ سے $60$ میٹر کے فاصلہ پر کھڑا ہے، ٹاور کی اونچائی معلوم کیجیے۔
+n- Calculate the area of the following triangle $ABC$: $a = 5.3$ cm, $b = 4.7$ cm, $c = 8.2$ cm
+=u درج ذیل مثلث $ABC$ کا رقبہ معلوم کریں: $a = 5.3$ cm، $b = 4.7$ cm، $c = 8.2$ cm

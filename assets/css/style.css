@@ -2377,6 +2377,10 @@ html[data-theme="dark"] .sg-need.sg-need-bad{background:#4A1D1D;color:#FECACA}
 .tp-rtl .tp-or{font-family:"Noto Nastaliq Urdu","Urdu Typesetting",serif}
 /* Quran ki ayat / alfaaz ([[ ]]): Naskh font, Nastaliq nahi */
 .tp-ar{font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic","Arabic Typesetting","Segoe UI","Times New Roman",serif;font-size:1.4em;line-height:2;direction:rtl;unicode-bidi:isolate;font-style:normal}
+/* Maths formula (includes/math.php -> MathML): Urdu line mein bhi baen se daen */
+.tp-math{direction:ltr;unicode-bidi:isolate;font-style:normal}
+.tp-math math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",math;font-size:1.08em}
+.tp-ur .tp-math math{font-size:.9em}
 
 /* ===== Smart Syllabus module (smart-syllabus.php) ===== */
 .ss-hero{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--cc,var(--blue));border-radius:18px;padding:20px 22px;margin:8px 0 16px;box-shadow:var(--shadow-sm)}

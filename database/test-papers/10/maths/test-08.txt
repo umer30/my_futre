@@ -1,0 +1,53 @@
+@series chapter
+@sort 8
+@title Test 8 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 6
+=u درست جواب کا انتخاب کریں۔
+? Distance of a point on the circumference to the centre of the circle is called: | Radius | Arc | Chord | Tangent
+=u دائرہ کے محیط پر ایک نقطہ سے مرکز تک کا فاصلہ، کہلاتا ہے:
+=o رداس | قوس | وتر | مماس
+? The radii of a circle are: | All unequal | All equal | Half of each chord | Double of the diameter
+=u ایک جیسے دائروں کے رداس ہوتے ہیں:
+=o سب نابرابر | سب برابر | کسی وتر کا آدھا | قطر کا دُگنا
+? Any part of a circumference is called: | Chord | Diameter | Radius | Arc
+=u محیط کا کوئی حصہ کہلاتا ہے:
+=o وتر | قطر | رداس | قوس
+? A chord passing through the centre of the circle is called: | Radius | Diameter | Secant | Circumference
+=u دائرہ کے مرکز سے گزرنے والے وتر کو کہتے ہیں:
+=o رداس | قطر | قاطع | محیط
+? ............. circle(s) can pass through the three non-collinear points. | One | Two | Three | Many
+=u تین غیر ہم خط نقاط میں سے ............. دائرہ (دائرے) گزر سکتے ہیں۔
+=o ایک | دو | تین | بہت سے
+? What is the sum of the central angles that together make one complete turn? | $90^\circ$ | $180^\circ$ | $270^\circ$ | $360^\circ$
+=u ایک مکمل چکر بنانے والے مرکزی زاویوں کا مجموعہ کیا ہے؟
+## Q.2 | Write short answers (Any 8) | 16
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- In a circle, $AB = 8$ cm is a chord and $OP$ is perpendicular to it from the centre $O$. Find $OP$ if the radius is $5$ cm.
+=u دائرے میں $AB = 8$ cm ایک وتر ہے اور $OP$ مرکز $O$ سے وتر پر عمود ہے۔ اگر رداس $5$ cm ہے تو $OP$ معلوم کیجیے۔
+- Define a circle.
+=u دائرے کی تعریف لکھیے۔
+- Define the segment of a circle.
+=u دائرے کے قطعے کی تعریف لکھیے۔
+- If two chords of a circle are equidistant from the centre, what can you say about their lengths?
+=u اگر دائرے کے دو وتر مرکز سے ہم فاصلہ ہوں تو ان کی لمبائیوں کے بارے میں کیا کہا جا سکتا ہے؟
+- If two chords of a circle are equal, prove that they are equidistant from the centre.
+=u ثابت کیجیے کہ دائرے کے دو مساوی وتر مرکز سے ہم فاصلہ ہوتے ہیں۔
+- Calculate the length of a chord that is $6$ cm from the centre of a circle of radius $10$ cm.
+=u $10$ cm رداس والے دائرے کے مرکز سے $6$ cm کے فاصلے پر واقع وتر کی لمبائی معلوم کیجیے۔
+- Find the perpendicular distance from the centre to a $10$ cm chord of a circle of radius $6$ cm.
+=u $6$ cm رداس کے دائرے میں $10$ cm لمبے وتر کا مرکز سے عمودی فاصلہ معلوم کیجیے۔
+- A chord subtends an angle of $90^\circ$ at the centre of a circle of radius $7$ cm. Find the length of the chord.
+=u ایک وتر $7$ cm رداس کے دائرے کے مرکز پر $90^\circ$ کا زاویہ بناتا ہے۔ وتر کی لمبائی معلوم کیجیے۔
+- A chord of length $16$ cm is $6$ cm from the centre. Find the radius.
+=u $16$ cm لمبا وتر دائرے کے مرکز سے $6$ cm کے فاصلے پر ہے۔ دائرے کا رداس معلوم کیجیے۔
+## Q.3 | Write detailed answers (Any 2) | 8
+=u مندرجہ ذیل سوالات کے تفصیل سے جوابات دیں۔
+n- A line from the centre of a circle cuts a $10$ cm chord at right angle where radius of the circle is $6$ cm. What is the length from the centre to the chord?
+=u دائرہ کے مرکز سے ایک خط قائمہ زاویہ پر $10$ cm کے وتر کو قطع کرتا ہے یہاں دائرہ کا رداس $6$ cm ہے۔ مرکز سے وتر کا فاصلہ کیا ہے؟
+n- Chord $AB$ of $24$ m is across a circular arch of radius $13$ m. Find the height of the chord from the centre.
+=u $13$ میٹر رداس کے دائروی محراب میں ایک $24$ میٹر کا وتر $AB$ ہے۔ مرکز سے وتر تک اونچائی معلوم کریں۔
+n- Find the radius of a circle if a chord of length $16$ cm is at a distance of $6$ cm from the centre.
+=u دائرے کا رداس معلوم کریں اگر $16$ سینٹی میٹر لمبائی والا وتر مرکز سے $6$ سینٹی میٹر کے فاصلے پر ہو۔
