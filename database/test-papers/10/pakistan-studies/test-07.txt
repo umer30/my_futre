@@ -1,0 +1,53 @@
+@series combined
+@sort 9
+@title Test 7 — Chapters 1, 2
+@syllabus Chapters 1, 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The period of Congress ministries was: | 1933-35 | 1939-41 | 1941-43 | 1937-39
+=u کانگریسی وزارتوں کا دورِ حکومت رہا:
+? Sir Syed Ahmed Khan established a school in Aligarh: | 1875 | 1876 | 1877 | 1975
+=u علی گڑھ میں سرسید احمد خان نے سکول قائم کیا:
+=o 1875ء | 1876ء | 1877ء | 1975ء
+? The Viceroy of India in 1905 was: | Lord Mountbatten | Lord Minto | Lord Alexander | Lord Curzon
+=u 1905ء میں ہندوستان کے وائسرائے تھے:
+=o لارڈ ماؤنٹ بیٹن | لارڈ منٹو | لارڈ الیگزینڈر | لارڈ کرزن
+? The British government sent the Cripps Mission to India: | In 1940 | In 1941 | In 1942 | In 1943
+=u برطانوی حکومت نے کرپس مشن ہندوستان بھیجا:
+=o 1940ء میں | 1941ء میں | 1942ء میں | 1943ء میں
+? The British government passed the Rowlatt Act in: | 1919 | 1920 | 1921 | 1922
+=u حکومتِ برطانیہ نے رولٹ ایکٹ منظور کیا:
+=o 1919ء | 1920ء | 1921ء | 1922ء
+? Offering prayers at their prescribed times is: | Fard (obligatory) | Fard-e-Ain (individual obligation) | Fard-e-Kifaya (collective obligation) | Sunnah
+=u نماز کو مقررہ اوقات کے مطابق ادا کرنا ہے:
+=o فرض | فرضِ عین | فرضِ کفایہ | سنت
+? Allama Muhammad Iqbal awakened the people: | From speeches | By poetry | From subjects | By preaching
+=u علامہ محمد اقبال نے لوگوں کو بیدار کیا:
+=o تقریروں سے | شاعری سے | مضامین سے | تبلیغ سے
+? Chaudhry Rahmat Ali founded the Pakistan National Movement in London in: | 1904 | 1915 | 1933 | 1993
+=u چودھری رحمت علی نے لندن میں پاکستان نیشنل موومنٹ کی بنیاد رکھی:
+=o 1904ء | 1915ء | 1933ء | 1993ء
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Who was the founder of the Arya Samaj? What was the purpose of its organization?
+=u آریہ سماج کا بانی کون تھا؟ اس کی تنظیم کا کیا مقصد تھا؟
+- When was the Battle of Plassey fought?
+=u جنگ پلاسی کب لڑی گئی؟
+- How did the Khilafat Movement end?
+=u تحریک خلافت کا خاتمہ کیسے ہوا؟
+- When was Direct Action Day observed?
+=u یومِ راست اقدام کب منایا گیا؟
+- When did the first Arab-Israeli war and Gandhi’s assassination take place?
+=u پہلی عرب اسرائیل جنگ اور گاندھی کا قتل کب ہوا؟
+- Give a practical example of justice and fairness from the Uswah Hasanah of the Holy Prophet (PBUH).
+=u اسوۂ حسنہ سے عدل و انصاف کا عملی نمونہ تحریر کریں۔
+- What did Chaudhry Rahmat Ali say about the two-nation view?
+=u دو قومی نظریے کے بارے میں چودھری رحمت علی نے کیا ارشاد فرمایا؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Write Allama Iqbal’s famous Allahabad Address.
+=u علامہ اقبال کا مشہور خطبہ الہ آباد تحریر کریں۔
+n- Explain the two-nation theory.
+=u دو قومی نظریہ کی وضاحت کریں۔

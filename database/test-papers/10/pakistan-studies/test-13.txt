@@ -1,0 +1,167 @@
+@series full
+@sort 13
+@title Test 13 — Full Book
+@syllabus Full Book
+@marks 100
+
+== Objective Part
+=u معروضی حصہ
+## Q.1 | Choose the correct option. | 20
+=u درست جواب کا انتخاب کریں۔
+? Mughal Emperor Aurangzeb Alamgir died: | In 1706 | In 1707 | In 1708 | In 1709
+=u مغل بادشاہ اورنگزیب عالمگیر کی وفات ہوئی:
+=o 1706ء میں | 1707ء میں | 1708ء میں | 1709ء میں
+? When did Mustafa Kemal abolish the Caliphate? | 1920 | 1924 | 1926 | 1930
+=u مصطفیٰ کمال نے خلافت کا خاتمہ کب کیا؟
+=o 1920ء | 1924ء | 1926ء | 1930ء
+? The head of the Delimitation Commission for Punjab and Bengal was: | Sir Radcliffe | Cripps | Lord Mountbatten | Minto-Morley
+=u پنجاب اور بنگال کے لیے حد بندی کمیشن کا سربراہ تھا:
+=o سر ریڈکلف | کرپس | لارڈ ماؤنٹ بیٹن | منٹو مارلے
+? How many arms factories were operating in united India? | 15 | 16 | 17 | 18
+=u متحدہ ہندوستان میں اسلحہ بنانے والی فیکٹریاں کتنی تھیں؟
+? In the 1970 elections, the Pakistan People’s Party won the following seats: | 79 | 80 | 81 | 82
+=u 1970ء کے انتخابات میں پاکستان پیپلز پارٹی نے نشستیں حاصل کیں:
+? Political party that won the 1988 elections: | People’s Party | Muslim League | Jamaat-e-Islami | Jamiat Ulema-e-Islam
+=u 1988ء کے انتخابات میں سیاسی جماعت جیتی:
+=o پیپلز پارٹی | مسلم لیگ | جماعتِ اسلامی | جمعیت علمائے اسلام
+? The head of a Union Council is the: | Tehsildar | Chairman | Commissioner | Nazim
+=u یونین کونسل کا سربراہ ہوتا ہے:
+=o تحصیلدار | چیئرمین | کمشنر | ناظم
+? The Upper House is called: | Senate | National Assembly | Provincial Assembly | Supreme Court
+=u ایوانِ بالا کو کہا جاتا ہے:
+=o سینٹ | قومی اسمبلی | صوبائی اسمبلی | سپریم کورٹ
+? Ayub Khan imposed martial law in: | 1956 | 1958 | 1962 | 1969
+=u ایوب خان نے مارشل لا نافذ کیا:
+=o 1956ء | 1958ء | 1962ء | 1969ء
+? Cotton is also known as: | Black gold | White gold | Green gold | Yellow gold
+=u کپاس کو کہا جاتا ہے:
+=o کالا سونا | سفید سونا | سبز سونا | پیلا سونا
+? The United Nations Charter was adopted: | June 25, 1919 | June 25, 1945 | October 24, 1919 | October 24, 1945
+=u اقوام متحدہ کا چارٹر منظور ہوا:
+=o 25 جون 1919 میں | 25 جون 1945 میں | 24 اکتوبر 1919 میں | 24 اکتوبر 1945 میں
+? According to the Pakistan Economic Survey 2024-25, wheat production is | 26 million tons | 29 million tons | 33 million tons | 36 million tons
+=u پاکستان اکنامک سروے 2024-25 کے مطابق گندم کی پیداوار ہے:
+=o 26 ملین ٹن | 29 ملین ٹن | 33 ملین ٹن | 36 ملین ٹن
+? The headquarters of the Organization of Islamic Cooperation (OIC) is located in: | Riyadh | Jeddah | Cairo | Islamabad
+=u اسلامی تعاون تنظیم (او آئی سی) کا صدر دفتر واقع ہے:
+=o ریاض | جدہ | قاہرہ | اسلام آباد
+? The first woman Prime Minister of Pakistan was: | Benazir Bhutto | Fatima Jinnah | Begum Kulsoom Nawaz | Begum Ra’ana Liaquat Ali Khan
+=u پاکستان کی پہلی خاتون وزیراعظم تھیں:
+=o بے نظیر بھٹو | فاطمہ جناح | بیگم کلثوم نواز | بیگم رعنا لیاقت علی خان
+? The Lahore Resolution was presented in: | 1938 | 1939 | 1940 | 1941
+=u قراردادِ لاہور پیش کی گئی:
+=o 1938ء | 1939ء | 1940ء | 1941ء
+? Islam is the religion of nature; according to its teachings, all are equal in fundamental rights, namely: | All women | All Muslims | All children | All human beings
+=u اسلام دینِ فطرت ہے جس کی تعلیمات کے مطابق بنیادی حقوق کے لحاظ سے ______ برابر ہیں:
+=o سب عورتیں | سب مسلمان | سب بچے | سب انسان
+? Begum Jahan Ara Shahnawaz attended the Round Table Conference of 1930 held in: | London | America | Australia | Africa
+=u بیگم جہاں آرا شاہنواز 1930ء میں گول میز کانفرنس میں شرکت کے لیے ______ گئیں:
+=o لندن | امریکہ | آسٹریلیا | افریقہ
+? In our society, a woman’s life outside the home is generally: | Safe | Soothing | A torment | Insecure
+=u ہمارے معاشرے میں عورتوں کی گھر سے باہر کی زندگی عموماً ______ ہے:
+=o محفوظ | سکون دہ | عذاب | غیر محفوظ
+? Justice and fairness require that everyone in society receives his or her: | Wealth | Right | Employment | Home
+=u عدل و انصاف کا تقاضا ہے کہ معاشرے میں ہر کسی کو اس کا ______ ملے:
+=o مال | حق | روزگار | گھر
+? The word “Pakistan” was suggested by: | Chaudhry Rahmat Ali | Sir Syed Ahmad Khan | Liaquat Ali Khan | Maulvi Fazlul Haq
+=u لفظ “پاکستان” تجویز کیا:
+=o چودھری رحمت علی نے | سرسید احمد خان نے | لیاقت علی خان نے | مولوی فضل الحق نے
+== Subjective Part
+=u انشائی حصہ
+## Q.2 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- What did Allama Iqbal say about the idea of Pakistan in his 1930 Allahabad Address?
+=u علامہ اقبالؒ نے خطبہ الہ آباد 1930ء میں نظریۂ پاکستان کے حوالے سے کیا فرمایا؟
+- Which language had official status when the British occupied the subcontinent?
+=u انگریزوں کے برصغیر پر قبضے کے وقت کس زبان کو سرکاری حیثیت حاصل تھی؟
+- What was the cause of the migration movement?
+=u تحریکِ ہجرت کا سبب کیا تھا؟
+- How were Syed Ahmad and Syed Ismail martyred?
+=u سید احمدؒ اور سید اسماعیلؒ کیسے شہید ہوئے؟
+- Explain the reasons for the partition of Bengal.
+=u تقسیم بنگال کی وجوہات بیان کریں۔
+- What is meant by Delhi proposals?
+=u تجاویزِ دہلی سے کیا مراد ہے؟
+- What was the Lucknow Pact?
+=u میثاقِ لکھنؤ کیا تھا؟
+- What is meant by the Simla Agreement? When was it signed?
+=u شملہ معاہدہ سے کیا مراد ہے؟ یہ کب ہوا؟
+- Write any two services of Sir Syed Ahmad Khan.
+=u سرسید احمد خان کی کوئی سی دو خدمات تحریر کریں۔
+- Write any two objectives of the Khilafat Movement.
+=u تحریکِ خلافت کے کوئی سے دو مقاصد تحریر کریں۔
+- What is meant by faith?
+=u ایمان سے کیا مراد ہے؟
+- How did Quaid-e-Azam explain the duties of a Pakistani after the creation of Pakistan?
+=u پاکستان بننے کے بعد قائداعظم رحمۃ اللہ علیہ نے ایک پاکستانی کے فرائض کی تشریح کیسے کی؟
+## Q.3 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- What is meant by the "legal framework order" of the constitutional structure?
+=u آئینی ڈھانچے "لیگل فریم ورک آرڈر" سے کیا مراد ہے؟
+- What is meant by the Youm-e-Takbeer?
+=u یومِ تکبیر سے کیا مراد ہے؟
+- What reforms were introduced during the first term of Mian Muhammad Shehbaz Sharif?
+=u میاں محمد شہباز شریف کے پہلے دورِ حکومت میں کون سی اصلاحات متعارف کرائی گئیں؟
+- What do you know about the Indus Waters Treaty?
+=u سندھ طاس معاہدے کے بارے میں آپ کیا جانتے ہیں؟
+- Why did Zulfikar Ali Bhutto’s government adopt the strategy of nationalization?
+=u ذوالفقار علی بھٹو کی حکومت نے نیشنلائزیشن کی حکمتِ عملی کیوں اپنائی؟
+- Write any two points about General Zia-ul-Haq’s economic reforms.
+=u جنرل ضیاء الحق کی معاشی اصلاحات کے کوئی سے دو نکات لکھیں۔
+- Write any two points about the agricultural reforms carried out during the first term of Mian Muhammad Nawaz Sharif.
+=u میاں محمد نواز شریف کے پہلے دور میں ہونے والی زرعی اصلاحات کے کوئی سے دو نکات تحریر کریں۔
+- Explain the role of the Pakistan Air Force in the Indo-Pakistan War of 1965.
+=u 1965ء کی پاک بھارت جنگ میں پاک فضائیہ کا کردار بتائیں۔
+- Write two economic benefits of fisheries.
+=u ماہی پروری کے دو اقتصادی فوائد لکھیں۔
+- What is meant by diplomatic relations?
+=u سفارتی تعلقات سے کیا مراد ہے؟
+- Write the duties of the Foreign Service of Pakistan.
+=u فارن سروس آف پاکستان کے فرائض تحریر کریں۔
+- Write any two problems faced by the agricultural sector of Pakistan.
+=u پاکستان کے زرعی شعبے کو درپیش کوئی سے دو مسائل تحریر کریں۔
+## Q.4 | Write short answers to any NINE (9) of the following: | 18
+=u درج ذیل میں سے کوئی سے نو (9) سوالات کے مختصر جوابات لکھیں۔
+- What is meant by veto in the Security Council?
+=u سلامتی کونسل میں ویٹو سے کیا مراد ہے؟
+- What is meant by national security and safety in foreign policy?
+=u خارجہ پالیسی میں قومی تحفظ اور سلامتی سے کیا مراد ہے؟
+- What do you know about the Kartarpur Corridor?
+=u کرتارپور راہداری کے متعلق آپ کیا جانتے ہیں؟
+- Write the names of the member countries of the Organization for Economic Cooperation and Development.
+=u اقتصادی تعاون کی تنظیم کے رکن ممالک کے نام لکھیں۔
+- Outline the stances of Pakistan and India on the Kashmir issue in three lines.
+=u مسئلہ کشمیر پر پاکستان اور بھارت کا موقف تین سطروں میں واضح کریں۔
+- What is meant by violence against women?
+=u خواتین پر تشدد سے کیا مراد ہے؟
+- Write a short note about Begum Salma Tassaduq Hussain.
+=u بیگم سلمیٰ تصدق حسین کے بارے میں مختصر نوٹ لکھیں۔
+- Write a short note on the services of Begum Jahan Ara Shahnawaz.
+=u بیگم جہاں آرا شاہنواز کی خدمات پر مختصر نوٹ لکھیں۔
+- What do you know about Ms. Shamshad Akhtar?
+=u محترمہ شمشاد اختر کے بارے میں آپ کیا جانتے ہیں؟
+- What do you know about Ms. Nusrat Bhutto?
+=u محترمہ نصرت بھٹو کے متعلق آپ کیا جانتے ہیں؟
+- Why has the "Punjab Protection of Women from Violence Act" been passed?
+=u "پنجاب تحفظِ نسواں تشدد ایکٹ" کس لیے منظور کیا گیا ہے؟
+- Briefly describe the government’s steps to empower women in the Violence Against Women Centres.
+=u انسدادِ تشدد مراکز برائے خواتین میں خواتین کو بااختیار بنانے کے لیے حکومتی اقدامات مختصر بیان کریں۔
+- What does the UN Charter say about the rights of men and women?
+=u اقوام متحدہ کے منشور میں مردوں اور عورتوں کے حقوق کے بارے میں کیا بات کی گئی ہے؟
+## Note | Attempt any THREE (3) questions. | 30
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں (کوئی سے تین (3) کا جواب دیں)۔
+## Q.5 |  |
+a- Analyze the reasons for the separation of East Pakistan.
+=u مشرقی پاکستان کی علیحدگی کے اسباب کا تجزیہ کریں۔
+## Q.6 |  |
+a- Analyze the effects of international wars on Pakistan.
+=u پاکستان پر بین الاقوامی جنگوں کے کیا اثرات مرتب ہوتے ہیں تجزیہ کریں۔
+## Q.7 |  |
+a- Explain the basic objectives and importance of Pakistan’s foreign policy.
+=u پاکستان کی خارجہ پالیسی کے بنیادی مقاصد اور اہمیت بیان کریں۔
+## Q.8 |  |
+a- Explain the rights of women in Islam in the light of the Quran and Sunnah.
+=u قرآن و سنت کی روشنی میں اسلام میں خواتین کے حقوق بیان کریں۔
+## Q.9 |  |
+a- Cover the ideology of Pakistan in the light of the teachings of Quaid-e-Azam Muhammad Ali Jinnah.
+=u قائداعظم محمد علی جناح کے ارشادات کی روشنی میں نظریہ پاکستان کا احاطہ کریں۔

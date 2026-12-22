@@ -1,0 +1,51 @@
+@series chapter
+@sort 3
+@title Test 3 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? How many textile mills came to Pakistan’s share at Partition? | 12 | 13 | 14 | 15
+=u پاکستان کے حصے میں کپڑے کے کتنے کارخانے آئے؟
+? The first Prime Minister of Pakistan was: | Liaquat Ali Khan | Quaid-e-Azam | Muhammad Ali Bogra | Allama Iqbal
+=u پاکستان کے پہلے وزیراعظم تھے:
+=o لیاقت علی خان | قائداعظم | محمد علی بوگرا | علامہ اقبال
+? The minimum age for a candidate to contest elections was set at: | 22 years | 23 years | 24 years | 25 years
+=u انتخاب لڑنے کے لیے امیدوار کی کم از کم عمر مقرر کی گئی:
+=o 22 سال | 23 سال | 24 سال | 25 سال
+? What percentage of Pakistan’s population lived in East Pakistan? | 54 percent | 56 percent | 57 percent | 58 percent
+=u پاکستان کی کل آبادی کا کتنے فیصد مشرقی پاکستان میں آباد تھا؟
+=o 54 فیصد | 56 فیصد | 57 فیصد | 58 فیصد
+? How many parties were included in the Pakistan National Alliance? | 8 | 9 | 10 | 11
+=u پاکستان قومی اتحاد میں کتنی جماعتیں شامل تھیں؟
+? Pakistan Bait-ul-Mal was established in: | 1990 | 1991 | 1992 | 1993
+=u پاکستان بیت المال کا محکمہ قائم ہوا:
+=o 1990ء | 1991ء | 1992ء | 1993ء
+? The total number of seats in the Gilgit-Baltistan Legislative Assembly is: | 30 | 33 | 35 | 40
+=u گلگت بلتستان قانون ساز اسمبلی کی کل نشستیں ہیں:
+? The highest court of Pakistan is: | Supreme Court | High Court | District Court | Family Court
+=u پاکستان کی سب سے بڑی عدالت ہے:
+=o سپریم کورٹ | ہائی کورٹ | ڈسٹرکٹ کورٹ | فیملی کورٹ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What do you know about the Indus Waters Treaty?
+=u سندھ طاس معاہدے کے بارے میں آپ کیا جانتے ہیں؟
+- When was the Legal Framework Order presented?
+=u لیگل فریم ورک آرڈر کب پیش کیا گیا؟
+- Why did Zulfikar Ali Bhutto’s government adopt the strategy of nationalization?
+=u ذوالفقار علی بھٹو کی حکومت نے نیشنلائزیشن کی حکمتِ عملی کیوں اپنائی؟
+- When and how did Mian Nawaz Sharif’s first government fall?
+=u میاں نواز شریف کی پہلی حکومت کا خاتمہ کب اور کیسے ہوا؟
+- What is meant by floor crossing?
+=u فلور کراسنگ سے کیا مراد ہے؟
+- Write the effects of Operation Bunyan-um-Marsoos.
+=u آپریشن بنیان مرصوص کے اثرات لکھیں۔
+- Write any two suggestions to improve the law and order situation in Pakistan.
+=u پاکستان میں امن و امان کی صورتحال کو بہتر بنانے کے لیے کوئی سی دو تجاویز تحریر کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Explain the reforms carried out during the tenure of General Muhammad Zia-ul-Haq.
+=u جنرل محمد ضیاء الحق کے دور میں کی گئی اصلاحات کی وضاحت کریں۔
+n- Explain the importance of the rule of law and make suggestions to improve the law and order situation in Pakistan.
+=u قانون کی حکمرانی کی اہمیت کو واضح کرتے ہوئے پاکستان میں امن و امان کی صورتِ حال کو بہتر بنانے کے لیے تجاویز دیں۔

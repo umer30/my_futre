@@ -1,0 +1,53 @@
+@series chapter
+@sort 6
+@title Test 6 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? International Women’s Day is observed every year on: | 8 January | 8 March | 8 May | 8 November
+=u خواتین کا عالمی دن ہر سال ______ کو منایا جاتا ہے:
+=o 8 جنوری | 8 مارچ | 8 مئی | 8 نومبر
+? Hazrat Khadija (RA) was the ______ wife of the Holy Prophet (PBUH): | First | Second | Third | Youngest
+=u حضرت خدیجہ رضی اللہ عنہا نبی کریم خاتم النبیین صلی اللہ علیہ وعلیٰ آلہٖ واصحابہٖ وسلم کی ______ زوجہ تھیں:
+=o پہلی | دوسری | تیسری | چھوٹی
+? Begum Jahan Ara Shahnawaz attended the Round Table Conference of 1930 held in: | London | America | Australia | Africa
+=u بیگم جہاں آرا شاہنواز 1930ء میں گول میز کانفرنس میں شرکت کے لیے ______ گئیں:
+=o لندن | امریکہ | آسٹریلیا | افریقہ
+? A Pakistani woman has served as the Governor of the State Bank of Pakistan: | Benazir Bhutto | Noor Jahan | Fatima Jinnah | Shamshad Akhtar
+=u پاکستان کی ایک خاتون سٹیٹ بینک آف پاکستان کی گورنر رہ چکی ہیں:
+=o بے نظیر بھٹو | نور جہاں | فاطمہ جناح | شمشاد اختر
+? Ms. Kulsoom Nawaz passed away: | 2018 | 2019 | 2020 | 2021
+=u محترمہ کلثوم نواز کا انتقال ہوا:
+=o 2018ء | 2019ء | 2020ء | 2021ء
+? What percentage of women in the world are abused by their family members? | 25 percent | 30 percent | 35 percent | 40 percent
+=u دنیا میں کتنے فیصد خواتین پر ان کے خاندان کے افراد تشدّد کرتے ہیں؟
+=o 25 فیصد | 30 فیصد | 35 فیصد | 40 فیصد
+? Women can file complaints against violence at this number: | 1043 | 1085 | 1016 | 1030
+=u خواتین تشدّد کے خلاف اس نمبر پر شکایات کر سکتی ہیں:
+? The United Nations General Assembly adopted the Convention on the Elimination of All Forms of Discrimination against Women (CEDAW) in: | 1980 | 1948 | 1988 | 1979
+=u اقوام متحدہ کی جنرل اسمبلی نے خواتین کے خلاف امتیازی سلوک کی تمام اقسام کے خاتمے کے کنونشن کو منظور کیا:
+=o 1980ء | 1948ء | 1988ء | 1979ء
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Who is the current Chief Minister of Punjab?
+=u پنجاب کی موجودہ وزیرِ اعلیٰ کون ہیں؟
+- What legal rights did Islam grant to women?
+=u اسلام نے خواتین کو کون سے قانونی حقوق عطا کیے؟
+- Write the names of three women involved in the Pakistan Movement.
+=u تحریک پاکستان میں شامل تین خواتین کے نام لکھیں۔
+- Who was Arfa Karim? Write a brief introduction.
+=u ارفع کریم کون تھی؟ مختصر تعارف لکھیں۔
+- Define violence according to the World Health Organization.
+=u عالمی ادارہ صحت کے مطابق تشدّد کی تعریف کریں۔
+- When was the Punjab Protection of Women against Violence Act passed?
+=u پنجاب تحفظِ خواتین (نسواں) ایکٹ کب منظور ہوا؟
+- What does the UN Charter say about the rights of men and women?
+=u اقوام متحدہ کے منشور میں مردوں اور عورتوں کے حقوق کے بارے میں کیا بات کی گئی ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Highlight government initiatives to eliminate violence against women in Pakistan.
+=u پاکستان میں خواتین پر تشدّد کے خاتمے کے لیے حکومتی اقدامات پر روشنی ڈالیں۔
+n- Explain the rights of women in Islam in the light of the Quran and Sunnah.
+=u قرآن و سنت کی روشنی میں اسلام میں خواتین کے حقوق بیان کریں۔

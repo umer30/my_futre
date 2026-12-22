@@ -1,0 +1,54 @@
+@series combined
+@sort 10
+@title Test 9 — Chapters 5, 6
+@syllabus Chapters 5, 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Pakistan became a member of the United Nations in: | 1945 | 1947 | 1948 | 1950
+=u پاکستان اقوام متحدہ کا رکن بنا:
+=o 1945ء | 1947ء | 1948ء | 1950ء
+? The People’s Republic of China came into being in: | 1947 | 1948 | 1949 | 1950
+=u عوامی جمہوریہ چین کا قیام عمل میں آیا:
+=o 1947ء | 1948ء | 1949ء | 1950ء
+? The General Assembly of the United Nations meets every year in: | March | September | October | December
+=u اقوام متحدہ کی جنرل اسمبلی کا اجلاس ہر سال ______ میں ہوتا ہے:
+=o مارچ | ستمبر | اکتوبر | دسمبر
+? Al-Aqsa Mosque was set on fire in: | 1965 | 1969 | 1971 | 1973
+=u مسجد اقصیٰ کو آگ لگائی گئی:
+=o 1965ء | 1969ء | 1971ء | 1973ء
+? India imagines Kashmir: | Part of China | An integral part | Part of Pakistan | Part of Iran
+=u بھارت کشمیر کو تصور کرتا ہے:
+=o چین کا حصہ | اپنا اٹوٹ انگ | پاکستان کا حصہ | ایران کا حصہ
+? Cultivating land, i.e. growing crops and raising livestock, is called: | Livestock | Fishing | Agriculture | Raw material
+=u زمین پر کاشت کاری کرنے یعنی فصلیں اگانے اور مویشی پالنے کو کہتے ہیں:
+=o لائیو سٹاک | ماہی گیری | زراعت | خام مال
+? The main cash crop of Pakistan is: | Cotton | Sugarcane | Corn | Rice
+=u پاکستان کی اہم نقد آور فصل ہے:
+=o کپاس | گنا | مکئی | چاول
+? Which of the following is placed in orbit around the Earth by a rocket? | Computer | TV | Phone | Satellite
+=u ان میں سے کون سی چیز راکٹ کے ذریعے زمین کے مدار میں چھوڑی جاتی ہے؟
+=o کمپیوٹر | ٹی وی | فون | سیٹلائٹ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write two objectives of the SAARC organization.
+=u سارک تنظیم کے دو مقاصد تحریر کریں۔
+- Write a brief introduction to China.
+=u چین کا مختصر تعارف تحریر کریں۔
+- What is the current importance of the Trusteeship Council?
+=u تولیتی کونسل کی موجودہ اہمیت کیا ہے؟
+- Write the names of the member countries of the Organization for Economic Cooperation and Development.
+=u اقتصادی تعاون کی تنظیم کے رکن ممالک کے نام لکھیں۔
+- What is Pakistan’s cash crop?
+=u پاکستان کی نقد آور فصل کون سی ہے؟
+- Write two advantages of computer.
+=u کمپیوٹر کے دو فوائد تحریر کریں۔
+- Define telecommunications.
+=u ٹیلی کمیونیکیشن کی تعریف کریں۔
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Write a note on Pakistan’s relations with Commonwealth countries.
+=u پاکستان کے دولت مشترکہ کے ممالک کے ساتھ تعلقات پر نوٹ لکھیں۔
+n- Write notes on the important issues of tourism, transport and infrastructure in Pakistan.
+=u پاکستان میں سیاحت، ٹرانسپورٹ اور انفراسٹرکچر کے اہم مسائل پر نوٹ لکھیں۔

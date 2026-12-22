@@ -1,0 +1,54 @@
+@series chapter
+@sort 2
+@title Test 2 — Chapter 2
+@syllabus Chapter 2
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The War of Independence was fought in: | 1855 | 1856 | 1857 | 1957
+=u جنگِ آزادی لڑی گئی:
+=o 1855ء | 1856ء | 1857ء | 1957ء
+? Scholars declared the subcontinent to be: | Dar-ul-Harb | Dar-ul-Islam | Dar-ul-Aman | Dar-ul-Saltanat
+=u علماء کرام نے برصغیر کو ______ قرار دیا:
+=o دارالحرب | دارالاسلام | دارالامان | دارالسلطنت
+? The partition of Bengal took place in: | 1904 | 1905 | 1906 | 1907
+=u تقسیمِ بنگال ہوئی:
+=o 1904ء | 1905ء | 1906ء | 1907ء
+? The Nehru Report was presented in: | 1938 | 1928 | 1918 | 1908
+=u نہرو رپورٹ پیش کی گئی:
+=o 1938ء | 1928ء | 1918ء | 1908ء
+? The twenty-seventh session of the Muslim League was held on: | 23 March 1940 | 23 March 1930 | 22 June 1940 | 23 March 1943
+=u مسلم لیگ کا ستائیسواں اجلاس ______ کو ہوا:
+=o 23 مارچ 1940ء | 23 مارچ 1930ء | 22 جون 1940ء | 23 مارچ 1943ء
+? The main objectives of the Cabinet Mission were: | One | Two | Three | Four
+=u کابینہ مشن کے بنیادی مقاصد تھے:
+=o ایک | دو | تین | چار
+? Through which route did India capture Kashmir? | Pathankot | Gurdaspur | Batala | Sialkot
+=u بھارت نے کس راستے کے ذریعے کشمیر پر قبضہ کیا؟
+=o پٹھان کوٹ | گورداسپور | بٹالہ | سیالکوٹ
+? Quaid-e-Azam joined the Muslim League: | 1912 | 1913 | 1914 | 1915
+=u قائداعظم مسلم لیگ میں شامل ہوئے:
+=o 1912ء | 1913ء | 1914ء | 1915ء
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- When and why was Deliverance Day (Youm-e-Najat) observed?
+=u یومِ نجات کب اور کیوں منایا گیا؟
+- What were the objectives of the Cabinet Mission?
+=u کابینہ مشن کے مقاصد کیا تھے؟
+- Why did Muslims demand separate elections?
+=u مسلمانوں نے جداگانہ انتخاب کا مطالبہ کیوں کیا؟
+- What were the Delhi proposals?
+=u تجاویزِ دہلی کیا تھیں؟
+- What was decided regarding the division of Punjab and Bengal?
+=u پنجاب اور بنگال کی تقسیم کے بارے میں کیا فیصلہ کیا گیا؟
+- State the main proposals of the Cabinet Mission.
+=u کابینہ مشن کی تجاویز بیان کریں۔
+- When did the first Arab-Israeli war and the assassination of Gandhi take place?
+=u پہلی عرب اسرائیل جنگ اور گاندھی کا قتل کب ہوا؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Write about Allama Iqbal’s famous Allahabad Address.
+=u علامہ اقبال کا مشہور خطبہ الہ آباد تحریر کریں۔
+n- Describe the role of Diwan Bahadur Satya Prakash Singha (SP Singha) in the establishment of Pakistan.
+=u قیامِ پاکستان میں دیوان بہادر ستیا پرکاش سنگھا (ایس پی سنگھا) کا کردار بیان کریں۔

@@ -1,0 +1,53 @@
+@series chapter
+@sort 1
+@title Test 1 — Chapter 1
+@syllabus Chapter 1
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The establishment of an independent state named Pakistan in the subcontinent is the most important event of the ______: | 19th Century | 20th Century | 21st Century | 22nd Century
+=u برصغیر میں پاکستان کے نام سے ایک آزاد ریاست کا قیام ______ کا اہم ترین واقعہ ہے:
+=o انیسویں صدی | بیسویں صدی | اکیسویں صدی | بائیسویں صدی
+? The status of the Ideology of Pakistan in the existence of Pakistan is: | Like the body | Like the soul | Like life | Like the heart
+=u نظریہ پاکستان کی حیثیت پاکستان کے وجود میں ہے:
+=o جسم کی طرح | روح کی طرح | جان کی طرح | دل کی طرح
+? The period of Congress ministries was: | 1933-35 | 1939-41 | 1941-43 | 1937-39
+=u کانگریسی وزارتوں کا دورِ حکومت رہا:
+? The British took away the lands of the Muslims and gave them to the ______: | Hindus | Other nations | Christians | Parsis
+=u انگریزوں نے مسلمانوں کی زمینیں چھین کر ______ کو دے دیں:
+=o ہندوؤں | دوسری اقوام | عیسائیوں | پارسیوں
+? Nations before you were destroyed because when a ______ person among them committed a crime, he was not punished: | Big man | Little man | Poor | Needy
+=u تم سے پہلے قومیں اس لیے تباہ ہو گئیں کہ ان میں جب کوئی ______ جرم کرتا تھا تو اسے سزا نہیں دی جاتی تھی:
+=o بڑا آدمی | چھوٹا آدمی | غریب | مسکین
+? Offering prayers at their prescribed times is: | Fard (obligatory) | Fard-e-Ain (individual obligation) | Fard-e-Kifaya (collective obligation) | Sunnah
+=u نماز کو مقررہ اوقات کے مطابق ادا کرنا ہے:
+=o فرض | فرضِ عین | فرضِ کفایہ | سنت
+? When Quaid-e-Azam became disillusioned with the politics of the subcontinent, Liaquat Ali Khan and other Muslim leaders persuaded him to return in: | 1931 | 1932 | 1933 | 1934
+=u قائداعظم برصغیر کی سیاست سے مایوس ہوئے تو لیاقت علی خان اور دوسرے مسلم رہنماؤں نے انہیں واپس آنے کے لیے قائل کیا:
+=o 1931ء | 1932ء | 1933ء | 1934ء
+? The basis of the Two-Nation Theory is the distinct ______ of Muslims: | Introduction | Relationship | Impression | Identity
+=u دو قومی نظریہ کی بنیاد مسلمانوں کا علیحدہ ______ ہے:
+=o تعارف | تعلق | تاثر | تشخص
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What did Allama Iqbal say about the idea of Pakistan in his 1930 Allahabad Address?
+=u علامہ اقبالؒ نے خطبہ الہ آباد 1930ء میں نظریۂ پاکستان کے حوالے سے کیا فرمایا؟
+- What is meant by shared political objectives?
+=u مشترکہ سیاسی مقاصد سے کیا مراد ہے؟
+- Write the translation of the following verse of the Holy Quran: [[49:13|يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ]]
+=u درج ذیل آیت کا ترجمہ لکھیں۔ [[49:13|يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ]]
+- What does Islam command regarding prayer?
+=u اسلام نے ادائیگی نماز کے بارے میں کیا حکم دیا ہے؟
+- What is meant by Tawhid (the oneness of Allah)?
+=u عقیدۂ توحید سے کیا مراد ہے؟
+- Regarding the two-nation theory, which Muslim reformers proposed the concept of a separate state?
+=u دو قومی نظریہ کے بارے میں کن مسلمان مصلحین نے الگ ریاست کا تصور پیش کیا؟
+- What did Chaudhry Rahmat Ali say about the two-nation view?
+=u دو قومی نظریے کے بارے میں چودھری رحمت علی نے کیا ارشاد فرمایا؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- What is meant by ideology? Also, explain the meaning of the ideology of Pakistan.
+=u نظریہ سے کیا مراد ہے؟ نیز نظریہ پاکستان کا مفہوم واضح کریں۔
+n- What do you know about the socio-cultural aspects of Muslim India?
+=u مسلم ہندوستان کے سماجی ثقافتی پہلوؤں کے متعلق آپ کیا جانتے ہیں؟

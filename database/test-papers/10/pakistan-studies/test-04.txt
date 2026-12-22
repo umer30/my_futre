@@ -1,0 +1,50 @@
+@series chapter
+@sort 4
+@title Test 4 — Chapter 5
+@syllabus Chapter 5
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The SAARC organization was established in: | 1980 | 1985 | 1990 | 2005
+=u سارک تنظیم کا قیام عمل میں آیا:
+? The length of the common border between Pakistan and China is: | 699 km | 799 km | 499 km | 599 km
+=u پاکستان اور چین کی مشترکہ سرحد کی لمبائی ہے:
+=o 699 کلومیٹر | 799 کلومیٹر | 499 کلومیٹر | 599 کلومیٹر
+? Afghanistan recognized Pakistan in: | 1947 | 1948 | 1949 | 1950
+=u افغانستان نے پاکستان کو تسلیم کیا:
+=o 1947ء | 1948ء | 1949ء | 1950ء
+? The number of members of the Economic and Social Council is: | 9 | 15 | 54 | 60
+=u معاشی و معاشرتی کونسل کے اراکین کی تعداد ہے:
+? The number of members of the Security Council is: | 5 | 10 | 15 | 20
+=u سلامتی کونسل کے ارکان کی تعداد ہے:
+? The number of permanent members in the Security Council is: | 5 | 10 | 15 | 20
+=u سلامتی کونسل میں مستقل ارکان کی تعداد ہے:
+? The Organization of Islamic Cooperation was established in: | 1960 | 1965 | 1969 | 1973
+=u اسلامی تعاون تنظیم کا قیام عمل میں آیا:
+=o 1960ء | 1965ء | 1969ء | 1973ء
+? India imagines Kashmir: | Part of China | An integral part | Part of Pakistan | Part of Iran
+=u بھارت کشمیر کو تصور کرتا ہے:
+=o چین کا حصہ | اپنا اٹوٹ انگ | پاکستان کا حصہ | ایران کا حصہ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What is meant by national security and safety in foreign policy?
+=u خارجہ پالیسی میں قومی تحفظ اور سلامتی سے کیا مراد ہے؟
+- What is the main obstacle and difficulty facing the United Nations in resolving the Palestinian issue?
+=u مسئلہ فلسطین کے حل میں اقوام متحدہ کو درپیش بنیادی رکاوٹ اور مشکل کیا ہے؟
+- Write about China’s role in Pakistan’s nation-building.
+=u پاکستان کی قومی تعمیر میں چین کا کردار تحریر کریں۔
+- What is meant by the Durand Line?
+=u ڈیورنڈ لائن سے کیا مراد ہے؟
+- What is meant by the Security Council?
+=u سلامتی کونسل سے کیا مراد ہے؟
+- Mention Pakistan’s imports and exports with the United Kingdom.
+=u برطانیہ کے ساتھ پاکستان کی درآمدات اور برآمدات کا ذکر کریں۔
+- What is meant by diplomatic relations?
+=u سفارتی تعلقات سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Describe Pakistan’s diplomatic relations with India and analyze the obstacles standing in the way of peace.
+=u پاکستان کے بھارت کے ساتھ سفارتی تعلقات بیان کرتے ہوئے امن کے راستے میں رکاوٹ بننے والی مشکلات کا تجزیہ کریں۔
+n- Write a detailed note on the difficulties faced by the United Nations in resolving the crises of Kashmir, Afghanistan and Palestine.
+=u کشمیر، افغانستان اور فلسطین کے بحران کے حل میں اقوام متحدہ کو درپیش مشکلات پر تفصیلی نوٹ لکھیں۔

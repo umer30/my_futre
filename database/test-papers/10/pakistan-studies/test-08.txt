@@ -1,0 +1,53 @@
+@series chapter
+@sort 7
+@title Test 8 — Chapter 3
+@syllabus Chapter 3
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? The Objectives Resolution was passed by the Constituent Assembly in: | 1947 | 1948 | 1949 | 1950
+=u قراردادِ مقاصد دستور ساز اسمبلی نے منظور کی:
+=o 1947ء | 1948ء | 1949ء | 1950ء
+? The first Constitution of Pakistan was enforced in: | 1950 | 1954 | 1956 | 1962
+=u پاکستان کا پہلا آئین نافذ ہوا:
+=o 1950ء | 1954ء | 1956ء | 1962ء
+? The Zakat system was implemented at the government level: | 1979 | 1980 | 1982 | 1985
+=u زکوٰۃ کا نظام سرکاری سطح پر نافذ کیا گیا:
+=o 1979ء | 1980ء | 1982ء | 1985ء
+? The Lahore–Islamabad Motorway was inaugurated in: | 1996 | 1997 | 1998 | 1999
+=u لاہور اسلام آباد موٹر وے کا افتتاح ہوا:
+=o 1996ء | 1997ء | 1998ء | 1999ء
+? The pace of economic growth during Pervez Musharraf’s rule was: | 5% | 7% | 8% | 11%
+=u پرویز مشرف کے دورِ حکومت میں معاشی ترقی کی رفتار رہی:
+? According to the Objectives Resolution, sovereignty belongs to: | Allah Ta’ala | Prime Minister | President | Parliament
+=u قراردادِ مقاصد کے مطابق اقتدارِ اعلیٰ کا مالک ہے:
+=o اللہ تعالیٰ | وزیر اعظم | صدر | پارلیمنٹ
+? The highest court of Pakistan is: | Supreme Court | High Court | District Court | Family Court
+=u پاکستان کی سب سے بڑی عدالت ہے:
+=o سپریم کورٹ | ہائی کورٹ | ڈسٹرکٹ کورٹ | فیملی کورٹ
+? The Eighteenth Constitutional Amendment was passed in: | 2008 | 2010 | 2012 | 2014
+=u اٹھارہویں آئینی ترمیم منظور ہوئی:
+=o 2008ء | 2010ء | 2012ء | 2014ء
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- What steps did Quaid-e-Azam take for development in the field of education?
+=u قائداعظمؒ نے تعلیمی میدان میں ترقی کے لیے کون کون سے اقدامات اٹھائے؟
+- Write any two points about Zulfikar Ali Bhutto’s industrial reforms.
+=u ذوالفقار علی بھٹو کی صنعتی اصلاحات کے کوئی سے دو نکات لکھیں۔
+- Write about the economic reforms carried out during the first term of Mian Muhammad Nawaz Sharif.
+=u میاں محمد نواز شریف کے پہلے دور میں ہونے والی معاشی اصلاحات لکھیں۔
+- Tell us about the reforms for women during the rule of Syed Yousuf Raza Gilani.
+=u سید یوسف رضا گیلانی کے دورِ حکومت میں خواتین کے لیے کی جانے والی اصلاحات سے متعلق بتائیں۔
+- What is the main principle of the rule of law?
+=u قانون کی حکمرانی کا اہم اصول کیا ہے؟
+- What is meant by a constitution?
+=u آئین سے کیا مراد ہے؟
+- What is meant by One Unit?
+=u پاکستان کی آئینی تاریخ میں ون یونٹ سے کیا مراد ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Write the background and important events of the wars between Pakistan and India between 1971 and 1999.
+=u پاکستان اور بھارت کے درمیان 1971ء اور 1999ء کے درمیان ہونے والی جنگوں کے پس منظر اور اہم واقعات تحریر کریں۔
+n- Explain the salient features of the Constitution of Pakistan 1973.
+=u دستورِ پاکستان 1973ء کی نمایاں خصوصیات بیان کریں۔

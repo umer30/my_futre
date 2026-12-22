@@ -1,0 +1,54 @@
+@series chapter
+@sort 8
+@title Test 10 — Chapter 8
+@syllabus Chapter 8
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? Mohtarma Fatima Jinnah contested the presidential election against Ayub Khan in: | 1962 | 1963 | 1964 | 1965
+=u محترمہ فاطمہ جناح نے ایوب خان کے خلاف صدارتی انتخاب لڑا:
+=o 1962ء | 1963ء | 1964ء | 1965ء
+? Benazir Bhutto became the first woman Prime Minister of Pakistan in: | 1986 | 1988 | 1990 | 1993
+=u بے نظیر بھٹو پاکستان کی پہلی خاتون وزیراعظم بنیں:
+=o 1986ء | 1988ء | 1990ء | 1993ء
+? Safa means: | To burn down | Growth | Cleanliness | Guidance
+=u صفا کے معنی ہیں:
+=o جلا دینا | نشوونما | پاکیزگی | رہنمائی
+? Begum Ra’ana Liaquat Ali Khan founded the All Pakistan Women’s Association (APWA) in: | 1947 | 1949 | 1951 | 1953
+=u بیگم رعنا لیاقت علی خان نے آل پاکستان ویمنز ایسوسی ایشن (اپوا) قائم کی:
+=o 1947ء | 1949ء | 1951ء | 1953ء
+? Running between Safa and Marwah during Hajj is the Sunnah of: | Hazrat Ayesha (RA) | Hazrat Khadija (RA) | Hazrat Hajara (AS) | Hazrat Hawa (AS)
+=u حج کے موقع پر صفا اور مروہ کے درمیان دوڑنا سنت ہے:
+=o حضرت عائشہ رضی اللہ عنہا کی | حضرت خدیجہ رضی اللہ عنہا کی | حضرت ہاجرہ علیہا السلام کی | حضرت حوا علیہا السلام کی
+? Begum Ra’ana Liaquat Ali Khan was the first woman ______ of Sindh: | President | Governor | Chief Minister | Speaker
+=u بیگم رعنا لیاقت علی خان سندھ کی پہلی خاتون ______ تھیں:
+=o صدر | گورنر | وزیر اعلیٰ | سپیکر
+? Out of every three women in the world, how many are abused by their family members? | Zero | One | Two | Three
+=u دنیا میں ہر تین میں سے کتنی خواتین پر ان کے خاندان کے افراد تشدد کرتے ہیں؟
+=o صفر | ایک | دو | تین
+? The United Nations General Assembly adopted the Convention on the Elimination of All Forms of Discrimination against Women (CEDAW) in: | 1980 | 1948 | 1988 | 1979
+=u اقوام متحدہ کی جنرل اسمبلی نے خواتین کے خلاف امتیازی سلوک کی تمام اقسام کے خاتمے کے کنونشن کو منظور کیا:
+=o 1980ء | 1948ء | 1988ء | 1979ء
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write the names of any four women who took part in the Pakistan Movement.
+=u تحریکِ پاکستان میں شامل کوئی سی چار خواتین کے نام لکھیں۔
+- What is meant by violence against women?
+=u خواتین پر تشدد سے کیا مراد ہے؟
+- Write any two achievements of Mohtarma Fatima Jinnah.
+=u محترمہ فاطمہ جناح کے کوئی سے دو کارنامے تحریر کریں۔
+- Write a short note on Begum Jahan Ara Shahnawaz.
+=u بیگم جہاں آرا شاہنواز پر مختصر نوٹ لکھیں۔
+- Who is the current Chief Minister of Punjab?
+=u پنجاب کی موجودہ وزیر اعلیٰ کون ہیں؟
+- Who is the first female Chief Minister of Punjab?
+=u پنجاب کی پہلی خاتون وزیر اعلیٰ کون ہیں؟
+- What does the UN Charter say about the rights of men and women?
+=u اقوام متحدہ کے منشور میں مردوں اور عورتوں کے حقوق کے بارے میں کیا بات کی گئی ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Describe the role of women in the Pakistan Movement.
+=u تحریکِ پاکستان میں خواتین کے کردار کو بیان کریں۔
+n- Highlight government initiatives to eliminate violence against women in Pakistan.
+=u پاکستان میں خواتین پر تشدد کے خاتمے کے لیے حکومتی اقدامات پر روشنی ڈالیں۔

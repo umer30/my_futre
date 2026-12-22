@@ -1,0 +1,52 @@
+@series chapter
+@sort 5
+@title Test 5 — Chapter 6
+@syllabus Chapter 6
+@marks 30
+
+## Q.1 | Choose the correct option. | 8
+=u درست جواب کا انتخاب کریں۔
+? What percentage of Pakistan’s workforce is involved in the agricultural sector: | 30% | 37% | 45% | 50%
+=u پاکستان کی کتنے فیصد افرادی قوت زرعی شعبے سے وابستہ ہے:
+? Agriculture’s share in GDP is: | 20% | 21.64% | 23.5% | 25%
+=u GDP میں زراعت کا حصہ ہے:
+? The profession of the majority of the population in Pakistan is: | Agriculture | Shepherding | Industry | Job Holder
+=u پاکستان میں اکثریتی آبادی کا پیشہ ہے:
+=o زراعت | گلہ بانی | صنعت | ملازمت
+? The Rabi season is: | Cotton | Rice | Corn | Wheat
+=u فصلِ ربیع ہے:
+=o کپاس | چاول | مکئی | گندم
+? Pakistan ranks ______ among the world’s wheat-producing countries: | Fifth | Seventh | Ninth | Tenth
+=u پاکستان گندم کی پیداوار میں دنیا کا ______ بڑا ملک ہے:
+=o پانچواں | ساتواں | نواں | دسواں
+? The main cash crop of Pakistan is: | Cotton | Sugarcane | Corn | Rice
+=u پاکستان کی اہم نقد آور فصل ہے:
+=o کپاس | گنا | مکئی | چاول
+? The source of meat is: | Sheep and goats | Agriculture | Industry | Tourism
+=u گوشت کے حصول کا ذریعہ ہے:
+=o بھیڑ اور بکریاں | زراعت | صنعت | سیاحت
+? Which of the following is placed in orbit around the Earth by a rocket? | Computer | TV | Phone | Satellite
+=u ان میں سے کون سی چیز راکٹ کے ذریعے زمین کے مدار میں چھوڑی جاتی ہے؟
+=o کمپیوٹر | ٹی وی | فون | سیٹلائٹ
+## Q.2 | Write short answers to the following questions: | 14
+=u درج ذیل سوالات کے مختصر جوابات لکھیں۔
+- Write the names of the important crops of Pakistan.
+=u پاکستان کی اہم فصلوں کے نام لکھیں۔
+- Write any four problems facing the agricultural sector of Pakistan.
+=u پاکستان کے زرعی شعبے کو درپیش کوئی سے چار مسائل تحریر کریں۔
+- Define telecommunications.
+=u ٹیلی کمیونیکیشنز کی تعریف کریں۔
+- Write proposals for the development of the fishing industry.
+=u ماہی گیری کی صنعت کی ترقی کے لیے تجاویز تحریر کریں۔
+- What steps can be taken to solve tourism problems in Pakistan?
+=u پاکستان میں سیاحت کے مسائل کے حل کے لیے کیا اقدامات کیے جا سکتے ہیں؟
+- Explain the use of satellite.
+=u سیٹلائٹ کا استعمال بتائیں۔
+- Why is livestock important in our life?
+=u مویشی پالنا ہماری زندگی میں کیوں اہم ہے؟
+## Q.3 | Write detailed answers to the following questions: | 8
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں۔
+n- Explain the importance of agriculture in Pakistan, its problems, and the steps taken to bring innovation in it.
+=u پاکستان میں زراعت کی اہمیت، مسائل اور اس میں جدت لانے کے اقدامات کی وضاحت کریں۔
+n- Write notes on the important issues of tourism, transport and infrastructure in Pakistan.
+=u پاکستان میں سیاحت، ٹرانسپورٹ اور انفراسٹرکچر کے اہم مسائل پر نوٹ لکھیں۔

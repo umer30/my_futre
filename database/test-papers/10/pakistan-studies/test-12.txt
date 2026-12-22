@@ -1,0 +1,167 @@
+@series half
+@sort 12
+@title Test 12 — Half Book 2
+@syllabus Second Half Book (Chapters 5, 6, 8)
+@marks 100
+
+== Objective Part
+=u معروضی حصہ
+## Q.1 | Choose the correct option. | 20
+=u درست جواب کا انتخاب کریں۔
+? Which operation did Pakistan launch in 2025? | Operation Sindoor | Operation Bunyan-um-Marsoos | Operation Wagah | Operation Zarb-e-Azb
+=u پاکستان نے 2025ء میں کس آپریشن کا آغاز کیا؟
+=o آپریشن سندور | آپریشن بنیان مرصوص | آپریشن واہگہ | آپریشن ضربِ عضب
+? The length of the common border between Pakistan and China is: | 699 km | 799 km | 499 km | 599 km
+=u پاکستان اور چین کی مشترکہ سرحد کی لمبائی ہے:
+=o 699 کلومیٹر | 799 کلومیٹر | 499 کلومیٹر | 599 کلومیٹر
+? SAARC was established in: | 1985 | 1987 | 1990 | 1993
+=u سارک کا قیام عمل میں آیا:
+=o 1985ء | 1987ء | 1990ء | 1993ء
+? India imagines Kashmir: | Part of China | An integral part | Part of Pakistan | Part of Iran
+=u بھارت کشمیر کو تصور کرتا ہے:
+=o چین کا حصہ | اپنا اٹوٹ انگ | پاکستان کا حصہ | ایران کا حصہ
+? Approximately ______ percent of Pakistan’s area is under cultivation: | 10% | 20% | 25% | 30%
+=u پاکستان کا قریباً ______ فیصد رقبہ زیر کاشت ہے:
+? Pakistan ranks ______ among the world’s wheat-producing countries: | Fifth | Seventh | Ninth | Tenth
+=u پاکستان گندم کی پیداوار میں دنیا کا ______ بڑا ملک ہے:
+=o پانچواں | ساتواں | نواں | دسواں
+? The headquarters of the United Nations is located in: | Geneva | New York | Paris | London
+=u اقوامِ متحدہ کا صدر دفتر واقع ہے:
+=o جنیوا | نیویارک | پیرس | لندن
+? The SAARC Secretariat is located in: | Islamabad | Dhaka | Kathmandu | New Delhi
+=u سارک کا سیکرٹریٹ واقع ہے:
+=o اسلام آباد | ڈھاکہ | کھٹمنڈو | نئی دہلی
+? The number of SAARC member countries is: | 6 | 7 | 8 | 9
+=u سارک کے رکن ممالک کی تعداد ہے:
+? Which of the following is a Kharif crop? | Wheat | Gram | Rice | Barley
+=u ان میں سے کون سی فصل خریف کی فصل ہے؟
+=o گندم | چنا | چاول | جو
+? Which of the following is a means of telecommunication? | Railway | Telephone | Road | Ship
+=u ان میں سے کون سا ٹیلی کمیونیکیشن کا ذریعہ ہے؟
+=o ریلوے | ٹیلی فون | سڑک | بحری جہاز
+? The scientific method of raising fish is called: | Aquaculture | Horticulture | Sericulture | Floriculture
+=u مچھلی پالنے کے سائنسی طریقے کو کہتے ہیں:
+=o ایکوا کلچر (آبی زراعت) | باغبانی | ریشم کے کیڑے پالنا | پھولوں کی کاشت
+? The first woman Speaker of the National Assembly of Pakistan was: | Benazir Bhutto | Dr. Fehmida Mirza | Shamshad Akhtar | Maryam Nawaz
+=u قومی اسمبلی پاکستان کی پہلی خاتون سپیکر تھیں:
+=o بے نظیر بھٹو | ڈاکٹر فہمیدہ مرزا | شمشاد اختر | مریم نواز
+? Arfa Karim became the world’s youngest: | Pilot | Microsoft Certified Professional | Doctor | Judge
+=u ارفع کریم دنیا کی کم عمر ترین ______ بنیں:
+=o پائلٹ | مائیکروسافٹ سرٹیفائیڈ پروفیشنل | ڈاکٹر | جج
+? Malala Yousafzai was awarded the Nobel Peace Prize in: | 2012 | 2013 | 2014 | 2015
+=u ملالہ یوسفزئی کو نوبیل امن انعام دیا گیا:
+=o 2012ء | 2013ء | 2014ء | 2015ء
+? In Islam, there is no ______ between men and women on the basis of gender: | Distribution | Discrimination | Difference | Relationship
+=u اسلام میں جنس کی بنیاد پر مرد اور عورت میں ______ نہیں ہے:
+=o تقسیم | تفریق | تفرق | تعلق
+? Hazrat Khadija (RA) had a trading center: | In Medina | In Jeddah | In Mecca | In Kufa
+=u حضرت خدیجہ رضی اللہ عنہا کا تجارتی مرکز تھا:
+=o مدینہ میں | جدہ میں | مکہ معظمہ میں | کوفہ میں
+? Mrs. Bilquis Bano Edhi, widow of Abdul Sattar Edhi, is the head of the Edhi Foundation and also of the: | Bilquis Edhi Foundation | Kashf Foundation | Ittehad Foundation | Ittefaq Foundation
+=u محترمہ بلقیس بانو ایدھی، عبدالستار ایدھی کی بیوہ اور ایدھی فاؤنڈیشن کے علاوہ ______ کی سربراہ بھی ہیں:
+=o بلقیس ایدھی فاؤنڈیشن | کشف فاؤنڈیشن | اتحاد فاؤنڈیشن | اتفاق فاؤنڈیشن
+? Who has served twice as Pakistan’s ambassador to the United States? | Dr. Nafees Sadiq | Dr. Maleeha Lodhi | Dr. Alia Neelam | Dr. Shamshad Akhtar
+=u امریکہ میں دو بار پاکستان کی سفیر رہ چکی ہیں:
+=o ڈاکٹر نفیس صادق | ڈاکٹر ملیحہ لودھی | ڈاکٹر عالیہ نیلم | ڈاکٹر شمشاد اختر
+? All staff at Anti-Violence Centers for Women will: | Men | Women | Girls | Men and women
+=u انسدادِ تشدّد مراکز برائے خواتین میں تمام عملہ ہوگا:
+=o مردوں کا | خواتین کا | بچیوں کا | مردوں اور خواتین کا
+== Subjective Part
+=u انشائی حصہ
+## Q.2 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- Give a brief introduction to Iran.
+=u ایران کا مختصر تعارف بیان کریں۔
+- Explain the objectives of the establishment of the United Nations.
+=u اقوامِ متحدہ کے ادارے کے قیام کے مقاصد واضح کریں۔
+- What are the main objectives of Pakistan’s foreign policy?
+=u پاکستان کی خارجہ پالیسی کے بنیادی مقاصد کون سے ہیں؟
+- Write a brief introduction to China.
+=u چین کا مختصر تعارف تحریر کریں۔
+- Write down the names of the principal organs of the United Nations.
+=u اقوامِ متحدہ کے بنیادی اداروں کے نام تحریر کریں۔
+- Write the responsibilities of the Economic and Social Council.
+=u معاشی و معاشرتی کونسل کی ذمہ داریاں تحریر کریں۔
+- Write two objectives of the SAARC organization.
+=u سارک تنظیم کے دو مقاصد تحریر کریں۔
+- What challenges is the United Nations facing in resolving the crisis in Afghanistan?
+=u افغانستان کے بحران کو حل کرنے میں اقوامِ متحدہ کو کون کون سی مشکلات کا سامنا ہے؟
+- Write two economic benefits of fisheries.
+=u ماہی پروری کے دو اقتصادی فوائد لکھیں۔
+- Write down any two points regarding the modernization of agriculture in Pakistan.
+=u پاکستان کی زراعت کی جدت کے کوئی سے دو نکات تحریر کریں۔
+- Write three lines about Faisal rice grown in Pakistan.
+=u پاکستان میں اگائے جانے والے فیصل چاول کے متعلق تین سطریں تحریر کریں۔
+- Write the names of any two Rabi and two Kharif crops.
+=u کوئی سی دو ربیع اور دو خریف فصلوں کے نام لکھیں۔
+## Q.3 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- Write two advantages of computer.
+=u کمپیوٹر کے دو فوائد تحریر کریں۔
+- Write about infrastructure problems in Pakistan.
+=u پاکستان میں انفراسٹرکچر کے مسائل تحریر کریں۔
+- Write the names of the member countries of SAARC.
+=u سارک ممالک کے نام لکھیں۔
+- What is meant by the Durand Line?
+=u ڈیورنڈ لائن سے کیا مراد ہے؟
+- Define foreign policy.
+=u خارجہ پالیسی کی تعریف کریں۔
+- What are the main professions for women today?
+=u آج کل خواتین کے اہم پیشے کون سے ہیں؟
+- Write any two benefits of telecommunications.
+=u ٹیلی کمیونیکیشنز کے کوئی سے دو فوائد تحریر کریں۔
+- Write any two problems faced by the tourism industry in Pakistan.
+=u پاکستان میں سیاحت کی صنعت کو درپیش کوئی سے دو مسائل تحریر کریں۔
+- What are the main causes of violence against women?
+=u خواتین پر تشدّد کے بنیادی اسباب کیا ہیں؟
+- Write any two measures taken by the government to protect women’s rights.
+=u خواتین کے حقوق کے تحفظ کے لیے حکومت کے کیے گئے کوئی سے دو اقدامات تحریر کریں۔
+- Write a short note on Begum Ra’ana Liaquat Ali Khan.
+=u بیگم رعنا لیاقت علی خان پر مختصر نوٹ لکھیں۔
+- Write a short note on Mohtarma Fatima Jinnah.
+=u محترمہ فاطمہ جناح پر مختصر نوٹ لکھیں۔
+## Q.4 | Write short answers to any NINE (9) of the following: | 18
+=u درج ذیل میں سے کوئی سے نو (9) سوالات کے مختصر جوابات لکھیں۔
+- Name the permanent members of the UN Security Council.
+=u اقوامِ متحدہ کی سلامتی کونسل کے مستقل ارکان کے نام لکھیں۔
+- Write a short note on the Organization of Islamic Cooperation (OIC).
+=u اسلامی تعاون تنظیم (او آئی سی) پر مختصر نوٹ لکھیں۔
+- Why is livestock important for the economy of Pakistan?
+=u پاکستان کی معیشت میں مویشی پالنا کیوں اہم ہے؟
+- Name any two Pakistani women who have won international awards.
+=u کوئی سی دو ایسی پاکستانی خواتین کے نام لکھیں جنہوں نے بین الاقوامی اعزازات حاصل کیے۔
+- Write the importance of tourism.
+=u سیاحت کی اہمیت تحریر کریں۔
+- Who is the current Chief Minister of Punjab?
+=u پنجاب کی موجودہ وزیرِ اعلیٰ کون ہیں؟
+- Describe the rights of women in the light of a verse from the Holy Quran.
+=u قرآنِ کریم کی ایک آیت کی روشنی میں خواتین کے حقوق بیان کریں۔
+- Which figures guided Muslim women in difficult situations?
+=u مشکل حالات میں مسلم خواتین کی رہنمائی کن شخصیات نے کی؟
+- Write a brief introduction to Lady Nusrat Haroon.
+=u لیڈی نصرت ہارون کا مختصر تعارف لکھیں۔
+- Who is the first female Chief Minister of Punjab?
+=u پنجاب کی پہلی خاتون وزیرِ اعلیٰ کون ہیں؟
+- Which group of women are victims of violence?
+=u تشدّد کی شکار خواتین میں کس طبقے سے تعلق رکھنے والی خواتین شامل ہیں؟
+- Why has the "Punjab Protection of Women from Violence Act" been passed?
+=u "پنجاب تحفظِ نسواں تشدّد ایکٹ" کس لیے منظور کیا گیا ہے؟
+- What does the UN Charter say about the rights of men and women?
+=u اقوامِ متحدہ کے منشور میں مردوں اور عورتوں کے حقوق کے بارے میں کیا بات کی گئی ہے؟
+## Note | Attempt any THREE (3) questions. | 30
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں (کوئی سے تین (3) کا جواب دیں)۔
+## Q.5 |  |
+a- Describe the introduction and responsibilities of United Nations institutions.
+=u اقوامِ متحدہ کے اداروں کا تعارف اور ذمہ داریاں بیان کریں۔
+## Q.6 |  |
+a- Write a detailed note on the production and distribution of major crops of Pakistan.
+=u پاکستان کی بڑی فصلوں کی پیداوار اور تقسیم پر تفصیلی نوٹ لکھیں۔
+## Q.7 |  |
+a- Describe Pakistan’s relations with China in the political, economic and defence fields.
+=u سیاسی، معاشی اور دفاعی شعبوں میں پاکستان اور چین کے تعلقات بیان کریں۔
+## Q.8 |  |
+a- Describe the contribution of Pakistani women in different fields of national life.
+=u قومی زندگی کے مختلف شعبوں میں پاکستانی خواتین کی خدمات بیان کریں۔
+## Q.9 |  |
+a- Highlight government initiatives to eliminate violence against women in Pakistan.
+=u پاکستان میں خواتین پر تشدّد کے خاتمے کے لیے حکومتی اقدامات پر روشنی ڈالیں۔

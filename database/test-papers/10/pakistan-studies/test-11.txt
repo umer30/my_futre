@@ -1,0 +1,167 @@
+@series half
+@sort 11
+@title Test 11 — Half Book 1
+@syllabus First Half Book (Chapters 1–3)
+@marks 100
+
+== Objective Part
+=u معروضی حصہ
+## Q.1 | Choose the correct option. | 20
+=u درست جواب کا انتخاب کریں۔
+? In Hindu thought, “Shuddhi” means: | To defile | To purify | Cremating the dead | Performing rituals
+=u ہندو ذہن کے مطابق شدھی کا مطلب ہے:
+=o ناپاک بنانا | پاک بنانا | مردہ کو جلانا | رسومات ادا کرنا
+? The Faraizi Movement started in which province? | Punjab | Bihar | Bengal | Kashmir
+=u فرائضی تحریک کا آغاز کس صوبے سے ہوا؟
+=o پنجاب | بہار | بنگال | کشمیر
+? Thanks to the Lucknow Pact, Quaid-e-Azam came to be called: | Guarantor of Hindu-Muslim unity | Root of Hindu-Muslim riots | Enemy of Hindu-Muslim unity | Ambassador of Hindu-Muslim unity
+=u میثاقِ لکھنؤ کی بدولت قائداعظم کو کہا گیا:
+=o ہندو مسلم اتحاد کا ضامن | ہندو مسلم فسادات کی جڑ | ہندو مسلم اتحاد کا دشمن | ہندو مسلم اتحاد کا سفیر
+? The party that won a clear majority in the 1937 elections was: | Muslim League | Congress | Awami League | Unionist Party
+=u 1937ء کے انتخابات میں واضح اکثریت حاصل کرنے والی جماعت تھی:
+=o مسلم لیگ | کانگریس | عوامی لیگ | یونینسٹ پارٹی
+? The partition of the subcontinent was announced on: | 1 June 1947 | 3 June 1947 | 2 June 1947 | 5 June 1947
+=u برصغیر کی تقسیم کا اعلان کیا گیا:
+=o یکم جون 1947ء | 3 جون 1947ء | 2 جون 1947ء | 5 جون 1947ء
+? After the 1970 elections, power in Pakistan was assumed by: | Yahya Khan | Zulfikar Ali Bhutto | Mujibur Rahman | Mufti Mahmood
+=u 1970ء کے انتخابات کے بعد پاکستان میں اقتدار سنبھالا:
+=o یحییٰ خان نے | ذوالفقار علی بھٹو نے | مجیب الرحمان نے | مفتی محمود نے
+? India captured Hyderabad Deccan on: | 7 September 1948 | 17 March 1950 | 18 June 1948 | 17 September 1948
+=u بھارت نے حیدرآباد دکن پر قبضہ کیا:
+=o 7 ستمبر 1948ء | 17 مارچ 1950ء | 18 جون 1948ء | 17 ستمبر 1948ء
+? The total number of National Assembly seats among the provinces was reduced to: | 310 | 312 | 313 | 314
+=u صوبوں کے درمیان قومی اسمبلی کی کل نشستوں کی تعداد کم کر کے کر دی گئی:
+? The old name of Allama Iqbal Open University was: | Quaid-e-Azam University | Liaquat Ali Khan University | Fatima Jinnah University | People’s Open University
+=u علامہ اقبال اوپن یونیورسٹی کا پرانا نام تھا:
+=o قائداعظم یونیورسٹی | لیاقت علی خان یونیورسٹی | فاطمہ جناح یونیورسٹی | پیپلز اوپن یونیورسٹی
+? The rate of Zakat is: | 2 percent | 3 percent | 2.5 percent | 3.5 percent
+=u زکوۃ کی شرح ہے:
+=o 2 فیصد | 3 فیصد | 2.5 فیصد | 3.5 فیصد
+? Pakistan carried out nuclear tests in: | 1996 | 1999 | 1997 | 1998
+=u پاکستان نے ایٹمی دھماکے کیے:
+=o 1996ء | 1999ء | 1997ء | 1998ء
+? The number of the special ambulance service started during Pervez Musharraf’s rule is: | 1515 | 1043 | 8787 | 1122
+=u پرویز مشرف کے دورِ حکومت میں خصوصی ایمبولینس سروس شروع کی گئی، اس کا نمبر ہے:
+? The first war between Pakistan and India took place in: | 1948 | 1965 | 1971 | 1999
+=u پاکستان اور بھارت کے درمیان پہلی جنگ ہوئی:
+=o 1948ء | 1965ء | 1971ء | 1999ء
+? The lower house is called: | Senate | National Assembly | Provincial Assembly | Supreme Court
+=u ایوانِ زیریں کو کہا جاتا ہے:
+=o سینٹ | قومی اسمبلی | صوبائی اسمبلی | سپریم کورٹ
+? The Lahore Resolution was presented in: | 1938 | 1939 | 1940 | 1941
+=u قراردادِ لاہور پیش کی گئی:
+=o 1938ء | 1939ء | 1940ء | 1941ء
+? The Kargil conflict between Pakistan and India took place in: | 1998 | 1999 | 2001 | 2002
+=u پاکستان اور بھارت کے درمیان کارگل کی جنگ ہوئی:
+=o 1998ء | 1999ء | 2001ء | 2002ء
+? The first Governor-General of Pakistan was: | Liaquat Ali Khan | Quaid-e-Azam Muhammad Ali Jinnah | Khawaja Nazimuddin | Ghulam Muhammad
+=u پاکستان کے پہلے گورنر جنرل تھے:
+=o لیاقت علی خان | قائداعظم محمد علی جناح | خواجہ ناظم الدین | غلام محمد
+? The British established the East India Company: | In 1597 | In 1598 | In 1599 | In 1600
+=u انگریزوں نے ایسٹ انڈیا کمپنی قائم کی:
+=o 1597ء میں | 1598ء میں | 1599ء میں | 1600ء میں
+? Allama Muhammad Iqbal is one of the Muslim leaders of the subcontinent who gave Muslims the concept of a: | Different language | Different customs and traditions | Separate state | Different culture
+=u علامہ محمد اقبال برصغیر کے ان مسلم رہنماؤں میں سے ایک ہیں جنہوں نے مسلمانوں کو ______ کا تصور دیا:
+=o الگ زبان | الگ رسم و رواج | الگ ریاست | الگ ثقافت
+? The word “Pakistan” was suggested by: | Chaudhry Rahmat Ali | Sir Syed Ahmad Khan | Liaquat Ali Khan | Maulvi Fazlul Haq
+=u لفظ “پاکستان” تجویز کیا:
+=o چودھری رحمت علی نے | سرسید احمد خان نے | لیاقت علی خان نے | مولوی فضل الحق نے
+== Subjective Part
+=u انشائی حصہ
+## Q.2 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- Which Hindu movements emerged in the Indian subcontinent in the 19th century?
+=u انیسویں صدی میں برصغیر پاک و ہند میں کون سی ہندو تحریکوں نے جنم لیا؟
+- Write the reaction of Hindus to the partition of Bengal.
+=u تقسیم بنگال پر ہندوؤں کا ردعمل تحریر کریں۔
+- Write the text of the Lahore Resolution.
+=u قرارداد لاہور کا متن لکھیں۔
+- What did Quaid-e-Azam say in his presidential address in Lucknow?
+=u لکھنؤ میں قائداعظم نے اپنے خطبہ صدارت میں کیا ارشاد فرمایا؟
+- What was the proportion of military assets at the time of Pakistan’s formation?
+=u قیام پاکستان کے وقت فوجی اثاثوں کا تناسب کیا تھا؟
+- What do you know about Ayub Khan’s reforms in the educational and social sectors?
+=u ایوب خان کی تعلیمی اور سماجی شعبوں میں اصلاحات کے متعلق آپ کیا جانتے ہیں؟
+- What is the old name of Allama Iqbal Open University?
+=u علامہ اقبال اوپن یونیورسٹی کا پرانا نام کیا ہے؟
+- Write a note on Benazir Bhutto’s health reforms.
+=u بے نظیر بھٹو کی صحت سے متعلق اصلاحات پر نوٹ لکھیں۔
+- What is meant by the Day of Takbeer?
+=u یومِ تکبیر سے کیا مراد ہے؟
+- Which political party secured a majority in the 2002 elections?
+=u 2002ء کے انتخابات میں کس سیاسی جماعت نے اکثریت حاصل کی؟
+- What consequences did Pakistan face for supporting the United States in the war on terrorism?
+=u دہشت گردی کے خلاف جنگ میں امریکہ کا ساتھ دینے پر پاکستان کو کن نتائج کا سامنا کرنا پڑا؟
+- Why was the All-India Muslim League established?
+=u آل انڈیا مسلم لیگ کیوں قائم کی گئی؟
+## Q.3 | Write short answers to any EIGHT (8) of the following: | 16
+=u درج ذیل میں سے کوئی سے آٹھ (8) سوالات کے مختصر جوابات لکھیں۔
+- Write any two points about the agricultural reforms carried out during Benazir Bhutto’s second term.
+=u بے نظیر بھٹو کے دوسرے دورِ حکومت میں ہونے والی زرعی اصلاحات کے کوئی سے دو نکات تحریر کریں۔
+- What did Mian Muhammad Nawaz Sharif do to improve the law and order situation?
+=u میاں محمد نواز شریف نے امن و امان کی صورتِ حال کو بہتر بنانے کے لیے کیا کیا؟
+- What new industries were established during Pervez Musharraf’s rule?
+=u پرویز مشرف کے دورِ حکومت میں کون سی نئی صنعتیں قائم کی گئیں؟
+- Write about the educational reforms carried out during Imran Khan’s tenure.
+=u عمران خان کے دورِ حکومت میں کی جانے والی تعلیمی اصلاحات تحریر کریں۔
+- Write the effects of Operation Bunyan-um-Marsoos.
+=u آپریشن بنیان مرصوص کے اثرات لکھیں۔
+- What was Zulfikar Ali Bhutto’s role in the preparation of the Constitution of Pakistan 1973?
+=u دستورِ پاکستان 1973ء کی تیاری میں ذوالفقار علی بھٹو کا کیا کردار ہے؟
+- When and where was Liaquat Ali Khan assassinated?
+=u لیاقت علی خان کو کب اور کہاں شہید کیا گیا؟
+- What is meant by the Basic Democracies system?
+=u بنیادی جمہوریتوں کے نظام سے کیا مراد ہے؟
+- Write any two features of the 1956 Constitution.
+=u 1956ء کے آئین کی کوئی سی دو خصوصیات تحریر کریں۔
+- Write any two points about Zulfikar Ali Bhutto’s land reforms.
+=u ذوالفقار علی بھٹو کی زرعی اصلاحات کے کوئی سے دو نکات تحریر کریں۔
+- What is meant by the Eighth Constitutional Amendment (1985)?
+=u آٹھویں آئینی ترمیم (1985ء) سے کیا مراد ہے؟
+- What is meant by the Objectives Resolution?
+=u قراردادِ مقاصد سے کیا مراد ہے؟
+## Q.4 | Write short answers to any NINE (9) of the following: | 18
+=u درج ذیل میں سے کوئی سے نو (9) سوالات کے مختصر جوابات لکھیں۔
+- What is meant by ideology?
+=u نظریہ سے کیا مراد ہے؟
+- Define democracy.
+=u جمہوریت کی تعریف کریں۔
+- What did Quaid-e-Azam say about minorities?
+=u قائداعظم نے اقلیتوں کے بارے میں کیا فرمایا؟
+- Why was the Khilafat Movement started?
+=u تحریکِ خلافت کیوں شروع کی گئی؟
+- What was the main objective of the Aligarh Movement?
+=u تحریکِ علی گڑھ کا بنیادی مقصد کیا تھا؟
+- What was the cause of the Hijrat Movement?
+=u تحریکِ ہجرت کا سبب کیا تھا؟
+- What are the elements of the Pakistan ideology?
+=u نظریۂ پاکستان کے عناصر کون کون سے ہیں؟
+- What does Islam command regarding prayer?
+=u اسلام نے ادائیگی نماز کے بارے میں کیا حکم دیا ہے؟
+- Write a hadith about brotherhood.
+=u اخوت سے متعلق حدیث تحریر کریں۔
+- What did Allama Iqbal say in his famous Allahabad Address?
+=u علامہ اقبال رحمۃ اللہ علیہ نے اپنے مشہور خطبہ الہ آباد میں کیا ارشاد فرمایا؟
+- If the British had not divided India, would Muslims and other minorities have had equal rights in a united India? (Critical Thinking Question)
+=u اگر انگریز ہندوستان کو تقسیم نہ کرتے تو کیا مسلمان اور دوسری اقلیتوں کو متحدہ ہندوستان میں مساوی حقوق حاصل ہو سکتے تھے؟ (تنقیدی سوچ کا سوال)
+- Write about the Ghaznavid era.
+=u غزنوی دورِ حکومت کے بارے میں تحریر کریں۔
+- What did Chaudhry Rahmat Ali say about the two-nation view?
+=u دو قومی نظریے کے بارے میں چودھری رحمت علی نے کیا ارشاد فرمایا؟
+## Note | Attempt any THREE (3) questions. | 30
+=u مندرجہ ذیل سوالات کے تفصیلی جوابات دیں (کوئی سے تین (3) کا جواب دیں)۔
+## Q.5 |  |
+a- Describe the background and importance of the Lahore Resolution of 1940.
+=u قرارداد لاہور 1940ء کے پس منظر اور اہمیت کو بیان کریں۔
+## Q.6 |  |
+a- What do you know about the socio-cultural aspects of Muslim India?
+=u مسلم ہندوستان کے سماجی ثقافتی پہلوؤں کے متعلق آپ کیا جانتے ہیں؟
+## Q.7 |  |
+a- Write down the important political events of 1920 to 1928.
+=u 1920ء سے 1928ء کے اہم سیاسی واقعات تحریر کریں۔
+## Q.8 |  |
+a- Describe the services and achievements of Quaid-e-Azam as the first Governor-General of Pakistan.
+=u قائداعظم کی بطور پہلے گورنر جنرل خدمات اور کارنامے تحریر کریں۔
+## Q.9 |  |
+a- Write the background and important events of the wars between Pakistan and India in 1948 and 1965.
+=u پاکستان اور بھارت کے درمیان 1948ء اور 1965ء میں ہونے والی جنگوں کا پس منظر اور اہم واقعات تحریر کریں۔
