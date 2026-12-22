@@ -13,6 +13,10 @@ function docx_para(string $text, array $o = []): string {
     $size = (int)($o['size'] ?? 22); // half-points: 22 = 11pt
     $pPr = '<w:pPr>';
     if (!empty($o['rtl'])) $pPr .= '<w:bidi/>';
+    // <w:bidi/> paragraph mein Word jc ko logical samajhta hai: "left" = start (RTL mein daayan), "right" = end (baayan).
+    // Hamara 'align' hamesha nazar wali taraf hai, is liye RTL mein ulta likho.
+    $visAlign = $align;
+    if (!empty($o['rtl']) && ($align === 'left' || $align === 'right')) $align = $align === 'right' ? 'left' : 'right';
     $pPr .= '<w:jc w:val="' . $align . '"/>';
     $pPr .= '<w:spacing w:after="' . (int)($o['after'] ?? 120) . '"/></w:pPr>';
     $rPr = '<w:rPr>';
@@ -30,10 +34,18 @@ function docx_para(string $text, array $o = []): string {
         if (!empty($o['math']) && str_contains($part, '$') && function_exists('math_split')) {
             try { $segs = math_split($part); } catch (MathError) { $segs = [['t', $part]]; }
         }
+        // Sirf ek formula wali line ko Word "display" equation bana kar beech mein rakhta hai — apni taraf rakho
+        $solo = count($parts) === 1 && count(array_filter($segs, static fn($g) => $g[0] === 't' && trim($g[1]) !== '')) === 0
+            && count(array_filter($segs, static fn($g) => $g[0] === 'm')) === 1;
         foreach ($segs as [$k, $v]) {
             if ($k === 'm') {
-                try { $runs .= math_omml($v, $size); continue; } catch (MathError) {}
+                try {
+                    $om = math_omml($v, $size);
+                    $runs .= $solo ? '<m:oMathPara><m:oMathParaPr><m:jc m:val="' . $visAlign . '"/></m:oMathParaPr>' . $om . '</m:oMathPara>' : $om;
+                    continue;
+                } catch (MathError) {}
             }
+            if ($solo && trim($v) === '') continue;
             if ($v !== '') $runs .= '<w:r>' . $rPr . '<w:t xml:space="preserve">' . docx_xml_escape($v) . '</w:t></w:r>';
         }
     }

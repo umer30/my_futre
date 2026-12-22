@@ -194,6 +194,11 @@ ke liye printable ready tests, MCQ bank aur apna paper banana.
   (chhota TeX), `includes/math.php` page par MathML (browser khud draw karta hai, koi JS / CDN nahi) aur Word mein asli
   equation banata hai. **SQL: `database/update-test-papers-10-maths.sql`** — local import 2 dafa, idempotent (21 papers,
   740 marks). CSS + `sw.js` **v89**. Tafseel neeche "Phase 4i".
+- **22 Dec — Fix: Word (.docx) mein Urdu lines baen taraf aati thin — pending Umer test.** Wajah: `<w:bidi/>` paragraph
+  mein Word `jc="right"` ko "end" (RTL mein baayan) samajhta hai. `docx_para()` ab RTL mein nazar wali taraf ke hisaab se
+  ulta likhta hai, aur sirf-formula wali line (Word use display equation bana kar beech mein rakhta tha) `m:oMathPara`
+  mein apni taraf. Test Papers (dual / urdu / poora RTL) aur paper generator ka Urdu Word dono theek. Asal Word (desktop)
+  mein khol kar dekha: Maths Test 1 dual + Pak Studies 1st Term. Koi SQL nahi, koi CSS nahi.
 - **22 Dec — Model Papers 2027 (official PECTAA PDFs) — pending Umer test.** `model-papers.php` (4 class cards →
   subjects, View PDF naye tab + Download, search), `model-paper-file.php`, `admin/model-papers.php` (read-only status).
   **Folder-driven, koi SQL / table nahi:** PDFs `uploads/Model-Paper-2027/<Class>/` mein — local par 9th 20, 10th 19,
